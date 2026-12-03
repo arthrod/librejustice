@@ -142,3 +142,49 @@ def test_plano_diretor_download_index_distinguishes_original_maps_from_later_bil
                              b'<a href="/anexo_projeto_2023.pdf">PDF</a>',
                              attachments.PDE_INDEX, pde_index=True)
     assert list(urls) == ["https://gestaourbana.prefeitura.sp.gov.br/wp-content/uploads/2015/02/Mapa04_ZEIS1.pdf"]
+
+
+def test_date_disagreement_needs_matching_independent_subject_and_pdf(tmp_path):
+    from io import BytesIO
+    from pypdf import PdfWriter
+    from overlay.ingest.parsers.sp_municipal import archive, full_text
+    writer = PdfWriter()
+    writer.add_blank_page(width=100, height=100)
+    buffer = BytesIO()
+    writer.write(buffer)
+    pdf = buffer.getvalue()
+    url = full_text.archive_url(ROW)
+    record = (f'<td>LEI Nº 13.392 16/07/2002 (<a href="{url}">texto original</a>)</td>'
+              '<td>Ementa:</td><td> </td><td>Dispõe sobre o vencimento mensal dos motoristas.</td>').encode()
+    captures = full_text.Captures(tmp_path / "captures", lambda _: record)
+    detail = b'<div class="bx-ementa">Correlacoes</div><div class="bx-ementa customStyle">DISPOE SOBRE O VENCIMENTO MENSAL DOS MOTORISTAS.</div>'
+    receipt = archive.prove(ROW, "13392", url, pdf, captures, detail=(SOURCE, detail))
+    assert receipt["camara_date"] == "2002-07-16"
+    assert receipt["prefeitura_date"] == "2002-07-17"
+    with pytest.raises(ValueError, match="confirm"):
+        archive.prove(ROW, "13392", url, pdf, captures, detail=(SOURCE, detail.replace(b"MOTORISTAS", b"MEDICOS")))
+
+
+def test_rate_limit_honors_retry_after_and_keeps_first_success(tmp_path, monkeypatch):
+    from email.message import Message
+    from urllib.error import HTTPError
+    from overlay.ingest.parsers.sp_municipal import full_text
+    clock = [10.0]
+    sleeps = []
+    def advance(delay):
+        sleeps.append(delay)
+        clock[0] += delay
+    monkeypatch.setattr(full_text.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(full_text.time, "sleep", advance)
+    tries = []
+    def fetch(url):
+        tries.append(url)
+        if len(tries) == 1:
+            headers = Message()
+            headers["Retry-After"] = "7"
+            raise HTTPError(url, 429, "Too many requests", headers, None)
+        return b"published"
+    captures = full_text.Captures(tmp_path, fetch)
+    assert captures.read(SOURCE) == captures.read(SOURCE) == b"published"
+    assert sleeps == [7]
+    assert tries == [SOURCE, SOURCE]
