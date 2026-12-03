@@ -578,11 +578,8 @@ def extract_articles_from_text(text: str) -> tuple[str, list[dict[str, Any]]]:
 
 def extract_articles_from_html(html_text: str) -> tuple[str, list[dict[str, Any]], _CVMHtmlParser]:
     parsed = parse_html_structure(html_text)
-    full_text, articles = _extract_articles_from_paragraphs(parsed.paragraphs, allow_quoted=False)
-    if not articles:
-        q_full, q_articles = _extract_articles_from_paragraphs(parsed.paragraphs, allow_quoted=True)
-        if q_articles:
-            return q_full, q_articles, parsed
+    # A quoted provision on a detail page may belong to a different act.
+    full_text, articles = _extract_articles_from_paragraphs(parsed.paragraphs)
     return full_text, articles, parsed
 
 
@@ -1209,6 +1206,8 @@ def collect_category_act_urls(index_url: str) -> list[str]:
             return list(dict.fromkeys(urls))
 
         acts, next_pages = extract_index_links(html_text, page_url)
+        if not acts and (page_url != index_url or not next_pages):
+            raise IncompleteInventoryError(f"CVM index page {page_url} yielded 0 act links")
         for act in acts:
             if act not in seen_acts:
                 seen_acts.add(act)
@@ -1217,8 +1216,6 @@ def collect_category_act_urls(index_url: str) -> list[str]:
             if nxt not in visited_pages:
                 queue.append(nxt)
 
-    if not all_acts:
-        raise IncompleteInventoryError(f"CVM index page {index_url} yielded 0 act links")
     return all_acts
 
 
