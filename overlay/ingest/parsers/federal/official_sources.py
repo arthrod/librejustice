@@ -370,7 +370,10 @@ def fetch_senado_urn_xml(urn: str, cache_dir: Path | None = None) -> bytes:
 def corrected_discovery_identity(record: dict[str, Any], xml: bytes) -> str | None:
     """Match an archive entry against the Senate's descriptions independently of its date."""
     def words(text: str) -> set[str]:
-        return set(re.findall(r"[A-Z0-9]+", _strip_accents_upper(text)))
+        text = re.sub(r"\bART\.?(?=\s|$)", "ARTIGO", _strip_accents_upper(text))
+        text = re.sub(r"\bN[Oº°]\.?\s+(?=\d)", "", text)
+        text = re.sub(r"(?<=\d)[Oº°]\b", "", text)
+        return set(re.findall(r"[A-Z0-9]+", text))
 
     subject = words(record["text"])
     matches = set()
@@ -405,26 +408,34 @@ def resolve_discovery_alias(record: dict[str, Any]) -> tuple[str | None, dict[st
     }
 
 
-def fetch_senado_publication_html(
-    doc_id: str,
-    id_binario: str,
-    cache_dir: Path | None = None,
-) -> str:
-    cdir = resolve_cache_dir(cache_dir)
-    cache_file = cdir / f"senado_pub_{doc_id}_{id_binario}.html"
-    if cache_file.exists() and cache_file.stat().st_size > 0:
-        cached_text = cache_file.read_text(encoding="utf-8", errors="replace")
-        if _is_complete_html(cached_text):
-            return cached_text
-        cache_file.unlink(missing_ok=True)
+def _decode_publication(data: bytes) -> str:
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("cp1252", errors="replace")
+
+
+def fetch_senado_publication_bytes(
+    doc_id: str, id_binario: str, cache_dir: Path | None = None,
+) -> bytes:
+    path = resolve_cache_dir(cache_dir) / f"senado_pub_{doc_id}_{id_binario}.html"
+    if path.exists():
+        data = path.read_bytes()
+        if _is_complete_html(_decode_publication(data)):
+            return data
 
     url = SENADO_PUB_URL.format(doc_id=doc_id, id_binario=id_binario)
     data = _fetch_bytes_with_retry(url)
-    text = data.decode("utf-8", errors="replace")
-    if not _is_complete_html(text):
+    if not _is_complete_html(_decode_publication(data)):
         raise ValueError(f"Incomplete HTML fetched from {url}")
-    _atomic_write_bytes(cache_file, text.encode("utf-8"))
-    return text
+    _atomic_write_bytes(path, data)
+    return data
+
+
+def fetch_senado_publication_html(
+    doc_id: str, id_binario: str, cache_dir: Path | None = None,
+) -> str:
+    return _decode_publication(fetch_senado_publication_bytes(doc_id, id_binario, cache_dir))
 
 
 def fetch_camara_html(
@@ -958,9 +969,9 @@ def fetch_and_parse_urn(
         capture_media_type = "text/html"
         capture_role = "consolidated_text"
     elif doc_id and id_binario:
-        html_text = fetch_senado_publication_html(doc_id, id_binario, cache_dir=cache_dir)
+        capture_bytes = fetch_senado_publication_bytes(doc_id, id_binario, cache_dir=cache_dir)
+        html_text = _decode_publication(capture_bytes)
         pub_url = SENADO_PUB_URL.format(doc_id=doc_id, id_binario=id_binario)
-        capture_bytes = html_text.encode("utf-8")
         capture_media_type = "text/html"
         capture_role = "consolidated_text" if is_consolidated else "original_text"
 
