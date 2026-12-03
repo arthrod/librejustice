@@ -17,6 +17,7 @@ from typing import Any
 
 from overlay.ingest.core.runner import FailedRecord, IncompleteInventoryError, InventoryResult
 from overlay.ingest.core.store import now_iso_utc
+from overlay.ingest.parsers.sp_municipal import catalogue
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 JURISDICTION = "br.sp.municipal.sao_paulo"
@@ -139,7 +140,7 @@ _AMENDED_BY_RE = re.compile(
 )
 
 _ART_START_RE = re.compile(
-    r"^Art\.?\s*(\d+(?:\.\d{3})*)(?:\s*[ºo°])?((?:-[A-Za-z]+)*)(?:\s*[ºo°])?(?=\s|[.\-–—]|$)",
+    r"^Art(?:igo|\.)?\s*(\d+(?:\.\d{3})*)(?:\s*[ºo°])?((?:-[A-Za-z]+)*)(?:\s*[ºo°])?(?=\s|[.\-–—]|$)",
     re.IGNORECASE,
 )
 _PAR_START_RE = re.compile(
@@ -151,7 +152,7 @@ _ROMAN_RE = re.compile(
     r"^M{0,4}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$"
 )
 _DEL_SPLIT_RE = re.compile(
-    r"\s+(?=(?:Art\.?\s*\d|Parágrafo\s+[úu]nico\b|§\s*\d|[IVXLCDM]+\s*[-–—]\s+))"
+    r"\s+(?=(?:Art(?:igo|\.)?\s*\d|Parágrafo\s+[úu]nico\b|§\s*\d|[IVXLCDM]+\s*[-–—]\s+))"
 )
 _FOOTER_STOP_RE = re.compile(
     r"^(?:PREFEITURA\s+DO\s+MUNIC[ÍI]PIO\s+DE\s+S[ÃA]O\s+PAULO|"
@@ -1609,12 +1610,20 @@ def _parse_catalogue_url_or_html(
             raise IncompleteInventoryError(f"Catalogue page missing search-results container: {nxt_url}")
         _collect_from_page(nxt_cat, nxt_url)
 
+    return _fetch_catalogue_acts(act_urls, manifest)
+
+
+def _fetch_catalogue_acts(act_urls: Iterable[str], manifest: dict[str, Any]) -> InventoryResult:
     documents: list[dict[str, Any]] = []
     failures: list[FailedRecord] = []
 
     for act_url in act_urls:
         try:
             act_bytes = _fetch_bytes(act_url)
+            consolidated = catalogue.consolidated_url(act_url, act_bytes)
+            if consolidated:
+                act_url = consolidated
+                act_bytes = _fetch_bytes(act_url)
             doc = _parse_html_document(
                 act_bytes,
                 manifest,
@@ -1791,6 +1800,11 @@ def parse_inventory(
             docs = [doc] if doc is not None else []
             return InventoryResult(inventory_count=len(docs), documents=docs, failures=[])
 
+        if raw_input == DEFAULT_BASE_URL + "/busca":
+            end = date.fromisoformat(now_iso_utc()[:10])
+            urls = catalogue.act_urls(raw_input, date.min, end, _fetch_bytes)
+            return _fetch_catalogue_acts(urls, manifest)
+
         if raw_input.startswith(("http://", "https://")):
             raw_bytes = _fetch_bytes(raw_input)
             cat_res = _parse_catalogue_url_or_html(raw_bytes, raw_input, manifest)
@@ -1868,7 +1882,7 @@ def count_index(manifest: dict[str, Any]) -> int | None:
 
 def _normalize_article_query(article_num: str) -> str:
     s = _clean_text(str(article_num))
-    s = re.sub(r"^(?:Art\.?\s*)", "", s, flags=re.IGNORECASE).strip()
+    s = re.sub(r"^(?:Art(?:igo|\.)?\s*)", "", s, flags=re.IGNORECASE).strip()
     if "," in s:
         left, right = s.split(",", 1)
         left_norm = _normalize_article_query(left)
