@@ -647,3 +647,31 @@ def test_status_backfill_preserves_text_and_clears_unsubstantiated_force_claim(t
         doc = json.loads(zlib.decompress(db.execute("SELECT body FROM acts").fetchone()[0]))
     assert doc["text"] == original["text"] and doc["status"] == "unknown"
     assert doc["status_lookup"]["result"] == "field_unavailable"
+
+
+def test_export_reads_committed_wal_and_restores_without_sidecars(tmp_path):
+    import sqlite3
+    from overlay.ingest.parsers.sp_municipal import acquire
+    state = tmp_path / "state"
+    state.mkdir()
+    source = state / "state.sqlite"
+    inventory = tmp_path / "inventory.jsonl"
+    inventory.write_text(json.dumps(ROW) + "\n")
+    output = tmp_path / "reader.sqlite"
+    with sqlite3.connect(source) as writer:
+        writer.execute("PRAGMA journal_mode=WAL")
+        acquire._initialize(writer, inventory)
+        writer.execute("UPDATE acts SET status='failed',error='publisher unavailable'")
+        writer.commit()
+        assert Path(str(source) + "-wal").exists()
+        report = acquire.backup_ledger(state, output)
+        writer.execute("UPDATE acts SET status='pending',error=NULL")
+        writer.commit()
+        with pytest.raises(ValueError, match="live acquisition"):
+            acquire.backup_ledger(state, source)
+    assert report["statuses"] == {"failed": 1} and report["acts"] == 1
+    assert report["inventory_sha256"] == hashlib.sha256(inventory.read_bytes()).hexdigest()
+    with sqlite3.connect(output.as_uri() + "?immutable=1", uri=True) as restored:
+        assert restored.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        assert restored.execute("SELECT error FROM acts").fetchone() == ("publisher unavailable",)
+    assert not Path(str(output) + "-wal").exists()
