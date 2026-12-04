@@ -557,3 +557,9 @@ def test_catalogue_misspelling_requires_independently_confirmed_heading(tmp_path
     _, proof = archive.lookup(ROW, "13392", captures, detail=(SOURCE, detail), printed_text="artigo",
                               pdf_identity=("lei", "13392", "2002-07-16"))
     assert proof["subject_match"] == "catalogue_typography_and_printed_heading"
+
+
+def test_printed_historical_month_uses_the_date_parser_accent_normalization():
+    from overlay.ingest.parsers.sp_municipal.full_text import pdf_heading
+    assert pdf_heading("DECRETO-LEI N. 167, DE 19 DE AGÓSTO DE 1942") == ("decreto.lei", "167", "1942-08-19")
+    assert pdf_heading("DECRETO-LEI N. 167, DE 19 DE INEXISTENTE DE 1942") is None

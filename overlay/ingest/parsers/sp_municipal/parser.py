@@ -63,11 +63,11 @@ _SLUG_DATE_RE = re.compile(
     r"(?:^|/|-)("
     r"lei-organica|lei-complementar|decreto-lei|decreto|"
     r"emenda-legislativo|emenda-executivo|emenda|resolucao|ato|portaria|lei"
-    r")-([a-z0-9._-]+)-de-(\d{1,2})-de-([a-zç]+)-de-(\d{4})(?:/|$|\?)",
+    r")-([a-z0-9._-]+)-de-(\d{1,2})-de-([^\W\d_]+)-de-(\d{4})(?:/|$|\?)",
     re.IGNORECASE,
 )
 _HREF_DATE_RE = re.compile(
-    r"-de-(\d{1,2})-de-([a-zç]+)-de-(\d{4})(?:/|$|\?)",
+    r"-de-(\d{1,2})-de-([^\W\d_]+)-de-(\d{4})(?:/|$|\?)",
     re.IGNORECASE,
 )
 
@@ -103,7 +103,7 @@ _HEADER_NORM_RE = re.compile(
     r"^(LEI\s+ORG[ÂA]NICA|LEI\s+COMPLEMENTAR|LEI|DECRETO-LEI|DECRETO|"
     r"EMENDA\s+À\s+LEI\s+ORG[ÂA]NICA|EMENDA|RESOLU[ÇC][ÃA]O)"
     r"(?:\s+MUNICIPAL)?\s*(?:N[º°o\.]*)?\s*([0-9][0-9.]*(?:-[A-Za-z0-9]+)?)"
-    r"\s*,?\s*DE\s+(\d{1,2})\s*(?:º|o|°)?\s+DE\s+([a-zç]+)\s+DE\s+(\d{4})\b",
+    r"\s*,?\s*DE\s+(\d{1,2})\s*(?:º|o|°)?\s+DE\s+([^\W\d_]+)\s+DE\s+(\d{4})\b",
     re.IGNORECASE,
 )
 
@@ -131,7 +131,7 @@ _EMPTY_SEARCH_MSG_RE = re.compile(
     re.IGNORECASE,
 )
 _COMMENCEMENT_NOTE_RE = re.compile(
-    r"(?:Entra|Entrou)\s+em\s+vigor\s+em\s+(\d{1,2})\s*(?:º|o|°)?\s+de\s+([a-zç]+)\s+de\s+(\d{4})",
+    r"(?:Entra|Entrou)\s+em\s+vigor\s+em\s+(\d{1,2})\s*(?:º|o|°)?\s+de\s+([^\W\d_]+)\s+de\s+(\d{4})",
     re.IGNORECASE,
 )
 _AMENDED_BY_RE = re.compile(

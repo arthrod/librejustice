@@ -116,7 +116,7 @@ def pdf_heading(text):
 _SHORT_TITLE = re.compile(r"^[ \t]*(DECRETO-LEI|DECRETO|LEI)\s+N[.º°o\s]*([0-9][0-9.]*)[ \t.]*$", re.I)
 _ISSUER_DATE = re.compile(
     r"(?:Pa[çc]o da C[âa]mara|Intend[êe]ncia.{0,100}?da C[âa]mara)"
-    r".{0,80}?(?:S\.|S[ãa]o)\s+Paulo[.,\s]+(\d{1,2})\s+de\s+([a-zç]+)\s+de\s+(\d{4})",
+    r".{0,80}?(?:S\.|S[ãa]o)\s+Paulo[.,\s]+(\d{1,2})\s+de\s+([^\W\d_]+)\s+de\s+(\d{4})",
     re.I | re.S)
 
 
@@ -164,7 +164,7 @@ def signed_closing(text, row, catalogue):
     if heading[2] == expected or heading[2][4:] != expected[4:]:
         return None
     pattern = (r"(?im)^Prefeitura (?:Municipal|do Munic[íi]pio) de S[ãa]o Paulo,?\s+"
-               r"(\d{1,2}) de ([a-zç]+) de (\d{4})[^\n]*")
+               r"(\d{1,2}) de ([^\W\d_]+) de (\d{4})[^\n]*")
     matches = list(re.finditer(pattern, text))
     if len(matches) != 1:
         return None
