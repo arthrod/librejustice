@@ -12,6 +12,14 @@ def supplement(doc, archive, gaps, assets, fetch, blob, digest):
     item = json.loads(registry.read_text()).get(doc["id"])
     if not item or doc["capture"]["sha256"] != item["parent_sha256"]:
         return
+    publications = [item, *item.get("additional_publications", [])]
+    for publication in publications:
+        if not apply_publication(registry, publication, archive, gaps, assets, fetch, blob, digest):
+            return
+    gaps[:] = [gap for gap in gaps if gap not in item.get("resolved_labels", [])]
+
+
+def apply_publication(registry, item, archive, gaps, assets, fetch, blob, digest):
     try:
         sha = item["sha256"]
         path = archive / "blobs" / sha[:2] / sha
@@ -61,6 +69,7 @@ def supplement(doc, archive, gaps, assets, fetch, blob, digest):
             assets.append(fragment)
             gaps[:] = [g for g in gaps if g != {"reason":"referenced_annex_absent_after_signature",
                                                 "label":region["label"]}]
-        gaps[:] = [gap for gap in gaps if gap not in item.get("resolved_labels", [])]
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         gaps.append({"reason": str(error), "source_url": item["source_url"]})
+        return False
+    return True

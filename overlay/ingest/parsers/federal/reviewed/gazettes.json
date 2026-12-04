@@ -361,5 +361,65 @@
         ]
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-02-11;95718": {
+    "parent_sha256": "1d3ce65f5978d702a5a6ff81ef4b58ebd22bf810f8a04c148e72687e982c504d",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95718-88.pdf",
+    "sha256": "bb0651560164a502c65bd5c644177134d29b4eaf3f2a2f410491e0c6ec113b32",
+    "regions": [
+      {
+        "label": "Quinto Protocolo Adicional",
+        "transcript_file": "95718-protocolo.txt",
+        "page_regions": [
+          {
+            "page": 1
+          },
+          {
+            "page": 2
+          }
+        ]
+      },
+      {
+        "label": "Preferências acordadas — cópia autêntica",
+        "transcript_file": "95718-tarifas.tsv",
+        "page_regions": [
+          {
+            "page": 3
+          },
+          {
+            "page": 4
+          },
+          {
+            "page": 5
+          }
+        ]
+      }
+    ],
+    "additional_publications": [
+      {
+        "source_url": "https://bd-rest.camara.leg.br/server/api/core/bitstreams/85d49ab4-b10b-4a76-be27-14df8c1d3777/content",
+        "sha256": "23efe57302dbe76748675a5c76cf50b5a757a92fbfd14eae7ecb28a49df8d9a7",
+        "regions": [
+          {
+            "label": "Retificação da publicação no DOU, página 2599, 2ª coluna",
+            "transcript_file": "95718-retificacao.txt",
+            "page_regions": [
+              {
+                "page": 891
+              },
+              {
+                "page": 892
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      }
+    ]
   }
 }
