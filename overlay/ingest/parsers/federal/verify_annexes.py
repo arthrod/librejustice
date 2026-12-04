@@ -67,6 +67,10 @@ def verify_annexes(baseline, store, archive):
         for field in ("sources", "assets"):
             for part in item.get("presidency", {}).get(field, []):
                 original = exact(part)
+                ocr = part.get("unreviewed_ocr", {})
+                if ocr.get("transcription"):
+                    if ocr["source_sha256"] != part["sha256"] or not exact(ocr["transcription"]).startswith("[Página 1]".encode()):
+                        raise ValueError("Unauthenticated Presidency annex OCR")
                 index_rows = json.loads(exact(part["catalogue"]))
                 sha1 = base64.b32encode(hashlib.sha1(original).digest()).decode()
                 if sha1 != part["archive_sha1_base32"] or [part["timestamp"], part["source_url"], part["media_type"], sha1] not in index_rows:

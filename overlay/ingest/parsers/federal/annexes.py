@@ -186,6 +186,13 @@ def inspect(doc, cache, archive, fetch):
         evidence = json.loads(presidency.read_text())
         if evidence["id"] != doc["id"]:
             raise ValueError("Presidency annex identity mismatch")
+        for asset in evidence["assets"]:
+            transcript = archive / "presidency-ocr" / (asset["sha256"] + ".json")
+            if transcript.is_file():
+                ocr = json.loads(transcript.read_text())
+                if ocr["source_sha256"] != asset["sha256"]:
+                    raise ValueError("Presidency transcript attachment mismatch")
+                asset["unreviewed_ocr"] = ocr
         receipt["presidency"] = evidence
     section_file = archive / "official-collection" / "acts" / (digest(doc["id"].encode()) + ".json")
     if section_file.is_file():
