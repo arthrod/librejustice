@@ -52,6 +52,7 @@ def subject_line(doc):
         opening = line
         break
     attribution = (r";|\b(?:de acordo com|nos termos d[oa]|e revoga)\b"
+                   r"|,\s*que\s+(?:aprova|institui|disciplina|estabelece)\b"
                    r"|,\s*(?:criad[oa]s?|instituíd[oa]s?|previst[oa]s?|definid[oa]s?)"
                    r"(?:,\s*respectivamente,)?\s+(?:pel[oa]s?|n[oa]s?)\s+(?:arts?\.|artigos?|lei|decreto)")
     return re.split(attribution, opening, maxsplit=1, flags=re.I)[0]
@@ -112,7 +113,7 @@ def retrieve(question, jurisdiction, store_dir):
     best = None
     best_score = 0
     kind = requested_kind(law_reference[0] if law_reference else text)
-    amendment_terms = r"\b(?:alter|acrescent|revog|modific|emend|nova redacao)"
+    amendment_terms = r"\b(?:alter|acrescent|revog|modific|emend|prorrog|nova redacao)"
     asks_change = re.search(amendment_terms, text) is not None
     wanted_number = law_reference[1].replace(".", "") if law_reference else None
     for doc in documents(
@@ -127,8 +128,9 @@ def retrieve(question, jurisdiction, store_dir):
         topic = query - type_matches - concepts(tokens(jurisdiction or ""))
         opening = subject_line(doc)
         subject_matches = topic & subject_words(opening)
-        amendment = re.match(r"(?:alter[ae]|acrescenta|revoga|modifica|da nova redacao)\b", fold(opening))
-        scope_score = 4 if amendment and asks_change else 0
+        amendment = re.match(r"(?:alter[ae]|acrescenta|revoga|modifica|prorroga|da nova redacao)\b", fold(opening))
+        constitutive = re.match(r"(?:aprova|institui|cria)\b", fold(opening))
+        scope_score = 4 if amendment and asks_change else int(bool(constitutive and not asks_change))
         if amendment and not asks_change:
             # The act being amended can regulate a broader subject than this amendment.
             subject_matches = set()
