@@ -724,7 +724,7 @@ def test_plp_compiled_edition_preserves_raw_revision_and_reads_current_provision
     assert doc["capture"]["sha256"] == hashlib.sha256(html).hexdigest() and doc["consolidated"]
     assert "superado" not in doc["text"] and "superado" not in doc["articles"][0]["text"]
     assert "Promulga" in doc["text"] and "Prefeitura Municipal" in doc["text"]
-    with pytest.raises(ValueError, match="identity"):
+    with pytest.raises(ValueError, match="signature"):
         plp.resolve({**ROW, "date": "2002-07-16"}, MANIFEST, captures, "13392")
 
 
@@ -755,3 +755,27 @@ def test_plp_archives_only_annex_for_same_published_act(tmp_path):
     assert not report["failures"]
     [annex] = report["attachments"]
     assert annex["source_url"] == linked and annex["media_type"] == "application/pdf"
+
+
+def test_plp_discrepant_day_needs_city_subject_and_signed_date(tmp_path):
+    from overlay.ingest.parsers.sp_municipal import plp, full_text
+    row = {**ROW, "date": "2002-07-16"}
+    notice = "Modifica as condições dos servidores da Lei nº 11.633."
+    html = f"<!-- #BeginEditable 'revoga/vigencia/vide/ementa' --><div class='ementa'>{notice}</div><!-- #EndEditable -->"
+    body = "Prefeitura do Município de São Paulo, aos 17 de julho de 2002.\nO Prefeito."
+    city = '<div class="bx-ementa">Modifica as condições dos servidores da Lei 11633. PL 538/94</div>'.encode()
+    captures = full_text.Captures(tmp_path / "captures", lambda _: city)
+    assert plp.dated_identity(row, ("lei", "13392", "2002-07-17"), html, body, captures)["plp_date"] == "2002-07-17"
+    with pytest.raises(ValueError, match="subjects"):
+        plp.dated_identity(row, ("lei", "13392", "2002-07-17"), html.replace("11.633", "11.634"), body, captures)
+
+
+def test_plp_quoted_replacement_articles_stay_with_the_amending_article():
+    from overlay.ingest.parsers.sp_municipal.plp import amendment_articles
+    body = ('Art. 1º - Os artigos passam a ter a seguinte redação:\n'
+            '"Art. 5º - Primeira regra.\nArt. 6º - Segunda regra."\nArt. 2º - Vigência.')
+    articles = amendment_articles(body)
+    assert [a["number"] for a in articles] == ["1", "2"]
+    assert 'Art. 6º' in articles[0]["text"]
+    with pytest.raises(ValueError, match="boundary"):
+        amendment_articles(body.replace('regra."', 'regra.'))
