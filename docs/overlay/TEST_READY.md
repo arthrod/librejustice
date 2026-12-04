@@ -1,6 +1,6 @@
 # Justiça Livre overlay verification
 
-Run these checks from a clean clone of the **top PR** in [stack 24](https://github.com/arthrod/librejustice/stack/24). The fork’s default branch and the original handoff branch predate the implementation.
+Run these checks from a clean clone of the **top PR** in the [current stack](https://github.com/arthrod/librejustice/stack/267). The fork’s default branch and the original handoff branch predate the implementation.
 
 [Acceptance results for the 71 plan criteria](feature_list.json)
 

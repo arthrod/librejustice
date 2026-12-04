@@ -1,6 +1,16 @@
 # Justiça Livre overlay — Handoff
 
-The implementation continued from the baseline below in [stack 24](https://github.com/arthrod/librejustice/stack/24). See [Docker verification](TEST_READY.md) for the integrated candidate and [issue 17](https://github.com/arthrod/librejustice/issues/17) for the review order.
+## Current implementation and remaining coverage
+
+The active full-content implementation continues through three stacked PR sets. Each continues from the preceding set’s top branch. [Pilot stack](https://github.com/arthrod/librejustice/stack/24) · [Full-content stack](https://github.com/arthrod/librejustice/stack/159) · [Current stack](https://github.com/arthrod/librejustice/stack/267) · [Coverage tracker](https://github.com/arthrod/librejustice/issues/104)
+
+The frozen four-source generation `20261204T005519Z-01188dc106d5` contains 23,739 distinct acts with primary text and 244,890 metadata-only acts. Federal contributes 790 texts, São Paulo state 14,038, São Paulo municipality 7,123 and CVM 1,788. The Docker retrieval benchmark on this generation returned 24/24 citations, 11/11 refusals and 21/21 grounded quotations. The subsequent audited generation `20261204T011355Z-13520ff09025` publishes 40,893 acts with primary text, including 31,049 state and 7,266 municipal texts. It lists 227,736 metadata-only acts.
+
+The separately verified native PostgreSQL generation contains 2,589 acts and 29,743 indexed article versions. The upstream Qwen3 model embedded all 29,743 versions into 32,867 passages. The native reader also passed a separate 63-act test for 61 CVM acts with recovered notes and two federal decrees with restored annexes. All 2,618 indexed rows matched the expected export, and authenticated HTTP responses matched the 63 source bodies after native text normalization.
+
+Acquisition is ongoing. Use each generation’s `audit.json` and `reports/*-annexes.jsonl` for per-source counts and unresolved evidence. The complete-source gate also checks annexes, including PDFs and historic forms. Lawyer review and full release-image runtime verification remain open. [Docker verification](TEST_READY.md)
+
+## Historical handoff
 
 _Last updated: 2026-12-03 · Branch `jl/s3-am1-01-tests` · pushed to `origin`_
 
