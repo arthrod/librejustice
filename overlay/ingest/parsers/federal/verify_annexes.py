@@ -1,5 +1,7 @@
 """Cross-check original federal IDs, attachment bytes and enriched normative passages."""
 import argparse
+import base64
+import hashlib
 from collections import Counter
 import json
 from pathlib import Path
@@ -63,6 +65,12 @@ def verify_annexes(baseline, store, archive):
         for part in item.get("collection_sections", []):
             exact(part["section_transcription"])
         for field in ("sources", "assets"):
+            for part in item.get("presidency", {}).get(field, []):
+                original = exact(part)
+                index_rows = json.loads(exact(part["catalogue"]))
+                sha1 = base64.b32encode(hashlib.sha1(original).digest()).decode()
+                if sha1 != part["archive_sha1_base32"] or [part["timestamp"], part["source_url"], part["media_type"], sha1] not in index_rows:
+                    raise ValueError("Presidency capture differs from historical archive catalogue")
             for part in item.get("alternate_sources", {}).get(field, []):
                 exact(part)
     if receipts or census:

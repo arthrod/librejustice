@@ -181,6 +181,12 @@ def inspect(doc, cache, archive, fetch):
         if candidate.get("id") != doc["id"]:
             raise ValueError("Alternate annex identity mismatch")
         receipt["alternate_sources"] = candidate
+    presidency = archive / "presidency" / (digest(doc["id"].encode()) + ".json")
+    if presidency.is_file():
+        evidence = json.loads(presidency.read_text())
+        if evidence["id"] != doc["id"]:
+            raise ValueError("Presidency annex identity mismatch")
+        receipt["presidency"] = evidence
     section_file = archive / "official-collection" / "acts" / (digest(doc["id"].encode()) + ".json")
     if section_file.is_file():
         sections = json.loads(section_file.read_text())

@@ -1,0 +1,120 @@
+"""Recover archived official Presidency publications and their linked annex originals."""
+import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+import hashlib
+from html import unescape
+import json
+from pathlib import Path
+import re
+from tempfile import NamedTemporaryFile
+from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.request import urlopen
+
+from .annex_sources import links
+from .annexes import blob, digest
+
+MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
+
+
+def read(url):
+    with urlopen(url, timeout=35) as response:
+        return response.read()
+
+
+def archived(url, archive, mime):
+    parsed = urlsplit(url)
+    if parsed.hostname not in {"planalto.gov.br", "www.planalto.gov.br"} or not parsed.path.lower().startswith("/ccivil_03/"):
+        raise ValueError("unexpected Presidency source")
+    query = urlencode({"url": url, "output": "json", "filter": "statuscode:200",
+                       "fl": "timestamp,original,mimetype,digest"})
+    index_url = "https://web.archive.org/cdx/search/cdx?" + query
+    index = read(index_url)
+    records = json.loads(index)
+    for timestamp, original, content_type, checksum in reversed(records[1:]):
+        origin = urlsplit(original)
+        if origin.hostname not in {"planalto.gov.br", "www.planalto.gov.br"} or origin.path.lower() != parsed.path.lower():
+            continue
+        if content_type != mime or not re.fullmatch(r"[A-Z2-7]{32}", checksum):
+            continue
+        if not re.fullmatch(r"\d{14}", timestamp):
+            continue
+        replay = f"https://web.archive.org/web/{timestamp}id_/{original}"
+        data = read(replay)
+        if base64.b32encode(hashlib.sha1(data).digest()).decode() != checksum:
+            raise ValueError("historical archive checksum mismatch")
+        if mime == "application/pdf" and not data.startswith(b"%PDF-"):
+            raise ValueError("archived attachment is not PDF")
+        return data, dict(source_url=original, media_type=mime, archive_url=replay, timestamp=timestamp,
+                          archive_sha1_base32=checksum, catalogue=dict(source_url=index_url, **blob(archive, index)),
+                          **blob(archive, data))
+    raise ValueError("no historical capture of official URL")
+
+
+def collect(identifier, archive, previous=None):
+    match = re.fullmatch(r"urn:lex:br:federal:decreto:(198\d-\d\d-\d\d);(\d+)", identifier)
+    if not match:
+        return None
+    day, number = date.fromisoformat(match[1]), match[2]
+    page = f"https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/d{number}.htm"
+    row = dict(id=identifier, landing_url=page, sources=[], assets=[], errors=[])
+    prior = {urlsplit(s["source_url"]).path.lower(): s for key in ("sources", "assets") for s in (previous or {}).get(key, [])}
+
+    def get(url, mime):
+        retained = prior.get(urlsplit(url).path.lower())
+        if retained:
+            raw = (archive / retained["capture_path"]).read_bytes()
+            if digest(raw) != retained["sha256"]:
+                raise ValueError("cached Presidency bytes changed")
+            return raw, retained
+        return archived(url, archive, mime)
+
+    try:
+        raw, parent = get(page, "text/html")
+        row["sources"].append(parent)
+        plain = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", raw.decode("cp1252", errors="replace")))).lower()
+        numeric = f"{int(number):,}".replace(",", r"[.]?")
+        date_pattern = rf"0?{day.day}(?:º|o|°)?\s+de\s+{MONTHS[day.month-1]}\s+de\s+{day.year}"
+        if not re.search(rf"decreto\s+n[^\d]{{0,12}}{numeric}\s*,?\s*de\s+{date_pattern}", plain):
+            raise ValueError("official heading does not match act number and date")
+        attachments = sorted({urljoin(page, ref.replace(chr(92), "/")) for ref in links(raw) if ".pdf" in ref.lower()})
+        if not attachments:
+            raise ValueError("no linked PDF in archived official publication")
+        for url in attachments:
+            try:
+                _, asset = get(url, "application/pdf")
+                row["assets"].append(asset)
+            except (OSError, ValueError) as exc:
+                row["errors"].append({"url": url, "reason": str(exc)})
+    except (OSError, ValueError) as exc:
+        row["errors"].append({"url": page, "reason": str(exc)})
+    return row
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("receipts", type=Path)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--retry", action="store_true")
+    args = parser.parse_args()
+    state = args.archive / "presidency"
+    state.mkdir(parents=True, exist_ok=True)
+
+    def capture(identifier):
+        path = state / (digest(identifier.encode()) + ".json")
+        previous = json.loads(path.read_text()) if path.is_file() else None
+        if previous and (not args.retry or not previous["errors"]):
+            return
+        record = collect(identifier, args.archive, previous)
+        if record:
+            with NamedTemporaryFile(mode="w", dir=state, delete=False) as f:
+                json.dump(record, f, ensure_ascii=False)
+            Path(f.name).replace(path)
+    with args.receipts.open() as src, ThreadPoolExecutor(max_workers=args.workers) as pool:
+        list(pool.map(capture, (r["id"] for r in map(json.loads, src) if r["status"] == "unresolved")))
+
+
+if __name__ == "__main__":
+    main()
