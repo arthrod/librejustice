@@ -5,6 +5,7 @@ x-worker: &worker
     context: ../../..
     dockerfile: ingest/parsers/sp_estadual/Dockerfile
   restart: unless-stopped
+  entrypoint: [python, -m, overlay.ingest.parsers.sp_estadual.worker]
   environment:
     JL_ALESP_DATABASE: /ledger/acquisition.sqlite
     OMP_THREAD_LIMIT: "1"
@@ -43,4 +44,4 @@ services:
     command: [python, -m, overlay.ingest.parsers.sp_estadual.gazette, /data, --follow]
 volumes:
   alesp-ledger:
-    name: jl-alesp-ledger
+    name: ${ALESP_LEDGER_VOLUME:-jl-alesp-ledger}
