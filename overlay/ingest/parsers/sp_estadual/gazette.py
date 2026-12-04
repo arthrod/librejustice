@@ -16,7 +16,7 @@ from .reviewed_regions import extract_record
 from .gazette_pages import get_publications
 
 
-GAZETTE_REVISION = 7
+GAZETTE_REVISION = 8
 
 
 def decision_segment(text, record):
@@ -81,6 +81,23 @@ def extract_from_gazette(raw, record):
     return None
 
 
+def catalog_reference(root, id_):
+    import gzip
+    import hashlib
+    from .acquire import API
+    rel = Path("detail") / id_[-2:] / (id_ + ".json.gz")
+    if not (root / rel).is_file():
+        return None
+    raw = gzip.decompress((root / rel).read_bytes())
+    detail = json.loads(raw)
+    cited = (detail.get("nomePublicacaoDO") or "").strip()
+    if str(detail.get("idNorma")) != id_ or not cited or detail.get("urlPublicacaoDO"):
+        return None
+    return {"reference": cited, "url": f"{API}/norma/{id_}", "file": str(rel),
+            "sha256": hashlib.sha256(raw).hexdigest(), "media_type": "application/json",
+            "catalog_text_availability": detail.get("completa")}
+
+
 def recover(root, follow=False, act_id=None):
     db = sqlite3.connect(database_path(root), timeout=60)
     db.execute("""CREATE TABLE IF NOT EXISTS gazette_records(
@@ -93,16 +110,19 @@ def recover(root, follow=False, act_id=None):
             LEFT JOIN gazette_revision v ON v.id=a.id
             LEFT JOIN gazette_retries t ON t.id=a.id
             WHERE (? IS NULL OR a.id=?) AND ((a.state IN ('no_link','unavailable') AND (g.id IS NULL OR t.retry_at<=unixepoch() OR
-                  (g.status IN ('gazette_page_only','gazette_page_candidates','gazette_page_has_no_pdf') AND coalesce(v.revision,0)<?)))
+                  (g.status IN ('gazette_page_only','gazette_page_candidates','gazette_page_has_no_pdf','gazette_response_is_not_pdf','no_legacy_publication') AND coalesce(v.revision,0)<?)))
                OR (g.status='verified_segment' AND a.state='captured' AND a.sha=g.sha AND coalesce(v.revision,0)<?))
             ORDER BY a.rowid LIMIT 64""", (act_id, act_id, GAZETTE_REVISION, GAZETTE_REVISION)).fetchall()
         for id_, listing, previous_sha, previous_url, previous_date in rows:
             record = json.loads(listing)
             viewer = record.get("urlPublicacaoDO") or ""
             if urlsplit(viewer).hostname != "dobuscadireta.imprensaoficial.com.br":
-                continue_row = (id_, viewer, None, None, None, None, "no_legacy_publication")
+                reference = catalog_reference(root, id_)
+                status = "archival_register_only" if reference else "no_legacy_publication"
+                continue_row = (id_, viewer, None, None, None, None, status)
                 with db:
                     db.execute("INSERT OR REPLACE INTO gazette_records VALUES(?,?,?,?,?,?,?)", continue_row)
+                    db.execute("INSERT OR REPLACE INTO gazette_revision VALUES(?,?)", (id_, GAZETTE_REVISION))
                 continue
             source = {"sha": previous_sha, "pdf_url": previous_url, "fetched": previous_date}
             candidates, excerpt = [], None
