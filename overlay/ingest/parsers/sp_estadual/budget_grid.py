@@ -2,6 +2,7 @@
 from collections import Counter
 from functools import lru_cache
 from itertools import groupby
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -10,41 +11,23 @@ from pathlib import Path
 @lru_cache(maxsize=1)
 def calibration():
     data = json.loads(Path(__file__).with_name("budget-glyphs.json").read_text())
-    extra = json.loads(Path(__file__).with_name("budget-additional-glyphs.json").read_text())
-    return ({signature: char for signature, char, _, _, _ in data["glyphs"] + extra["glyphs"]},
+    return ({signature: char for signature, char, _, _, _ in data["glyphs"]},
             {signature for signature, _, _, _ in data["edge_bleed"]})
-
-
-def edge_pair(masks, col):
-    visible = masks[col]
-    if not visible or col == 0 or col + 1 >= len(masks):
-        return None
-    shape, offset = visible.rsplit("@", 1)
-    rows = shape.split(":", 1)[1].split(",")
-    if any(value not in {"0", "1"} for value in rows):
-        return None
-    width = round(1.3 + (col + 1) * 8.25) - round(1.3 + col * 8.25)
-    if int(offset) == width - 1:
-        return ("right", visible, masks[col + 1])
-    if int(offset) == 0:
-        return ("left", masks[col - 1], visible)
-    return None
-
-
-@lru_cache(maxsize=1)
-def calibrated_edge_pairs():
-    data = json.loads(Path(__file__).with_name("budget-glyphs.json").read_text())
-    pairs = set()
-    for context, _, _, col in data["edge_bleed"]:
-        masks = [""] * 82
-        masks[col - 1:col + 2] = context.split(";")
-        if pair := edge_pair(masks, col):
-            pairs.add(pair)
-    return pairs
 
 
 def alphabet():
     return calibration()[0]
+
+
+@lru_cache(maxsize=1)
+def native_alphabet():
+    data = json.loads(Path(__file__).with_name("budget-additional-glyphs.json").read_text())
+    return {(key, rgb): char for key, char, _, _, _, rgb in data["glyphs"]}
+
+
+def native_signature(cell, column):
+    header = f"RGB:{cell.width}x{cell.height}:phase{column % 4}:".encode()
+    return hashlib.sha256(header + cell.tobytes()).hexdigest()
 
 
 def signature(cell):
@@ -70,6 +53,7 @@ def read(raw):
     with Image.open(io.BytesIO(raw)) as source:
         if source.mode != "RGB" or not 672 <= source.width <= 690 or source.height > 3000:
             return None
+        original = source.copy()
         grey = source.convert("L")
         red, green, blue = source.split()
         light_ink = ImageChops.darker(ImageChops.darker(red, green), blue).point(lambda value: 255 if value < 255 else 0)
@@ -102,12 +86,14 @@ def read(raw):
             key = f"{strong or ''}|{all_visible or ''}"
             ch = alphabet().get(key, "�") if all_visible else " "
             if ch == "�":
+                ch = native_alphabet().get((key, native_signature(original.crop(rect), col)), "�")
+            if ch == "�":
                 missing.append({"row": row, "column": col, "box": rect, "glyph": key})
             chars.append(ch)
         for cell in missing:
             col = cell["column"]
             context = ";".join(masks[col - 1:col + 2]) if 0 < col < 81 else None
-            if cell["glyph"].startswith("|") and (context in calibration()[1] or edge_pair(masks, col) in calibrated_edge_pairs()):
+            if cell["glyph"].startswith("|") and context in calibration()[1]:
                 chars[col] = " "
             else:
                 unknown.append(cell)
