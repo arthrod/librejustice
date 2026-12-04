@@ -130,10 +130,21 @@ def retrieve(question, jurisdiction, store_dir):
         # another resolution in an amendment is not a substantive subject match.
         topic = query - type_matches - concepts(tokens(jurisdiction or ""))
         opening = subject_line(doc)
-        subject_matches = topic & subject_words(opening)
+        scope_terms = subject_words(opening)
+        subject_matches = topic & scope_terms
         # The jurisdiction also distinguishes laws that expressly regulate the
         # whole administration from laws limited to a subject such as taxation.
         scope_matches = stated_scope & set(re.findall(r"\w+", fold(opening)))
+        # Older captures begin with article 1 and omit the ementa. A statute
+        # expressly covering procedures without specific legislation has
+        # residual scope even when its heading is missing.
+        if re.search(r"\bprocedimentos? administrativos?\b", fold(opening)):
+            scope_terms.add("processo")
+        residual_scope = bool(topic and topic <= scope_terms and re.search(
+            r"\b(?:sem|nao (?:tenham|haja)) disciplina legal especifica\b", fold(opening)
+        ))
+        if residual_scope:
+            subject_matches = topic & scope_terms
         amendment = re.match(r"(?:alter[ae]|acrescenta|revoga|modifica|prorroga|da nova redacao)\b", fold(opening))
         constitutive = re.match(r"(?:aprova|institui|cria)\b", fold(opening))
         scope_score = 4 if amendment and asks_change else int(bool(constitutive and not asks_change))
@@ -158,6 +169,7 @@ def retrieve(question, jurisdiction, store_dir):
                 + len(query & concepts(tokens(article.get("title_path", ""))))
                 + 5 * len(type_matches)
                 + 4 * len(subject_matches)
+                + (2 if residual_scope else 0)
                 + 15 * number_match
                 + (scope_score + 2 * len(scope_matches) if subject_matches else 0)
             )
