@@ -796,5 +796,33 @@
         ]
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-02-25;95749": {
+    "parent_sha256": "a47cf85490e98140fc1a2a5dec081feb86d046a6bdfee4d310fcb4f66d36e51b",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95749-88.pdf",
+    "sha256": "6cd70dd90aa568150d92705a9fff862b2d84023ed1e2c040e95d71f9b99f48f6",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Tabela de preços-base para a safra de uva de 1988",
+        "reviewed_table": "95749-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1007,
+          1550
+        ],
+        "pixel_dimensions": [
+          1007,
+          1550
+        ]
+      }
+    ]
   }
 }
