@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from .fetch import capture, catalogue
+from .fetch import capture, catalogue, verify_existing
 
 
 def available(resources, since):
@@ -49,6 +49,8 @@ def refresh(since, root, limit):
             bundle = root / str(day)
             if not bundle.exists():
                 capture(day, bundle, resources)
+            else:
+                verify_existing(day, bundle, resources)
             subprocess.run(psql + ["-f",
                             str(Path(__file__).with_name("load.sql").resolve())], cwd=bundle,
                            env=pg_env, check=True)
