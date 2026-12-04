@@ -1,6 +1,7 @@
 """Resolve municipal texts from the Prefeitura and Câmara's original publications."""
 from bisect import bisect_right
 from collections.abc import Callable
+from datetime import date
 from email.utils import parsedate_to_datetime
 import gzip
 import hashlib
@@ -175,7 +176,7 @@ def signed_closing(text, row, catalogue):
     if not heading or heading[:2] != (row["doc_type"], published_number(row)):
         return None
     expected = catalogue.get("camara_date", row["date"])
-    if heading[2] == expected or heading[2][4:] != expected[4:]:
+    if heading[2] == expected:
         return None
     pattern = (r"(?im)^Prefeitura (?:Municipal|do Munic[íi]pio) de S[ãa]o Paulo,?\s+"
                r"(\d{1,2}) de ([^\W\d_]+) de (\d{4})[^\n]*")
@@ -183,10 +184,20 @@ def signed_closing(text, row, catalogue):
     if len(matches) != 1:
         return None
     sign = matches[0]
-    if (parser._parse_pt_date(*sign.groups()) != expected
-            or not re.search(r"(?im)^O Prefeito\b", text[sign.end():sign.end()+400])):
+    if not re.search(r"(?im)^O Prefeito\b", text[sign.end():sign.end()+400]):
         return None
-    return {"date": expected, "quote": sign.group().strip(), "whole_page_heading_date": heading[2]}
+    signed_date = parser._parse_pt_date(*sign.groups())
+    if signed_date == expected and heading[2][4:] == expected[4:]:
+        return {"date": expected, "quote": sign.group().strip(), "whole_page_heading_date": heading[2]}
+    if signed_date != heading[2] or not catalogue.get("matched_ementa"):
+        return None
+    from overlay.ingest.parsers.sp_municipal.archive import normalized_summary
+    printed = date.fromisoformat(signed_date)
+    nearby = all(abs((printed - date.fromisoformat(other)).days) <= 3 for other in (expected, row["date"]))
+    if nearby and catalogue["matched_ementa"] in normalized_summary(text[:800]):
+        return {"date": signed_date, "quote": sign.group().strip(), "whole_page_heading_date": heading[2],
+                "prefeitura_date": row["date"], "camara_date": expected, "matched_ementa": catalogue["matched_ementa"]}
+    return None
 
 
 def isolate_act(source_text, row, catalogue=None):
