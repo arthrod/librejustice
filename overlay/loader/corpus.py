@@ -105,6 +105,18 @@ def observed_topic(article):
     return None
 
 
+def gazette_table_note(doc, article):
+    if article.get("table_transcription_quality") == "machine_transcription_unreviewed":
+        pages = {region["page"] for region in article["gazette_table_regions"]}
+    elif article["number"] == "body" and doc.get("transcription", {}).get("table_quality") == "machine_transcription_unreviewed":
+        pages = {leaf["page"] for leaf in doc.get("gazette_pages", ())}
+    else:
+        return ""
+    sources = [f"Diário Oficial, p. {leaf['page']}: {leaf['source_url']}"
+               for leaf in doc.get("gazette_pages", ()) if leaf["page"] in pages]
+    return "\n".join(["As tabelas foram transcritas por OCR e aguardam revisão. Confira os valores nas páginas originais.", *sources])
+
+
 def corpus_document(doc):
     output = []
     for article in articles(doc):
@@ -133,6 +145,8 @@ def corpus_document(doc):
             )
             if topic := observed_topic(article):
                 entry["nota"] += f" A cópia consultada menciona {topic}."
+        if note := gazette_table_note(doc, article):
+            entry["nota"] = "\n".join(filter(None, (entry.get("nota"), note)))
         output.append(entry)
     return dict(
         text_uid=doc["id"],
