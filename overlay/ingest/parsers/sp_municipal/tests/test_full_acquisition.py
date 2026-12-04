@@ -543,3 +543,17 @@ def test_repeated_heading_on_rectification_keeps_the_promulgated_law():
     assert [full_text.article_number(mark) for mark in full_text.ARTICLE.finditer(text)] == ["1", "2"]
     unrelated = text.replace("LET Nº 11.862", "LET Nº 11.861")
     assert "Corinthians" not in full_text.isolate_act(unrelated, row, {"camara_date": row["date"]})
+
+
+def test_catalogue_misspelling_requires_independently_confirmed_heading(tmp_path):
+    from overlay.ingest.parsers.sp_municipal import archive, full_text
+    url = full_text.archive_url(ROW)
+    record = (f'<td>LEI Nº 13.392 16/07/2002 (<a href="{url}">texto original</a>)</td>'
+              '<td>Ementa:</td><td></td><td>Dispõe sobre denominação de vias públicas.</td>').encode()
+    captures = full_text.Captures(tmp_path / "captures", lambda _: record)
+    detail = '<div class="bx-ementa">Dispõe sobre denominação de vias publicoas.</div>'.encode()
+    with pytest.raises(ValueError, match="confirm"):
+        archive.lookup(ROW, "13392", captures, detail=(SOURCE, detail), printed_text="artigo")
+    _, proof = archive.lookup(ROW, "13392", captures, detail=(SOURCE, detail), printed_text="artigo",
+                              pdf_identity=("lei", "13392", "2002-07-16"))
+    assert proof["subject_match"] == "catalogue_typography_and_printed_heading"
