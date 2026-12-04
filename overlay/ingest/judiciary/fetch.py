@@ -28,6 +28,33 @@ def catalogue():
         return json.load(reply)["result"]["resources"]
 
 
+def staged_files(bundle, metadata, texts, urls, output):
+    stage(bundle / "tribunais.html", bundle / metadata, urls[metadata], output)
+    with (output / "stj.jsonl").open("w", encoding="utf-8") as stream:
+        replay(bundle / metadata, bundle / texts, urls[texts], output=stream)
+
+
+def verify_existing(day, bundle, resources):
+    """Verify raw receipts and reproduce every native import file before reusing a delivery."""
+    stamp = day.strftime("%Y%m%d")
+    metadata, texts = "metadados" + stamp + ".json", "textos" + stamp + ".zip"
+    urls = {name: delivery(resources, name) for name in (metadata, texts)}
+    urls["tribunais.html"] = CNJ
+    receipts = json.loads((bundle / "sources.json").read_bytes())
+    for name, url in urls.items():
+        with (bundle / name).open("rb") as original:
+            digest = hashlib.file_digest(original, "sha256").hexdigest()
+        if receipts[name]["url"] != url or receipts[name]["sha256"] != digest:
+            raise ValueError(f"Official source receipt mismatch for {name}")
+    with TemporaryDirectory() as scratch:
+        output = Path(scratch)
+        staged_files(bundle, metadata, texts, urls, output)
+        for name in ("cnj.csv", "stj.csv", "stj.jsonl"):
+            with (bundle / name).open("rb") as stored, (output / name).open("rb") as rebuilt:
+                if hashlib.file_digest(stored, "sha256").digest() != hashlib.file_digest(rebuilt, "sha256").digest():
+                    raise ValueError(f"Archived import differs from official sources: {name}")
+
+
 def capture(day, destination, resources=None):
     if destination.exists():
         raise FileExistsError(destination)
@@ -47,9 +74,7 @@ def capture(day, destination, resources=None):
             with (bundle / name).open("rb") as raw:
                 evidence[name] = {"url": url, "sha256": hashlib.file_digest(raw, "sha256").hexdigest(),
                                   "retrieved_at": datetime.now(timezone.utc).isoformat()}
-        stage(bundle / "tribunais.html", bundle / metadata, urls[metadata], bundle)
-        with (bundle / "stj.jsonl").open("w", encoding="utf-8") as output:
-            replay(bundle / metadata, bundle / texts, urls[texts], output=output)
+        staged_files(bundle, metadata, texts, urls, bundle)
         (bundle / "sources.json").write_text(json.dumps(evidence, indent=2) + "\n")
         bundle.rename(destination)
 
