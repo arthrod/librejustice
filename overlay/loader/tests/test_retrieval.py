@@ -154,3 +154,14 @@ def test_general_and_tax_procedure_queries_resolve_their_own_statutes(monkeypatc
     monkeypatch.setattr(qa, "documents", lambda *args, **kwargs: [tax, general])
     assert qa.retrieve("Qual a lei do processo administrativo estadual?", "br.sp.estadual", None)[0] == general
     assert qa.retrieve("Qual a lei do processo administrativo tributário?", "br.sp.estadual", None)[0] == tax
+
+
+def test_operative_scope_can_identify_a_general_law_without_its_ementa(monkeypatch):
+    general = dict(number="123", title="Lei nº 123", doc_type="lei", jurisdiction="br.sp.estadual",
+                   text="Artigo 1.º - Esta lei regula os procedimentos administrativos que não tenham disciplina legal específica.",
+                   articles=[{"number": "1", "text": "Procedimentos administrativos."}])
+    special = dict(general, number="124", title="Lei nº 124", text="Regula o processo administrativo tributário.",
+                   articles=[{"number": "1", "text": "Processo administrativo tributário."}])
+    monkeypatch.setattr(qa, "documents", lambda *args, **kwargs: [special, general])
+    assert qa.retrieve("Qual a lei sobre o processo administrativo estadual?", "br.sp.estadual", None)[0] == general
+    assert qa.retrieve("Qual a lei sobre o processo administrativo tributário?", "br.sp.estadual", None)[0] == special
