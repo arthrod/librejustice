@@ -155,14 +155,19 @@ def test_date_disagreement_needs_matching_independent_subject_and_pdf(tmp_path):
     pdf = buffer.getvalue()
     url = full_text.archive_url(ROW)
     record = (f'<td>LEI Nº 13.392 16/07/2002 (<a href="{url}">texto original</a>)</td>'
-              '<td>Ementa:</td><td> </td><td>Dispõe sobre o vencimento mensal dos motoristas.</td>').encode()
+              '<td>Ementa:</td><td> </td><td>Dispõe sobre alienação de imóvel.</td>').encode()
     captures = full_text.Captures(tmp_path / "captures", lambda _: record)
-    detail = b'<div class="bx-ementa">Correlacoes</div><div class="bx-ementa customStyle">DISPOE SOBRE O VENCIMENTO MENSAL DOS MOTORISTAS.</div>'
+    detail = b'<div class="bx-ementa">Correlacoes</div><div class="bx-ementa customStyle">DISPOE SOBRE ALIENACAO DE IMOVEL.</div>'
     receipt = archive.prove(ROW, "13392", url, pdf, captures, detail=(SOURCE, detail))
     assert receipt["camara_date"] == "2002-07-16"
     assert receipt["prefeitura_date"] == "2002-07-17"
     with pytest.raises(ValueError, match="confirm"):
-        archive.prove(ROW, "13392", url, pdf, captures, detail=(SOURCE, detail.replace(b"MOTORISTAS", b"MEDICOS")))
+        archive.prove(ROW, "13392", url, pdf, captures, detail=(SOURCE, detail.replace(b"IMOVEL", b"VEICULO")))
+    generic = record.replace("Dispõe sobre alienação de imóvel.".encode(), b"Da outras providencias.")
+    captures = full_text.Captures(tmp_path / "other", lambda _: generic)
+    with pytest.raises(ValueError, match="confirm"):
+        archive.prove(ROW, "13392", url, pdf, captures, detail=(SOURCE, detail.replace(
+            b"DISPOE SOBRE ALIENACAO DE IMOVEL.", b"DA OUTRAS PROVIDENCIAS.")))
 
 
 def test_rate_limit_honors_retry_after_and_keeps_first_success(tmp_path, monkeypatch):
@@ -216,3 +221,32 @@ def test_slow_scans_leave_a_worker_available_for_newer_texts(tmp_path, monkeypat
     report = acquire.acquire(inventory=inventory, state=tmp_path / "state", output=tmp_path / "full",
                              workers=2, fetch=lambda _: ACT.read_bytes(), manifest=MANIFEST)
     assert report == {"full_text": 7, "pending": 0, "failed": 0}
+
+
+def test_camara_lookup_recovers_original_catalogued_in_previous_year(tmp_path, monkeypatch):
+    from io import BytesIO
+    from pypdf import PdfWriter
+    from overlay.ingest.parsers.sp_municipal import full_text, pdf_text
+    row = {**ROW, "number": "239", "date": "1944-01-01", "doc_type": "decreto.lei",
+           "id": "urn:jl:sp_municipal:decreto.lei:1944-01-01;239"}
+    expected = "https://www.saopaulo.sp.leg.br/iah/fulltext/decretoslei/DLEI0239-1943.pdf"
+    record = (f'<td>DECRETO-LEI Nº 239 31/12/1943 (<a href="{expected}">texto original</a>)</td>'
+              '<td>Ementa:</td><td> </td><td>Abre crédito especial para obras públicas.</td>').encode()
+    html = '<html><body><div class="bx-ementa">Abre crédito especial para obras públicas.</div></body></html>'.encode()
+    writer = PdfWriter()
+    writer.add_blank_page(width=100, height=100)
+    buffer = BytesIO()
+    writer.write(buffer)
+    def fetch(url):
+        if url == expected:
+            return buffer.getvalue()
+        if "/cgi-bin/" in url:
+            return record
+        return html
+    captures = full_text.Captures(tmp_path / "captures", fetch)
+    monkeypatch.setattr(pdf_text, "embedded", lambda _: [
+        "DECRETO-LEI Nº 239 DE 31 DE DEZEMBRO DE 1943\nArt. único — Abre crédito especial para obras públicas."
+    ])
+    doc = full_text.resolve(row, MANIFEST, captures)
+    assert doc["source_url"] == expected
+    assert doc["original_facsimile"]["camara_date"] == "1943-12-31"
