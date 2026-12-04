@@ -103,6 +103,7 @@ class ActBody(HTMLParser):
         self.prose = []
         self.unlinked_text = []
         self.in_prose = False
+        self.preformatted = False
         self.anchor = None
         self.ambiguous = False
         self.heading = []
@@ -116,6 +117,8 @@ class ActBody(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        if tag == "pre":
+            self.preformatted = True
         if tag == "body":
             self.inside_body = True
         if not self.started and (tag == "h1" or (tag == "p" and {"titulo", "tituloato", "atos"}.intersection(attr.get("class", "").lower().split()))):
@@ -137,6 +140,11 @@ class ActBody(HTMLParser):
                 self.unlinked_text.append("\n")
 
     def handle_endtag(self, tag):
+        if tag == "pre":
+            self.preformatted = False
+        if tag == "p" and self.caption_fragments and not self.started:
+            self.caption_fragments.clear()
+            self.first_visible = False
         if tag == "a" and self.anchor:
             path, label, pos = self.anchor
             self.anchor = None
@@ -161,6 +169,8 @@ class ActBody(HTMLParser):
             self.complete = True
 
     def handle_data(self, data):
+        if not self.preformatted:
+            data = re.sub(r"[ \t\r\n\f]+", " ", data)
         if self.inside_body and not self.started and not self.skip and data.strip():
             if self.first_visible:
                 caption = " ".join([*self.caption_fragments, data.strip()])
@@ -170,8 +180,8 @@ class ActBody(HTMLParser):
                     self.heading.append(caption)
                     return
                 if len(self.caption_fragments) < 3 and re.fullmatch(
-                    r"(?:decreto(?:[- ]lei| legislativo)?|lei(?: complementar)?|resolucao)\s+"
-                    r"n[.o° ]*\d[.\d-]*,?(?:\s+de\s+\d{1,2}\s+de\s+[a-z]+)?", folded
+                    r"(?:decreto(?:[- ]lei| legislativo)?|lei(?: complementar)?|resolucao)\s*"
+                    r"(?:n[.o° ]*(?:\d[.\d-]*,?(?:\s+de\s+\d{1,2}\s+de\s+[a-z]+)?)?)?", folded
                 ):
                     self.caption_fragments.append(data.strip())
                     return
@@ -212,7 +222,7 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
         body = ActBody()
         body.feed(html)
         ficha = linked_ficha(raw)
-        printed = " ".join(body.heading)
+        printed = " ".join(" ".join(body.heading).split())
         signed_identity = title_match(printed, base["doc_type"], catalog_number or base["number"], base["date"])
         if not signed_identity and registered:
             signed_identity = registered_caption(base, printed, "".join(body.unlinked_text), url)
@@ -231,9 +241,14 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
         text = "\n".join(" ".join(line.split()) for line in "".join(body.body).splitlines() if line.strip())
         if attachment_text:
             text += "\n" + attachment_text
-        parsed = parse_act_html(html, {}, source_url=url, discover_siblings=False,
-                                urn_override=base["id"], date_override=base["date"],
-                                doc_type_override=base["doc_type"], number_override=base["number"])
+        options = dict(source_url=url, discover_siblings=False, urn_override=base["id"],
+                       date_override=base["date"], doc_type_override=base["doc_type"], number_override=base["number"])
+        parsed = parse_act_html(html, {}, **options)
+        lines = "".join(body.unlinked_text)
+        printed_article = any(re.match(r"^art(?:igo|\.)\s*\d+[.o\s]*[-:]", fold(line.replace("–", "-").replace("—", "-")))
+                              for line in lines.splitlines())
+        if not parsed["articles"] and printed_article:
+            parsed = parse_act_html(html, {}, paragraph_breaks=True, **options)
         articles = parsed["articles"]
         if not articles:
             prose = fold(" ".join(body.prose) + " " + (attachment_text or "")).replace(fold(base["text"]), "")
@@ -241,11 +256,10 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
                                   r"estabelec[eio]|institu[io]|autoriz[ao]|determin[ao]|promulg[ao]|decret[ao]|"
                                   r"orden[ao]|conced[eo]|aprov[ao]|revog[ao]|convoc[ao]|declar[ao]|faz saber|"
                                   r"faco saber|fica[m]?|cessand[oa]|atribuind[oa])", prose)
-            standalone_article = any(
-                re.match(r"^art(?:igo|\.)\s*\d+[.o\s]*[-:]", fold(line.replace("–", "-").replace("—", "-")))
-                for line in "".join(body.unlinked_text).splitlines()
-            )
-            if not (operative or standalone_article):
+            issuer_text = fold(lines).replace(fold(base["text"]), "")
+            assembly_action = re.search(r"\b(?:mesa|presidente) da assembleia legislativa do estado de sao paulo\b"
+                                        r".{0,2500}?\b(?:decide|resolve|constitui|designa|nomeia)\b", issuer_text)
+            if not (operative or printed_article or assembly_action):
                 raise ValueError("nonarticle_body_unverified")
         consolidated = parsed["consolidated"]
         media = "text/html"
