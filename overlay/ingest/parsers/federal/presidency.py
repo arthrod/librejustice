@@ -15,7 +15,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import urlopen
 
-from .annex_sources import links
+from .annex_sources import Links
 from .annexes import blob, digest
 
 MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
@@ -28,6 +28,28 @@ UNNUMBERED = {
     "1991-10-24;seq-sf-4": ("334", "2.478.298.000"),
     "1996-11-18;seq-sf-14": ("4750", "135.997.895"),
 }
+
+
+class PublicationAssets(Links):
+    def handle_starttag(self, name, attrs):
+        super().handle_starttag(name, attrs)
+        src = dict(attrs).get("src")
+        if name == "img" and src and urlsplit(src).path.rsplit("/", 1)[-1].lower() != "brastra.gif":
+            self.links.append(src)
+
+
+def publication_assets(raw, page):
+    parser = PublicationAssets()
+    parser.feed(raw.decode("cp1252", errors="replace"))
+    media = {".pdf": "application/pdf", ".gif": "image/gif", ".jpg": "image/jpeg",
+             ".jpeg": "image/jpeg", ".png": "image/png"}
+    result = {}
+    for ref in parser.links:
+        url = urljoin(page, ref.replace(chr(92), "/"))
+        mime = media.get(Path(urlsplit(url).path).suffix.lower())
+        if mime:
+            result[url] = mime
+    return result
 
 
 class ArchiveTransport:
@@ -85,6 +107,10 @@ def archived(url, archive, mime, excluded=(), catalogue=None):
             raise ValueError("historical archive checksum mismatch")
         if mime == "application/pdf" and not data.startswith(b"%PDF-"):
             raise ValueError("archived attachment is not PDF")
+        signatures = {"image/gif": (b"GIF87a", b"GIF89a"), "image/jpeg": (b"\xff\xd8\xff",),
+                      "image/png": (b"\x89PNG\r\n\x1a\n",)}
+        if mime in signatures and not data.startswith(signatures[mime]):
+            raise ValueError("archived image signature mismatch")
         return data, dict(source_url=original, media_type=mime, archive_url=replay, timestamp=timestamp,
                           archive_sha1_base32=checksum, catalogue=dict(source_url=index_url, **blob(archive, index)),
                           **blob(archive, data))
@@ -130,17 +156,17 @@ def collect(identifier, archive, previous=None):
                 raise ValueError("official heading does not match act number and date")
             if amount and amount not in plain:
                 raise ValueError("unnumbered act appropriation does not match the archived publication")
-            attachments = sorted({urljoin(page, ref.replace(chr(92), "/")) for ref in links(raw) if ".pdf" in ref.lower()})
+            attachments = publication_assets(raw, page)
             if attachments:
                 break
             excluded.add(parent["archive_sha1_base32"])
             if edition < 3:
                 raw, parent = archived(page, archive, "text/html", excluded, parent["catalogue"])
         if not attachments:
-            raise ValueError("no linked PDF in archived official publication")
-        for url in attachments:
+            raise ValueError("no linked annex in archived official publication")
+        for url, media in attachments.items():
             try:
-                _, asset = get(url, "application/pdf")
+                _, asset = get(url, media)
                 row["assets"].append(asset)
             except (OSError, ValueError) as exc:
                 row["errors"].append({"url": url, "reason": str(exc)})
