@@ -6,6 +6,8 @@ import json
 import os
 import sqlite3
 import tempfile
+import unicodedata
+import re
 from contextlib import closing
 from pathlib import Path
 
@@ -126,19 +128,27 @@ def query(path, words=None, number=None, jurisdiction=None, kind=None):
             sql += f" AND {field} IN ({','.join('?' for _ in kinds)})"
             params.extend(kinds)
         if words is not None and not number:
-            sql += " ORDER BY bm25(terms,3,1,12), id LIMIT 64"
+            order = " ORDER BY bm25(terms,3,1,12), id LIMIT 64"
+            filtered = sql
+            sql += order
             if len(terms) > 1:
                 # BM25 can rank a short single-term name above a long statute
                 # covering every requested term. Preserve both candidate sets.
                 matched = set()
-                for (payload,) in db.execute(sql, [" AND ".join(terms), *params[1:]]):
-                    doc = json.loads(payload)
-                    matched.add(doc["id"])
-                    yield doc
-                for (payload,) in db.execute(sql, params):
-                    doc = json.loads(payload)
-                    if doc["id"] not in matched:
-                        yield doc
+                def opening_matches(body):
+                    plain = unicodedata.normalize("NFKD", (body or "")[:600].casefold())
+                    folded = "".join(char for char in plain if not unicodedata.combining(char))
+                    return words.issubset(re.findall(r"\w+", folded))
+
+                db.create_function("opening_matches", 1, opening_matches)
+                conjunction = [" AND ".join(terms), *params[1:]]
+                subject_sql = filtered + " AND opening_matches(substr(json_extract(payload,'$.text'),1,600))" + order
+                for statement, values in ((subject_sql, conjunction), (sql, conjunction), (sql, params)):
+                    for (payload,) in db.execute(statement, values):
+                        doc = json.loads(payload)
+                        if doc["id"] not in matched:
+                            matched.add(doc["id"])
+                            yield doc
                 return
         else:
             sql += " ORDER BY id"

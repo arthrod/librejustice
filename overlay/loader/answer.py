@@ -79,7 +79,7 @@ def requested_kind(text):
     return {"lei organica": "lei_organica"}.get(match[0], re.sub("[- ]", ".", match[0]))
 
 
-def retrieve(question, jurisdiction, store_dir):
+def retrieve(question, jurisdiction, store_dir, *, current_query=True):
     text = fold(question)
     words = tokens(question)
     # Citizens describe the transaction; the provision uses the legal name
@@ -114,7 +114,7 @@ def retrieve(question, jurisdiction, store_dir):
     query = concepts(words)
     stated_scope = set(re.findall(r"\b(?:estadual|municipal|federal)\b", text))
     best = None
-    best_score = 0
+    best_score = (0, 0)
     kind = requested_kind(law_reference[0] if law_reference else text)
     amendment_terms = r"\b(?:alter|acrescent|revog|modific|emend|prorrog|nova redacao)"
     asks_change = re.search(amendment_terms, text) is not None
@@ -173,6 +173,10 @@ def retrieve(question, jurisdiction, store_dir):
                 + 15 * number_match
                 + (scope_score + 2 * len(scope_matches) if subject_matches else 0)
             )
+            # An unqualified request for the constitution names the current charter.
+            current_charter = (current_query and kind == "constituicao" and
+                               query == {"constituicao"} and doc.get("status") == "in_force")
+            score = (int(current_charter), score)
             if score > best_score:
                 best, best_score = (doc, article), score
     return best
@@ -254,7 +258,7 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
                 *MESSAGES["referral"].values(),
             ]
         )
-    elif match := retrieve(question, jurisdiction, store_dir):
+    elif match := retrieve(question, jurisdiction, store_dir, current_query=when == today):
         doc, article = match
         detail, quote = evidence(doc, article, when, when != today)
         result["citations"].append(doc["id"])

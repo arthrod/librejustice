@@ -87,7 +87,8 @@ def test_long_statute_matching_both_terms_survives_short_name_matches(tmp_path):
 
     records = [
         dict(id=str(i), number=str(i), jurisdiction="br.sp.estadual", doc_type="lei",
-             title="Conselho administrativo" if i % 2 else "Processo", text="Institui o conselho.")
+             title="Conselho administrativo" if i % 2 else "Processo",
+             text="Institui o conselho. " + "disposição " * 65 + "processo administrativo.")
         for i in range(140)
     ]
     subject = "Regula o processo administrativo no âmbito da Administração Pública Estadual"
