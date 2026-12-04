@@ -9,6 +9,7 @@ from tempfile import NamedTemporaryFile
 import re
 import subprocess
 from .annex_text import extract
+from .reviewed_gazette import supplement
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree
@@ -157,6 +158,7 @@ def inspect(doc, cache, archive, fetch):
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             gaps.append({"source_url": item["source_url"], "reason": str(exc)})
         assets.append(item)
+    supplement(doc, archive, gaps, assets, fetch, blob, digest)
     receipt = {"id": doc["id"], "publication_sha256": digest(raw), "assets": assets, "gaps": gaps,
                "status": "unresolved" if gaps else "complete"}
     if gaps:
@@ -178,6 +180,12 @@ def inspect(doc, cache, archive, fetch):
         if candidate.get("id") != doc["id"]:
             raise ValueError("Alternate annex identity mismatch")
         receipt["alternate_sources"] = candidate
+    section_file = archive / "official-collection" / "acts" / (digest(doc["id"].encode()) + ".json")
+    if section_file.is_file():
+        sections = json.loads(section_file.read_text())
+        if any(part["id"] != doc["id"] for part in sections):
+            raise ValueError("Bound collection identity mismatch")
+        receipt["collection_sections"] = sections
     return receipt
 
 
