@@ -143,7 +143,11 @@ class ActBody(HTMLParser):
             caption = fold("".join(label))
             file_link = re.search(r"\.(pdf|jpe?g|png|gif|webp|tiff?|docx?|xlsx?|xlsm|csv|ods|odt|rtf|zip)(?:$|[?#])", path, re.I)
             appendix = re.search(r"\b(anexo|anexos|apendice|tabela|quadro|mapa|integra|arquivo|figura|imagem)\b", caption)
-            if file_link or appendix:
+            # A named federal Senate resolution is cited authority, including
+            # when its official publication happens to be a PDF.
+            senate_citation = (urlsplit(path).hostname in {"www.senado.leg.br", "legis.senado.leg.br"}
+                               and re.fullmatch(r"resolucao do senado federal n[o.° ]*\d+[,. ]+de [\d/]+", caption))
+            if (file_link or appendix) and not senate_citation:
                 self.attachments.insert(pos, path)
                 if not appendix and not re.search(r"(?:anexo|apendice|tabela|quadro|mapa)", path, re.I):
                     self.ambiguous = True
@@ -254,7 +258,27 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
                         "role": "consolidated_text" if consolidated else "original_text"}}
 
 
-def recover(db, root, doc, *, has_assets, has_gazette=False, unique_subjects=None, registrations=None):
+def recover(db, root, doc, **options):
+    result, state = recover_capture(db, root, doc, **options)
+    if state != "verified" or doc.get("availability") != "full_text":
+        return result, state
+    prior = {str(a["number"]): a for a in doc.get("articles", [])
+             if isinstance(a, dict) and a.get("history") == "verified" and a.get("versions")}
+    if not prior:
+        return result, state
+    enriched_articles = []
+    for article in result["articles"]:
+        old = prior.get(str(article["number"]))
+        if old:
+            same_text = " ".join(article["text"].split()) == " ".join(old["text"].split())
+            versions = [v for v in old["versions"] if same_text or v.get("effective_to")]
+            if versions:
+                article = {**article, "history": "verified", "versions": versions}
+        enriched_articles.append(article)
+    return {**result, "articles": enriched_articles}, state
+
+
+def recover_capture(db, root, doc, *, has_assets, has_gazette=False, unique_subjects=None, registrations=None):
     row = db.execute("SELECT state,url,sha,fetched,listing FROM acts WHERE id=?",
                      (doc["id_norma"],)).fetchone()
     if doc.get("availability") == "full_text":
