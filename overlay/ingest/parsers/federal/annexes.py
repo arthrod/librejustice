@@ -233,7 +233,7 @@ def main():
             for asset in assets:
                 if asset["media_type"].startswith("image/"):
                     images.add(asset["sha256"])
-                    if asset.get("unreviewed_ocr", {}).get("transcription"):
+                    if asset.get("unreviewed_ocr", {}).get("transcription", {}).get("bytes", 0) > 0:
                         image_ocr.add(asset["sha256"])
             originals.update(asset["sha256"] for asset in presidency_pdfs)
             ocr_digests.update(asset["sha256"] for asset in presidency_pdfs if asset.get("unreviewed_ocr", {}).get("transcription"))
