@@ -60,20 +60,22 @@ class ArchiveTransport:
 read = ArchiveTransport()
 
 
-def archived(url, archive, mime):
+def archived(url, archive, mime, excluded=(), catalogue=None):
     parsed = urlsplit(url)
     if parsed.hostname not in {"planalto.gov.br", "www.planalto.gov.br"} or not parsed.path.lower().startswith("/ccivil_03/"):
         raise ValueError("unexpected Presidency source")
     query = urlencode({"url": url, "output": "json", "filter": "statuscode:200",
                        "fl": "timestamp,original,mimetype,digest"})
     index_url = "https://web.archive.org/cdx/search/cdx?" + query
-    index = read(index_url)
+    index = (archive / catalogue["capture_path"]).read_bytes() if catalogue else read(index_url)
+    if catalogue and digest(index) != catalogue["sha256"]:
+        raise ValueError("archived Presidency catalogue digest changed")
     records = json.loads(index)
     for timestamp, original, content_type, checksum in reversed(records[1:]):
         origin = urlsplit(original)
         if origin.hostname not in {"planalto.gov.br", "www.planalto.gov.br"} or origin.path.lower() != parsed.path.lower():
             continue
-        if content_type != mime or not re.fullmatch(r"[A-Z2-7]{32}", checksum):
+        if checksum in excluded or content_type != mime or not re.fullmatch(r"[A-Z2-7]{32}", checksum):
             continue
         if not re.fullmatch(r"\d{14}", timestamp):
             continue
@@ -119,14 +121,21 @@ def collect(identifier, archive, previous=None):
 
     try:
         raw, parent = get(page, "text/html")
-        row["sources"].append(parent)
-        plain = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", raw.decode("cp1252", errors="replace")))).lower()
-        date_pattern = rf"0?{day.day}(?:º|o|°)?\s+de\s+{MONTHS[day.month-1]}\s+de\s+{day.year}"
-        if not re.search(rf"decreto\s+{number_pattern}\s*,?\s*de\s+{date_pattern}", plain):
-            raise ValueError("official heading does not match act number and date")
-        if amount and amount not in plain:
-            raise ValueError("unnumbered act appropriation does not match the archived publication")
-        attachments = sorted({urljoin(page, ref.replace(chr(92), "/")) for ref in links(raw) if ".pdf" in ref.lower()})
+        excluded = set()
+        for edition in range(4):
+            row["sources"].append(parent)
+            plain = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", raw.decode("cp1252", errors="replace")))).lower()
+            date_pattern = rf"0?{day.day}(?:º|o|°)?\s+de\s+{MONTHS[day.month-1]}\s+de\s+{day.year}"
+            if not re.search(rf"decreto\s+{number_pattern}\s*,?\s*de\s+{date_pattern}", plain):
+                raise ValueError("official heading does not match act number and date")
+            if amount and amount not in plain:
+                raise ValueError("unnumbered act appropriation does not match the archived publication")
+            attachments = sorted({urljoin(page, ref.replace(chr(92), "/")) for ref in links(raw) if ".pdf" in ref.lower()})
+            if attachments:
+                break
+            excluded.add(parent["archive_sha1_base32"])
+            if edition < 3:
+                raw, parent = archived(page, archive, "text/html", excluded, parent["catalogue"])
         if not attachments:
             raise ValueError("no linked PDF in archived official publication")
         for url in attachments:

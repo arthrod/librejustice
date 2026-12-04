@@ -67,9 +67,12 @@ durable volume so retries can reuse the original bytes and verified transcriptio
 
 ```sh
 python -m overlay.ingest.parsers.federal.annexes /input /cache/federal /archive /initial
-python -m overlay.ingest.parsers.federal.annex_sources /initial/reports/federal-annexes.jsonl /archive --retry
+python -m overlay.ingest.parsers.federal.annex_sources /initial/reports/federal-annexes.jsonl /archive --retry --neighbour-store /input/federal.jsonl --publication-cache /cache/federal
+python -m overlay.ingest.parsers.federal.presidency /initial/reports/federal-annexes.jsonl /archive --retry
+python -m overlay.ingest.parsers.federal.presidency_text /archive --workers 2 --retry
+python -m overlay.ingest.parsers.federal.collection /initial /archive
 python -m overlay.ingest.parsers.federal.annexes /input /cache/federal /archive /result
-python -m overlay.ingest.parsers.federal.collection /result /archive
+python -m overlay.ingest.parsers.federal.verify_annexes /baseline/federal.jsonl /result /archive /cache/federal
 ```
 
 Each receipt carries the parent publication digest, captured attachments and
@@ -80,3 +83,12 @@ A Gazette citation can locate a missing annex while the annex remains unresolved
 Unreviewed whole-page OCR stays in evidence because scanned issues can contain
 neighbouring acts. The CPP forms have separately reviewed transcripts pinned
 to both Senate images and the two-page Câmara PDF.
+
+The Presidency collector verifies the date, number or appropriation amount on
+the archived government landing page before following its PDF links. The
+Internet Archive CDX records preserve the government URL, capture time, MIME
+type and original SHA-1. The local archive also stores SHA-256 hashes for the
+catalogue, HTML, PDF and OCR. Reviewed passages identify individual annex pages
+and preserve a separately published correction as a separate source. The
+snapshot reports how many archived PDFs have OCR and how many unresolved acts
+already have a Presidency facsimile.
