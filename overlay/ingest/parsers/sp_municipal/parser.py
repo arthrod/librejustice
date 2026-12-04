@@ -1156,7 +1156,7 @@ def _derive_act_metadata(
     doc_type, number, doc_date = _metadata_from_heading(title_clean) or _extract_slug_metadata(source_url)
     pub_date: str | None = None
     title = ""
-    status = "in_force"
+    status = "unknown"
 
     # Check breadcrumb links for canonical slug
     if not (doc_type and number and doc_date):
@@ -1185,10 +1185,12 @@ def _derive_act_metadata(
                     pub_date = parsed_p
             elif "situacao" in kl:
                 vu = _strip_accents(v).upper()
-                if "REVOGAD" in vu:
-                    status = "revoked"
-                elif any(tok in vu for tok in ("ALTERAD", "EM VIGOR", "VIGENTE", "SEM REVOGA")):
+                if "PARCIAL" in vu or vu == "ALTERADO" or vu == "ALTERADO(A)":
+                    status = "unknown"
+                elif vu in {"EM VIGOR", "VIGENTE"}:
                     status = "in_force"
+                elif vu.startswith("REVOGAD"):
+                    status = "revoked"
                 else:
                     status = "unknown"
 
@@ -1301,6 +1303,10 @@ def _parse_html_document(
     today_str = retrieved_at[:10] if len(retrieved_at) >= 10 else now_iso_utc()[:10]
     sha256_hex = capture_sha256 or hashlib.sha256(html_bytes).hexdigest()
 
+    status_label = next((v for k, v in parser.detail_rows.items() if _strip_accents(k).casefold() == "situacao"), "")
+    status_evidence = ({"status_evidence": {"source_url": source_url, "sha256": sha256_hex,
+                                            "field": "Situação", "value": status_label}} if status_label else {})
+
     def _build_metadata_only_doc() -> dict[str, Any]:
         ementa = next(
             (v for k, v in parser.detail_rows.items() if _strip_accents(k).lower() == "ementa"),
@@ -1318,6 +1324,7 @@ def _parse_html_document(
             "articles": [],
             "consolidated": False,
             "status": status,
+            **status_evidence,
             "availability": "metadata_only",
             "capture": {
                 "sha256": sha256_hex,
@@ -1408,6 +1415,7 @@ def _parse_html_document(
         "articles": articles,
         "consolidated": is_consolidated,
         "status": status,
+        **status_evidence,
         "availability": "full_text",
         "capture": {
             "sha256": sha256_hex,
@@ -1446,8 +1454,9 @@ def _merge_detail_into_consolidated(
     merged = dict(cons_doc)
     if detail_doc.get("publication_date"):
         merged["publication_date"] = detail_doc["publication_date"]
-    if detail_doc.get("status") in {"revoked", "not_yet_in_force"}:
+    if evidence := detail_doc.get("status_evidence"):
         merged["status"] = detail_doc["status"]
+        merged["status_evidence"] = evidence
     return merged
 
 

@@ -332,6 +332,35 @@ def prefeitura_urls(row):
     return f"{parser.DEFAULT_BASE_URL}/{slug}/consolidado", f"{parser.DEFAULT_BASE_URL}/leis/{slug}"
 
 
+def publisher_status(doc, row, captures):
+    """Read the city's act-specific Situação field independently of the text edition."""
+    _, original = prefeitura_urls(row)
+    url = original + "/detalhe"
+    raw = captures.read(url)
+    page = parser._ActHTMLParser()
+    page.feed(raw.decode("utf-8", errors="replace"))
+    page.close()
+    label = next((v for k, v in page.detail_rows.items() if parser._strip_accents(k).casefold() == "situacao"), "")
+    lookup = {"source_url": url, "sha256": hashlib.sha256(raw).hexdigest()}
+    if not label:
+        return {**doc, "status": "unknown", "status_lookup": {**lookup, "result": "field_unavailable"}}
+    expected = (row["doc_type"], published_number(row), row["date"])
+    heading = re.search(r"\(([^)]+)\)", page.detail_heading or "")
+    identities = {parser._metadata_from_heading(text) for text in (page.title, heading[1] if heading else "")}
+    if expected not in identities or any(identity and identity != expected for identity in identities):
+        return {**doc, "status": "unknown", "status_lookup": {**lookup, "result": "identity_unconfirmed"}}
+    _, _, _, _, _, status = parser._derive_act_metadata(page, [], url)
+    source = {**lookup, "field": "Situação", "value": label}
+    return {**doc, "status": status, "status_evidence": source}
+
+
+def with_publisher_status(doc, row, captures):
+    try:
+        return publisher_status(doc, row, captures)
+    except (OSError, ValueError, parser.IncompleteInventoryError):
+        return {**doc, "status": "unknown"}
+
+
 def confirm_printed(row, url, data, pages, printed, detail, captures, method, evidence):
     from overlay.ingest.parsers.sp_municipal import archive
     if not printed or printed[:2] != (row["doc_type"], published_number(row)):
@@ -356,9 +385,7 @@ def resolve(row, manifest, captures):
                 detail = (url, data)
             doc = parser._parse_html_document(data, manifest, source_url=url)
             if doc and doc["id"] == row["id"] and doc["availability"] == "full_text" and doc["articles"]:
-                if not doc["consolidated"]:
-                    doc["status"] = "unknown"
-                return doc
+                return with_publisher_status(doc, row, captures)
             errors.append(f"{url}: missing text or conflicting identity")
         except (OSError, ValueError, parser.IncompleteInventoryError) as exc:
             errors.append(f"{url}: {exc}")
@@ -431,7 +458,7 @@ def resolve(row, manifest, captures):
                     doc["transcription"] = {"method": method, "pages": len(pages)}
                     doc["transcription"]["quality"] = ("machine_transcription_unreviewed" if method == "Portuguese OCR"
                                                        else "publisher_text_layer_unreviewed")
-                    return doc
+                    return with_publisher_status(doc, row, captures)
                 except Exception as exc:
                     errors.append(f"{url} ({method}): {exc}")
         except (OSError, ValueError, parser.IncompleteInventoryError) as exc:

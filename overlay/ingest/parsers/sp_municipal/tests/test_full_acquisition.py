@@ -111,7 +111,8 @@ def test_changed_archived_original_blocks_atomic_publication(tmp_path):
                    manifest=MANIFEST, workers=1, fetch=lambda _: ACT.read_bytes())
     acquire(**options)
     output.write_text("prior publication")
-    [capture] = list((tmp_path / "state/captures").rglob("*.gz"))
+    from overlay.ingest.parsers.sp_municipal.full_text import Captures, prefeitura_urls
+    capture = Captures(tmp_path / "state/captures", lambda _: b"").path(prefeitura_urls(ROW)[0])
     capture.write_bytes(gzip.compress(b"other response"))
     with pytest.raises(ValueError, match="digest"):
         acquire(**options)
@@ -610,3 +611,39 @@ def test_verified_crop_identifies_damaged_number_only_in_single_act_scan():
     assert isolate_act(raw, ROW, evidence) == raw
     with pytest.raises(ValueError):
         isolate_act(raw + "\nLEI Nº 13.398, DE 17 DE JULHO DE 2002\nArt. 1º - Outra lei.", ROW, evidence)
+
+
+def test_consolidated_text_takes_status_only_from_matching_publisher_record(tmp_path):
+    from overlay.ingest.parsers.sp_municipal import full_text
+    detail = (parser.REPO_ROOT / "overlay/fixtures/raw/sp_municipal/lei13392_2002_detail.html").read_bytes()
+    def resolve(detail_html):
+        captures = full_text.Captures(tmp_path / hashlib.sha256(detail_html).hexdigest(),
+                                      lambda url: detail_html if url.endswith("/detalhe") else ACT.read_bytes())
+        return full_text.resolve(ROW, MANIFEST, captures)
+    revoked = resolve(detail.replace(b"ALTERADO", b"REVOGADO(A)"))
+    assert revoked["status"] == "revoked"
+    assert revoked["status_evidence"]["value"] == "REVOGADO(A)"
+    assert revoked["capture"]["sha256"] != revoked["status_evidence"]["sha256"]
+    assert resolve(detail)["status"] == "unknown"
+    wrong = resolve(detail.replace(b"13.392", b"13.393").replace(b"ALTERADO", b"REVOGADO(A)"))
+    assert wrong["status"] == "unknown" and wrong["status_lookup"]["result"] == "identity_unconfirmed"
+    assert resolve(ACT.read_bytes())["status"] == "unknown"
+
+
+def test_status_backfill_preserves_text_and_clears_unsubstantiated_force_claim(tmp_path):
+    import sqlite3
+    import zlib
+    from overlay.ingest.parsers.sp_municipal import full_text, status
+    ledger = tmp_path / "state.sqlite"
+    original = {"status": "in_force", "text": "artigo original", "id": ROW["id"]}
+    with sqlite3.connect(ledger) as db:
+        db.execute("CREATE TABLE acts(id TEXT, item TEXT, status TEXT, body BLOB)")
+        db.execute("INSERT INTO acts VALUES(?,?,?,?)",
+                   (ROW["id"], json.dumps(ROW), "full_text", zlib.compress(json.dumps(original).encode())))
+    captures = full_text.Captures(tmp_path / "captures", lambda _: ACT.read_bytes())
+    assert status.refresh(ledger, captures, 1) == {"unsupported_withdrawn": 1, "checked": 1, "failed": 0}
+    assert status.refresh(ledger, captures, 1)["checked"] == 0
+    with sqlite3.connect(ledger) as db:
+        doc = json.loads(zlib.decompress(db.execute("SELECT body FROM acts").fetchone()[0]))
+    assert doc["text"] == original["text"] and doc["status"] == "unknown"
+    assert doc["status_lookup"]["result"] == "field_unavailable"
