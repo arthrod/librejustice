@@ -110,41 +110,52 @@ def acquire(*, inventory, state, output, manifest, workers, fetch=parser._fetch_
         if retry_failed:
             with db:
                 db.execute("UPDATE acts SET status='pending',error=NULL WHERE status='failed'")
-        low = 0
-        high = db.execute("SELECT MAX(rowid) FROM acts").fetchone()[0] + 1
+        last = db.execute("SELECT MAX(rowid) FROM acts").fetchone()[0]
+        lanes = max(1, workers // 2)
+        ranges = [(last * i // lanes, last * (i + 1) // lanes + 1) for i in range(lanes)]
+
+        def next_row(slot):
+            # The inventory is sorted by act type and date. Work both ends of
+            # several ranges so a long historic scan does not stall modern decrees.
+            descending = bool(slot % 2)
+            order = "DESC" if descending else "ASC"
+            for offset in range(lanes):
+                lane = (slot // 2 + offset) % lanes
+                low, high = ranges[lane]
+                if low + 1 >= high:
+                    continue
+                row = db.execute(
+                    "SELECT rowid,id,item FROM acts WHERE rowid>? AND rowid<? AND status='pending' "
+                    f"ORDER BY rowid {order} LIMIT 1", (low, high)).fetchone()
+                if row:
+                    ranges[lane] = (low, row[0]) if descending else (row[0], high)
+                    return row
+                ranges[lane] = (high, high)
+            return None
+
         submitted = 0
         jobs = {}
-        available = [bool(i % 2) for i in reversed(range(workers))]
+        available = list(reversed(range(workers)))
         with ThreadPoolExecutor(max_workers=workers) as pool:
             while True:
                 size = workers - len(jobs)
                 if limit is not None:
                     size = min(size, limit - submitted)
                 for _ in range(size):
-                    # Historical scans can occupy CPU for minutes. Taking alternate
-                    # ends also advances newer HTML originals in the same snapshot.
-                    descending = available.pop()
-                    order = "DESC" if descending else "ASC"
-                    row = db.execute(
-                        "SELECT rowid,id,item FROM acts WHERE rowid>? AND rowid<? AND status='pending' "
-                        f"ORDER BY rowid {order} LIMIT 1", (low, high)
-                    ).fetchone()
+                    slot = available.pop()
+                    row = next_row(slot)
                     if not row:
-                        available.append(descending)
+                        available.append(slot)
                         break
-                    position, key, item = row
-                    if descending:
-                        high = position
-                    else:
-                        low = position
-                    jobs[pool.submit(download, item)] = (key, descending)
+                    _, key, item = row
+                    jobs[pool.submit(download, item)] = (key, slot)
                     submitted += 1
                 if not jobs:
                     break
                 completed, _ = wait(jobs, return_when=FIRST_COMPLETED)
                 for job in completed:
-                    key, descending = jobs.pop(job)
-                    available.append(descending)
+                    key, slot = jobs.pop(job)
+                    available.append(slot)
                     try:
                         body = job.result()
                     except Exception as exc:

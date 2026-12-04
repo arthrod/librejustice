@@ -675,3 +675,22 @@ def test_export_reads_committed_wal_and_restores_without_sidecars(tmp_path):
         assert restored.execute("PRAGMA integrity_check").fetchone() == ("ok",)
         assert restored.execute("SELECT error FROM acts").fetchone() == ("publisher unavailable",)
     assert not Path(str(output) + "-wal").exists()
+
+
+def test_bounded_parallel_refresh_reaches_middle_inventory_and_resumes(tmp_path, monkeypatch):
+    from overlay.ingest.parsers.sp_municipal import acquire, full_text
+    rows = [{**ROW, "number": str(n), "id": f"urn:jl:sp_municipal:lei:2002-07-17;{n}"} for n in range(1, 17)]
+    inventory = tmp_path / "inventory.jsonl"
+    inventory.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    seen = []
+    def resolve(row, manifest, captures):
+        seen.append(row["number"])
+        doc = parser._parse_html_document(captures.read(SOURCE), manifest, source_url=SOURCE)
+        return {**doc, "id": row["id"], "number": row["number"]}
+    monkeypatch.setattr(full_text, "resolve", resolve)
+    options = dict(inventory=inventory, state=tmp_path / "state", output=tmp_path / "full", workers=4,
+                   fetch=lambda _: ACT.read_bytes(), manifest=MANIFEST)
+    assert acquire.acquire(**options, limit=4)["pending"] == 12
+    assert set(seen) == {"1", "8", "9", "16"}
+    assert acquire.acquire(**options)["full_text"] == 16
+    assert len(seen) == len(set(seen)) == 16
