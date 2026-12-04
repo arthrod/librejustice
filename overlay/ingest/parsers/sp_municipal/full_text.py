@@ -401,6 +401,14 @@ def resolve(row, manifest, captures):
         except (OSError, ValueError, parser.IncompleteInventoryError) as exc:
             errors.append(f"{url}: {exc}")
 
+    from overlay.ingest.parsers.sp_municipal import plp
+    number = published_number(row)
+    if row["date"][:4] >= "1990" and row["doc_type"] in plp.KINDS and number.isdigit():
+        try:
+            return with_publisher_status(plp.resolve(row, manifest, captures, number), row, captures)
+        except (OSError, ValueError, parser.IncompleteInventoryError) as exc:
+            errors.append(f"PLP edition: {exc}")
+
     url = archive_url(row)
     if url:
         from overlay.ingest.parsers.sp_municipal import archive, pdf_text

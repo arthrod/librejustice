@@ -708,3 +708,21 @@ def test_two_printed_dates_and_subject_confirm_close_catalogue_discrepancy():
     assert signed_closing(text, row, cat)["date"] == "1942-12-05"
     assert signed_closing(text.replace("5 de dezembro", "3 de novembro"), row, cat) is None
     assert signed_closing(text, row, {**cat, "matched_ementa": "orcamento municipal"}) is None
+
+
+def test_plp_compiled_edition_preserves_raw_revision_and_reads_current_provisions(tmp_path):
+    from overlay.ingest.parsers.sp_municipal import full_text, plp
+    heading = "LEI Nº 13.392, DE 17 DE JULHO DE 2002"
+    html = (f"<html><head><title>{heading}</title></head><body>"
+            f"<!-- #BeginEditable 'epigrafe' --><div>{heading}</div><!-- #EndEditable 'epigrafe' -->"
+            "<!-- #BeginEditable 'artigos' --><div class='preambulo'><p>Promulga a seguinte lei.</p>"
+            "<p><strike>Art. 1º - Texto superado.</strike></p><p>Art. 1º - Texto vigente.</p>"
+            "<p>Prefeitura Municipal de São Paulo.</p></div><!-- #EndEditable 'artigos' -->"
+            "</body></html>").encode()
+    captures = full_text.Captures(tmp_path / "captures", lambda _: html)
+    doc = plp.resolve(ROW, MANIFEST, captures, "13392")
+    assert doc["capture"]["sha256"] == hashlib.sha256(html).hexdigest() and doc["consolidated"]
+    assert "superado" not in doc["text"] and "superado" not in doc["articles"][0]["text"]
+    assert "Promulga" in doc["text"] and "Prefeitura Municipal" in doc["text"]
+    with pytest.raises(ValueError, match="identity"):
+        plp.resolve({**ROW, "date": "2002-07-16"}, MANIFEST, captures, "13392")
