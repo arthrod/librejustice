@@ -31,7 +31,7 @@ def supplement(doc, archive, gaps, assets, fetch, blob, digest):
                 text = tables[region["reviewed_table"]]
                 assets.append(dict(evidence, source_url=item["source_url"], role="gazette_annex",
                                    media_type="application/pdf", label=region["label"], image_region={
-                                       key:region[key] for key in ("page","printed_page","pixel_box","pixel_dimensions")
+                                       key:region[key] for key in ("page","printed_page","pixel_box","pixel_dimensions") if key in region
                                    }, transcriptions=[blob(archive, text.encode())]))
                 continue
             if "spans" in region:

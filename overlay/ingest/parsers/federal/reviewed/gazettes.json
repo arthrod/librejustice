@@ -314,5 +314,52 @@
         ]
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-01-26;95671": {
+    "parent_sha256": "64fc824808e23d7c9aa940814f090f35fb42ff8d27791d42edfeae2ff4c73417",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95671-88.pdf",
+    "sha256": "0d2144de666f596a111b517557f656e8c115a552d4a167fca923b8f30bd45873",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Anexos>>"
+      },
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I",
+        "reviewed_table": "95671-I",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1400,
+          968
+        ],
+        "pixel_dimensions": [
+          1400,
+          968
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95671-II",
+        "page": 2,
+        "pixel_box": [
+          0,
+          0,
+          1400,
+          920
+        ],
+        "pixel_dimensions": [
+          1400,
+          920
+        ]
+      }
+    ]
   }
 }
