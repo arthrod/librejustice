@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 import re
+import subprocess
 import time
 from threading import Lock
 from urllib.error import HTTPError, URLError
@@ -198,6 +199,10 @@ def isolate_act(source_text, row, catalogue=None):
                and identity[2] in accepted_dates]
     if not matches:
         identity = pdf_heading(source_text)
+        crop = pdf_heading((catalogue or {}).get("heading_text", ""))
+        if (crop and crop[:2] == expected and crop[2] in accepted_dates
+                and len(titles) <= 1 and (not titles or not source_text[:titles[0][0]].strip())):
+            return source_text.strip()
         if signed_closing(source_text, row, catalogue):
             return source_text.strip()
         if not titles and identity and identity[:2] == expected and identity[2] in accepted_dates:
@@ -332,7 +337,7 @@ def confirm_printed(row, url, data, pages, printed, detail, captures, method, ev
     if not printed or printed[:2] != (row["doc_type"], published_number(row)):
         return None
     if printed[2] != row["date"]:
-        scoped = isolate_act("\n\n".join(pages), row, {"camara_date": printed[2]})
+        scoped = isolate_act("\n\n".join(pages), row, {"camara_date": printed[2], **(evidence or {})})
         receipt = archive.prove(row, published_number(row), url, data, captures, detail=detail, pdf_identity=printed,
                                 printed_text=scoped, any_year=printed[2][:4] != row["date"][:4])
     else:
@@ -397,10 +402,19 @@ def resolve(row, manifest, captures):
                         early = printed_number_and_closing(pages, alternative[0] if alternative else "")
                         if early:
                             printed, header_evidence = early
-                    if method == "Portuguese OCR" and not catalogue and not printed:
-                        header = pdf_text.scanned_heading(data)
-                        printed = pdf_heading(header)
-                        if printed and printed[:2] == (row["doc_type"], published_number(row)):
+                    expected = (row["doc_type"], published_number(row))
+                    accepted_dates = {row["date"], (catalogue or {}).get("camara_date")}
+                    damaged_title = (not printed or printed[:2] != expected
+                                     or (catalogue and printed[2] not in accepted_dates))
+                    if method == "Portuguese OCR" and damaged_title:
+                        try:
+                            header = pdf_text.scanned_heading(data)
+                        except (OSError, subprocess.SubprocessError) as exc:
+                            errors.append(f"Câmara heading transcription: {exc}")
+                            header = ""
+                        cropped = pdf_heading(header)
+                        if cropped and cropped[:2] == expected:
+                            printed = cropped
                             header_evidence = {"heading_recipe": "Portuguese OCR 3600px top quarter, psm 6",
                                                "heading_text": header.strip()}
                     if not catalogue:
