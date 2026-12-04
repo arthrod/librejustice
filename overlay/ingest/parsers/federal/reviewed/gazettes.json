@@ -886,5 +886,66 @@
         "source_sha256": "7209e1a799e7d17a5d18c2b728bcb1ca9a069ccdd2170f402f6d10e434624a66"
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-03-25;95877": {
+    "parent_sha256": "c048354358bd416de45c6c639a62b0e703c4458b1487f7a8f4a9e32af511a0d6",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95877-88.pdf",
+    "sha256": "fef55434a5cfbf79acf74f23b3d14f634bf6171cafa660181f40ee5c0edd74ab",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<TABELA>>"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo I deste Decreto"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I — suplementação",
+        "reviewed_table": "95877-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1016,
+          1550
+        ],
+        "pixel_dimensions": [
+          1016,
+          1550
+        ]
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-05-11;96035": {
+    "parent_sha256": "a7ea17dd9e843336b98cc48e9bfc81938b6d0604b9ef352ddc4c19a37bf9f1ca",
+    "sha256": "3fe1dada255ba09c4181e4408c232f0e1b7b64794b540c376d5abf4b71b400c2",
+    "media_type": "image/gif",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/D960351.gif",
+    "resolved_labels": [
+      {
+        "reason": "heading_without_content",
+        "label": "TABELA."
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo ao Decreto nº 96.035 (art. 9º)",
+        "reviewed_table": "96035-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          621,
+          671
+        ],
+        "pixel_dimensions": [
+          621,
+          671
+        ]
+      }
+    ]
   }
 }

@@ -39,7 +39,7 @@ def apply_publication(registry, item, archive, gaps, assets, fetch, blob, digest
                 tables = json.loads(registry.with_name("july-1988-tables.json").read_text())
                 text = tables[region["reviewed_table"]]
                 assets.append(dict(evidence, source_url=item["source_url"], role="gazette_annex",
-                                   media_type="application/pdf", label=region["label"], image_region={
+                                   media_type=item.get("media_type", "application/pdf"), label=region["label"], image_region={
                                        key:region[key] for key in ("page","printed_page","pixel_box","pixel_dimensions") if key in region
                                    }, transcriptions=[blob(archive, text.encode())]))
                 continue
