@@ -247,5 +247,72 @@
         "printed_page": 12417
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-04-22;95953": {
+    "parent_sha256": "472af2cd7cee41ae3de05be8d76908054fc75a6549190434b9a6505adf6261c9",
+    "source_url": "https://www2.camara.leg.br/legin/fed/decret/1988/decreto-95953-22-abril-1988-446515-anexo-pe.pdf",
+    "sha256": "212e33c3922211105ef65f4563a7e2a6f44aec19d1ab0fe92e780fb4b58c73de",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Anexos I e II>>"
+      },
+      {
+        "reason": "heading_without_content",
+        "label": "TABELAS."
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I",
+        "transcript_file": "april-1988-budget.tsv",
+        "page_regions": [
+          {
+            "page": 1,
+            "printed_page": 7060,
+            "pixel_box": [
+              500,
+              1540,
+              2600,
+              2590
+            ],
+            "pixel_dimensions": [
+              3507,
+              4536
+            ]
+          },
+          {
+            "page": 2,
+            "printed_page": 7061,
+            "pixel_box": [
+              550,
+              535,
+              2650,
+              2620
+            ],
+            "pixel_dimensions": [
+              3501,
+              4536
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95953-II",
+        "page": 2,
+        "printed_page": 7061,
+        "pixel_box": [
+          555,
+          3200,
+          2650,
+          880
+        ],
+        "pixel_dimensions": [
+          3501,
+          4536
+        ]
+      }
+    ]
   }
 }
