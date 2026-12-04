@@ -74,7 +74,9 @@ command atomically materializes the same enrichment outside the shared ingester.
 To keep workers running across restarts, set `ALESP_ARCHIVE` to an absolute
 persistent host directory, then use `docker compose -f compose.yaml up -d --build`
 from this directory. The image contains its source. The ledger uses the named
-volume `jl-alesp-ledger`. Separate services discover annex links, archive original attachments and transcribe them in Portuguese.
+volume `jl-alesp-ledger`. After primary acquisition finishes, the attachment
+downloader can reuse the freed capacity with `ALESP_ANNEX_WORKERS=16` and
+`docker compose up -d annexes`. Its default is eight workers. Separate services discover annex links, archive original attachments and transcribe them in Portuguese.
 Another worker recovers otherwise unlinked budget laws from the official Finance
 Secretariat catalog and verifies each statute's number and signature date.
 
