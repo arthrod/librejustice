@@ -174,7 +174,9 @@ def refresh_source(args, source):
                     scan = ["overlay.ingest.parsers.federal.annexes", str(folder), str(cache), str(archive)]
                     alternates = ["overlay.ingest.parsers.federal.annex_sources",
                                   str(inventory / "reports/federal-annexes.jsonl"), str(archive),
-                                  "--workers", str(min(6, args.workers))]
+                                  "--workers", str(min(6, args.workers)),
+                                  "--neighbour-store", str(folder / "federal.jsonl"),
+                                  "--publication-cache", str(cache)]
                     if args.retry:
                         alternates.append("--retry")
                     collection = ["overlay.ingest.parsers.federal.collection", str(inventory), str(archive)]
