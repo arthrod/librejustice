@@ -1,0 +1,38 @@
+import json
+import sqlite3
+
+from overlay.ingest.parsers.sp_estadual import publisher
+
+
+def test_published_edition_and_receipt_refer_to_one_frozen_inventory(tmp_path, monkeypatch):
+    monkeypatch.delenv("JL_ALESP_DATABASE", raising=False)
+    archive = tmp_path / "sources"
+    archive.mkdir()
+    with sqlite3.connect(archive / "acquisition.sqlite") as db:
+        db.execute("CREATE TABLE acts(id,listing,state,url,sha,fetched)")
+        db.execute("INSERT INTO acts VALUES('1','{}','pending',NULL,NULL,NULL)")
+    inventory = archive / "inventory.jsonl"
+    inventory.write_text(json.dumps({"id_norma":"1", "availability":"metadata_only"}) + "\n")
+    output, work = tmp_path / "editions", tmp_path / "work"
+    publisher.watch(archive, inventory, output, work, 60, True)
+    published = (output / "current").resolve()
+    receipt = json.loads((published / "coverage.json").read_text())
+    assert receipt["inventory"] == 1 and receipt["counts"] == {"pending":1}
+    assert receipt["output_sha256"] == publisher.digest(published / "sp_estadual.jsonl")
+    assert not (work / "pending.sqlite").exists()
+    assert json.loads((published / "sp_estadual.jsonl").read_text())["acquisition_status"] == "pending"
+
+
+def test_interrupted_generation_keeps_its_frozen_source_until_publication(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    live = tmp_path / "live.sqlite"
+    with sqlite3.connect(live) as db:
+        db.execute("CREATE TABLE evidence(id)")
+        db.execute("INSERT INTO evidence VALUES(1)")
+    frozen = publisher.frozen_ledger(live, work)
+    with sqlite3.connect(live) as db:
+        db.execute("INSERT INTO evidence VALUES(2)")
+    with sqlite3.connect(publisher.frozen_ledger(live, work)) as original:
+        assert original.execute("SELECT id FROM evidence").fetchall() == [(1,)]
+    assert frozen.exists()

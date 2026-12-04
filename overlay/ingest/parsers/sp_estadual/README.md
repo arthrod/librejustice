@@ -101,3 +101,14 @@ images still undergo identity validation. Documents needing raster OCR retain
 their original file digest and `pdf_awaiting_transcription` status until a
 regular normalization worker completes. The optional normalization cache can
 be shared by both workers. Deferred outcomes are never cached.
+
+
+The Compose publisher waits for `/data/inventory/sp_estadual.jsonl`, freezes
+the live SQLite ledger, and atomically publishes a generation at
+`/data/state-publications/current`. Its `sp_estadual.jsonl` and
+`coverage.json` share one receipt containing the inventory, ledger, output
+and reader fingerprints. The service retains the current and prior generated
+editions. A pending immutable ledger and its extraction cache survive restarts
+on the named volume. A separate thread in the same one-CPU container verifies
+queued raster PDFs. Completed results become eligible for the next publication.
+The default interval between completed publications is 30 minutes.
