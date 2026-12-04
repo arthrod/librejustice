@@ -342,9 +342,13 @@ pub fn html_text(html: &str) -> String {
         Regex::new(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|tr|table|ul|ol|blockquote)>").expect("regex")
     });
     static TAG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<[^>]*>").expect("regex"));
+    // HTML permits the legacy quot and QUOT references without a semicolon in text.
+    static QUOTE: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"&(?:quot|QUOT);?").expect("regex"));
     let html = DROPPED.replace_all(html, "");
     let html = BREAK.replace_all(&html, "\n");
     let text = TAG.replace_all(&html, "");
+    let text = QUOTE.replace_all(&text, "&quot;");
     html_escape::decode_html_entities(&text)
         .replace(['\u{a0}', '\u{feff}'], " ")
         .lines()
@@ -2124,6 +2128,19 @@ mod tests {
         assert_eq!(
             html_text(html),
             "La Haute Cour Constitutionnelle,\nVu la Constitution ;"
+        );
+    }
+
+    #[test]
+    fn legacy_quotes_in_text_do_not_consume_the_next_entity() {
+        assert_eq!(
+            html_text("&quotaer em posse&quot; ou &QUOT;portar&QUOT"),
+            r#""aer em posse" ou "portar""#
+        );
+        assert_eq!(html_text("&amp;quot;"), "&quot;");
+        assert_eq!(
+            html_text("processo?x=647&numero=1"),
+            "processo?x=647&numero=1"
         );
     }
 
