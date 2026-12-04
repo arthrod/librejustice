@@ -2,6 +2,7 @@
 from collections import Counter
 from functools import lru_cache
 from itertools import groupby
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -16,6 +17,17 @@ def calibration():
 
 def alphabet():
     return calibration()[0]
+
+
+@lru_cache(maxsize=1)
+def native_alphabet():
+    data = json.loads(Path(__file__).with_name("budget-additional-glyphs.json").read_text())
+    return {(key, rgb): char for key, char, _, _, _, rgb in data["glyphs"]}
+
+
+def native_signature(cell, column):
+    header = f"RGB:{cell.width}x{cell.height}:phase{column % 4}:".encode()
+    return hashlib.sha256(header + cell.tobytes()).hexdigest()
 
 
 def signature(cell):
@@ -41,6 +53,7 @@ def read(raw):
     with Image.open(io.BytesIO(raw)) as source:
         if source.mode != "RGB" or not 672 <= source.width <= 690 or source.height > 3000:
             return None
+        original = source.copy()
         grey = source.convert("L")
         red, green, blue = source.split()
         light_ink = ImageChops.darker(ImageChops.darker(red, green), blue).point(lambda value: 255 if value < 255 else 0)
@@ -72,6 +85,8 @@ def read(raw):
             masks.append(all_visible or "")
             key = f"{strong or ''}|{all_visible or ''}"
             ch = alphabet().get(key, "�") if all_visible else " "
+            if ch == "�":
+                ch = native_alphabet().get((key, native_signature(original.crop(rect), col)), "�")
             if ch == "�":
                 missing.append({"row": row, "column": col, "box": rect, "glyph": key})
             chars.append(ch)

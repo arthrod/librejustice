@@ -58,3 +58,12 @@ def test_agreeing_ocr_drafts_cannot_certify_an_unread_amount(monkeypatch):
     with pytest.raises(transcribe.TranscriptionReview):
         transcribe.ocr(ROW)
     assert calls == [3, 6]
+
+
+def test_native_signature_includes_color_and_lattice_phase():
+    from overlay.ingest.parsers.sp_estadual.budget_grid import native_signature
+    cell = Image.new("RGB", (8, 16), "white")
+    original = native_signature(cell, 0)
+    assert native_signature(cell, 1) != original
+    cell.putpixel((7, 5), (254, 255, 255))
+    assert native_signature(cell, 0) != original
