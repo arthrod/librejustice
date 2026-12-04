@@ -1,8 +1,10 @@
 """Preserve the separately published volumes of the Finance Secretariat's PPA."""
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 import hashlib
 import json
 import re
+from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
 
 from .acquire import atomic_gzip, fetch_bytes
@@ -39,6 +41,8 @@ def volume_set(raw, source, number, year):
         if main and not re.fullmatch(r"Anexo [IVXL]+", label, re.I):
             break
         if urlsplit(url).hostname != urlsplit(source).hostname or not urlsplit(url).path.lower().endswith(".pdf"):
+            if main:
+                return None
             continue
         if main:
             annexes.append(url)
@@ -54,7 +58,6 @@ def recover(root, db, record):
     if not dates or "plurianual" not in record["dsEmenta"].lower():
         return False
     url = HOST + f"/servicos/planejamento/Paginas/ppa{dates[1]}-{dates[2]}.aspx"
-    from urllib.error import HTTPError
     try:
         page = fetch_bytes(url)
     except HTTPError as exc:
@@ -68,7 +71,6 @@ def recover(root, db, record):
     primary = fetch_bytes(body_url)
     if not check_identity(primary, record):
         return False
-    from datetime import datetime, timezone
     fetched = datetime.now(timezone.utc).isoformat()
     sha = hashlib.sha256(primary).hexdigest()
     page_sha = hashlib.sha256(page).hexdigest()
