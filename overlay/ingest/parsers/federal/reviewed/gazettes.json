@@ -544,5 +544,182 @@
         "label": "<<Tabela>>"
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-02-24;95748": {
+    "parent_sha256": "4c287b0a87be3c18961d980c8923b58287448be2e377f3862d68dd41460cd0d4",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95748-88.pdf",
+    "sha256": "dd794bf972fe1b44561bd5aa91b7be644f1770a2b95f54bdba2c3e25c544c368",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo I deste decreto"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo II deste decreto"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I",
+        "reviewed_table": "95748-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1001,
+          1550
+        ],
+        "pixel_dimensions": [
+          1001,
+          1550
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95748-2",
+        "page": 2,
+        "pixel_box": [
+          0,
+          0,
+          1001,
+          1550
+        ],
+        "pixel_dimensions": [
+          1001,
+          1550
+        ]
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-03-09;95807": {
+    "parent_sha256": "62d0d3b91d426e9b260a9609789545b6551c99924754a1cb1c918bae914ae5e0",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95807-88.pdf",
+    "sha256": "09e49936b380199d959f405f185346902481616181e95f00222e57645058fb7d",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<TABELAS>>"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo I deste Decreto"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo II deste Decreto"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I",
+        "reviewed_table": "95807-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1013,
+          1550
+        ],
+        "pixel_dimensions": [
+          1013,
+          1550
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95807-2",
+        "page": 2,
+        "pixel_box": [
+          0,
+          0,
+          1007,
+          1550
+        ],
+        "pixel_dimensions": [
+          1007,
+          1550
+        ]
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-03-21;95856": {
+    "parent_sha256": "899da364ec71ddfedc212b409ea653db976ee7c37d74b416af4f86f75c8afc24",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95856-88.pdf",
+    "sha256": "4a666d066377c15c01131de97b7517dd7566c76ce97ead67050b67f6df32d2ee",
+    "resolved_labels": [
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo I deste Decreto"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo II deste decreto"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I",
+        "reviewed_table": "95856-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1550,
+          1016
+        ],
+        "pixel_dimensions": [
+          1550,
+          1016
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95856-2",
+        "page": 2,
+        "pixel_box": [
+          0,
+          0,
+          1550,
+          1004
+        ],
+        "pixel_dimensions": [
+          1550,
+          1004
+        ]
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-02-25;95750": {
+    "parent_sha256": "08439b5f04c8b841e81bf40cb956df0cb070bc477c41a5277962ddc8384d4a91",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95750-88.pdf",
+    "sha256": "cefc8ffcfa85f81af1c10ea03fb3ac8580d4a33f4cb4b4e9bd851b8cf0cbf3b2",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Tabela de preços mínimos do alho",
+        "reviewed_table": "95750-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1007,
+          1550
+        ],
+        "pixel_dimensions": [
+          1007,
+          1550
+        ]
+      }
+    ]
   }
 }
