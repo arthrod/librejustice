@@ -104,8 +104,22 @@ def capture_act(doc, captures):
     raw = captures.read(url)
     if hashlib.sha256(raw).hexdigest() != doc["capture"]["sha256"]:
         raise ValueError("Published act capture has changed")
-    targets = files(raw, url)
     failures = []
+    indexes = []
+    if doc["capture"].get("media_type") == "application/pdf":
+        permalink = doc.get("prefeitura_inventory_url") or doc.get("original_facsimile", {}).get("prefeitura_url")
+        if not permalink:
+            raise ValueError("Missing Prefeitura inventory permalink for the scanned act")
+        targets = {}
+        for index_url in full_text.prefeitura_urls({"source_url": permalink}):
+            try:
+                index_data = captures.read(index_url)
+                targets.update(files(index_data, index_url))
+                indexes.append({"source_url": index_url, "sha256": hashlib.sha256(index_data).hexdigest()})
+            except Exception as exc:
+                failures.append({"source_url": index_url, "error": str(exc)})
+    else:
+        targets = files(raw, url)
     if PDE_INDEX in targets:
         del targets[PDE_INDEX]
         try:
@@ -137,7 +151,7 @@ def capture_act(doc, captures):
         except Exception as exc:
             failures.append({"source_url": target, "error": str(exc)})
     return {"resolver_version": ATTACHMENT_VERSION, "id": doc["id"], "source_url": url, "source_sha256": doc["capture"]["sha256"],
-            "attachments": items, "failures": failures}
+            "attachments": items, "failures": failures, **({"publisher_indexes": indexes} if indexes else {})}
 
 
 def ledger_docs(path, follow):
@@ -151,9 +165,15 @@ def ledger_docs(path, follow):
             for (key,) in keys:
                 if key in seen:
                     continue
-                (body,) = db.execute("SELECT body FROM acts WHERE id=?", (key,)).fetchone()
+                record = db.execute("SELECT body,item FROM acts WHERE id=? AND status='full_text'", (key,)).fetchone()
+                if not record:
+                    continue
+                body, item = record
+                doc = json.loads(zlib.decompress(body))
+                if doc.get("capture", {}).get("media_type") == "application/pdf":
+                    doc["prefeitura_inventory_url"] = json.loads(item)["source_url"]
                 seen.add(key)
-                yield json.loads(zlib.decompress(body))
+                yield doc
             if not follow or not pending:
                 break
             time.sleep(15)
@@ -184,7 +204,7 @@ def main():
     for doc in source_docs(args):
         if args.act and doc["id"] not in missing:
             continue
-        if doc.get("availability") != "full_text" or doc.get("capture", {}).get("media_type") != "text/html":
+        if doc.get("availability") != "full_text" or doc.get("capture", {}).get("media_type") not in ("text/html", "application/pdf"):
             continue
         missing.discard(doc["id"])
         key = hashlib.sha256(doc["id"].encode()).hexdigest()

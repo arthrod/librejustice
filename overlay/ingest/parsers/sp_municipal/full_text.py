@@ -304,7 +304,7 @@ def pdf_document(row, manifest, pages, url, data, *, catalogue=None):
         articles.append({"number": article_number(mark),
                          "text": source_text[mark.start():end].strip(), "history": "unavailable"})
     retrieved = now_iso_utc()
-    return {**row, **({"source_page_sections": [{"first": bisect_right(offsets, a), "last": bisect_right(offsets, b - 1)}
+    return {**row, "prefeitura_inventory_url": row.get("source_url"), **({"source_page_sections": [{"first": bisect_right(offsets, a), "last": bisect_right(offsets, b - 1)}
                                                 for a, b in sections]} if sections else {}),
             **({"printed_signature": signature} if signature else {}), "number": published_number(row), "title": row.get("title") or header, "jurisdiction": parser.JURISDICTION,
             "text": source_text, "articles": articles, "availability": "full_text", "source_page_range": page_range,
