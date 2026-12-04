@@ -72,3 +72,16 @@ Historical scans with large raster pages and an invisible PDF text layer are tra
 A normalized PDF act provides a one-based `source_page_range` with the first and last page of the selected text and the total pages in the preserved PDF. Several acts can share one printed page; the target's heading delimits its normalized text.
 
 To make original scans available ahead of OCR, run `python -m overlay.ingest.parsers.sp_municipal.facsimiles --ledger /data/acquisition/state.sqlite --state /data/acquisition --workers 2`. This separate process reads pending and failed IDs in publication-date order and archives PDFs identified by the Câmara catalogue. It publishes the same per-act facsimile receipts and never changes text status. Use `--through-year YYYY` for a historical tranche, `--limit N` for a bounded run, and `--retry-unverified` after transient failures or matching improvements. Its separate `facsimile-jobs.sqlite` records each attempt, status and error. The exit status also reflects previously unverified IDs still in the selected scope, reported as `prior_unverified`.
+
+### Export the live ledger for a reader on another filesystem
+
+Run the backup command **inside the acquisition container**. It holds one SQLite read transaction, writes a standalone database, checks its integrity and row counts, then atomically publishes the file. The output may include pending or failed acts. Its status report includes the inventory digest and each acquisition count.
+
+```sh
+docker exec "$MUNICIPAL_CONTAINER" python -m overlay.ingest.parsers.sp_municipal.acquire backup \
+  --state /data/acquisition --output /data/exports/municipal-reader.sqlite
+```
+
+Use the exported file as the reader’s municipal ledger on macOS or in a separate Docker environment. Keep the acquisition directory mounted for any content-addressed originals, annexes and OCR pages cited by its documents. A reader can validate its copy with `sqlite3 -readonly municipal-reader.sqlite 'PRAGMA integrity_check;'`.
+
+To backfill publisher status for older acquisitions, run `python -m overlay.ingest.parsers.sp_municipal.status --state /data/acquisition --ledger /data/acquisition/state.sqlite` inside the producer container. The optional `--act` selects a single normalized identifier.

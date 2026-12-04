@@ -6,6 +6,7 @@ import fcntl
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
@@ -161,6 +162,9 @@ def acquire(*, inventory, state, output, manifest, workers, fetch=parser._fetch_
                 line = zlib.decompress(body)
                 doc = json.loads(line)
                 sources = [(doc["source_url"], doc["capture"]["sha256"])]
+                for field in ("status_evidence", "status_lookup"):
+                    if status_source := doc.get(field):
+                        sources.append((status_source["source_url"], status_source["sha256"]))
                 if receipt := doc.get("original_facsimile"):
                     if "catalogue_url" in receipt:
                         sources.append((receipt["catalogue_url"], receipt["catalogue_sha256"]))
@@ -179,8 +183,50 @@ def acquire(*, inventory, state, output, manifest, workers, fetch=parser._fetch_
         return report
 
 
+def backup_ledger(state, output):
+    source_path = (state / "state.sqlite").resolve(strict=True)
+    output = output.absolute()
+    if output.resolve() == source_path or (output.exists() and output.samefile(source_path)):
+        raise ValueError("Backup destination is the live acquisition ledger")
+    if any(Path(str(output) + ext).exists() for ext in ("-wal", "-shm", "-journal")):
+        raise ValueError("Backup destination has SQLite sidecars; use a new filename")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=output.parent, delete=False) as temp:
+        temporary = Path(temp.name)
+    try:
+        with closing(sqlite3.connect(source_path.as_uri() + "?mode=ro", uri=True, timeout=60)) as source:
+            source.execute("BEGIN")
+            digest, = source.execute("SELECT digest FROM snapshot").fetchone()
+            with closing(sqlite3.connect(temporary)) as destination:
+                source.backup(destination, pages=512)
+                destination.execute("PRAGMA journal_mode=DELETE")
+                integrity = destination.execute("PRAGMA integrity_check").fetchall()
+                if integrity != [("ok",)]:
+                    raise ValueError(f"Backup failed SQLite integrity verification: {integrity[:3]}")
+                counts = dict(destination.execute("SELECT status,COUNT(*) FROM acts GROUP BY status"))
+                if dict(source.execute("SELECT status,COUNT(*) FROM acts GROUP BY status")) != counts:
+                    raise ValueError("Backup row counts differ from the pinned source transaction")
+        with temporary.open("rb") as stream:
+            os.fsync(stream.fileno())
+        os.replace(temporary, output)
+        return {"inventory_sha256": digest, "acts": sum(counts.values()), "statuses": counts,
+                "integrity_check": "ok", "output": str(output)}
+    finally:
+        temporary.unlink(missing_ok=True)
+        for ext in ("-wal", "-shm", "-journal"):
+            Path(str(temporary) + ext).unlink(missing_ok=True)
+
+
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["backup"]:
+        cli = argparse.ArgumentParser(prog=f"{sys.argv[0]} backup",
+                                      description="Export a verified, self-contained municipal ledger from its writer environment.")
+        cli.add_argument("--state", type=Path, required=True)
+        cli.add_argument("--output", type=Path, required=True)
+        args = cli.parse_args(sys.argv[2:])
+        print(json.dumps(backup_ledger(args.state, args.output), sort_keys=True))
+        return 0
+    cli = argparse.ArgumentParser(description=__doc__, epilog="Use the backup subcommand to export a live ledger.")
     cli.add_argument("--inventory", required=True, type=Path)
     cli.add_argument("--state", required=True, type=Path)
     cli.add_argument("--output", required=True, type=Path)
