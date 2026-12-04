@@ -94,7 +94,9 @@ def test_t1_f5_sample_lei_organica_synthetic_urn_and_capture_sha256(repo_root: P
     assert str(doc["number"]) == "0"
     assert doc["date"] == "1990-04-04"
     assert doc["consolidated"] is True
-    assert doc["status"] == "in_force"
+    # The captured consolidated edition has no published Situação field.
+    assert doc["status"] == "unknown"
+    assert "status_evidence" not in doc
     assert doc.get("availability") == "full_text"
     assert (
         doc.get("capture", {}).get("sha256")
