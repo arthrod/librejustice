@@ -341,7 +341,9 @@ pub fn html_text(html: &str) -> String {
     static BREAK: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|tr|table|ul|ol|blockquote)>").expect("regex")
     });
-    static TAG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<[^>]*>").expect("regex"));
+    static TAG: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?s)<!--(?:-?>|.*?(?:--!?>|\z))|</?[A-Za-z][^>]*>|<[!?][^>]*>").expect("regex")
+    });
     // HTML permits the legacy quot and QUOT references without a semicolon in text.
     static QUOTE: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"&(?:quot|QUOT);?").expect("regex"));
@@ -2130,6 +2132,18 @@ mod tests {
         assert_eq!(
             html_text(html),
             "La Haute Cour Constitutionnelle,\nVu la Constitution ;"
+        );
+    }
+
+    #[test]
+    fn preserves_literal_numeric_markers_among_html_tags() {
+        assert_eq!(
+            html_text("Dano moral.<461/19> <b>Responsabilidade</b><!-- > nota -->"),
+            "Dano moral.<461/19> Responsabilidade"
+        );
+        assert_eq!(
+            html_text("<!-- note --!><p>Decision</p><!-- end -->"),
+            "Decision"
         );
     }
 
