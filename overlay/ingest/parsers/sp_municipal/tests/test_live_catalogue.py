@@ -152,7 +152,7 @@ def test_default_ingest_reports_coverage_against_published_rows(monkeypatch, tmp
     assert report["coverage_ratio"] == 0.5
 
 
-@pytest.mark.parametrize("heading", ["Art. l.o", "Art. l.º", "Art 1.o", "DECRETA:<br /> Art. 1º"])
+@pytest.mark.parametrize("heading", ["Art. l.o", "Art. l.º", "Art. lº", "Art 1.o", "DECRETA:<br /> Art. 1º"])
 def test_first_article_survives_historical_heading(heading):
     html = (
         '<html><body><div class="col s12 customStyle">'
