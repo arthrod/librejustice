@@ -3,7 +3,6 @@ import argparse
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import closing
 import fcntl
-import gzip
 import hashlib
 import json
 import os
@@ -17,6 +16,7 @@ from jsonschema import Draft202012Validator
 import yaml
 
 from overlay.ingest.parsers.sp_municipal import full_text, parser
+from overlay.ingest.parsers.sp_municipal.integrity import verify_document_sources
 
 MANIFEST = parser.REPO_ROOT / "overlay/manifests/sp_municipal.yaml"
 
@@ -172,20 +172,7 @@ def acquire(*, inventory, state, output, manifest, workers, fetch=parser._fetch_
             for (body,) in rows:
                 line = zlib.decompress(body)
                 doc = json.loads(line)
-                sources = [(doc["source_url"], doc["capture"]["sha256"])]
-                for field in ("status_evidence", "status_lookup"):
-                    if status_source := doc.get(field):
-                        sources.append((status_source["source_url"], status_source["sha256"]))
-                if receipt := doc.get("original_facsimile"):
-                    if "catalogue_url" in receipt:
-                        sources.append((receipt["catalogue_url"], receipt["catalogue_sha256"]))
-                    if "prefeitura_url" in receipt:
-                        sources.append((receipt["prefeitura_url"], receipt["prefeitura_sha256"]))
-                for source_url, expected_hash in sources:
-                    with gzip.open(captures.path(source_url), "rb") as source:
-                        digest = hashlib.file_digest(source, "sha256").hexdigest()
-                    if digest != expected_hash:
-                        raise ValueError(f"Original capture digest changed for {doc['id']}: {source_url}")
+                verify_document_sources(state, doc)
                 yield line
 
         if not report["pending"] and not report["failed"]:
