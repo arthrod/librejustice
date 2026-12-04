@@ -947,5 +947,47 @@
         ]
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-06-14;96161": {
+    "parent_sha256": "025b093deccdbf19bf53dc75b90d1eb11dd792216112cbc0eb871f8a647c6c44",
+    "source_url": "http://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and96161-88.pdf",
+    "sha256": "85c0af3f76ae49f7b78748f25a39218dacf5b4bce5f72eb4ff5333119e95bd99",
+    "regions": [
+      {
+        "label": "Anexo I — Suplementação",
+        "transcript_file": "96161-anexo-I.txt",
+        "page_regions": [
+          {
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<ANEXO I>>"
+      },
+      {
+        "reason": "heading_without_content",
+        "label": "TABELA."
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-06-21;96195": {
+    "parent_sha256": "0d71b699b5855dce03e15b457bfcea8b169881d925c47e3cb0e94cf84fe3a7da",
+    "source_url": "http://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and96195-88.pdf",
+    "sha256": "b29e78d5a0be463723cdb1232d5ee1b0bcd3265b0ad8b151d04e5389d22f0128",
+    "regions": [
+      {
+        "label": "Anexo I — Suplementação",
+        "transcript_file": "96195-anexo-I.txt",
+        "page_regions": [
+          {
+            "page": 1
+          }
+        ]
+      }
+    ]
   }
 }
