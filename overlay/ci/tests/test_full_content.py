@@ -89,3 +89,21 @@ def test_annex_gate_rejects_removed_receipts_and_forged_publication_identity(tmp
     receipts.unlink()
     result = audit_source("federal", tmp_path, tmp_path / "baseline", io.StringIO())
     assert result["gaps"]["annex_inventory_unverified"] == 1
+
+
+def test_municipal_drawing_reference_survives_empty_publisher_indexes(tmp_path):
+    source = "sp_municipal"
+    doc = dict(law(), source_id=source, text="Art. 1º Conforme planta anexa, sob nº 3.656.",
+               annex_receipt={"publisher_indexes": [{"source_url": "https://example.org"}], "attachments": []})
+    report = dict(source_id=source, status="ok", inventory_count=1, store_count=1,
+                  full_text=1, metadata_only=0, failed=0, invalid=0, missing_core_set=[])
+    baseline = tmp_path / "baseline"
+    for directory in (baseline, tmp_path):
+        (directory / "reports").mkdir(parents=True)
+        (directory / "reports/sp_municipal.json").write_text(json.dumps(report))
+        (directory / "sp_municipal.jsonl").write_text(json.dumps(doc) + "\n")
+    gaps = io.StringIO()
+    result = audit_source(source, tmp_path, baseline, gaps)
+    assert result["with_text"] == 1 and not result["complete"]
+    assert result["gaps"] == {"annex_reference_requires_verification": 1}
+    assert json.loads(gaps.getvalue())["id"] == doc["id"]
