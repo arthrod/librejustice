@@ -62,3 +62,16 @@ def test_existing_user_output_survives_publication(tmp_path, monkeypatch):
     with pytest.raises(FileExistsError):
         publisher.publish(tmp_path, inventory, output, work)
     assert (output/"current").read_text() == "owner data"
+
+
+def test_mounted_archive_must_match_ledger_identity(tmp_path):
+    from overlay.ingest.parsers.sp_estadual.worker import bind
+    import pytest
+    first, second, ledger = (tmp_path / name for name in ("first","second","ledger"))
+    for directory in (first, second, ledger):
+        directory.mkdir()
+    bind(first, ledger)
+    bind(first, ledger)
+    with pytest.raises(ValueError, match="another source archive"):
+        bind(second, ledger)
+    assert not (second / ".alesp-archive-id").exists()
