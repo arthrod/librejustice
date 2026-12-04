@@ -118,3 +118,24 @@ def test_inspect_all_candidate_pages_without_attributing_either_to_the_act(tmp_p
     assert not report["all_source_files_archived"]
     assert [row["scope"] for row in report["files"]] == ["gazette_candidate_page"] * 2
     assert (tmp_path / "proof/0001.pdf").read_bytes() == b"%PDF-original-1"
+
+
+def test_reviewed_region_requires_source_identity_and_exact_layout_bytes(monkeypatch):
+    import hashlib
+    from types import SimpleNamespace
+    from overlay.ingest.parsers.sp_estadual import reviewed_regions
+    pdf = b"%PDF-evidence"
+    digest = lambda value: hashlib.sha256(value).hexdigest()
+    layout = b"TOTALGERAL 12\n"
+    region = {"source_sha256": digest(pdf), "identity": {"tipo":"Decreto","nuNorma":"91"},
+              "page": 1, "rectangle_points":[10,30,90,100],
+              "layout_sha256":digest(layout), "text_sha256":digest(b"TOTAL GERAL 12\n"),
+              "spacing_corrections":[["TOTALGERAL","TOTAL GERAL",1]]}
+    record = {"idNorma":"7","tipo":"Decreto","nuNorma":"91"}
+    monkeypatch.setattr(reviewed_regions, "regions", lambda: {"7":region})
+    monkeypatch.setattr(reviewed_regions.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=0,stdout=layout))
+    assert reviewed_regions.extract_record(pdf, record) == "TOTAL GERAL 12\n"
+    assert reviewed_regions.extract_record(pdf+b".", record) is None
+    assert reviewed_regions.extract_record(pdf, {**record,"nuNorma":"92"}) is None
+    monkeypatch.setattr(reviewed_regions.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=0,stdout=b"TOTALGERAL 13\n"))
+    assert reviewed_regions.extract_record(pdf, record) is None
