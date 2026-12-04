@@ -147,3 +147,17 @@ def test_printed_processo_without_rg_then_immediate_issuing_board():
               "no uso de suas atribuições, DECIDE DEFERIR a solicitação.\n(Decisão nº 5032/2011);")
     assert decision_segment(source, record) == source
     assert decision_segment(source.replace("A Mesa", "Resumo anterior.\nA Mesa"), record) is None
+
+
+def test_catalog_names_an_archival_register_with_no_published_body(tmp_path):
+    import gzip
+    import hashlib
+    import json
+    from overlay.ingest.parsers.sp_estadual.gazette import catalog_reference
+    raw = json.dumps({"idNorma":"31434","nomePublicacaoDO":"Livro SGA","completa":"ausente"}).encode()
+    path = tmp_path / "detail/34/31434.json.gz"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(gzip.compress(raw))
+    ref = catalog_reference(tmp_path,"31434")
+    assert ref["reference"] == "Livro SGA" and ref["sha256"] == hashlib.sha256(raw).hexdigest()
+    assert ref["catalog_text_availability"] == "ausente"

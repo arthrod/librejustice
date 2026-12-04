@@ -84,6 +84,11 @@ def get_publications(root, url, fetch=fetch_bytes):
         else:
             raw = fetch(link)
             if not raw.startswith(b"%PDF-"):
+                failure_sha = hashlib.sha256(raw).hexdigest()
+                failure = root / "gazette" / "responses" / link_id / (failure_sha + ".gz")
+                atomic_gzip(failure, raw)
+                if b"Erro de Sistema" in raw or b"problema em nosso servidor" in raw:
+                    raise ValueError("gazette_temporary_server_error")
                 raise ValueError("gazette_response_is_not_pdf")
             sha = hashlib.sha256(raw).hexdigest()
             fetched = datetime.now(timezone.utc).isoformat()
