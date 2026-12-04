@@ -1015,5 +1015,31 @@
         "label": "TABELA."
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-05-20;96081": {
+    "parent_sha256": "1233c8648eb91559e15515ee2772e50251bf65e7236459f3f772044953ad659b",
+    "source_url": "http://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and96081-88.pdf",
+    "sha256": "4069dbbfcd35ac8b3356211942811bfe8ce40766d4ced5f6b22127ec8e60f245",
+    "regions": [
+      {
+        "label": "Anexo I — Suplementação",
+        "transcript_file": "96081-anexo-I.txt",
+        "page_regions": [
+          {
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Anexo I>>"
+      },
+      {
+        "reason": "heading_without_content",
+        "label": "TABELAS."
+      }
+    ]
   }
 }
