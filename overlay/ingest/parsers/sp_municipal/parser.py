@@ -141,7 +141,7 @@ _AMENDED_BY_RE = re.compile(
 )
 
 _ART_START_RE = re.compile(
-    r"^Art(?:igo|\.)?\s*(\d+(?:\.\d{3})*|l(?=\.[ºo°]\s*[-–—]))(?:\s*[ºo°])?((?:-[A-Za-z]+)*)(?:\s*[ºo°])?(?=\s|[.\-–—]|$)",
+    r"^Art(?:igo|\.)?\s*(\d+(?:\.\d{3})*|l(?=\.?[ºo°]\s*[-–—]))(?:\s*[ºo°])?((?:-[A-Za-z]+)*)(?:\s*[ºo°])?(?=\s|[.\-–—]|$)",
     re.IGNORECASE,
 )
 _PAR_START_RE = re.compile(
