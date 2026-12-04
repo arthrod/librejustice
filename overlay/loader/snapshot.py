@@ -111,12 +111,8 @@ def query(path, words=None, number=None, jurisdiction=None, kind=None):
         if not words:
             return
         sql = "SELECT payload FROM terms JOIN docs ON docs.rowid=terms.rowid WHERE terms MATCH ?"
-        params.append(
-            " OR ".join(
-                f'"{word}"'
-                for word in sorted(words, key=lambda word: (-len(word), word))[:128]
-            )
-        )
+        terms = [f'"{word}"' for word in sorted(words, key=lambda word: (-len(word), word))[:128]]
+        params.append(" OR ".join(terms))
     if jurisdiction is not None:
         sql += " AND jurisdiction=?"
         params.append(jurisdiction)
@@ -131,6 +127,19 @@ def query(path, words=None, number=None, jurisdiction=None, kind=None):
             params.extend(kinds)
         if words is not None and not number:
             sql += " ORDER BY bm25(terms,3,1,12), id LIMIT 64"
+            if len(terms) > 1:
+                # BM25 can rank a short single-term name above a long statute
+                # covering every requested term. Preserve both candidate sets.
+                matched = set()
+                for (payload,) in db.execute(sql, [" AND ".join(terms), *params[1:]]):
+                    doc = json.loads(payload)
+                    matched.add(doc["id"])
+                    yield doc
+                for (payload,) in db.execute(sql, params):
+                    doc = json.loads(payload)
+                    if doc["id"] not in matched:
+                        yield doc
+                return
         else:
             sql += " ORDER BY id"
         for (payload,) in db.execute(sql, params):
