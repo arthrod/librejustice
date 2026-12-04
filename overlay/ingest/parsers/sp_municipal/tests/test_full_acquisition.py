@@ -557,3 +557,20 @@ def test_catalogue_misspelling_requires_independently_confirmed_heading(tmp_path
     _, proof = archive.lookup(ROW, "13392", captures, detail=(SOURCE, detail), printed_text="artigo",
                               pdf_identity=("lei", "13392", "2002-07-16"))
     assert proof["subject_match"] == "catalogue_typography_and_printed_heading"
+
+
+def test_printed_historical_month_uses_the_date_parser_accent_normalization():
+    from overlay.ingest.parsers.sp_municipal.full_text import pdf_heading
+    assert pdf_heading("DECRETO-LEI N. 167, DE 19 DE AGÓSTO DE 1942") == ("decreto.lei", "167", "1942-08-19")
+    assert pdf_heading("DECRETO-LEI N. 167, DE 19 DE INEXISTENTE DE 1942") is None
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("LEI Nº 11.798,. DE 9 DE JUNHO DE 1995", ("lei", "11798", "1995-06-09")),
+    ("LEI Nº 11.957 , DE 20- DE DEZEMBRO DE 1995", ("lei", "11957", "1995-12-20")),
+    ("LEI Nº 11.900. DE 17 DE OUTUBRO. DE 1995", ("lei", "11900", "1995-10-17")),
+    ("LEI Nº 11.900 DE 17 DE INVÁLIDO DE 1995", None),
+])
+def test_punctuation_between_printed_heading_fields(title, expected):
+    from overlay.ingest.parsers.sp_municipal.full_text import pdf_heading
+    assert pdf_heading(title) == expected
