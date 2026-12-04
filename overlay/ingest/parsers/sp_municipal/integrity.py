@@ -5,7 +5,7 @@ import hashlib
 
 def verify_document_sources(state, doc):
     sources = [(doc["source_url"], doc["capture"]["sha256"])]
-    for field in ("status_evidence", "status_lookup"):
+    for field in ("status_evidence", "status_lookup", "conflicting_status_evidence", "publisher_identity"):
         if evidence := doc.get(field):
             sources.append((evidence["source_url"], evidence["sha256"]))
     if original := doc.get("original_facsimile"):
