@@ -99,7 +99,12 @@ def inspect(root, act_id, destination):
             (stage / "ato.txt").write_bytes(body)
             manifest["verified_excerpt"] = {"file": "ato.txt", "sha256": hashlib.sha256(body).hexdigest(),
                                              "source_sequence": 0, "method": "bounded_gazette_segment"}
-            view.insert(0, '<li><a href="ato.txt">Texto da decisão identificada</a></li>')
+            from .reviewed_regions import metadata
+            region = metadata(act_id, sha)
+            if region:
+                manifest["verified_excerpt"].update(method="reviewed_gazette_region", page=region["page"],
+                                                     rectangle_points=region["rectangle_points"], source_note=region.get("source_note"))
+            view.insert(0, '<li><a href="ato.txt">Texto do ato identificado</a></li>')
         (stage / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
         (stage / "index.html").write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width"><style>img{display:block;max-width:100%;height:auto}'

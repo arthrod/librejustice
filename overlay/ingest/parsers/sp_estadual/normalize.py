@@ -270,9 +270,14 @@ def recover(db, root, doc, *, has_assets, has_gazette=False, unique_subjects=Non
             with gzip.open(root / proof["file"]) as pdf:
                 if hashlib.sha256(pdf.read()).hexdigest() != sha:
                     return doc, "gazette_digest_mismatch"
+            from .reviewed_regions import metadata
+            region = metadata(doc["id_norma"], sha)
+            if region:
+                proof.update(page=region["page"], rectangle_points=region["rectangle_points"],
+                             text_sha256=region["text_sha256"], source_note=region.get("source_note"))
             return {**doc, "gazette_page_capture": proof, "source_url": url, "text": excerpt,
                     "availability": "full_text", "articles": [], "consolidated": False, "fetched_at": stamp,
-                    "extraction_method": "bounded_gazette_segment", "capture": {
+                    "extraction_method": "reviewed_gazette_region" if region else "bounded_gazette_segment", "capture": {
                         "sha256": sha, "media_type": "application/pdf", "role": "original_text",
                         "retrieved_at": stamp}}, "verified"
     if not row or row[0] != "captured":
