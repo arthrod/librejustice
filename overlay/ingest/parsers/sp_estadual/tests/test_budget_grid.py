@@ -58,3 +58,12 @@ def test_agreeing_ocr_drafts_cannot_certify_an_unread_amount(monkeypatch):
     with pytest.raises(transcribe.TranscriptionReview):
         transcribe.ocr(ROW)
     assert calls == [3, 6]
+
+
+def test_nearest_neighbor_bleed_requires_a_single_pixel_at_the_outermost_edge():
+    from overlay.ingest.parsers.sp_estadual.budget_grid import edge_pair
+    masks = ["unrelated", "4:1,0,1@7", "same-neighbor"]
+    assert edge_pair(masks, 1) == ("right", "4:1,0,1@7", "same-neighbor")
+    assert edge_pair(["changed", masks[1], masks[2]], 1) == edge_pair(masks, 1)
+    assert edge_pair(["changed", "4:1,0,1@4", masks[2]], 1) is None
+    assert edge_pair(["changed", "4:3,0,1@7", masks[2]], 1) is None

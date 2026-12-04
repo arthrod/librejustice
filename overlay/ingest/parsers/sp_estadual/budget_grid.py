@@ -10,8 +10,37 @@ from pathlib import Path
 @lru_cache(maxsize=1)
 def calibration():
     data = json.loads(Path(__file__).with_name("budget-glyphs.json").read_text())
-    return ({signature: char for signature, char, _, _, _ in data["glyphs"]},
+    extra = json.loads(Path(__file__).with_name("budget-additional-glyphs.json").read_text())
+    return ({signature: char for signature, char, _, _, _ in data["glyphs"] + extra["glyphs"]},
             {signature for signature, _, _, _ in data["edge_bleed"]})
+
+
+def edge_pair(masks, col):
+    visible = masks[col]
+    if not visible or col == 0 or col + 1 >= len(masks):
+        return None
+    shape, offset = visible.rsplit("@", 1)
+    rows = shape.split(":", 1)[1].split(",")
+    if any(value not in {"0", "1"} for value in rows):
+        return None
+    width = round(1.3 + (col + 1) * 8.25) - round(1.3 + col * 8.25)
+    if int(offset) == width - 1:
+        return ("right", visible, masks[col + 1])
+    if int(offset) == 0:
+        return ("left", masks[col - 1], visible)
+    return None
+
+
+@lru_cache(maxsize=1)
+def calibrated_edge_pairs():
+    data = json.loads(Path(__file__).with_name("budget-glyphs.json").read_text())
+    pairs = set()
+    for context, _, _, col in data["edge_bleed"]:
+        masks = [""] * 82
+        masks[col - 1:col + 2] = context.split(";")
+        if pair := edge_pair(masks, col):
+            pairs.add(pair)
+    return pairs
 
 
 def alphabet():
@@ -78,7 +107,7 @@ def read(raw):
         for cell in missing:
             col = cell["column"]
             context = ";".join(masks[col - 1:col + 2]) if 0 < col < 81 else None
-            if cell["glyph"].startswith("|") and context in calibration()[1]:
+            if cell["glyph"].startswith("|") and (context in calibration()[1] or edge_pair(masks, col) in calibrated_edge_pairs()):
                 chars[col] = " "
             else:
                 unknown.append(cell)
