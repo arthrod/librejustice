@@ -24,3 +24,12 @@ def test_deferred_pdf_job_resumes_and_publishes_to_the_original_evidence_cache(t
     pdf_jobs.process_one(tmp_path, next(queue.glob("*.job.gz")))
     assert result_cache.read(cache) == ({"text":"Complete source"}, "verified")
     assert (queue/"completed").exists() and not list(queue.glob("*.job.gz"))
+
+
+def test_cached_job_restores_completion_signal_after_crash(tmp_path, monkeypatch):
+    monkeypatch.setenv("JL_ALESP_PDF_QUEUE", str(tmp_path / "jobs"))
+    cache = tmp_path / "cache" / "a.json.gz"
+    result_cache.store(cache, {"text": "Verified"}, "verified")
+    pdf_jobs.enqueue(cache, {}, {}, (None, None, False))
+    pdf_jobs.process_one(tmp_path, next((tmp_path / "jobs").glob("*.job.gz")))
+    assert (tmp_path / "jobs" / "completed").is_file()
