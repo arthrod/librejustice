@@ -1,6 +1,8 @@
 """Verify acquired ALESP sources and materialize an inventory-preserving JSONL."""
 import argparse
+from codecs import charmap_decode
 from collections import Counter
+from encodings.cp1252 import decoding_table
 import gzip
 import hashlib
 from html.parser import HTMLParser
@@ -86,12 +88,17 @@ def contradictory_heading(title, doc):
     return False
 
 
+# Browser Windows-1252 maps its five unassigned bytes to the corresponding
+# C1 controls. Preserve these source characters as well as curly quotes.
+BROWSER_CP1252 = "".join(chr(i) if ch == "\ufffe" else ch for i, ch in enumerate(decoding_table))
+
+
 def decode_html(raw):
     enc = re.search(rb'charset\s*=\s*["\x27]?([\w-]+)', raw[:2000], re.I)
     try:
         return raw.decode(enc[1].decode() if enc else "utf-8")
     except (LookupError, UnicodeDecodeError):
-        return raw.decode("windows-1252")
+        return charmap_decode(raw, "strict", BROWSER_CP1252)[0]
 
 
 class ActBody(HTMLParser):
