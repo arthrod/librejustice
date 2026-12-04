@@ -168,15 +168,16 @@ def test_state_selection_uses_current_publication_and_checks_its_bytes(tmp_path)
         list(records)
 
 
-@pytest.mark.parametrize("changed", ["primary", "status", "lookup", "original", "catalogue", "city", "alternate"])
+@pytest.mark.parametrize("changed", ["primary", "status", "lookup", "conflict", "identity", "original", "catalogue", "city", "alternate"])
 def test_combined_municipal_reader_verifies_all_completed_document_sources(tmp_path, changed):
     import gzip
 
-    roles = ("primary", "status", "lookup", "original", "catalogue", "city", "alternate")
+    roles = ("primary", "status", "lookup", "conflict", "identity", "original", "catalogue", "city", "alternate")
     links = {role: {"source_url": f"https://publisher.example/{role}",
                     "sha256": hashlib.sha256(role.encode()).hexdigest()} for role in roles}
     doc = {"id": "law", "source_url": links["primary"]["source_url"], "capture": links["primary"],
            "status_evidence": links["status"], "status_lookup": links["lookup"],
+           "publisher_identity": links["identity"], "conflicting_status_evidence": links["conflict"],
            "original_facsimile": {**links["original"], "catalogue_url": links["catalogue"]["source_url"],
                                   "catalogue_sha256": links["catalogue"]["sha256"],
                                   "prefeitura_url": links["city"]["source_url"], "prefeitura_sha256": links["city"]["sha256"],
