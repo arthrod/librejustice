@@ -129,3 +129,15 @@ def test_scanned_city_act_requires_both_original_publisher_indexes(tmp_path):
     capture.write_bytes(gzip.compress(b"different source"))
     with pytest.raises(ValueError, match="digest mismatch"):
         list(update.municipal_rows(root))
+
+
+def test_snapshot_accepts_frozen_city_ledger(tmp_path):
+    doc = {"id": "law", "availability": "metadata_only"}
+    root = municipal(tmp_path, doc, "pending", None)
+    frozen = tmp_path / "producer-backup.sqlite"
+    live = root / "acquisition/state.sqlite"
+    with sqlite3.connect(live) as source, sqlite3.connect(frozen) as copy:
+        source.backup(copy)
+        source.execute("UPDATE acts SET status='failed'")
+    assert list(update.municipal_rows(root, ledger=frozen))[0]["acquisition_status"] == "pending"
+    assert list(update.municipal_rows(root))[0]["acquisition_status"] == "failed"
