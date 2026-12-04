@@ -27,6 +27,12 @@ services:
     <<: *worker
     depends_on: [acquire]
     command: [python, -m, overlay.ingest.parsers.sp_estadual.assets, /data, --stage, transcribe, --workers, "3", --follow]
+  publish:
+    <<: *worker
+    depends_on: [acquire]
+    cpus: "1.0"
+    mem_limit: 2g
+    command: [python, -m, overlay.ingest.parsers.sp_estadual.publisher, /data, /data/inventory/sp_estadual.jsonl, /data/state-publications, /ledger/state-publisher]
   budgets:
     <<: *worker
     depends_on: [acquire]
