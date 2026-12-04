@@ -354,7 +354,8 @@ def publisher_status(doc, row, captures):
     label = next((v for k, v in page.detail_rows.items() if parser._strip_accents(k).casefold() == "situacao"), "")
     lookup = {"source_url": url, "sha256": hashlib.sha256(raw).hexdigest()}
     if not label:
-        return {**doc, "status": "unknown", "status_lookup": {**lookup, "result": "field_unavailable"}}
+        return {**doc, "status": doc["status"] if doc.get("status_evidence") else "unknown",
+                "status_lookup": {**lookup, "result": "field_unavailable"}}
     expected = (row["doc_type"], published_number(row), row["date"])
     heading = re.search(r"\(([^)]+)\)", page.detail_heading or "")
     identities = {parser._metadata_from_heading(text) for text in (page.title, heading[1] if heading else "")}
@@ -362,6 +363,12 @@ def publisher_status(doc, row, captures):
         return {**doc, "status": "unknown", "status_lookup": {**lookup, "result": "identity_unconfirmed"}}
     _, _, _, _, _, status = parser._derive_act_metadata(page, [], url)
     source = {**lookup, "field": "Situação", "value": label}
+    if doc.get("status_evidence") and doc["status"] in {"revoked", "in_force"} and doc["status"] != status:
+        if status == "unknown":
+            return {**doc, "status_lookup": {**source, "result": "indeterminate"}}
+        combined = {**doc, "status": "unknown", "status_lookup": {**source, "result": "conflict"}}
+        combined["conflicting_status_evidence"] = combined.pop("status_evidence")
+        return combined
     return {**doc, "status": status, "status_evidence": source}
 
 
@@ -369,7 +376,7 @@ def with_publisher_status(doc, row, captures):
     try:
         return publisher_status(doc, row, captures)
     except (OSError, ValueError, parser.IncompleteInventoryError):
-        return {**doc, "status": "unknown"}
+        return doc if doc.get("status_evidence") else {**doc, "status": "unknown"}
 
 
 def confirm_printed(row, url, data, pages, printed, detail, captures, method, evidence):

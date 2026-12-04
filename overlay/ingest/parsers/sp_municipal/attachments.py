@@ -11,7 +11,7 @@ import sqlite3
 import time
 import zlib
 from tempfile import NamedTemporaryFile
-from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit, urlunsplit
 
 from overlay.ingest.parsers.sp_municipal import full_text, parser
 
@@ -55,12 +55,32 @@ class Links(HTMLParser):
             self.href = None
 
 
+def plp_edition(url):
+    location = urlsplit(url)
+    return (location.scheme == "https" and location.netloc == "plpconsulta.saopaulo.sp.leg.br"
+            and location.path.lower() in {"/forms/mostrararquivo", "/forms/mostrararquivo.aspx"})
+
+
+def plp_annex(base, target):
+    if not plp_edition(base) or not plp_edition(target):
+        return False
+    def fields(url):
+        return {k.upper(): [v.upper() for v in values] for k, values in parse_qs(urlsplit(url).query).items()}
+    parent, annex = fields(base), fields(target)
+    return (annex.get("DOCUMENTO") == ["ANEXO"] and len(annex.get("ANEXO", [])) == 1
+            and all(len(parent.get(k, [])) == 1 and parent[k] == annex.get(k) for k in ("TIPO", "NUMERO", "ANO")))
+
+
 def files(data, base, *, pde_index=False):
     links = Links()
     links.feed(data.decode("utf-8", errors="replace"))
     out = {}
     for href, title in links.links:
-        u = urlsplit(urljoin(base, href.strip()))
+        target = urljoin(base, href.strip())
+        if plp_annex(base, target):
+            out.setdefault(target, title or "Anexo")
+            continue
+        u = urlsplit(target)
         host = u.hostname or ""
         if u.scheme not in {"https", "http"} or not (host == "prefeitura.sp.gov.br" or host.endswith(".prefeitura.sp.gov.br")):
             continue
@@ -141,6 +161,8 @@ def capture_act(doc, captures):
                 target, data, provenance = zoning_schedule(captures)
             path = unquote(urlsplit(target).path)
             mime = MIME.get(Path(path).suffix.lower()) or mimetypes.guess_type(path)[0] or "application/octet-stream"
+            if data.startswith(b"%PDF-"):
+                mime = "application/pdf"
             if not data or data.lstrip()[:20].lower().startswith((b"<html", b"<!doctype")):
                 raise ValueError("Expected attachment, received empty bytes or HTML")
             if mime == "application/pdf" and not data.startswith(b"%PDF-"):
@@ -150,7 +172,7 @@ def capture_act(doc, captures):
                           "capture_path": str(captures.path(target).relative_to(captures.directory.parent))})
         except Exception as exc:
             failures.append({"source_url": target, "error": str(exc)})
-    return {"resolver_version": ATTACHMENT_VERSION, "id": doc["id"], "source_url": url, "source_sha256": doc["capture"]["sha256"],
+    return {"resolver_version": 3 if plp_edition(url) else ATTACHMENT_VERSION, "id": doc["id"], "source_url": url, "source_sha256": doc["capture"]["sha256"],
             "attachments": items, "failures": failures, **({"publisher_indexes": indexes} if indexes else {})}
 
 
@@ -211,7 +233,7 @@ def main():
         receipt = args.state / "attachments" / key[:2] / (key + ".json")
         if receipt.is_file():
             previous = json.loads(receipt.read_text())
-            if (previous.get("resolver_version") == ATTACHMENT_VERSION
+            if (previous.get("resolver_version") == (3 if plp_edition(doc["source_url"]) else ATTACHMENT_VERSION)
                     and previous["source_sha256"] == doc["capture"]["sha256"] and not previous["failures"]):
                 continue
         try:

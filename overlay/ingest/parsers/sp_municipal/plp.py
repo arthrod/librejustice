@@ -1,5 +1,6 @@
 """Read editions published by the Procuradoria da Câmara in the Portal da Legislação Paulistana."""
 import hashlib
+from html import escape
 from html.parser import HTMLParser
 import re
 from urllib.parse import urlencode
@@ -52,15 +53,36 @@ def resolve(row, manifest, captures, number):
     printed = parser._metadata_from_heading(header.value())
     if printed != (row["doc_type"], number, row["date"]):
         raise ValueError("PLP published title conflicts with the inventory identity")
+    status_html = region(active, "revoga/vigencia/vide/ementa") if "revoga/vigencia/vide/ementa" in active else ""
+    repeal_field = re.search(r"<div\s+class=['\"]vigencia['\"][^>]*>(.*?)</div>", status_html, re.S | re.I)
+    repeal = VisibleText()
+    if repeal_field:
+        repeal.feed(repeal_field[1])
+    notice = next((line for line in repeal.value().splitlines() if re.match(r"^Revogad[ao] (por|pel[ao]) ", line, re.I)), "")
+    if notice:
+        # In a wholly repealed act the publisher strikes the entire original.
+        # Its print control exposes that edition by switching the tachado span style.
+        active = re.sub(r"(<div\s+class=['\"]preambulo['\"][^>]*>\s*<span)\s+class=['\"]tachado['\"]",
+                        r"\1", active, count=1, flags=re.I)
     active_body = region(active, "artigos")
     content = VisibleText()
     content.feed(active_body)
     reader_text = content.value()
     if not re.search(r"(?im)^Art(?:igo|\.)?\s*(?:[1-9]|[ÚU]nico)", reader_text):
         raise ValueError("PLP has no identified operative article")
-    doc = parser._parse_html_document(active.encode(), manifest, source_url=url,
+    parser_input = active
+    if notice:
+        # The publisher leaves unbalanced paragraph tags around some entirely repealed acts.
+        # Parse the print-visible lines from that same, bounded body.
+        paragraphs = "".join(f"<p>{escape(line)}</p>" for line in reader_text.splitlines())
+        parser_input = f"<html><head><title>{escape(header.value())}</title></head><body>{paragraphs}</body></html>"
+    doc = parser._parse_html_document(parser_input.encode(), manifest, source_url=url,
                                       capture_sha256=hashlib.sha256(data).hexdigest(), capture_role="consolidated_text")
     if not doc or doc["id"] != row["id"] or not doc.get("articles"):
         raise ValueError("PLP rendered title or provisions do not identify the indexed act")
+    if notice:
+        doc["status"] = "revoked"
+        doc["status_evidence"] = {"source_url": url, "sha256": doc["capture"]["sha256"],
+                                  "field": "Vigência", "value": notice}
     return {**doc, "text": reader_text, "consolidated": True, "prefeitura_inventory_url": row["source_url"],
-            "edition": "PLP Texto Compilado"}
+            "edition": "PLP historical repealed text" if notice else "PLP Texto Compilado"}
