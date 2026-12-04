@@ -83,10 +83,26 @@ def municipal_rows(root, *, include_receipts=True):
             if doc["id"] != identifier:
                 raise ValueError(f"Municipal checkpoint identity mismatch: {identifier}")
             key = hashlib.sha256(identifier.encode()).hexdigest()
-            if include_receipts and key in annexes:
+            if include_receipts and status == "full_text" and key in annexes:
                 annex = json.loads(annexes[key].read_text())
                 if annex["id"] != identifier or annex["source_sha256"] != doc["capture"]["sha256"]:
                     raise ValueError(f"Municipal attachment identity mismatch: {identifier}")
+                if doc["capture"].get("media_type") == "application/pdf":
+                    from overlay.ingest.parsers.sp_municipal.full_text import prefeitura_urls
+
+                    urls = set(prefeitura_urls(json.loads(item)))
+                    inspected = set()
+                    for index in annex.get("publisher_indexes", []):
+                        url = index["source_url"]
+                        if url not in urls or url in inspected:
+                            raise ValueError(f"Unexpected municipal annex index: {identifier}")
+                        inspected.add(url)
+                        index_key = hashlib.sha256(url.encode()).hexdigest()
+                        verified_gzip(root / "acquisition", {
+                            "capture_path": f"captures/{index_key[:2]}/{index_key}.gz",
+                            "sha256": index["sha256"],
+                        })
+                    annex["missing_publisher_indexes"] = sorted(urls - inspected)
                 for attachment in annex["attachments"]:
                     verified_gzip(root / "acquisition", attachment)
                 doc["annex_receipt"] = annex
@@ -283,11 +299,15 @@ def materialize_source(args, stage, source):
             count += 1
             if doc.get("facsimile"):
                 facsimiles += 1
-            if source == "sp_municipal" and doc.get("availability") == "full_text" and doc.get("capture", {}).get("media_type") == "text/html":
+            if source == "sp_municipal" and doc.get("availability") == "full_text" and doc.get("capture", {}).get("media_type") in {"text/html", "application/pdf"}:
                 receipt = doc.get("annex_receipt")
                 if receipt is None:
                     pending_annex_checks += 1
                 else:
+                    if doc["capture"]["media_type"] == "application/pdf" and (
+                        not receipt.get("publisher_indexes") or receipt.get("missing_publisher_indexes")
+                    ):
+                        pending_annex_checks += 1
                     archived_parts += len(receipt["attachments"])
                     failed_annex_checks += len(receipt["failures"])
             reason = content_gap(doc)

@@ -105,3 +105,27 @@ def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path,
     report = json.loads((latest / "reports/sp_municipal.json").read_text())
     assert report["inventory_count"] == 1 and report["full_text"] == 0
     assert report["metadata_only"] == 1 and report["snapshot_sha256"] == update.digest(latest / "sp_municipal.jsonl")
+
+
+def test_scanned_city_act_requires_both_original_publisher_indexes(tmp_path):
+    import gzip
+    from overlay.ingest.parsers.sp_municipal.full_text import prefeitura_urls
+
+    doc = dict(id="law", source_url="https://legislacao.prefeitura.sp.gov.br/leis/lei-1",
+               capture={"media_type": "application/pdf", "sha256": "a" * 64})
+    root = municipal(tmp_path, doc, "full_text", zlib.compress(json.dumps(doc).encode()))
+    urls = prefeitura_urls(doc)
+    index_key = hashlib.sha256(urls[0].encode()).hexdigest()
+    capture = root / "acquisition/captures" / index_key[:2] / (index_key + ".gz")
+    capture.parent.mkdir(parents=True)
+    capture.write_bytes(gzip.compress(b"publisher index"))
+    key = hashlib.sha256(doc["id"].encode()).hexdigest()
+    path = root / "acquisition/attachments" / key[:2] / (key + ".json")
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(dict(id=doc["id"], source_sha256="a"*64, failures=[], attachments=[],
+                                    publisher_indexes=[dict(source_url=urls[0], sha256=hashlib.sha256(b"publisher index").hexdigest())])))
+    row, = update.municipal_rows(root)
+    assert row["annex_receipt"]["missing_publisher_indexes"] == [urls[1]]
+    capture.write_bytes(gzip.compress(b"different source"))
+    with pytest.raises(ValueError, match="digest mismatch"):
+        list(update.municipal_rows(root))
