@@ -376,8 +376,9 @@ class _HtmlBlock:
 class _AlespHTMLParser(HTMLParser):
     """Structured HTML parser preserving <s>/<em> semantics and SharePoint fields."""
 
-    def __init__(self, *, scope_id: str | None = None) -> None:
+    def __init__(self, *, scope_id: str | None = None, paragraph_breaks: bool = False) -> None:
         super().__init__(convert_charrefs=True)
+        self.paragraph_breaks = paragraph_breaks
         self.blocks: list[_HtmlBlock] = []
         self.og_title: str | None = None
         self.og_url: str | None = None
@@ -485,6 +486,10 @@ class _AlespHTMLParser(HTMLParser):
             self._flush()
             self._cur_tag = t
         elif t == "br":
+            if self.paragraph_breaks:
+                self._flush()
+                self._cur_tag = "p"
+                return
             if self._strike_depth > 0:
                 self._struck_buf.append("\uE000")
             else:
@@ -1126,6 +1131,7 @@ def parse_act_html(
     capture_media_type: str = "text/html",
     capture_role: str | None = None,
     allow_partial_html: bool = False,
+    paragraph_breaks: bool = False,
     discover_siblings: bool = True,
     amending_acts: dict[tuple[str, str, str], _AmendingActInfo] | None = None,
     urn_override: str | None = None,
@@ -1153,7 +1159,7 @@ def parse_act_html(
         else None
     )
 
-    parser = _AlespHTMLParser(scope_id=scope_id)
+    parser = _AlespHTMLParser(scope_id=scope_id, paragraph_breaks=paragraph_breaks)
     parser.feed(html_text)
     parser.close()
     blocks = parser.finish()
