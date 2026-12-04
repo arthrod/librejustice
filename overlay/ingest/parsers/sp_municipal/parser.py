@@ -968,6 +968,14 @@ def _build_versions_for_unit(
         else:
             eff_to = None
             status = "not_yet_in_force" if eff_from > today_str else "in_force"
+            heading = _ART_START_RE.match(text_val)
+            if (
+                eff_from == op_eff_from
+                and heading
+                and re.fullmatch(r"(?:\.[º°o])?[\s.\-–—]*", text_val[heading.end():], re.I)
+                and any(re.match(r"^Revogad[oa] (?:por|pel[oa])\b", note, re.I) for note in op_first.notes)
+            ):
+                status = "revoked"
 
         versions.append(
             {

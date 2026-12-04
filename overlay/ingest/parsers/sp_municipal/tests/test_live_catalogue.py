@@ -164,3 +164,19 @@ def test_first_article_survives_historical_heading(heading):
     )
     assert [article["number"] for article in doc["articles"]] == ["1", "2"]
     assert "Fica aprovada a medida." in doc["text"]
+
+
+@pytest.mark.parametrize("remainder,status", [("", "revoked"), ("Texto preservado.", "in_force")])
+def test_repeal_note_only_retires_empty_article(remainder, status):
+    html = (
+        '<html><body><div class="col s12 customStyle"><p>Art. 2º - '
+        '<del>Texto anterior.</del>' + remainder +
+        '(Revogado pelo <a href="/leis/decreto-59775-de-18-de-setembro-de-2020">'
+        'Decreto nº 59.775/2020</a>)</p></div></body></html>'
+    )
+    doc = parser._parse_html_document(
+        html.encode(), {}, source_url="https://legislacao.prefeitura.sp.gov.br/decreto-15561-de-20-de-dezembro-de-1978/consolidado"
+    )
+    versions = doc["articles"][0]["versions"]
+    assert versions[-1]["status"] == status
+    assert versions[-2]["text"] == "Texto anterior."
