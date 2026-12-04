@@ -1,0 +1,10 @@
+Crédito suplementar — Anexo I — Suplementação
+Anexo ao Decreto nº 96.195, de 21 de junho de 1988
+Valores em Cz$ 1.000
+Código | Especificação | Natureza da despesa | FT | Valor
+ | Encargos Financeiros da União | | | 7.652.887
+ | Recursos sob Supervisão do Ministério da Fazenda | | | 7.652.887
+32101.04180422.337 | Contribuição ao Programa da Atividade Agropecuária | | | 7.652.887
+ | | 3132.00 | 44 | 765.289
+ | | 3232.02 | 44 | 6.887.598
+Total | | | | 7.652.887

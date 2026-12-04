@@ -1,0 +1,9 @@
+Crédito suplementar — Anexo I — Suplementação
+Anexo ao Decreto nº 96.081, de 20 de maio de 1988
+Valores em Cz$ 1.000
+Código | Especificação | Natureza da despesa | FT | Valor
+ | Ministério da Educação | | | 87.774
+ | Entidades Supervisionadas | | | 87.774
+15200.08442081.885 | Projetos a cargo da Fundação Universidade Federal de Mato Grosso do Sul | | | 87.774
+ | | 4311.01 | 46 | 87.774
+Total | | | | 87.774

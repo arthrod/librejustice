@@ -1,0 +1,10 @@
+Crédito suplementar — Anexo I — Suplementação
+Anexo ao Decreto nº 96.192, de 21 de junho de 1988
+Valores em Cz$ 1.000
+Código | Especificação | Natureza da despesa | FT | Valor
+ | Ministério da Marinha | | | 429.318
+ | Secretaria Geral da Marinha | | | 429.318
+21101.08431582.055 | Contribuição ao Fundo de Desenvolvimento do Ensino Profissional Marítimo | | | 429.318
+ | | 3214.01 | 50 | 299.318
+ | | 3214.02 | 50 | 130.000
+Total | | | | 429.318
