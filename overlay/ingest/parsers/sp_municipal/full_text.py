@@ -297,12 +297,14 @@ def signed_retirement_decree(text, row):
     """Recognize an unnumbered operative decree without treating its ementa as the body."""
     if row["doc_type"] != "decreto" or pdf_heading(text) != ("decreto", published_number(row), row["date"]):
         return False
-    closing = re.search(r"(?im)^Prefeitura do Munic[íi]pio de S[ãa]o Paulo,?\s+"
+    closing = re.search(r"(?im)^Prefeitura do Munic[íi]pio de S[ãa]o Paulo[,.]?\s+"
                         r"(\d{1,2}) de ([^\W\d_]+) de (\d{4})", text)
     if not closing or parser._parse_pt_date(*closing.groups()) != row["date"]:
         return False
+    # Ignore typographic line-end hyphens only when recognizing the operative clause.
+    clause = re.sub(r"(?<=\w)-[ \t]*\n[ \t]*(?=\w)", "", text[:closing.start()])
     operative = re.search(r"\bresolve\b.{0,700}?\baposentar\b.{0,900}?\b(?:cargo|vencimentos)\b",
-                          text[:closing.start()], re.I | re.S)
+                          clause, re.I | re.S)
     signature = re.search(r"(?im)^O Prefeito,?\s*\n[^\W\d_]+[^\n]*", text[closing.end():])
     return bool(operative and signature)
 
