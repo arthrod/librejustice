@@ -38,6 +38,10 @@ REVIEWED_JPEG = {
     ("133", "131", "8700294f117b10afb7d76a5cdb6fbcbe368e19adeee940d5828960626521994a"),
     ("725", "129", "7fb68c17aacc28a1a332aba49a195bee7c76b3aca9c4544ddc829daefe97f2e1"),
 }
+# Deliberação 21 (1985), page 1: the sole painted path underlines “Nº” in the title.
+REVIEWED_VECTOR_PAGES = {
+    "f463b160b1655311a667b722be31c41de27c17cd75de805eb70dcbfca7fea7e9": {1},
+}
 REVIEWED_JPEG_SIZES = {(width, height) for width, height, _ in REVIEWED_JPEG}
 
 
@@ -171,6 +175,11 @@ def audit_doc(doc, cache, originals, attachments):
     historical = []
     navigation = []
     gaps = primary_gaps(source, doc.get("text"), historical, navigation) if source else [{"reason": "primary_bytes_missing"}]
+    reviewed_pages = REVIEWED_VECTOR_PAGES.get(digest)
+    if reviewed_pages and source and sha(source) == digest:
+        gaps = [gap for gap in gaps if not (
+            gap["reason"] == "pdf_graphics_require_review" and gap["page"] in reviewed_pages
+        )]
     assets = []
     receipt = dict(id=doc["id"], publication_sha256=digest, assets=assets, gaps=gaps)
     if navigation:
