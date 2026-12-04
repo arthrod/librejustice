@@ -197,6 +197,8 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
         heading = title_match(text[:80_000], base["doc_type"], base["number"], base["date"])
         if not heading:
             raise ValueError("pdf_identity_unverified")
+        if attachment_text:
+            text += "\n\n" + attachment_text
         title = base.get("title") or heading
         articles = []
         consolidated = False
@@ -312,9 +314,15 @@ def recover(db, root, doc, *, has_assets, has_gazette=False, unique_subjects=Non
         supplement, sources = attachments(db, doc["id_norma"])
     if hashlib.sha256(raw).hexdigest() != digest:
         return doc, "source_digest_mismatch"
+    expected_volumes = None
+    if raw.startswith(b"%PDF-") and db.execute("SELECT 1 FROM sqlite_master WHERE name='finance_parts'").fetchone():
+        volumes = db.execute("SELECT urls,listing FROM finance_parts WHERE id=? AND sha=?", (doc["id_norma"], digest)).fetchone()
+        if volumes:
+            expected_volumes = json.loads(volumes[0])
+            doc = {**doc, "attachment_listing_capture": json.loads(volumes[1])}
     if sources:
         from .assets import asset_urls
-        if [source["url"] for source in sources] != asset_urls(raw, url):
+        if [source["url"] for source in sources] != (expected_volumes or asset_urls(raw, url)):
             # A stale scan cannot cover newly discovered or reordered annexes.
             supplement, sources = None, []
     cached = result_cache.cache_path(doc, url, digest, stamp, sources, supplement, (catalog_number, catalog_subject, registered))
@@ -322,6 +330,8 @@ def recover(db, root, doc, *, has_assets, has_gazette=False, unique_subjects=Non
     if previous is not None:
         return previous
     try:
+        if expected_volumes and not supplement:
+            raise ValueError("linked_content_requires_extraction")
         result = normalize(doc, raw, url, digest, stamp, attachment_text=supplement, catalog_number=catalog_number, catalog_subject=catalog_subject, registered=registered)
     except (ValueError, subprocess.TimeoutExpired) as exc:
         proof = {"url": url, "sha256": digest, "retrieved_at": stamp,
