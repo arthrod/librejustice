@@ -110,7 +110,20 @@ def pdf_heading(text):
     header = parser._clean_text(text[:1200])
     header = re.sub(r"^(DECRETO-LEI|DECRETO|LEI)!\s+(?=N)", r"\1 ", header, flags=re.I)
     header = re.sub(r"(?i)\bN[.º°o0\s]+(?=\d)", "Nº ", header)
-    return parser._metadata_from_heading(header)
+    identity = parser._metadata_from_heading(header)
+    if identity:
+        return identity
+    # OCR inserts punctuation between fields on typed Gazette headings.
+    # Require every original word and numeral before normalizing the separators.
+    gap = r"[\s,.:|»+–—-]+"
+    heading = re.match(
+        r"^(DECRETO-LEI|DECRETO|LEI)" + gap + r"N[.º°o\s]*([0-9]+(?:\.[0-9]{3})*)"
+        + gap + r"DE" + gap + r"(\d{1,2})" + gap + r"DE" + gap + r"([^\W\d_]+)"
+        + gap + r"DE" + gap + r"(\d{4})\b", header, re.I)
+    if heading:
+        kind, number, day, month, year = heading.groups()
+        return parser._metadata_from_heading(f"{kind} Nº {number}, DE {day} DE {month} DE {year}")
+    return None
 
 
 _SHORT_TITLE = re.compile(r"^[ \t]*(DECRETO-LEI|DECRETO|LEI)\s+N[.º°o\s]*([0-9][0-9.]*)[ \t.]*$", re.I)
