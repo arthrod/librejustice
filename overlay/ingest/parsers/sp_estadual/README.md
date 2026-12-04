@@ -108,7 +108,19 @@ the live SQLite ledger, and atomically publishes a generation at
 `/data/state-publications/current`. Its `sp_estadual.jsonl` and
 `coverage.json` share one receipt containing the inventory, ledger, output
 and reader fingerprints. The service retains the current and prior generated
-editions. A pending immutable ledger and its extraction cache survive restarts
-on the named volume. A separate thread in the same one-CPU container verifies
+editions. Each generation copies the inventory and backs up the live ledger
+before it reads any rows. The next run takes new copies after an interruption.
+The normalized evidence cache and PDF queue survive restarts on the named volume.
+The workers bind that volume to the source archive on first use. For another
+archive, configure a separate volume with `ALESP_LEDGER_VOLUME`. A separate thread in the same one-CPU container verifies
 queued raster PDFs. Completed results become eligible for the next publication.
 The default interval between completed publications is 30 minutes.
+
+
+The Finance Secretariat may publish the legal body and its budget volumes as
+separate PDFs. The archive keeps the official index HTML, ordered volume URLs,
+media types and digests. The local act reader exports all of those originals.
+A document enters the full-text count once its body and every listed volume
+have verified text. New printed budget glyphs require a calibrated native RGB
+cell, its grid phase and independently read labels from the archived government
+scan. Unrecognized marks remain in the review draft with source coordinates.
