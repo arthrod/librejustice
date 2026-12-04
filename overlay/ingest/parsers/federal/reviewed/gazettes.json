@@ -886,5 +886,37 @@
         "source_sha256": "7209e1a799e7d17a5d18c2b728bcb1ca9a069ccdd2170f402f6d10e434624a66"
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-03-25;95877": {
+    "parent_sha256": "c048354358bd416de45c6c639a62b0e703c4458b1487f7a8f4a9e32af511a0d6",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95877-88.pdf",
+    "sha256": "fef55434a5cfbf79acf74f23b3d14f634bf6171cafa660181f40ee5c0edd74ab",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<TABELA>>"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo I deste Decreto"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I — suplementação",
+        "reviewed_table": "95877-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1016,
+          1550
+        ],
+        "pixel_dimensions": [
+          1016,
+          1550
+        ]
+      }
+    ]
   }
 }
