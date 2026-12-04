@@ -112,8 +112,12 @@ def test_scanned_city_act_requires_both_original_publisher_indexes(tmp_path):
     from overlay.ingest.parsers.sp_municipal.full_text import prefeitura_urls
 
     doc = dict(id="law", source_url="https://legislacao.prefeitura.sp.gov.br/leis/lei-1",
-               capture={"media_type": "application/pdf", "sha256": "a" * 64})
+               capture={"media_type": "application/pdf", "sha256": hashlib.sha256(b"original act").hexdigest()})
     root = municipal(tmp_path, doc, "full_text", zlib.compress(json.dumps(doc).encode()))
+    original_key = hashlib.sha256(doc["source_url"].encode()).hexdigest()
+    original = root / "acquisition/captures" / original_key[:2] / (original_key + ".gz")
+    original.parent.mkdir(parents=True, exist_ok=True)
+    original.write_bytes(gzip.compress(b"original act"))
     urls = prefeitura_urls(doc)
     index_key = hashlib.sha256(urls[0].encode()).hexdigest()
     capture = root / "acquisition/captures" / index_key[:2] / (index_key + ".gz")
@@ -122,7 +126,7 @@ def test_scanned_city_act_requires_both_original_publisher_indexes(tmp_path):
     key = hashlib.sha256(doc["id"].encode()).hexdigest()
     path = root / "acquisition/attachments" / key[:2] / (key + ".json")
     path.parent.mkdir(parents=True)
-    path.write_text(json.dumps(dict(id=doc["id"], source_sha256="a"*64, failures=[], attachments=[],
+    path.write_text(json.dumps(dict(id=doc["id"], source_sha256=doc["capture"]["sha256"], failures=[], attachments=[],
                                     publisher_indexes=[dict(source_url=urls[0], sha256=hashlib.sha256(b"publisher index").hexdigest())])))
     row, = update.municipal_rows(root)
     assert row["annex_receipt"]["missing_publisher_indexes"] == [urls[1]]
@@ -162,3 +166,30 @@ def test_state_selection_uses_current_publication_and_checks_its_bytes(tmp_path)
     records, _ = update.source_rows(args, "sp_estadual", None)
     with pytest.raises(ValueError, match="digest"):
         list(records)
+
+
+@pytest.mark.parametrize("changed", ["primary", "status", "lookup", "original", "catalogue", "city", "alternate"])
+def test_combined_municipal_reader_verifies_all_completed_document_sources(tmp_path, changed):
+    import gzip
+
+    roles = ("primary", "status", "lookup", "original", "catalogue", "city", "alternate")
+    links = {role: {"source_url": f"https://publisher.example/{role}",
+                    "sha256": hashlib.sha256(role.encode()).hexdigest()} for role in roles}
+    doc = {"id": "law", "source_url": links["primary"]["source_url"], "capture": links["primary"],
+           "status_evidence": links["status"], "status_lookup": links["lookup"],
+           "original_facsimile": {**links["original"], "catalogue_url": links["catalogue"]["source_url"],
+                                  "catalogue_sha256": links["catalogue"]["sha256"],
+                                  "prefeitura_url": links["city"]["source_url"], "prefeitura_sha256": links["city"]["sha256"],
+                                  "alternate_originals": [links["alternate"]]}}
+    root = municipal(tmp_path, doc, "full_text", zlib.compress(json.dumps(doc).encode()))
+    paths = {}
+    for role, link in links.items():
+        key = hashlib.sha256(link["source_url"].encode()).hexdigest()
+        path = root / "acquisition/captures" / key[:2] / (key + ".gz")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(gzip.compress(role.encode()))
+        paths[role] = path
+    assert list(update.municipal_rows(root, include_receipts=False)) == [doc]
+    paths[changed].write_bytes(gzip.compress(b"changed"))
+    with pytest.raises(ValueError, match="digest changed"):
+        list(update.municipal_rows(root, include_receipts=False))

@@ -75,6 +75,8 @@ def verify_facsimile(state, receipt, identifier):
 
 
 def municipal_rows(root, *, include_receipts=True, ledger=None):
+    from overlay.ingest.parsers.sp_municipal.integrity import verify_document_sources
+
     inventory = root / "inventory.jsonl"
     path = ledger or root / "acquisition/state.sqlite"
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=60)) as db:
@@ -87,6 +89,8 @@ def municipal_rows(root, *, include_receipts=True, ledger=None):
             doc = json.loads(zlib.decompress(body) if status == "full_text" else item)
             if doc["id"] != identifier:
                 raise ValueError(f"Municipal checkpoint identity mismatch: {identifier}")
+            if status == "full_text":
+                verify_document_sources(root / "acquisition", doc)
             key = hashlib.sha256(identifier.encode()).hexdigest()
             if include_receipts and status == "full_text" and key in annexes:
                 annex = json.loads(annexes[key].read_text())
