@@ -195,10 +195,14 @@ def refresh_source(args, source):
                                   "--publication-cache", str(cache)]
                     if args.retry:
                         alternates.append("--retry")
+                    presidency = ["overlay.ingest.parsers.federal.presidency",
+                                  str(inventory / "reports/federal-annexes.jsonl"), str(archive)]
+                    if args.retry:
+                        presidency.append("--retry")
                     collection = ["overlay.ingest.parsers.federal.collection", str(inventory), str(archive)]
                     verify_files = ["overlay.ingest.parsers.federal.verify_annexes",
                                     str(args.baseline / "federal.jsonl"), str(output), str(archive), str(cache)]
-                    for command in [scan + [str(inventory)], alternates, collection, scan + [str(output)], verify_files]:
+                    for command in [scan + [str(inventory)], alternates, presidency, collection, scan + [str(output)], verify_files]:
                         result = subprocess.run([sys.executable, "-m", *command], check=False, env=env)
                         receipt["steps"].append({"command": command, "exit": result.returncode})
                         if result.returncode:
