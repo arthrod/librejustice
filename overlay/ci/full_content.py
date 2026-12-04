@@ -76,6 +76,12 @@ def audit_source(source, store, baseline, gaps):
             gap(reason, identifier, doc.get("source_url"))
         else:
             with_text += 1
+            if source == "sp_municipal" and not (doc.get("annex_receipt") or {}).get("attachments"):
+                # A publisher index can omit a separately filed municipal drawing.
+                # Some schedules are printed inline and need inspection of the primary.
+                if re.search(r"\b(?:planta|mapa|desenho|quadro|tabela)s?\s+(?:anex[ao]s?|em anexo)\b",
+                             doc["text"], re.I):
+                    gap("annex_reference_requires_verification", identifier, doc.get("source_url"))
     for identifier in sorted(aliases.keys() & seen):
         gap("duplicate_discovery_id", identifier)
     for identifier in sorted(expected - seen - aliases.keys()):
