@@ -28,10 +28,11 @@ def reader_version():
             result = subprocess.run([exe, "--version" if cmd == "tesseract" else "-v"],
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=10)
             digest.update(result.stdout)
-    try:
-        digest.update(importlib.metadata.version("pypdf").encode())
-    except importlib.metadata.PackageNotFoundError:
-        pass
+    for package in ("pypdf", "Pillow"):
+        try:
+            digest.update(package.encode() + importlib.metadata.version(package).encode())
+        except importlib.metadata.PackageNotFoundError:
+            pass
     for root in (os.getenv("TESSDATA_PREFIX"), "/usr/share/tesseract-ocr/5/tessdata"):
         if root and (path := Path(root) / "por.traineddata").is_file():
             digest.update(path.read_bytes())

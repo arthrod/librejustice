@@ -338,7 +338,12 @@ def enriched(root, documents):
         unique_subjects = unique_unnumbered_subjects(db)
         registrations = unique_registrations(db)
         for doc in documents:
-            updated, state = recover(db, root, doc, has_assets="archives" in tables, has_gazette="gazette_records" in tables, unique_subjects=unique_subjects, registrations=registrations)
+            try:
+                updated, state = recover(db, root, doc, has_assets="archives" in tables, has_gazette="gazette_records" in tables, unique_subjects=unique_subjects, registrations=registrations)
+            except FileNotFoundError:
+                updated, state = doc, "source_archive_missing"
+            except (gzip.BadGzipFile, EOFError):
+                updated, state = doc, "source_archive_unreadable"
             if state not in ("verified", "previously_verified"):
                 updated = {**updated, "acquisition_status": state}
             yield updated, state

@@ -1,5 +1,6 @@
 """Resume full raster-PDF verification independently of publishing partial snapshots."""
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -29,7 +30,11 @@ def process_one(root, job):
     with gzip.open(job) as raw:
         task = json.load(raw)
     cache = Path(task["cache"])
-    if task["reader_version"] != result_cache.reader_version() or result_cache.read(cache) is not None:
+    if task["reader_version"] != result_cache.reader_version():
+        job.unlink(missing_ok=True)
+        return
+    if result_cache.read(cache) is not None:
+        (job.parent / "completed").touch()
         job.unlink(missing_ok=True)
         return
     base, proof = task["document"], task["proof"]
@@ -37,6 +42,8 @@ def process_one(root, job):
     try:
         with gzip.open(root / proof["file"]) as blob:
             data = blob.read()
+        if hashlib.sha256(data).hexdigest() != proof["sha256"]:
+            raise ValueError("source_digest_mismatch")
         doc = normalize(base, data, proof["url"], proof["sha256"], proof["retrieved_at"],
                         catalog_number=number, catalog_subject=subject, registered=registered, defer_pdf_ocr=False)
         state = "verified"
@@ -65,7 +72,13 @@ def follow(root, directory, stop):
             try:
                 if job.stat().st_mtime <= time.time():
                     process_one(root, job)
-            except (OSError, ValueError) as exc:
+            except (KeyError, TypeError, EOFError, ValueError) as exc:
+                rejected = directory / "malformed"
+                rejected.mkdir(exist_ok=True)
+                if job.exists():
+                    job.replace(rejected / job.name)
+                print(f"Malformed PDF job {job.name}: {exc}", file=sys.stderr, flush=True)
+            except OSError as exc:
                 if job.exists():
                     horizon = time.time() + 300
                     os.utime(job, (horizon, horizon))
