@@ -21,6 +21,7 @@ cp -R infra/pg-conf "$state/pg-conf"
 "${compose[@]}" exec -T app check-runtime
 "${compose[@]}" exec -T app python3 - <<'PY'
 import json
+import os
 import time
 from html.parser import HTMLParser
 from pathlib import Path
@@ -30,7 +31,9 @@ from urllib.error import URLError
 base = "http://127.0.0.1:8300"
 for attempt in range(90):
     try:
-        with urlopen(base + "/admin/health", timeout=3):
+        with urlopen(base + "/internal/health", timeout=3) as response:
+            health = json.load(response)
+            assert health["status"] == "ok" and health["version"] == os.environ["LIBREJUSTICE_API_VERSION"]
             break
     except URLError:
         if attempt == 89:
@@ -57,6 +60,7 @@ with urlopen(base + "/") as response:
     page.feed(response.read().decode())
 assert page.language == "pt-BR", page.language
 html = urlopen(base + "/redact").read().decode()
+assert '<html lang="pt-BR"' in html
 for line in Path("/usr/local/bin/hash.txt").read_text().splitlines():
     kind, digest = line.split()
     name = f"lj-web.{digest}.{kind.rstrip(':')}"
@@ -79,4 +83,5 @@ reply = json.load(urlopen(request))
 assert reply["lang"] == "pt-BR" and reply["citations"] == [] and "Não encontrei" in reply["text"]
 metadata = json.load(urlopen(base + "/.well-known/oauth-protected-resource"))
 assert metadata["resource"].endswith("/mcp") and "mcp" in metadata["scopes_supported"]
+print("Passed packaged HTTP checks for", health["version"], "as UID", os.getuid())
 PY
