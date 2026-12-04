@@ -165,3 +165,18 @@ def test_operative_scope_can_identify_a_general_law_without_its_ementa(monkeypat
     monkeypatch.setattr(qa, "documents", lambda *args, **kwargs: [special, general])
     assert qa.retrieve("Qual a lei sobre o processo administrativo estadual?", "br.sp.estadual", None)[0] == general
     assert qa.retrieve("Qual a lei sobre o processo administrativo tributário?", "br.sp.estadual", None)[0] == special
+
+
+def test_current_charter_preference_is_limited_to_undated_requests(monkeypatch):
+    import importlib
+    module = importlib.import_module("overlay.loader.answer")
+    common = dict(jurisdiction="br.sp.estadual", doc_type="constituicao",
+                  title="Constituição Estadual", text="Constituição Estadual")
+    old = dict(common, number="1905", status="revoked")
+    current = dict(common, number="1989", status="in_force")
+    monkeypatch.setattr(module, "documents", lambda *args, **kwargs: [old, current])
+    monkeypatch.setattr(module, "articles", lambda doc: [{"text": doc["text"], "number": "1"}])
+    question = "Onde leio a Constituição do Estado de São Paulo?"
+    assert module.retrieve(question, common["jurisdiction"], None)[0] == current
+    assert module.retrieve(question + " 1905", common["jurisdiction"], None)[0] == old
+    assert module.retrieve(question, common["jurisdiction"], None, current_query=False)[0] == old
