@@ -347,10 +347,12 @@ pub fn html_text(html: &str) -> String {
         LazyLock::new(|| Regex::new(r"&(?:quot|QUOT);?").expect("regex"));
     let html = DROPPED.replace_all(html, "");
     let html = BREAK.replace_all(&html, "\n");
-    let text = TAG.replace_all(&html, "");
-    let text = QUOTE.replace_all(&text, "&quot;");
-    html_escape::decode_html_entities(&text)
-        .replace(['\u{a0}', '\u{feff}'], " ")
+    let mut text = String::new();
+    for fragment in TAG.split(&html) {
+        let quoted = QUOTE.replace_all(fragment, "&quot;");
+        text.push_str(&html_escape::decode_html_entities(&quoted));
+    }
+    text.replace(['\u{a0}', '\u{feff}'], " ")
         .lines()
         .map(|l| l.split_whitespace().collect::<Vec<_>>().join(" "))
         .filter(|l| !l.is_empty())
@@ -2138,6 +2140,7 @@ mod tests {
             r#""aer em posse" ou "portar""#
         );
         assert_eq!(html_text("&amp;quot;"), "&quot;");
+        assert_eq!(html_text("<span>&quo</span><span>ta</span>"), "&quota");
         assert_eq!(
             html_text("processo?x=647&numero=1"),
             "processo?x=647&numero=1"
