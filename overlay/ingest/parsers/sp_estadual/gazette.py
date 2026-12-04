@@ -16,7 +16,7 @@ from .reviewed_regions import extract_record
 from .gazette_pages import get_publications
 
 
-GAZETTE_REVISION = 6
+GAZETTE_REVISION = 7
 
 
 def decision_segment(text, record):
@@ -65,8 +65,12 @@ def extract_from_gazette(raw, record):
         pdf.flush()
         images = subprocess.run(["pdfimages", "-list", pdf.name], capture_output=True, timeout=90)
         # Old papers have a full-page facsimile and an unreliable hidden OCR layer.
-        if images.returncode or any(line.split()[2:3] == [b"image"] for line in images.stdout.splitlines()[2:]):
+        if images.returncode:
             return None
+        image_count = sum(line.split()[2:3] == [b"image"] for line in images.stdout.splitlines()[2:])
+        if image_count:
+            from .gazette_layout import extract
+            return extract(pdf.name, record, decision_segment, image_count)
         for order in ([], ["-raw"]):
             result = subprocess.run(["pdftotext", *order, pdf.name, "-"], capture_output=True, timeout=90)
             if not result.returncode and (excerpt := decision_segment(result.stdout.decode(), record)):
