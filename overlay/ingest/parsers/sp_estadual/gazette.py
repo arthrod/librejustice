@@ -12,10 +12,11 @@ from urllib.parse import urlsplit
 
 from .acquire import TRANSIENT_ERROR, database_path
 from .normalize import fold
+from .reviewed_regions import extract_record
 from .gazette_pages import get_publications
 
 
-GAZETTE_REVISION = 4
+GAZETTE_REVISION = 5
 
 
 def decision_segment(text, record):
@@ -57,6 +58,8 @@ def decision_segment(text, record):
 
 
 def extract_from_gazette(raw, record):
+    if reviewed := extract_record(raw, record):
+        return reviewed
     with tempfile.NamedTemporaryFile(suffix=".pdf") as pdf:
         pdf.write(raw)
         pdf.flush()

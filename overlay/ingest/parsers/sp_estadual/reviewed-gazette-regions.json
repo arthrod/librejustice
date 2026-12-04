@@ -1,0 +1,32 @@
+{
+  "205640": {
+    "source_sha256": "2ddec485aeeaa1af07df370c7a00cc308d9d8f32c617a9e75080ad09f5c3e744",
+    "page": 1,
+    "rectangle_points": [
+      38,
+      330,
+      175,
+      700
+    ],
+    "layout_sha256": "62155ae5150b77d5c261eedcd7ee7ab7f677c3c1e042b5c37185bcb00022808d",
+    "spacing_corrections": [
+      [
+        "TOTALGERAL",
+        "TOTAL GERAL",
+        6
+      ],
+      [
+        "EPRÓPRIOS",
+        "E PRÓPRIOS",
+        1
+      ]
+    ],
+    "text_sha256": "7b55d659c0b43e797ceaeedde340d9c2b395b6aaff461e87c57514c936a4da07",
+    "source_note": "A Tabela 3 apresenta uma rubrica deslocada acima dos valores. A transcrição preserva a ordem e o posicionamento impressos.",
+    "identity": {
+      "tipo": "Decreto",
+      "nuNorma": "67189",
+      "data": "20/10/2022"
+    }
+  }
+}
