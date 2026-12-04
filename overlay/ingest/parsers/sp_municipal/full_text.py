@@ -408,7 +408,9 @@ def resolve(row, manifest, captures):
         except (OSError, ValueError, parser.IncompleteInventoryError) as exc:
             errors.append(f"{url}: {exc}")
 
-    from overlay.ingest.parsers.sp_municipal import plp
+    from overlay.ingest.parsers.sp_municipal import gazette, plp
+    if row["id"] == gazette.CASE["id"]:
+        return with_publisher_status(gazette.resolve(row, manifest, captures), row, captures)
     number = published_number(row)
     if row["date"][:4] >= "1990" and row["doc_type"] in plp.KINDS and number.isdigit():
         try:
