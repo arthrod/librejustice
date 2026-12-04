@@ -45,6 +45,7 @@ class IncrementalImport(unittest.TestCase):
             **original,
             "fetched_at": "2026-12-03T23:02:25Z",
             "text": "Segunda redação integral.",
+            "transcription": {"table_quality": "machine_transcription_unreviewed"},
         }
         url = os.environ["LIBREJUSTICE_DB_URL"]
 
@@ -76,6 +77,20 @@ class IncrementalImport(unittest.TestCase):
                 ).fetchone()
                 self.assertEqual(observed, (original["text"],))
             sync()
+            # Simulate upgrading a deployment whose handoff predates table notes.
+            with psycopg.connect(url) as db:
+                db.execute("UPDATE jl_native_handoff SET render_version=0 WHERE singleton")
+                db.execute("UPDATE legal_article SET nota=NULL WHERE text_uid=%s", (original["id"],))
+            with self.assertRaisesRegex(RuntimeError, "injected failure"):
+                sync(fail_precompute)
+            with psycopg.connect(url) as db:
+                self.assertEqual(db.execute("SELECT render_version FROM jl_native_handoff").fetchone(), (0,))
+            sync()
+            with psycopg.connect(url) as db:
+                note = db.execute("SELECT nota FROM legal_article WHERE text_uid=%s AND num_key='body'",
+                                  (original["id"],)).fetchone()[0]
+                self.assertIn("As tabelas foram transcritas por OCR", note)
+            sync(lambda *args, **kwargs: self.fail("render migration repeated"))
             # An older replay or a metadata downgrade must preserve the observed revision.
             handoff.write_text(
                 json.dumps(original)
