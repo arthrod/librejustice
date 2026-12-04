@@ -17,6 +17,7 @@ def supplement(doc, archive, gaps, assets, fetch, blob, digest):
         if not apply_publication(registry, publication, archive, gaps, assets, fetch, blob, digest):
             return
     gaps[:] = [gap for gap in gaps if gap not in item.get("resolved_labels", [])]
+    gaps.extend(item.get("observed_discrepancies", []))
 
 
 def apply_publication(registry, item, archive, gaps, assets, fetch, blob, digest):

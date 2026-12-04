@@ -721,5 +721,170 @@
         ]
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-03-04;95778": {
+    "parent_sha256": "5ed84f20955728b92fff12e01a8458b52f9295515302caf5339c8780c8ae3278",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95778-88.pdf",
+    "sha256": "57c020f971e94511fefe79f690361bd1b75589d94ddb8ab84682c59db42f57cd",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Anexos>>"
+      },
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I",
+        "reviewed_table": "95778-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          991,
+          1550
+        ],
+        "pixel_dimensions": [
+          991,
+          1550
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95778-2",
+        "page": 2,
+        "pixel_box": [
+          0,
+          0,
+          989,
+          1550
+        ],
+        "pixel_dimensions": [
+          989,
+          1550
+        ]
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-04-14;95922": {
+    "parent_sha256": "6f569fa1c108c792e9a44de33c6a9b8aca95c396664aa57cf3bb5c8c6eab0e89",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95922-88.pdf",
+    "sha256": "c326da46dac0c38b8eb7ead4a9a40bed118768a0c728f327e96b0be9e1808010",
+    "resolved_labels": [
+      {
+        "reason": "heading_without_content",
+        "label": "MAPA"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Mapa de destaque do zoneamento",
+        "reviewed_table": "95922-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1013,
+          1550
+        ],
+        "pixel_dimensions": [
+          1013,
+          1550
+        ]
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-02-25;95749": {
+    "parent_sha256": "a47cf85490e98140fc1a2a5dec081feb86d046a6bdfee4d310fcb4f66d36e51b",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95749-88.pdf",
+    "sha256": "6cd70dd90aa568150d92705a9fff862b2d84023ed1e2c040e95d71f9b99f48f6",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Tabela de preços-base para a safra de uva de 1988",
+        "reviewed_table": "95749-1",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1007,
+          1550
+        ],
+        "pixel_dimensions": [
+          1007,
+          1550
+        ]
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-03-09;95806": {
+    "parent_sha256": "8ecd37e2ed6b85058c153ae43b13e670944dd087293cf200b25b8416e2faf947",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95806-88.pdf",
+    "sha256": "7209e1a799e7d17a5d18c2b728bcb1ca9a069ccdd2170f402f6d10e434624a66",
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<TABELAS>>"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo I deste Decreto"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo II deste Decreto"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Anexo I",
+        "reviewed_table": "95806-1",
+        "page": 2,
+        "pixel_box": [
+          0,
+          0,
+          1013,
+          1550
+        ],
+        "pixel_dimensions": [
+          1013,
+          1550
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95806-2",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1013,
+          1550
+        ],
+        "pixel_dimensions": [
+          1013,
+          1550
+        ]
+      }
+    ],
+    "observed_discrepancies": [
+      {
+        "reason": "unreconciled_printed_total",
+        "page": 1,
+        "annex": "II",
+        "currency": "Cz$ 1.000",
+        "printed_total": 100000,
+        "sum_of_readable_lines": 99000,
+        "source_sha256": "7209e1a799e7d17a5d18c2b728bcb1ca9a069ccdd2170f402f6d10e434624a66"
+      }
+    ]
   }
 }

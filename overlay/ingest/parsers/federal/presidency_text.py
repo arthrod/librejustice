@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 from tempfile import NamedTemporaryFile
+from time import sleep
 
 from .annex_text import extract
 from .annexes import blob, digest
@@ -38,7 +39,16 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--retry", action="store_true")
+    parser.add_argument("--follow", action="store_true", help="Watch for newly acquired Presidency PDFs")
     args = parser.parse_args()
+    while True:
+        scan(args)
+        if not args.follow:
+            return
+        sleep(60)
+
+
+def scan(args):
     assets = {}
     for receipt in (args.archive / "presidency").glob("*.json"):
         for item in json.loads(receipt.read_text())["assets"]:
