@@ -36,3 +36,12 @@ def test_interrupted_generation_keeps_its_frozen_source_until_publication(tmp_pa
     with sqlite3.connect(publisher.frozen_ledger(live, work)) as original:
         assert original.execute("SELECT id FROM evidence").fetchall() == [(1,)]
     assert frozen.exists()
+
+
+def test_inventory_label_without_text_or_provenance_is_not_verified(tmp_path):
+    from overlay.ingest.parsers.sp_estadual.normalize import recover
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE acts(id,listing,state,url,sha,fetched)")
+        doc, status = recover(db, tmp_path, {"id_norma":"1","availability":"full_text","text":""}, has_assets=False)
+    assert status == "absent_from_listing"
+    assert doc["availability"] == "metadata_only"

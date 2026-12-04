@@ -253,10 +253,21 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
 
 
 def recover(db, root, doc, *, has_assets, has_gazette=False, unique_subjects=None, registrations=None):
-    if doc.get("availability") == "full_text":
-        return doc, "previously_verified"
     row = db.execute("SELECT state,url,sha,fetched,listing FROM acts WHERE id=?",
                      (doc["id_norma"],)).fetchone()
+    if doc.get("availability") == "full_text":
+        capture = doc.get("capture") or {}
+        articles = doc.get("articles") or []
+        evidence = (re.fullmatch(r"[0-9a-f]{64}", str(capture.get("sha256", "")))
+                    and capture.get("role") in ("original_text", "consolidated_text")
+                    and doc.get("source_url") and doc.get("text", "").strip()
+                    and any(isinstance(a, dict) and a.get("text", "").strip() for a in articles))
+        if evidence and (not row or row[0] != "captured" or row[2] == capture["sha256"]):
+            return doc, "previously_verified"
+        # Rebuild from the official catalogue summary before parsing updated bytes.
+        listing = json.loads(row[4] or "{}") if row else {}
+        doc = {key: value for key, value in doc.items() if key not in ("capture", "article_versions")}
+        doc.update(availability="metadata_only", text=listing.get("txtEmenta") or "", articles=[])
     if has_gazette:
         edition = db.execute("SELECT url,sha,fetched,excerpt,status,viewer_url FROM gazette_records WHERE id=?",
                              (doc["id_norma"],)).fetchone()
