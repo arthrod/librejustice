@@ -222,12 +222,19 @@ def main():
     inspected = complete = 0
     requests = defaultdict(list)
     originals, ocr_digests = set(), set()
+    images, image_ocr = set(), set()
     pending_with_presidency_pdf = 0
     with (args.store / "federal.jsonl").open() as src, (reports / name).open("w") as side, (args.output / "federal.jsonl").open("w") as out:
         for line in src:
             doc = json.loads(line)
             receipt = inspect(doc, args.cache, args.archive, acquire)
-            presidency_pdfs = receipt.get("presidency", {}).get("assets", [])
+            assets = receipt.get("presidency", {}).get("assets", [])
+            presidency_pdfs = [a for a in assets if a["media_type"] == "application/pdf"]
+            for asset in assets:
+                if asset["media_type"].startswith("image/"):
+                    images.add(asset["sha256"])
+                    if asset.get("unreviewed_ocr", {}).get("transcription"):
+                        image_ocr.add(asset["sha256"])
             originals.update(asset["sha256"] for asset in presidency_pdfs)
             ocr_digests.update(asset["sha256"] for asset in presidency_pdfs if asset.get("unreviewed_ocr", {}).get("transcription"))
             if receipt["gaps"]:
@@ -265,6 +272,7 @@ def main():
             complete += receipt["status"] == "complete"
     summary = {"receipts": name, "sha256": digest((reports / name).read_bytes()), "inspected": inspected,
                "complete_acts": complete, "unresolved_acts": inspected - complete,
+               "presidency_distinct_images": len(images), "presidency_images_with_ocr": len(image_ocr),
                "presidency_distinct_pdfs": len(originals), "presidency_pdfs_with_ocr": len(ocr_digests),
                "unresolved_acts_with_presidency_pdf": pending_with_presidency_pdf}
     report = json.loads((args.store / "reports/federal.json").read_text())

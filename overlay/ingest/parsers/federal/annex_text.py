@@ -19,7 +19,10 @@ def extract(data, media):
         source = root / "source"
         source.write_bytes(data)
         if media.startswith("image/"):
-            return ocr(source)
+            text = ocr(source)
+            if not text:
+                raise ValueError("empty_image")
+            return text
         if not data.startswith(b"%PDF-"):
             raise ValueError("unsupported_attachment_format")
         info = run("pdfinfo", str(source)).decode()
