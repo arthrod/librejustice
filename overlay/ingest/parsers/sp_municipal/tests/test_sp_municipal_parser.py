@@ -130,7 +130,7 @@ def test_sample_lom_parsing_and_del_separation() -> None:
     assert doc["number"] == "0"
     assert doc["date"] == "1990-04-04"
     assert doc["consolidated"] is True
-    assert doc["status"] == "in_force"
+    assert doc["status"] == "unknown"  # This capture has no publisher status field.
     assert doc["availability"] == "full_text"
     assert doc["capture"]["sha256"] == capture_meta["sha256"]
     assert doc["capture"]["media_type"] == "application/json"
@@ -282,7 +282,7 @@ def test_lei13392_detail_metadata_only_and_paired_merge(tmp_path: Path) -> None:
     assert det["availability"] == "metadata_only"
     assert det["consolidated"] is False
     assert det["articles"] == []
-    assert det["status"] == "in_force"
+    assert det["status"] == "unknown"  # ALTERADO reports an amendment without certifying current force.
     assert det["capture"]["role"] == "act_record"
     assert det["capture"]["sha256"] == detail_cap["sha256"]
 
