@@ -948,3 +948,13 @@ def test_original_attachment_mentioning_consolidated_guidance_remains_original()
     )
     assert doc["availability"] == "full_text"
     assert doc["consolidated"] is False
+
+
+def test_citation_to_end_of_external_article_after_pdf_line_break():
+    from overlay.ingest.parsers.cvm.cvm_sources import extract_articles_from_text
+
+    citation = 'art. 6º “in fine” da Resolução CMN nº 961/84'
+    _, articles = extract_articles_from_text("DELIBEROU:\nNos termos do\n" + citation)
+    assert articles == []
+    _, articles = extract_articles_from_text("Art. 1º Aplicam-se os termos do\n" + citation)
+    assert len(articles) == 1 and citation in articles[0]["text"]

@@ -419,6 +419,10 @@ def _match_article_start(para: str, *, allow_quoted: bool = False) -> str | None
     ord_mark = m.group("ord")
     rest = m.group("rest") or ""
 
+    # A PDF line can start in the middle of a citation to the end of another article.
+    if re.match(r'^\s*["“]in fine["”]\s+(?:da|do)\b', rest, re.IGNORECASE):
+        return None
+
     if rest.startswith("."):
         if re.match(r"^\.\d", rest):
             return None
