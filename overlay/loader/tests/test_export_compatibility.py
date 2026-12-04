@@ -108,3 +108,18 @@ def test_repeated_provision_numbers_keep_the_main_text_and_annex_address(tmp_pat
     )
     assert reply["citation_details"][0]["article_key"] == secondary["num_key"]
     assert reply["quotes"][0]["quote"] == annex["text"]
+
+
+def test_unreviewed_gazette_schedules_identify_only_their_source_pages(tmp_path):
+    from overlay.native.export import native_document
+
+    record = seed(tmp_path, articles=[
+        {"number": "1", "text": "A despesa é fixada."},
+        {"number": "2", "text": "Tabela de despesas.", "gazette_table_regions": [{"page": 65}],
+         "table_transcription_quality": "machine_transcription_unreviewed"}],
+        transcription={"table_quality": "machine_transcription_unreviewed"},
+        gazette_pages=[{"page": n, "source_url": f"https://example.org/page/{n}"} for n in (64, 65)])
+    first, second, body = native_document(record)["articles"]
+    assert "OCR" not in first["nota"]
+    assert "OCR" in second["nota"] and "page/65" in second["nota"] and "page/64" not in second["nota"]
+    assert all(f"page/{n}" in body["nota"] for n in (64, 65))
