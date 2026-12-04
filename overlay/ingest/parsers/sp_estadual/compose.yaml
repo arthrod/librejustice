@@ -23,7 +23,7 @@ services:
   annexes:
     <<: *worker
     depends_on: [acquire]
-    command: [python, -m, overlay.ingest.parsers.sp_estadual.assets, /data, --stage, download, --workers, "8", --follow]
+    command: [python, -m, overlay.ingest.parsers.sp_estadual.assets, /data, --stage, download, --workers, "${ALESP_ANNEX_WORKERS:-8}", --follow]
   transcribe:
     <<: *worker
     depends_on: [acquire]
