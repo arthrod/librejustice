@@ -108,12 +108,35 @@ def archive_url(row):
 
 def pdf_heading(text):
     header = parser._clean_text(text[:1200])
+    header = re.sub(r"^(DECRETO-LEI|DECRETO|LEI)!\s+(?=N)", r"\1 ", header, flags=re.I)
     header = re.sub(r"(?i)\bN[.º°o0\s]+(?=\d)", "Nº ", header)
     return parser._metadata_from_heading(header)
 
 
 TITLE_LINE = re.compile(r"(?m)^[ \t]*(?:DECRETO(?:[- ]LEI)?|LEI(?: COMPLEMENTAR)?|EMENDA(?: À LEI ORGÂNICA)?)"
                         r"[ \t]+(?:N[.º°oO,0\s]*|(?=\d))[ \t]*\d")
+
+
+def signed_closing(text, row, catalogue):
+    """An official signed closing independently repeats a damaged year in an OCR title."""
+    if not catalogue or not catalogue.get("catalogue_url") or len(list(TITLE_LINE.finditer(text))) != 1:
+        return None
+    heading = pdf_heading(text)
+    if not heading or heading[:2] != (row["doc_type"], published_number(row)):
+        return None
+    expected = catalogue.get("camara_date", row["date"])
+    if heading[2] == expected or heading[2][4:] != expected[4:]:
+        return None
+    pattern = (r"(?im)^Prefeitura (?:Municipal|do Munic[íi]pio) de S[ãa]o Paulo,?\s+"
+               r"(\d{1,2}) de ([a-zç]+) de (\d{4})[^\n]*")
+    matches = list(re.finditer(pattern, text))
+    if len(matches) != 1:
+        return None
+    sign = matches[0]
+    if (parser._parse_pt_date(*sign.groups()) != expected
+            or not re.search(r"(?im)^O Prefeito\b", text[sign.end():sign.end()+400])):
+        return None
+    return {"date": expected, "quote": sign.group().strip(), "whole_page_heading_date": heading[2]}
 
 
 def isolate_act(source_text, row, catalogue=None):
@@ -126,6 +149,8 @@ def isolate_act(source_text, row, catalogue=None):
                and identity[2] in accepted_dates]
     if not matches:
         identity = pdf_heading(source_text)
+        if signed_closing(source_text, row, catalogue):
+            return source_text.strip()
         if not titles and identity and identity[:2] == expected and identity[2] in accepted_dates:
             return source_text
         if len(titles) > 1 or identity or not catalogue:
@@ -166,6 +191,7 @@ def pdf_document(row, manifest, pages, url, data, *, catalogue=None):
     for page in readable:
         offsets.append(position)
         position += len(page) + 2
+    signature = signed_closing(complete_pages, row, catalogue)
     page_range = {"first": bisect_right(offsets, start),
                   "last": bisect_right(offsets, start + len(source_text) - 1), "total": len(readable)}
     header = parser._clean_text(source_text[:1200])
@@ -178,7 +204,7 @@ def pdf_document(row, manifest, pages, url, data, *, catalogue=None):
         articles.append({"number": article_number(mark),
                          "text": source_text[mark.start():end].strip(), "history": "unavailable"})
     retrieved = now_iso_utc()
-    return {**row, "number": published_number(row), "title": row.get("title") or header, "jurisdiction": parser.JURISDICTION,
+    return {**row, **({"printed_signature": signature} if signature else {}), "number": published_number(row), "title": row.get("title") or header, "jurisdiction": parser.JURISDICTION,
             "text": source_text, "articles": articles, "availability": "full_text", "source_page_range": page_range,
             "consolidated": False, "status": "unknown", "licence": manifest["licence_note"],
             "source_url": url, "schema_version": "1.1.0", "fetched_at": retrieved,
@@ -254,8 +280,9 @@ def resolve(row, manifest, captures):
                                                "heading_text": header.strip()}
                     if not catalogue and printed and printed[:2] == (row["doc_type"], published_number(row)) and printed[2] != row["date"]:
                         try:
+                            scoped = isolate_act("\n\n".join(pages), row, {"camara_date": printed[2]})
                             catalogue = archive.prove(row, published_number(row), url, data, captures,
-                                                     detail=detail, pdf_identity=printed)
+                                                     detail=detail, pdf_identity=printed, printed_text=scoped)
                         except (OSError, ValueError, parser.IncompleteInventoryError) as exc:
                             errors.append(f"Câmara and PDF identity: {exc}")
                     if not catalogue and printed == (
