@@ -21,7 +21,7 @@ from .transcribe import extract, TranscriptionReview
 
 
 SCAN_REVISION = 6
-TRANSCRIPTION_REVISION = 5
+TRANSCRIPTION_REVISION = 6
 
 
 def asset_urls(raw, source):
@@ -164,8 +164,8 @@ def process(root, workers=2, follow=False, stage="all"):
     db = sqlite3.connect(database_path(root), timeout=60)
     schema(db)
     with db:
-        # Revision 5 adds PNG budget glyphs. Other media use the unchanged reader.
-        db.execute("""UPDATE transcription_revision SET revision=5 WHERE revision=4 AND url IN
+        # Revisions 5 and 6 add PNG budget calibration. Other media use the unchanged reader.
+        db.execute("""UPDATE transcription_revision SET revision=6 WHERE revision IN (4,5) AND url IN
                       (SELECT url FROM archives WHERE mime IS NOT NULL AND mime!='image/png')""")
         for table, stage_name in (("archives", "archive"), ("assets", "transcribe")):
             errors = db.execute(f"""SELECT a.url,a.error FROM {table} a LEFT JOIN asset_retries t

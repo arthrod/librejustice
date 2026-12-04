@@ -67,3 +67,20 @@ def test_native_signature_includes_color_and_lattice_phase():
     assert native_signature(cell, 1) != original
     cell.putpixel((7, 5), (254, 255, 255))
     assert native_signature(cell, 0) != original
+
+
+def test_verified_blank_requires_both_printed_neighbors_in_native_rgb():
+    # Official 2025091108543297542.png, row 2 column 51, between E and R.
+    row = Image.open(ROW.with_name("budget-native-edge.png"))
+    clean = read(png(row))
+    assert clean["text"][50:53] == "E R"
+    # One RGB level in the opposite neighbor changes its native fingerprint.
+    # Keep both occupancy masks unchanged so this specifically tests the proof.
+    for x in range(413, 420):
+        for y in range(row.height):
+            pixel = row.getpixel((x, y))
+            if min(pixel) < 130:
+                row.putpixel((x, y), tuple(min(255, value + 1) for value in pixel))
+                assert 51 in {cell["column"] for cell in read(png(row))["unknown_cells"]}
+                return
+    pytest.fail("fixture has no dark pixel in left neighbor")

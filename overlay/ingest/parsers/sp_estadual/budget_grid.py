@@ -20,9 +20,10 @@ def alphabet():
 
 
 @lru_cache(maxsize=1)
-def native_alphabet():
+def native_calibration():
     data = json.loads(Path(__file__).with_name("budget-additional-glyphs.json").read_text())
-    return {(key, rgb): char for key, char, _, _, _, rgb in data["glyphs"]}
+    return ({(key, rgb): char for key, char, _, _, _, rgb in data["glyphs"]},
+            {(key, rgb) for key, rgb, _, _, _ in data["edges"]})
 
 
 def native_signature(cell, column):
@@ -86,17 +87,20 @@ def read(raw):
             key = f"{strong or ''}|{all_visible or ''}"
             ch = alphabet().get(key, "�") if all_visible else " "
             if ch == "�":
-                ch = native_alphabet().get((key, native_signature(original.crop(rect), col)), "�")
+                ch = native_calibration()[0].get((key, native_signature(original.crop(rect), col)), "�")
             if ch == "�":
                 missing.append({"row": row, "column": col, "box": rect, "glyph": key})
             chars.append(ch)
         for cell in missing:
             col = cell["column"]
             context = ";".join(masks[col - 1:col + 2]) if 0 < col < 81 else None
-            if cell["glyph"].startswith("|") and context in calibration()[1]:
-                chars[col] = " "
-            else:
-                unknown.append(cell)
+            if context is not None:
+                neighbors = original.crop((xs[col - 1], top, xs[col + 2], end))
+                known_bleed = cell["glyph"].startswith("|") and context in calibration()[1]
+                if known_bleed or (cell["glyph"], native_signature(neighbors, col)) in native_calibration()[1]:
+                    chars[col] = " "
+                    continue
+            unknown.append(cell)
         if chars[0] != chars[-1] or chars[0] not in ("+", "I"):
             return None
         if chars[0] == "+" and any(ch != "-" for ch in chars[1:-1]):
