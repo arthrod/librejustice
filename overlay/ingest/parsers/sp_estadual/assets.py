@@ -106,6 +106,7 @@ def asset(root, url, fetch=fetch_bytes, transcribe=extract):
 
 def schema(db):
     db.executescript("""
+        CREATE TABLE IF NOT EXISTS finance_parts(id TEXT PRIMARY KEY, sha TEXT, urls TEXT, listing TEXT);
         CREATE TABLE IF NOT EXISTS ordered_asset_scan(id TEXT PRIMARY KEY, sha TEXT);
         CREATE TABLE IF NOT EXISTS source_assets(id TEXT, position INTEGER, url TEXT,
             PRIMARY KEY(id,position));
@@ -135,6 +136,9 @@ def discover_assets(db, root, pool=None):
     completed = list(pool.map(read_source, rows) if pool else map(read_source, rows))
     with db:
         for id_, sha, urls in completed:
+            finance = db.execute("SELECT urls FROM finance_parts WHERE id=? AND sha=?", (id_, sha)).fetchone()
+            if finance:
+                urls = json.loads(finance[0])
             db.execute("DELETE FROM source_assets WHERE id=?", (id_,))
             db.executemany("INSERT INTO source_assets VALUES(?,?,?)",
                            [(id_, i, url) for i, url in enumerate(urls)])

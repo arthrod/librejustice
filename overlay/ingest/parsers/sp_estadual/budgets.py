@@ -84,15 +84,19 @@ def recover(root, follow=False):
     db = sqlite3.connect(database_path(root), timeout=60)
     db.execute("CREATE TABLE IF NOT EXISTS finance_review(id TEXT PRIMARY KEY, status TEXT)")
     db.execute("CREATE TABLE IF NOT EXISTS finance_revision(id TEXT PRIMARY KEY, revision INTEGER)")
+    db.execute("CREATE TABLE IF NOT EXISTS finance_parts(id TEXT PRIMARY KEY, sha TEXT, urls TEXT, listing TEXT)")
     archive = catalogs(root)
     while True:
         rows = db.execute("""SELECT a.id,a.listing FROM acts a LEFT JOIN finance_review f ON a.id=f.id
                              LEFT JOIN finance_revision v ON a.id=v.id
-                             WHERE a.state IN ('no_link','unavailable') AND (f.id IS NULL OR v.revision IS NULL OR v.revision!=3)""").fetchall()
+                             WHERE a.state IN ('no_link','unavailable') AND (f.id IS NULL OR v.revision IS NULL OR v.revision!=4)""").fetchall()
         for id_, listed in rows:
             record = json.loads(listed)
             status = "no_matching_budget"
-            for url in candidates(record, archive):
+            from . import finance_parts
+            if finance_parts.recover(root, db, record):
+                status = "captured_budget_with_volumes"
+            for url in ([] if status == "captured_budget_with_volumes" else candidates(record, archive)):
                 try:
                     raw = fetch_bytes(url)
                 except HTTPError as exc:
@@ -112,7 +116,7 @@ def recover(root, follow=False):
                 break
             with db:
                 db.execute("INSERT OR REPLACE INTO finance_review VALUES(?,?)", (id_, status))
-                db.execute("INSERT OR REPLACE INTO finance_revision VALUES(?,3)", (id_,))
+                db.execute("INSERT OR REPLACE INTO finance_revision VALUES(?,4)", (id_,))
         if not follow:
             return
         time.sleep(30)
