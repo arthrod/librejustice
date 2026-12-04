@@ -59,7 +59,7 @@ def observe(db, files, store):
                         raw = json.dumps(record, ensure_ascii=False, sort_keys=True)
                         digest = hashlib.sha256(raw.encode()).hexdigest()
                         stream.write_row(
-                            (record["id"], digest, record["fetched_at"], raw)
+                            (record["id"], digest, record.get("last_source_observation", record["fetched_at"]), raw)
                         )
         if signature(inputs(store)) != signature(files):
             raise ValueError("publisher handoff changed during capture")
