@@ -1,5 +1,6 @@
 """Discover alternate Câmara annexes using links in the act's canonical LexML record."""
 import argparse
+import fcntl
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 import json
@@ -42,6 +43,9 @@ def collect(archive, identifier, previous=None):
     prior = {r["source_url"]: r for kind in ("sources", "assets") for r in (previous or {}).get(kind, [])}
 
     def visit(url, kind):
+        for retained in body[kind]:
+            if retained["source_url"] == url:
+                return (archive / retained["capture_path"]).read_bytes(), retained
         current = prior.get(url)
         if current:
             raw = (archive / current["capture_path"]).read_bytes()
@@ -104,6 +108,11 @@ def main():
 
     def capture(identifier):
         path = state / (digest(identifier.encode()) + ".json")
+        with path.with_suffix(".lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            refresh(identifier, path)
+
+    def refresh(identifier, path):
         previous = json.loads(path.read_text()) if path.exists() else None
         if previous and previous.get("version") == 2 and (not args.retry or not previous["errors"]):
             return
