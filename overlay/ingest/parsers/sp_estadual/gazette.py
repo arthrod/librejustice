@@ -67,7 +67,10 @@ def extract_from_gazette(raw, record):
         # Old papers have a full-page facsimile and an unreliable hidden OCR layer.
         if images.returncode:
             return None
-        image_count = sum(line.split()[2:3] == [b"image"] for line in images.stdout.splitlines()[2:])
+        image_rows = [line.split() for line in images.stdout.splitlines()[2:] if line.split()[2:3] == [b"image"]]
+        if any(int(row[3]) >= 1000 and int(row[4]) >= 1500 for row in image_rows):
+            return None
+        image_count = len(image_rows)
         if image_count:
             from .gazette_layout import extract
             return extract(pdf.name, record, decision_segment, image_count)
