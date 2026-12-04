@@ -12,6 +12,16 @@ ON CONFLICT (uid) DO UPDATE SET denomination = excluded.denomination,
 WHERE (entity.denomination, entity.denominations)
     IS DISTINCT FROM (excluded.denomination, excluded.denominations);
 
+-- Serialize directory count updates from concurrent judiciary imports.
+SELECT pg_advisory_xact_lock(hashtext('cnj-directory-totals'));
+INSERT INTO annuaire_registre(category, total, contentieux)
+SELECT category, count(*), count(*) FILTER (WHERE decision_count > 0)
+FROM entity WHERE category = 'personnes_publiques' GROUP BY category
+ON CONFLICT (category) DO UPDATE SET
+    total = excluded.total, contentieux = excluded.contentieux
+WHERE (annuaire_registre.total, annuaire_registre.contentieux)
+    IS DISTINCT FROM (excluded.total, excluded.contentieux);
+
 INSERT INTO journal(code, label, publisher, languages)
 VALUES ('DJE-STJ', 'Diário da Justiça', 'Superior Tribunal de Justiça', ARRAY['pt'])
 ON CONFLICT (code) DO NOTHING;
