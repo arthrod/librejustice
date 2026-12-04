@@ -16,6 +16,8 @@ fi
 mise install uv node
 mkdir -p "$LIBREJUSTICE_STATE_DIR"
 mise run build-app
+wasm_hash=$(awk '$1 == "wasm:" {print $2}' target/release/hash.txt)
+mise exec -- node overlay/docker/check-hydration.cjs "target/site/pkg/lj-web.$wasm_hash.wasm"
 # cargo-leptos copies public/ into the site. Verify every original file,
 # including the generated models, fonts, CMaps, skill archives and licenses.
 (cd packages/lj-web/public && find . -type f -print0 | sort -z | xargs -0 sha256sum) > /tmp/public.sha256
