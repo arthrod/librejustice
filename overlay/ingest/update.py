@@ -69,9 +69,9 @@ def verify_facsimile(state, receipt, identifier):
     verified_gzip(state, receipt)
 
 
-def municipal_rows(root, *, include_receipts=True):
+def municipal_rows(root, *, include_receipts=True, ledger=None):
     inventory = root / "inventory.jsonl"
-    path = root / "acquisition/state.sqlite"
+    path = ledger or root / "acquisition/state.sqlite"
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=60)) as db:
         db.execute("BEGIN")
         if db.execute("SELECT digest FROM snapshot").fetchone() != (digest(inventory),):
@@ -264,8 +264,11 @@ def state_rows(args, stage):
 def source_rows(args, source, stage):
     if source == "sp_estadual" and args.state_ledger:
         return state_rows(args, stage), str(args.state_ledger)
-    if source == "sp_municipal" and (args.city / "acquisition/state.sqlite").is_file():
-        return municipal_rows(args.city), str(args.city / "acquisition/state.sqlite")
+    if source == "sp_municipal":
+        city_ledger = getattr(args, "city_ledger", None)
+        if city_ledger or (args.city / "acquisition/state.sqlite").is_file():
+            path = city_ledger or args.city / "acquisition/state.sqlite"
+            return municipal_rows(args.city, ledger=path), str(path)
     if source == "sp_estadual" and (args.state / "current/sp_estadual.jsonl").is_file():
         path = args.state / "current/sp_estadual.jsonl"
         previous = args.root / "latest" / "reports/sp_estadual.json"
@@ -392,6 +395,7 @@ def main(argv=None):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source", choices=SOURCES, action="append")
     parser.add_argument("--workers", type=int, choices=range(1, 17), default=4)
+    parser.add_argument("--city-ledger", type=Path, help="Read acts from a producer-side SQLite backup while verifying attachments in --city")
     parser.add_argument("--state-ledger", type=Path, help="Read a consistent live ALESP SQLite backup, including its WAL")
     parser.add_argument("--limit", type=int, help="Bound newly attempted state/city acts")
     parser.add_argument("--retry", action="store_true")
