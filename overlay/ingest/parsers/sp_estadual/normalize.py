@@ -185,13 +185,15 @@ class ActBody(HTMLParser):
                     self.unlinked_text.append(data)
 
 
-def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_number=None, catalog_subject=None, registered=False):
+def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_number=None, catalog_subject=None, registered=False, defer_pdf_ocr=None):
     if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError("source_digest_mismatch")
     method = "html"
     if raw.startswith(b"%PDF-"):
         from .transcribe import extract
-        text, method = extract(raw, defer_pdf_ocr=True) if os.getenv("JL_ALESP_DEFER_PDF_OCR") == "1" else extract(raw)
+        if defer_pdf_ocr is None:
+            defer_pdf_ocr = os.getenv("JL_ALESP_DEFER_PDF_OCR") == "1"
+        text, method = extract(raw, defer_pdf_ocr=True) if defer_pdf_ocr else extract(raw)
         heading = title_match(text[:80_000], base["doc_type"], base["number"], base["date"])
         if not heading:
             raise ValueError("pdf_identity_unverified")
@@ -311,9 +313,13 @@ def recover(db, root, doc, *, has_assets, has_gazette=False, unique_subjects=Non
     try:
         result = normalize(doc, raw, url, digest, stamp, attachment_text=supplement, catalog_number=catalog_number, catalog_subject=catalog_subject, registered=registered)
     except (ValueError, subprocess.TimeoutExpired) as exc:
-        doc = {**doc, "official_body_capture": {"url": url, "sha256": digest, "retrieved_at": stamp,
-                                                   "file": f"blobs/{digest[:2]}/{digest}.gz",
-                                                   "media_type": "application/pdf" if raw.startswith(b"%PDF-") else "text/html"}}
+        proof = {"url": url, "sha256": digest, "retrieved_at": stamp,
+                 "file": f"blobs/{digest[:2]}/{digest}.gz",
+                 "media_type": "application/pdf" if raw.startswith(b"%PDF-") else "text/html"}
+        if str(exc) == "pdf_awaiting_transcription" and not sources:
+            from .pdf_jobs import enqueue
+            enqueue(cached, doc, proof, (catalog_number, catalog_subject, registered))
+        doc = {**doc, "official_body_capture": proof}
         if sources:
             doc["attachment_captures"] = sources
         return result_cache.store(cached, doc, str(exc))
