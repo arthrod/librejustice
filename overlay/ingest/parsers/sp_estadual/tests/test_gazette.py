@@ -40,3 +40,22 @@ def test_a_gazette_page_held_for_review_is_viewable_but_does_not_claim_the_whole
     assert bounded["coverage"] == "verified_gazette_excerpt"
     assert bounded["files"][0]["scope"] == "gazette_page"
     assert (tmp_path / "bounded" / bounded["verified_excerpt"]["file"]).read_text() == "Decisão delimitada."
+
+
+def test_decision_without_assunto_needs_immediate_full_issuer_after_process_number():
+    record = {"tipo": "Decisão da Mesa", "nomeNorma": "Decisão da Mesa nº 5.874, de 25/11/2011",
+              "nuNorma": "5874", "data": "25/11/2011"}
+    text = ("PROCESSO RG. Nº 6721/2011\nA MESA DA ASSEMBLEIA LEGISLATIVA DO ESTADO DE SÃO\n"
+            "PAULO, no uso de suas atribuições, DECIDE aprovar o pedido.\n(Decisão nº 5874/2011);")
+    assert decision_segment(text, record) == text
+    assert decision_segment(text.replace("A MESA", "Despacho de outra autoridade.\nA MESA"), record) is None
+    assert decision_segment(text.replace("5874/2011", "5875/2011"), record) is None
+
+
+def test_between_two_signatures_only_a_complete_assembly_issuer_can_start_a_decision():
+    record = {"tipo": "Decisão da Mesa", "nomeNorma": "Decisão da Mesa nº 5875", "data": "25/11/2011"}
+    act = ("A MESA DA ASSEMBLEIA LEGISLATIVA DO ESTADO DE SÃO PAULO, no uso de suas atribuições, "
+           "DECIDE APROVAR o pedido do interessado.\n(Decisão nº 5875/2011);")
+    assert decision_segment("(Decisão nº 5874/2011);\n" + act, record) == act
+    assert decision_segment("PROCESSO RG. Nº 5192\n" + act, record).startswith("PROCESSO RG.")
+    assert decision_segment("(Decisão nº 5874/2011);\nPoder Legislativo de Serviços.\n" + act, record) is None

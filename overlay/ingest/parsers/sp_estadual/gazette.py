@@ -18,6 +18,9 @@ from .acquire import atomic_gzip, database_path, fetch_bytes
 from .normalize import fold
 
 
+GAZETTE_REVISION = 3
+
+
 class PublicationPage(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -48,12 +51,21 @@ def decision_segment(text, record):
     if len(ends) != 1:
         return None
     before = text[:ends[0].start()]
-    starts = list(re.finditer(r"^\s*Processo\b[^\n]*(?:\d+[/.-]\d+)", before, re.I | re.M))
-    if not starts:
+    starts = list(re.finditer(r"^\s*Processo\s+(?:RGE?\.?\s+)?(?:n[.º°o]*\s*)?\d[.\d]*(?:[/.-]\d+)?[ \t]*$", before, re.I | re.M))
+    previous_end = list(re.finditer(r"^\s*\(\s*decis[ãa]o\s+(?:da mesa\s+)?n[.º°o]*\s*[\d.]+(?:-[a-z])?\s*/\s*\d{2,4}\s*\)\s*[.;]?[ \t]*$", before, re.I | re.M))
+    boundary = previous_end[-1].end() if previous_end else 0
+    starts = [match for match in starts if match.start() >= boundary]
+    if starts:
+        section = text[starts[-1].start():ends[0].end()].strip()
+    elif previous_end and fold(before[boundary:]).startswith("a mesa da assembleia legislativa"):
+        section = text[boundary:ends[0].end()].strip()
+    else:
         return None
-    section = text[starts[-1].start():ends[0].end()].strip()
-    collapsed = fold(section)
-    if not all(t in collapsed for t in ("assunto", "a mesa", "assembleia", "decide")):
+    collapsed = fold(re.sub(r"(?<=\w)-\s*\n\s*(?=\w)", "", section))
+    direct_issuer = re.match(r"^(?:processo rge?\.?\s+n[o.]?\s*[\d.]+(?:\s*/\s*\d+)?\s+)?a mesa da assembleia legislativa", collapsed)
+    if not (direct_issuer or "assunto" in collapsed):
+        return None
+    if not all(t in collapsed for t in ("a mesa", "assembleia", "decide")):
         return None
     if len(re.findall(r"\(\s*decis[ãa]o\b", section, re.I)) != 1:
         return None
@@ -96,9 +108,13 @@ def recover(root, follow=False):
     db = sqlite3.connect(database_path(root), timeout=60)
     db.execute("""CREATE TABLE IF NOT EXISTS gazette_records(
         id TEXT PRIMARY KEY, viewer_url TEXT, url TEXT, sha TEXT, fetched TEXT, excerpt TEXT, status TEXT)""")
+    db.execute("CREATE TABLE IF NOT EXISTS gazette_revision(id TEXT PRIMARY KEY, revision INTEGER)")
     while True:
         rows = db.execute("""SELECT a.id,a.listing FROM acts a LEFT JOIN gazette_records g ON g.id=a.id
-            WHERE a.state IN ('no_link','unavailable') AND g.id IS NULL ORDER BY a.rowid LIMIT 64""").fetchall()
+            LEFT JOIN gazette_revision v ON v.id=a.id
+            WHERE a.state IN ('no_link','unavailable') AND (g.id IS NULL OR
+                  (g.status='gazette_page_only' AND coalesce(v.revision,0)<?))
+            ORDER BY a.rowid LIMIT 64""", (GAZETTE_REVISION,)).fetchall()
         for id_, listing in rows:
             record = json.loads(listing)
             viewer = record.get("urlPublicacaoDO") or ""
@@ -114,15 +130,20 @@ def recover(root, follow=False):
                 with tempfile.NamedTemporaryFile(suffix=".pdf") as pdf:
                     pdf.write(raw)
                     pdf.flush()
-                    proc = subprocess.run(["pdftotext", "-raw", pdf.name, "-"], capture_output=True, timeout=90)
-                if proc.returncode == 0:
-                    excerpt = decision_segment(proc.stdout.decode(), record)
+                    # The publisher's raw PDF drawing order can interleave newspaper columns.
+                    for order in ([], ["-raw"]):
+                        proc = subprocess.run(["pdftotext", *order, pdf.name, "-"], capture_output=True, timeout=90)
+                        if proc.returncode == 0:
+                            excerpt = decision_segment(proc.stdout.decode(), record)
+                        if excerpt:
+                            break
                 status = "verified_segment" if excerpt else "gazette_page_only"
             except (OSError, ValueError, http.client.HTTPException, subprocess.TimeoutExpired) as exc:
                 status = str(exc)
             with db:
                 db.execute("INSERT OR REPLACE INTO gazette_records VALUES(?,?,?,?,?,?,?)",
                            (id_, viewer, source.get("pdf_url"), source.get("sha"), source.get("fetched"), excerpt, status))
+                db.execute("INSERT OR REPLACE INTO gazette_revision VALUES(?,?)", (id_, GAZETTE_REVISION))
                 if excerpt:
                     db.execute("""UPDATE acts SET state='captured',url=?,sha=?,fetched=?,error=NULL
                                   WHERE id=? AND state IN ('no_link','unavailable')""",
