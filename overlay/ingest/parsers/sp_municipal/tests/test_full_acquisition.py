@@ -855,6 +855,9 @@ def test_unnumbered_retirement_decree_requires_operative_text_and_dated_signatur
             "Prefeitura do Município de São Paulo, 5 de janeiro de 1942.\nO Prefeito,\nFrancisco Prestes Maia")
     doc = pdf_document(row, MANIFEST, [body], SOURCE, b"original")
     assert doc["text"] == body and doc["articles"] == []
+    wrapped = body.replace("resolve aposentar", "resolve apo-\nsentar").replace("Paulo, 5", "Paulo. 5")
+    recovered = pdf_document(row, MANIFEST, [wrapped], SOURCE, b"original")
+    assert recovered["text"] == wrapped and recovered["articles"] == []
     for incomplete in (body.replace("resolve aposentar", "considera"), body.replace("O Prefeito,\n", ""),
                        body.replace("5 de janeiro de 1942.", "6 de janeiro de 1942.")):
         with pytest.raises(ValueError, match="no identifiable statutory article"):
