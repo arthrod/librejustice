@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS jl_native_observation(
     payload jsonb NOT NULL, PRIMARY KEY(uid,digest), UNIQUE(uid,observed));
 CREATE TABLE IF NOT EXISTS jl_native_applied(uid text PRIMARY KEY, digest text NOT NULL);
 CREATE TABLE IF NOT EXISTS jl_native_handoff(singleton boolean PRIMARY KEY CHECK(singleton), digest text NOT NULL);
+ALTER TABLE jl_native_handoff ADD COLUMN IF NOT EXISTS render_version integer NOT NULL DEFAULT 0;
 """
 
 
@@ -102,9 +103,9 @@ def synchronize(db, store, state, run=subprocess.run):
     if signature(inputs(store)) != signature(files):
         raise ValueError("publisher handoff changed during fingerprinting")
     previous = db.execute(
-        "SELECT digest FROM jl_native_handoff WHERE singleton"
+        "SELECT digest,render_version FROM jl_native_handoff WHERE singleton"
     ).fetchone()
-    if previous != (handoff,):
+    if previous is None or previous[0] != handoff:
         observe(db, files, store)
 
     db.execute("""CREATE TEMP TABLE pending AS
@@ -113,6 +114,15 @@ def synchronize(db, store, state, run=subprocess.run):
         LEFT JOIN jl_native_applied a USING(uid)
         LEFT JOIN legal_text t ON t.text_uid=latest.uid
         WHERE a.digest IS DISTINCT FROM latest.digest OR t.text_uid IS NULL""")
+    if previous and previous[1] == 0:
+        # Re-export the existing observations affected by the gazette table note.
+        db.execute("""INSERT INTO pending
+            SELECT a.uid,a.digest FROM jl_native_applied a
+            JOIN jl_native_observation o USING(uid,digest)
+            WHERE NOT EXISTS (SELECT 1 FROM pending p WHERE p.uid=a.uid)
+              AND (o.payload #>> '{transcription,table_quality}' = 'machine_transcription_unreviewed'
+                   OR o.payload->'articles' @> '[{"table_transcription_quality":"machine_transcription_unreviewed"}]'::jsonb)
+        """)
     count = db.execute("SELECT count(*) FROM pending").fetchone()[0]
     if count:
         parent = state / "ingest"
@@ -138,8 +148,8 @@ def synchronize(db, store, state, run=subprocess.run):
         db.execute("""INSERT INTO jl_native_applied SELECT * FROM pending ON CONFLICT(uid)
                       DO UPDATE SET digest=EXCLUDED.digest""")
         db.execute(
-            """INSERT INTO jl_native_handoff VALUES(true,%s) ON CONFLICT(singleton)
-                      DO UPDATE SET digest=EXCLUDED.digest""",
+            """INSERT INTO jl_native_handoff(singleton,digest,render_version) VALUES(true,%s,1) ON CONFLICT(singleton)
+                      DO UPDATE SET digest=EXCLUDED.digest,render_version=EXCLUDED.render_version""",
             (handoff,),
         )
     print(f"Native handoff applied {count} documents", flush=True)
