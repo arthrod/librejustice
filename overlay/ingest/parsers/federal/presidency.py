@@ -21,6 +21,15 @@ from .annexes import blob, digest
 MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 
 
+# Unnumbered acts share dates. The unique budget amount is independently
+# checked against the official publication before following a PDF link.
+UNNUMBERED = {
+    "1991-09-23;seq-sf-1": ("292", "7.592.140.000"),
+    "1991-10-24;seq-sf-4": ("334", "2.478.298.000"),
+    "1996-11-18;seq-sf-14": ("4750", "135.997.895"),
+}
+
+
 class ArchiveTransport:
     def __init__(self, spacing=2):
         self.spacing = spacing
@@ -82,10 +91,20 @@ def archived(url, archive, mime):
 
 def collect(identifier, archive, previous=None):
     match = re.fullmatch(r"urn:lex:br:federal:decreto:(198\d-\d\d-\d\d);(\d+)", identifier)
-    if not match:
+    key = identifier.removeprefix("urn:lex:br:federal:decreto:")
+    if match:
+        day, number = date.fromisoformat(match[1]), match[2]
+        parent_path = f"decreto/1980-1989/d{number}.htm"
+        number_pattern = r"n[^\d]{0,12}" + f"{int(number):,}".replace(",", r"[.]?")
+        amount = None
+    elif key in UNNUMBERED:
+        day = date.fromisoformat(key[:10])
+        code, amount = UNNUMBERED[key]
+        parent_path = f"dnn/anterior_a_2000/{day.year}/dnn{code}.htm"
+        number_pattern = ""
+    else:
         return None
-    day, number = date.fromisoformat(match[1]), match[2]
-    page = f"https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/d{number}.htm"
+    page = "https://www.planalto.gov.br/ccivil_03/" + parent_path
     row = dict(id=identifier, landing_url=page, sources=[], assets=[], errors=[])
     prior = {urlsplit(s["source_url"]).path.lower(): s for key in ("sources", "assets") for s in (previous or {}).get(key, [])}
 
@@ -102,10 +121,11 @@ def collect(identifier, archive, previous=None):
         raw, parent = get(page, "text/html")
         row["sources"].append(parent)
         plain = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", raw.decode("cp1252", errors="replace")))).lower()
-        numeric = f"{int(number):,}".replace(",", r"[.]?")
         date_pattern = rf"0?{day.day}(?:º|o|°)?\s+de\s+{MONTHS[day.month-1]}\s+de\s+{day.year}"
-        if not re.search(rf"decreto\s+n[^\d]{{0,12}}{numeric}\s*,?\s*de\s+{date_pattern}", plain):
+        if not re.search(rf"decreto\s+{number_pattern}\s*,?\s*de\s+{date_pattern}", plain):
             raise ValueError("official heading does not match act number and date")
+        if amount and amount not in plain:
+            raise ValueError("unnumbered act appropriation does not match the archived publication")
         attachments = sorted({urljoin(page, ref.replace(chr(92), "/")) for ref in links(raw) if ".pdf" in ref.lower()})
         if not attachments:
             raise ValueError("no linked PDF in archived official publication")
