@@ -194,3 +194,33 @@ def test_combined_municipal_reader_verifies_all_completed_document_sources(tmp_p
     paths[changed].write_bytes(gzip.compress(b"changed"))
     with pytest.raises(ValueError, match="digest changed"):
         list(update.municipal_rows(root, include_receipts=False))
+
+
+def test_municipal_gazette_leaves_are_verified_before_publication(tmp_path):
+    import gzip
+    raw = b"publisher HTML"
+    url = "https://publisher.example/law"
+    digest = hashlib.sha256(raw).hexdigest()
+    doc = {"id": "law", "source_url": url, "capture": {"media_type": "text/html", "sha256": digest}}
+    root = municipal(tmp_path, doc, "full_text", zlib.compress(json.dumps(doc).encode()))
+    def cache(source_url, payload):
+        key = hashlib.sha256(source_url.encode()).hexdigest()
+        relative = f"captures/{key[:2]}/{key}.gz"
+        path = root / "acquisition" / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(gzip.compress(payload))
+        return relative
+    cache(url, raw)
+    page_url = "https://www.imprensaoficial.com.br/DO/GatewayPDF.aspx?link=page.pdf"
+    leaf = b"%PDF-leaf"
+    path = cache(page_url, leaf)
+    receipt_key = hashlib.sha256(b"law").hexdigest()
+    receipt = root / "acquisition/attachments" / receipt_key[:2] / (receipt_key + ".json")
+    receipt.parent.mkdir(parents=True)
+    page = {"source_url": page_url, "sha256": hashlib.sha256(leaf).hexdigest(),
+            "capture_path": path, "media_type": "application/pdf"}
+    receipt.write_text(json.dumps({"id": "law", "source_sha256": digest, "attachments": [], "gazette_pages": [page]}))
+    assert list(update.municipal_rows(root))[0]["annex_receipt"]["gazette_pages"] == [page]
+    cache(page_url, b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        list(update.municipal_rows(root))
