@@ -29,7 +29,7 @@ def inspect(root, act_id, destination):
         if state != "captured" and "gazette_candidates" in tables:
             from .gazette_pages import candidate_files
             candidates = candidate_files(db, act_id)
-        if page and (state != "captured" or page[1] == sha):
+        if page and not candidates and (state != "captured" or page[1] == sha):
             url, sha, stamp, excerpt = page
             coverage = "verified_gazette_excerpt" if excerpt else "gazette_page_only"
         elif candidates:
@@ -44,6 +44,11 @@ def inspect(root, act_id, destination):
                   "file": blob, "media_type": media_type(raw) if raw.startswith(b"%PDF-") else "text/html",
                   "status": "captured"}
         expected = asset_urls(raw, url)
+        volume_index = None
+        if "finance_parts" in tables:
+            bundle = db.execute("SELECT urls,listing FROM finance_parts WHERE id=? AND sha=?", (act_id, sha)).fetchone()
+            if bundle:
+                expected, volume_index = map(json.loads, bundle)
         has_assets = db.execute("SELECT 1 FROM sqlite_master WHERE name='archives'").fetchone()
         _, existing = attachments(db, act_id) if has_assets else (None, [])
         by_url = {r["url"]: r for r in existing}
@@ -94,6 +99,13 @@ def inspect(root, act_id, destination):
             view.append(f'<li><a href="{name}">Arquivo {row["sequence"]}</a> · <a href="{link}">Fonte oficial</a>{preview}</li>')
         manifest = {"idNorma": act_id, "inventory_record": json.loads(listing), "coverage": coverage,
                     "all_source_files_archived": coverage == "act_source" and all(r.get("file") for r in ordered), "files": ordered}
+        if volume_index:
+            original = gzip.decompress((root / volume_index["file"]).read_bytes())
+            if hashlib.sha256(original).hexdigest() != volume_index["sha256"]:
+                raise ValueError("Fiscal annex index failed source integrity check")
+            (stage / "lista-de-anexos.html").write_bytes(original)
+            manifest["attachment_listing_capture"] = {**volume_index, "file": "lista-de-anexos.html"}
+            view.insert(0, '<li><a href="lista-de-anexos.html">Índice oficial dos anexos</a></li>')
         if excerpt:
             body = excerpt.encode()
             (stage / "ato.txt").write_bytes(body)
