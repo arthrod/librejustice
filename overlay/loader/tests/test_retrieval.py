@@ -96,3 +96,32 @@ def test_distance_purchase_search_distinguishes_withdrawal_from_defects(monkeypa
         )[1]
         == withdrawal
     )
+
+
+def test_publisher_header_does_not_hide_named_instrument_acronym():
+    doc = {"text": "CÂMARA DOS DEPUTADOS\nCentro de Documentação e Informação\nDECRETO-LEI Nº 88\nAprova o Estatuto das Áreas Verdes.\nO PRESIDENTE DA REPÚBLICA decreta:"}
+    assert {"eav", "estatuto", "verde"} <= qa.subject_words(qa.subject_line(doc))
+
+
+def test_requested_act_type_filter_distinguishes_primary_law_from_decree(monkeypatch):
+    seen = {}
+    def documents(_, **filters):
+        seen.update(filters)
+        return []
+    monkeypatch.setattr(qa, "documents", documents)
+    qa.retrieve("Qual é a lei paulista sobre concessões?", "br.sp.estadual", None)
+    assert seen["kind"] == "lei"
+    qa.retrieve("Onde encontro o decreto-lei de navegação?", "br.federal", None)
+    assert seen["kind"] == "decreto.lei"
+
+
+def test_general_subject_request_prefers_principal_scope_over_amending_cross_reference(monkeypatch):
+    def doc(summary, article):
+        return {"title": "Resolução da Agência", "number": "123", "doc_type": "resolucao",
+                "jurisdiction": "br.cvm", "text": summary, "articles": [{"number": "1", "text": article}]}
+    principal = doc("Dispõe sobre o licenciamento de terminais.", "Regula o licenciamento de terminais.")
+    change = doc("Acrescenta à Resolução da Agência regras sobre o licenciamento de terminais.",
+                 "O anexo prevê regras de licenciamento de terminais.")
+    monkeypatch.setattr(qa, "documents", lambda *args, **kw: [change, principal])
+    assert qa.retrieve("Qual resolução reúne as regras de licenciamento de terminais?", "br.cvm", None)[0] == principal
+    assert qa.retrieve("Qual resolução acrescenta regras de licenciamento de terminais?", "br.cvm", None)[0] == change
