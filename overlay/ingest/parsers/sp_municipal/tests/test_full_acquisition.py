@@ -779,3 +779,23 @@ def test_plp_quoted_replacement_articles_stay_with_the_amending_article():
     assert 'Art. 6º' in articles[0]["text"]
     with pytest.raises(ValueError, match="boundary"):
         amendment_articles(body.replace('regra."', 'regra.'))
+
+
+def test_gazette_leaf_retains_official_provenance_separately_from_legal_annexes(tmp_path):
+    from io import BytesIO
+    from pypdf import PdfWriter
+    from overlay.ingest.parsers.sp_municipal import attachments, full_text
+    leaf = "/1995/diario oficial do municipio/novembro/24/pag_0001_ABC.pdf"
+    from urllib.parse import urlencode
+    cited = "https://www.imprensaoficial.com.br/DO/BuscaDO.aspx?" + urlencode({"link": leaf})
+    url = "https://www.imprensaoficial.com.br/DO/GatewayPDF.aspx?" + urlencode({"link": leaf})
+    raw = f"<!-- #BeginEditable 'Observacao' --><a href='{cited}'>Diário Oficial, p. 1</a><!-- #EndEditable -->".encode()
+    writer = PdfWriter()
+    writer.add_blank_page(width=10, height=10)
+    data = BytesIO()
+    writer.write(data)
+    captures = full_text.Captures(tmp_path / "captures", {url: data.getvalue()}.__getitem__)
+    pages, unresolved, failures = attachments.gazette_pages(raw, captures)
+    assert not unresolved and not failures
+    assert pages[0]["cited_url"] == cited and pages[0]["source_url"] == url
+    assert pages[0]["sha256"] == hashlib.sha256(data.getvalue()).hexdigest()

@@ -11,7 +11,7 @@ import sqlite3
 import time
 import zlib
 from tempfile import NamedTemporaryFile
-from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 
 from overlay.ingest.parsers.sp_municipal import full_text, parser
 
@@ -19,6 +19,7 @@ PDE_INDEX = "https://gestaourbana.prefeitura.sp.gov.br/marco-regulatorio/plano-d
 ZONE_INDEX = "https://gestaourbana.prefeitura.sp.gov.br/marco-regulatorio/zoneamento/arquivos/"
 ZONE_2A = "https://legislacao.prefeitura.sp.gov.br/wp-content/uploads/2016/05/QUADRO_2A.pdf"
 ATTACHMENT_VERSION = 2
+PLP_ATTACHMENT_VERSION = 4
 MIME = {
     ".pdf": "application/pdf", ".doc": "application/msword", ".xls": "application/vnd.ms-excel",
     ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -119,6 +120,47 @@ def zoning_schedule(captures):
                               "index_sha256": hashlib.sha256(index).hexdigest()}
 
 
+def gazette_pages(raw, captures):
+    """Keep the official Gazette leaf, which may also contain unrelated acts."""
+    from io import BytesIO
+    from pypdf import PdfReader
+    from overlay.ingest.parsers.sp_municipal import plp
+    markup = raw.decode("utf-8-sig")
+    if "observacao" not in markup.casefold():
+        return [], [], []
+    links = Links()
+    links.feed(plp.region(markup, "Observacao"))
+    pages, unresolved, failures = [], [], []
+    seen = set()
+    for cited_url, title in links.links:
+        parsed = urlsplit(cited_url)
+        if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+            continue
+        if parsed.hostname not in {"www.imprensaoficial.com.br", "diariooficial.imprensaoficial.com.br",
+                                   "diariooficial.prefeitura.sp.gov.br"} or cited_url in seen:
+            continue
+        seen.add(cited_url)
+        reference = {"cited_url": cited_url, "title": title}
+        query = {key.lower(): value for key, value in parse_qs(parsed.query).items()}
+        path = unquote(query.get("link", [""])[0])
+        if (parsed.hostname != "www.imprensaoficial.com.br" or not parsed.path.lower().startswith(("/do/", "/portalio/do/"))
+                or not re.fullmatch(r"/\d{4}/[^?#]+/pag_\d+_[a-z0-9]+\.pdf", path, re.I)
+                or ".." in path.split("/")):
+            unresolved.append(reference)
+            continue
+        url = "https://www.imprensaoficial.com.br/DO/GatewayPDF.aspx?" + urlencode({"link": path})
+        try:
+            data = captures.read(url)
+            if not data.startswith(b"%PDF-") or len(PdfReader(BytesIO(data)).pages) != 1:
+                raise ValueError("Expected one official Gazette page")
+            pages.append({**reference, "source_url": url, "media_type": "application/pdf",
+                          "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                          "capture_path": str(captures.path(url).relative_to(captures.directory.parent))})
+        except Exception as exc:
+            failures.append({**reference, "source_url": url, "error": str(exc)})
+    return pages, unresolved, failures
+
+
 def capture_act(doc, captures):
     url = doc["source_url"]
     raw = captures.read(url)
@@ -172,7 +214,11 @@ def capture_act(doc, captures):
                           "capture_path": str(captures.path(target).relative_to(captures.directory.parent))})
         except Exception as exc:
             failures.append({"source_url": target, "error": str(exc)})
-    return {"resolver_version": 3 if plp_edition(url) else ATTACHMENT_VERSION, "id": doc["id"], "source_url": url, "source_sha256": doc["capture"]["sha256"],
+    publication = {}
+    if plp_edition(url):
+        pages, unresolved, errors = gazette_pages(raw, captures)
+        publication = {"gazette_pages": pages, "gazette_references": unresolved, "gazette_failures": errors}
+    return {**publication, "resolver_version": PLP_ATTACHMENT_VERSION if plp_edition(url) else ATTACHMENT_VERSION, "id": doc["id"], "source_url": url, "source_sha256": doc["capture"]["sha256"],
             "attachments": items, "failures": failures, **({"publisher_indexes": indexes} if indexes else {})}
 
 
@@ -233,8 +279,9 @@ def main():
         receipt = args.state / "attachments" / key[:2] / (key + ".json")
         if receipt.is_file():
             previous = json.loads(receipt.read_text())
-            if (previous.get("resolver_version") == (3 if plp_edition(doc["source_url"]) else ATTACHMENT_VERSION)
-                    and previous["source_sha256"] == doc["capture"]["sha256"] and not previous["failures"]):
+            if (previous.get("resolver_version") == (PLP_ATTACHMENT_VERSION if plp_edition(doc["source_url"]) else ATTACHMENT_VERSION)
+                    and previous["source_sha256"] == doc["capture"]["sha256"] and not previous["failures"]
+                    and not previous.get("gazette_failures")):
                 continue
         try:
             result = capture_act(doc, captures)
@@ -246,7 +293,7 @@ def main():
         with NamedTemporaryFile(mode="w", dir=receipt.parent, delete=False) as temp:
             json.dump(result, temp, ensure_ascii=False)
         Path(temp.name).replace(receipt)
-        failed |= bool(result["failures"])
+        failed |= bool(result["failures"] or result.get("gazette_failures"))
         print(doc["id"], len(result["attachments"]), "captured,", len(result["failures"]), "failed", flush=True)
     return int(failed or bool(missing))
 
