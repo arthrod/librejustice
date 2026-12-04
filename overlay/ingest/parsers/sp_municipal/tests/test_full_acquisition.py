@@ -844,3 +844,18 @@ def test_historical_plp_edition_after_archive_miss(tmp_path):
     doc = full_text.resolve(row, MANIFEST, full_text.Captures(tmp_path / "captures", fetch))
     assert doc["id"] == row["id"] and doc["capture"]["sha256"] == hashlib.sha256(html).hexdigest()
     assert seen.index(full_text.archive_url(row)) < next(i for i, url in enumerate(seen) if url.startswith(plp.ENDPOINT))
+
+
+def test_unnumbered_retirement_decree_requires_operative_text_and_dated_signature():
+    from overlay.ingest.parsers.sp_municipal.full_text import pdf_document
+
+    row = dict(ROW, doc_type="decreto", number="284", date="1942-01-05")
+    body = ("DECRETO N.º 284, DE 5 DE JANEIRO DE 1942\n"
+            "Aposenta o servidor.\nO Prefeito resolve aposentar o servidor no cargo de auxiliar.\n"
+            "Prefeitura do Município de São Paulo, 5 de janeiro de 1942.\nO Prefeito,\nFrancisco Prestes Maia")
+    doc = pdf_document(row, MANIFEST, [body], SOURCE, b"original")
+    assert doc["text"] == body and doc["articles"] == []
+    for incomplete in (body.replace("resolve aposentar", "considera"), body.replace("O Prefeito,\n", ""),
+                       body.replace("5 de janeiro de 1942.", "6 de janeiro de 1942.")):
+        with pytest.raises(ValueError, match="no identifiable statutory article"):
+            pdf_document(row, MANIFEST, [incomplete], SOURCE, b"original")

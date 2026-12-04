@@ -288,6 +288,20 @@ def rectification_sections(text, row, catalogue):
     return spans if len(spans) > 1 else None
 
 
+def signed_retirement_decree(text, row):
+    """Recognize an unnumbered operative decree without treating its ementa as the body."""
+    if row["doc_type"] != "decreto" or pdf_heading(text) != ("decreto", published_number(row), row["date"]):
+        return False
+    closing = re.search(r"(?im)^Prefeitura do Munic[íi]pio de S[ãa]o Paulo,?\s+"
+                        r"(\d{1,2}) de ([^\W\d_]+) de (\d{4})", text)
+    if not closing or parser._parse_pt_date(*closing.groups()) != row["date"]:
+        return False
+    operative = re.search(r"\bresolve\b.{0,700}?\baposentar\b.{0,900}?\b(?:cargo|vencimentos)\b",
+                          text[:closing.start()], re.I | re.S)
+    signature = re.search(r"(?im)^O Prefeito,?\s*\n[^\W\d_]+[^\n]*", text[closing.end():])
+    return bool(operative and signature)
+
+
 def pdf_document(row, manifest, pages, url, data, *, catalogue=None):
     watermark = re.compile(r"(?im)^.*?Câmara Municipal de São Paulo\s*/\s*SGP\s*/.*$")
     readable = [watermark.sub("", text).strip() for text in pages]
@@ -312,7 +326,7 @@ def pdf_document(row, manifest, pages, url, data, *, catalogue=None):
                   "last": bisect_right(offsets, end - 1), "total": len(readable)}
     header = parser._clean_text(source_text[:1200])
     marks = list(ARTICLE.finditer(source_text))
-    if not marks:
+    if not marks and not signed_retirement_decree(source_text, row):
         raise ValueError("PDF has no identifiable statutory article")
     articles = []
     for i, mark in enumerate(marks):
