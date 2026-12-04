@@ -114,6 +114,13 @@ def municipal_rows(root, *, include_receipts=True, ledger=None):
                     annex["missing_publisher_indexes"] = sorted(urls - inspected)
                 for attachment in annex["attachments"]:
                     verified_gzip(root / "acquisition", attachment)
+                for page in annex.get("gazette_pages", []):
+                    key = hashlib.sha256(page["source_url"].encode()).hexdigest()
+                    if (not page["source_url"].startswith("https://www.imprensaoficial.com.br/DO/GatewayPDF.aspx?")
+                            or page.get("media_type") != "application/pdf"
+                            or page["capture_path"] != f"captures/{key[:2]}/{key}.gz"):
+                        raise ValueError(f"Unexpected municipal Gazette page: {identifier}")
+                    verified_gzip(root / "acquisition", page)
                 doc["annex_receipt"] = annex
             if status != "full_text":
                 doc["acquisition_status"] = status
