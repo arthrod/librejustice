@@ -16,7 +16,7 @@ from .reviewed_regions import extract_record
 from .gazette_pages import get_publications
 
 
-GAZETTE_REVISION = 5
+GAZETTE_REVISION = 6
 
 
 def decision_segment(text, record):
@@ -47,7 +47,7 @@ def decision_segment(text, record):
     else:
         return None
     collapsed = fold(re.sub(r"(?<=\w)-\s*\n\s*(?=\w)", "", section))
-    direct_issuer = re.match(r"^(?:processo rge?\.?\s+n[o.]?\s*[\d.]+(?:\s*/\s*\d+)?\s+)?a mesa da assembleia legislativa", collapsed)
+    direct_issuer = re.match(r"^(?:processo (?:rge?\.?\s+)?n[o.]*\s*[\d.]+(?:\s*/\s*\d+)?\s+)?a mesa da assembleia legislativa", collapsed)
     if not (direct_issuer or "assunto" in collapsed):
         return None
     if not all(t in collapsed for t in ("a mesa", "assembleia", "decide")):
@@ -86,7 +86,7 @@ def recover(root, follow=False, act_id=None):
             LEFT JOIN gazette_revision v ON v.id=a.id
             LEFT JOIN gazette_retries t ON t.id=a.id
             WHERE (? IS NULL OR a.id=?) AND ((a.state IN ('no_link','unavailable') AND (g.id IS NULL OR t.retry_at<=unixepoch() OR
-                  (g.status IN ('gazette_page_only','gazette_page_has_no_pdf') AND coalesce(v.revision,0)<?)))
+                  (g.status IN ('gazette_page_only','gazette_page_candidates','gazette_page_has_no_pdf') AND coalesce(v.revision,0)<?)))
                OR (g.status='verified_segment' AND a.state='captured' AND a.sha=g.sha AND coalesce(v.revision,0)<?))
             ORDER BY a.rowid LIMIT 64""", (act_id, act_id, GAZETTE_REVISION, GAZETTE_REVISION)).fetchall()
         for id_, listing, previous_sha, previous_url, previous_date in rows:

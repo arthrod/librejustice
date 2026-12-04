@@ -139,3 +139,11 @@ def test_reviewed_region_requires_source_identity_and_exact_layout_bytes(monkeyp
     assert reviewed_regions.extract_record(pdf, {**record,"nuNorma":"92"}) is None
     monkeypatch.setattr(reviewed_regions.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=0,stdout=b"TOTALGERAL 13\n"))
     assert reviewed_regions.extract_record(pdf, record) is None
+
+
+def test_printed_processo_without_rg_then_immediate_issuing_board():
+    record = {"tipo":"Decisão da Mesa","nomeNorma":"Decisão da Mesa nº 5.032","data":"08/09/2011"}
+    source = ("PROCESSO Nº. 5164/2011\nA Mesa da Assembléia Legislativa do Estado de São Paulo,\n"
+              "no uso de suas atribuições, DECIDE DEFERIR a solicitação.\n(Decisão nº 5032/2011);")
+    assert decision_segment(source, record) == source
+    assert decision_segment(source.replace("A Mesa", "Resumo anterior.\nA Mesa"), record) is None
