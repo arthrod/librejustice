@@ -200,7 +200,7 @@ def refresh_source(args, source):
                 shutil.copyfile(folder / "cvm.jsonl", inventory)
                 collect(inventory, cache, archive)
                 summary = audit(inventory, cache, output / "reports/cvm-annexes.jsonl",
-                                archive, folder / "reports/cvm.json")
+                                archive, folder / "reports/cvm.json", enriched=inventory)
                 receipt["steps"].append({"cvm_annex_inventory": summary, "exit": 0})
                 pointer(folder, "with-annexes", output)
             receipt["state"] = "finished"

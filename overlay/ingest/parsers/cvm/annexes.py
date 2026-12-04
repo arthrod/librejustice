@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 
 from . import cvm_sources
 from .historical_notes import struck_notes
+from .published_annexes import append_published_pieces
 
 # Visually verified Brazil coat of arms from CVM Resolution 175 Annex I, page 1.
 CVM_CREST = "5b12cc436016c656c9437a4619e98ba14ab58d2b1d79b4bbaa7aeb448f21501e"
@@ -167,7 +168,7 @@ def audit_doc(doc, cache, originals, attachments):
     return receipt
 
 
-def audit(inventory, cache, output, archive=None, report_template=None):
+def audit(inventory, cache, output, archive=None, report_template=None, enriched=None):
     originals = {sha(path): path for path in cache.glob("cvm_*") if path.is_file()}
     attachments = {}
     if archive:
@@ -182,11 +183,20 @@ def audit(inventory, cache, output, archive=None, report_template=None):
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         receipts = Path(tmp) / output.name
         statuses = Counter()
-        with inventory.open(encoding="utf-8") as rows, receipts.open("w", encoding="utf-8") as out:
+        staged_corpus = Path(tmp) / "enriched.jsonl"
+        with (inventory.open(encoding="utf-8") as rows,
+              receipts.open("w", encoding="utf-8") as out,
+              staged_corpus.open("w", encoding="utf-8") as corpus):
             for row in rows:
-                record = audit_doc(json.loads(row), cache, originals, attachments)
+                doc = json.loads(row)
+                record = audit_doc(doc, cache, originals, attachments)
+                if enriched:
+                    append_published_pieces(doc, record, archive)
+                    print(json.dumps(doc, ensure_ascii=False), file=corpus)
                 statuses[record["status"]] += 1
                 print(json.dumps(record, ensure_ascii=False), file=out)
+        if enriched:
+            staged_corpus.replace(enriched)
         receipts.replace(output)
         summary = dict(receipts=output.name, sha256=sha(output), inspected=statuses.total(),
                        complete_acts=statuses["complete"], unresolved_acts=statuses["unresolved"])
