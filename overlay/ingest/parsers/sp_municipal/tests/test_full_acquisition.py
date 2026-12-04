@@ -694,3 +694,17 @@ def test_bounded_parallel_refresh_reaches_middle_inventory_and_resumes(tmp_path,
     assert set(seen) == {"1", "8", "9", "16"}
     assert acquire.acquire(**options)["full_text"] == 16
     assert len(seen) == len(set(seen)) == 16
+
+
+def test_two_printed_dates_and_subject_confirm_close_catalogue_discrepancy():
+    from overlay.ingest.parsers.sp_municipal.full_text import signed_closing
+    text = ("DECRETO-LEI N.º 182, DE 5 DE DEZEMBRO DE 1942\n"
+            "Dispõe sobre modificação do alinhamento de via pública.\n"
+            "Art. 1.º — Fica modificado o alinhamento da via.\n"
+            "Prefeitura Municipal de São Paulo, 5 de dezembro de 1942,\nO Prefeito,\nFrancisco Prestes Maia")
+    row = {"doc_type": "decreto.lei", "number": "182", "date": "1942-12-06"}
+    cat = {"catalogue_url": SOURCE, "camara_date": "1942-12-03",
+           "matched_ementa": "dispoe sobre modificacao do alinhamento de via publica"}
+    assert signed_closing(text, row, cat)["date"] == "1942-12-05"
+    assert signed_closing(text.replace("5 de dezembro", "3 de novembro"), row, cat) is None
+    assert signed_closing(text, row, {**cat, "matched_ementa": "orcamento municipal"}) is None
