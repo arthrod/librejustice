@@ -118,6 +118,7 @@ class ActBody(HTMLParser):
         self.body = []
         self.in_heading = False
         self.heading_tag = None
+        self.heading_ended_at_break = False
         self.started = False
         self.complete = False
         self.skip = None
@@ -132,6 +133,11 @@ class ActBody(HTMLParser):
         if not self.started and (tag == "h1" or (tag == "p" and {"titulo", "tituloato", "atos"}.intersection(attr.get("class", "").lower().split()))):
             self.heading_tag = tag
             self.in_heading = self.started = True
+        if tag == "br" and self.in_heading and self.heading_tag == "p":
+            caption = fold("".join(self.heading))
+            if re.fullmatch(r"(?:decreto(?:-lei)?|lei|resolucao|ato|decisao)\b.{2,105}\b\d{4}[.;]?", caption):
+                self.in_heading = False
+                self.heading_ended_at_break = True
         if tag in {"script", "style"}:
             self.skip = tag
         if self.started:
@@ -251,7 +257,7 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
             text += "\n" + attachment_text
         options = dict(source_url=url, discover_siblings=False, urn_override=base["id"],
                        date_override=base["date"], doc_type_override=base["doc_type"], number_override=base["number"])
-        parsed = parse_act_html(html, {}, **options)
+        parsed = parse_act_html(html, {}, paragraph_breaks=body.heading_ended_at_break, **options)
         lines = "".join(body.unlinked_text)
         printed_article = any(re.match(r"^art(?:igo|\.)\s*\d+[.o\s]*[-:]", fold(line.replace("–", "-").replace("—", "-")))
                               for line in lines.splitlines())
