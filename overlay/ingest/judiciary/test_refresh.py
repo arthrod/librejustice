@@ -67,3 +67,20 @@ def test_existing_delivery_matches_source_bytes_and_import_rows(tmp_path):
     (tmp_path / metadata).write_text("[]")
     with pytest.raises(ValueError, match="Official source receipt mismatch"):
         fetch.verify_existing(day, tmp_path, resources)
+
+
+def test_conflicting_official_copies_leave_no_delivery(tmp_path, monkeypatch):
+    from io import BytesIO
+    import pytest
+    from overlay.ingest.judiciary import fetch
+
+    prefix = f"{fetch.SITE}/dataset/{fetch.DATASET}/resource"
+    first = prefix + "/a/download/metadados20210205.json"
+    second = prefix + "/b/download/metadados20210205.json"
+    archive = prefix + "/c/download/textos20210205.zip"
+    resources = [{"url": value} for value in (second, first, archive)]
+    monkeypatch.setattr(fetch, "urlopen", lambda url, timeout: BytesIO(('[{"SeqDocumento":"1","processo":"' + url + '"}]').encode()))
+    target = tmp_path / "2021-02-05"
+    with pytest.raises(ValueError, match="conflicting official copies"):
+        fetch.capture(date.fromisoformat(target.name), target, resources)
+    assert not target.exists()
