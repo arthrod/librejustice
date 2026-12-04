@@ -143,3 +143,14 @@ def test_named_plan_lookup_prefers_enacting_scope_over_deadline_extension(monkey
     monkeypatch.setattr(qa, "documents", lambda *args, **kwargs: [extension, named, principal])
     assert qa.retrieve("Qual lei municipal reúne o Plano de Arborização?", None, None)[0] == principal
     assert qa.subject_line(extension).endswith("Lei nº 54")
+
+
+def test_general_and_tax_procedure_queries_resolve_their_own_statutes(monkeypatch):
+    general = dict(title="Lei nº 100", number="100", jurisdiction="br.sp.estadual", doc_type="lei",
+                   text="(Última atualização: ADI nº 60)\nRegula o processo administrativo no âmbito da administração estadual.",
+                   articles=[{"number": "1", "text": "Disciplina procedimentos administrativos."}])
+    tax = dict(general, title="Lei nº 200", number="200", text="Dispõe sobre o processo administrativo tributário.",
+               articles=[{"number": "1", "text": "Regula o processo administrativo tributário."}])
+    monkeypatch.setattr(qa, "documents", lambda *args, **kwargs: [tax, general])
+    assert qa.retrieve("Qual a lei do processo administrativo estadual?", "br.sp.estadual", None)[0] == general
+    assert qa.retrieve("Qual a lei do processo administrativo tributário?", "br.sp.estadual", None)[0] == tax

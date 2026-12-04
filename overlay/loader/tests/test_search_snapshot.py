@@ -78,3 +78,26 @@ def test_generic_lei_includes_complementary_legislation(tmp_path):
         build(db, store, lambda doc: None, "signature")
     assert list(query(database, {"licenciamento"}, kind="lei")) == [doc]
     assert not list(query(database, {"licenciamento"}, kind="decreto"))
+
+
+def test_long_statute_matching_both_terms_survives_short_name_matches(tmp_path):
+    import sqlite3
+    from overlay.loader.answer import subject_line
+    from overlay.loader.snapshot import build, query
+
+    records = [
+        dict(id=str(i), number=str(i), jurisdiction="br.sp.estadual", doc_type="lei",
+             title="Conselho administrativo" if i % 2 else "Processo", text="Institui o conselho.")
+        for i in range(140)
+    ]
+    subject = "Regula o processo administrativo no âmbito da Administração Pública Estadual"
+    statute = dict(records[0], id="principal", title="Lei estadual",
+                   text="(Última atualização: ADI - STF nº 6019)\n" + subject + "\n" + "disposição " * 500)
+    assert subject_line(statute) == subject
+    (tmp_path / "source.jsonl").write_text("".join(json.dumps(d) + "\n" for d in [*records, statute]))
+    index = tmp_path / "index.sqlite"
+    with sqlite3.connect(index) as db:
+        build(db, tmp_path, lambda doc: None, "signature")
+    hits = list(query(index, {"processo", "administrativo"}, kind="lei"))
+    assert sum(hit["id"] == "principal" for hit in hits) == 1
+    assert len(hits) > 1

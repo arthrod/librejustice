@@ -44,6 +44,8 @@ def subject_line(doc):
     opening = ""
     for line in lines[:10]:
         plain = fold(line)
+        if re.fullmatch(r"\(ultima atualizacao\s*:[^)]*\)", plain):
+            continue
         if re.match(r"^(?:camara dos deputados|centro de documentacao|senado federal|presidencia da republica"
                     r"|subchefia para assuntos|casa civil|ministerio da fazenda)\b", plain):
             continue
@@ -110,6 +112,7 @@ def retrieve(question, jurisdiction, store_dir):
         text,
     )
     query = concepts(words)
+    stated_scope = set(re.findall(r"\b(?:estadual|municipal|federal)\b", text))
     best = None
     best_score = 0
     kind = requested_kind(law_reference[0] if law_reference else text)
@@ -128,6 +131,9 @@ def retrieve(question, jurisdiction, store_dir):
         topic = query - type_matches - concepts(tokens(jurisdiction or ""))
         opening = subject_line(doc)
         subject_matches = topic & subject_words(opening)
+        # The jurisdiction also distinguishes laws that expressly regulate the
+        # whole administration from laws limited to a subject such as taxation.
+        scope_matches = stated_scope & set(re.findall(r"\w+", fold(opening)))
         amendment = re.match(r"(?:alter[ae]|acrescenta|revoga|modifica|prorroga|da nova redacao)\b", fold(opening))
         constitutive = re.match(r"(?:aprova|institui|cria)\b", fold(opening))
         scope_score = 4 if amendment and asks_change else int(bool(constitutive and not asks_change))
@@ -153,7 +159,7 @@ def retrieve(question, jurisdiction, store_dir):
                 + 5 * len(type_matches)
                 + 4 * len(subject_matches)
                 + 15 * number_match
-                + (scope_score if subject_matches else 0)
+                + (scope_score + 2 * len(scope_matches) if subject_matches else 0)
             )
             if score > best_score:
                 best, best_score = (doc, article), score
