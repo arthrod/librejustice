@@ -1,13 +1,14 @@
 # Merge after infra/docker-compose.yml with the embed profile enabled.
-x-local-embedding: &local-embedding
-  LIBREJUSTICE_EMBED_BACKEND: openai-http
-  LIBREJUSTICE_EMBED_URL: http://embed:8080/v1/embeddings
 
 services:
   app:
-    environment: *local-embedding
+    environment:
+      LIBREJUSTICE_EMBED_BACKEND: openai-http
+      LIBREJUSTICE_EMBED_URL: ${JL_QUERY_EMBED_URL:-http://embed-query:8080/v1/embeddings}
   cron:
-    environment: *local-embedding
+    environment:
+      LIBREJUSTICE_EMBED_BACKEND: openai-http
+      LIBREJUSTICE_EMBED_URL: ${JL_INDEX_EMBED_URL:-http://embed:8080/v1/embeddings}
   embed:
     # A chunk with its document title and section prefix exceeds 512 tokens
     # for some Brazilian articles. Keep the entire native request together.
@@ -25,6 +26,32 @@ services:
       - "8192"
       - --ubatch-size
       - "8192"
+      - --parallel
+      - "1"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+  embed-query:
+    image: ghcr.io/ggml-org/llama.cpp:server-b11277
+    profiles: ["embed"]
+    restart: unless-stopped
+    volumes:
+      - ${LIBREJUSTICE_STATE_DIR}/models:/models:ro
+    command:
+      - -m
+      - /models/qwen3-embedding-0.6b-f16.gguf
+      - --embedding
+      - --pooling
+      - last
+      - --threads
+      - "3"
+      - --ctx-size
+      - "4096"
+      - --batch-size
+      - "4096"
+      - --ubatch-size
+      - "1024"
       - --parallel
       - "1"
       - --host
