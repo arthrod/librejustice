@@ -21,13 +21,25 @@ CVM_CREST = "5b12cc436016c656c9437a4619e98ba14ab58d2b1d79b4bbaa7aeb448f21501e"
 
 # Exact JPEG streams visually verified as the CVM publisher letterhead.
 REVIEWED_JPEG = {
-    ("141", "139"): CVM_CREST,
-    ("725", "129"): "f52b3681785b3d78e39b661a5dbfcb175c0ad2f4e27140f55d99b77e2ef882bd",
-    ("726", "129"): "e32182f7f4efeb9f8340597e05e407b9a7ce7c00caf391476f45bcdcdf6d3177",
-    ("724", "128"): "edd838c0e41d9852c6e1697e87d083f4cf384ca1609ac2b27bc751d45c9b0e5e",
-    ("726", "128"): "de479d4fcff44b87100fcad8b64dde22ece8f20916b68a124e152d552eb81203",
-    ("965", "171"): "a230231f01b972fb3b8dfcab41831f2842fefc713526fadad0e333412a354b52",
+    ("141", "139", CVM_CREST),
+    ("725", "129", "f52b3681785b3d78e39b661a5dbfcb175c0ad2f4e27140f55d99b77e2ef882bd"),
+    ("726", "129", "e32182f7f4efeb9f8340597e05e407b9a7ce7c00caf391476f45bcdcdf6d3177"),
+    ("724", "128", "edd838c0e41d9852c6e1697e87d083f4cf384ca1609ac2b27bc751d45c9b0e5e"),
+    ("726", "128", "de479d4fcff44b87100fcad8b64dde22ece8f20916b68a124e152d552eb81203"),
+    ("965", "171", "a230231f01b972fb3b8dfcab41831f2842fefc713526fadad0e333412a354b52"),
+    ("726", "127", "b1dd60e38bdbf08b7d55d6c38d2c02af7adf9cf5202f9be8083602bece503be8"),
+    ("105", "104", "e6c669699b06d51c63a2246dc058fb89b27b47313c38a2a556b2defcff6d6575"),
+    ("168", "55", "02f8d35efd2a4a3d1639c1e16eeacca087db907fd97c642cf132abab24814bb9"),
+    ("724", "130", "5424afed80945ef1f72d5df58638e12b722c95810391f7352109d5213cf12274"),
+    ("724", "129", "daa4de2c0596b4f6141fae1b9b0e0a9a60a9b14a4936e498040a5a5fa94d9fa3"),
+    ("725", "129", "214ac521f26a629e28fe3873a99a2eb0a5877dac05459035cee08e3efee650dc"),
+    ("966", "170", "a2337671f7174760c5d4b333d3729f59d042e532de5032bde9c7fb851cdb7422"),
+    ("965", "171", "804228cce190f073f0a2b59510620c26f54ca813524f5c3d67ece9a62993f852"),
+    ("133", "131", "8700294f117b10afb7d76a5cdb6fbcbe368e19adeee940d5828960626521994a"),
+    ("725", "129", "7fb68c17aacc28a1a332aba49a195bee7c76b3aca9c4544ddc829daefe97f2e1"),
 }
+REVIEWED_JPEG_SIZES = {(width, height) for width, height, _ in REVIEWED_JPEG}
+
 
 ANNEX = re.compile(r"\b(?:anex[oa]s?|apêndices?|suplementos?|formulários?)\b", re.I)
 
@@ -69,14 +81,14 @@ def primary_gaps(source, published_text=None, historical=None, navigation=None):
                 if not fields or not fields[0].isdigit():
                     continue
                 number = int(fields[0])
-                expected = REVIEWED_JPEG.get(tuple(fields[3:5]))
-                if expected and fields[2] == "image" and fields[8] == "jpeg" and fields[10].isdigit():
+                size = tuple(fields[3:5])
+                if size in REVIEWED_JPEG_SIZES and fields[2] == "image" and fields[8] == "jpeg" and fields[10].isdigit():
                     ref = IndirectObject(int(fields[10]), int(fields[11]), reader)
                     if ref.idnum in known:
                         continue
                     obj = ref.get_object()
                     if (obj.get("/Filter") == "/DCTDecode" and not obj.get("/SMask") and not obj.get("/Mask")
-                            and hashlib.sha256(obj.get_data()).hexdigest() == expected):
+                            and (*size, hashlib.sha256(obj.get_data()).hexdigest()) in REVIEWED_JPEG):
                         known.add(ref.idnum)
                         continue
                 pending.add(number)
