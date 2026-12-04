@@ -601,3 +601,12 @@ def test_scanned_act_annexes_use_both_city_publisher_indexes(tmp_path):
     assert not result["failures"] and len(result["attachments"]) == 1
     assert {i["source_url"] for i in result["publisher_indexes"]} == {consolidated, original}
     assert result["source_sha256"] == hashlib.sha256(pdf).hexdigest()
+
+
+def test_verified_crop_identifies_damaged_number_only_in_single_act_scan():
+    from overlay.ingest.parsers.sp_municipal.full_text import isolate_act
+    raw = "LEI Nº 13.399, DE 17 DE JULHO DE 2002\nArt. 1º - Vigência."
+    evidence = {"heading_text": "LEI Nº 13.392, DE 17 DE JULHO DE 2002", "camara_date": ROW["date"]}
+    assert isolate_act(raw, ROW, evidence) == raw
+    with pytest.raises(ValueError):
+        isolate_act(raw + "\nLEI Nº 13.398, DE 17 DE JULHO DE 2002\nArt. 1º - Outra lei.", ROW, evidence)
