@@ -20,6 +20,12 @@ def supplement(doc, archive, gaps, assets, fetch, blob, digest):
             raise ValueError("reviewed_gazette_digest_changed")
         evidence = blob(archive, raw)
         for region in item["regions"]:
+            if "transcript_file" in region:
+                text = registry.with_name(region["transcript_file"]).read_bytes()
+                assets.append(dict(evidence, source_url=item["source_url"], role="gazette_annex",
+                                   media_type="application/pdf", label=region["label"],
+                                   image_regions=region["page_regions"], transcriptions=[blob(archive, text)]))
+                continue
             if "reviewed_table" in region:
                 tables = json.loads(registry.with_name("july-1988-tables.json").read_text())
                 text = tables[region["reviewed_table"]]
