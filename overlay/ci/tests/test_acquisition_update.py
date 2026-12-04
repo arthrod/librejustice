@@ -141,3 +141,24 @@ def test_snapshot_accepts_frozen_city_ledger(tmp_path):
         source.execute("UPDATE acts SET status='failed'")
     assert list(update.municipal_rows(root, ledger=frozen))[0]["acquisition_status"] == "pending"
     assert list(update.municipal_rows(root))[0]["acquisition_status"] == "failed"
+
+
+def test_state_selection_uses_current_publication_and_checks_its_bytes(tmp_path):
+    from types import SimpleNamespace
+
+    folder = tmp_path / "state/current"
+    folder.mkdir(parents=True)
+    current = folder / "sp_estadual.jsonl"
+    current.write_text('{"id":"new"}\n')
+    (folder / "coverage.json").write_text(json.dumps({"output_sha256": update.digest(current)}))
+    prior = tmp_path / "latest/reports"
+    prior.mkdir(parents=True)
+    (prior / "sp_estadual.json").write_text('{"baseline_sha256":"unrelated"}')
+    args = SimpleNamespace(state=folder.parent, state_ledger=None, root=tmp_path)
+    records, origin = update.source_rows(args, "sp_estadual", None)
+    assert list(records) == [{"id":"new"}]
+    assert origin == str(current)
+    current.write_text('{"id":"changed"}\n')
+    records, _ = update.source_rows(args, "sp_estadual", None)
+    with pytest.raises(ValueError, match="digest"):
+        list(records)

@@ -37,10 +37,15 @@ def write_json(path, value):
     os.replace(temp, path)
 
 
-def json_rows(path):
-    with path.open(encoding="utf-8") as stream:
+def json_rows(path, expected_sha256=None):
+    checksum = hashlib.sha256() if expected_sha256 else None
+    with path.open("rb") as stream:
         for line in stream:
+            if checksum is not None:
+                checksum.update(line)
             yield json.loads(line)
+    if checksum is not None and checksum.hexdigest() != expected_sha256:
+        raise ValueError("Published state corpus digest changed")
 
 
 def verified_gzip(state, receipt):
@@ -275,11 +280,10 @@ def source_rows(args, source, stage):
             return municipal_rows(args.city, ledger=path), str(path)
     if source == "sp_estadual" and (args.state / "current/sp_estadual.jsonl").is_file():
         path = args.state / "current/sp_estadual.jsonl"
-        previous = args.root / "latest" / "reports/sp_estadual.json"
-        if previous.is_file() and path.stat().st_mtime_ns <= previous.stat().st_mtime_ns:
-            previous_report = json.loads(previous.read_text())
-            if previous_report.get("baseline_sha256") == digest(args.baseline / "sp_estadual.jsonl"):
-                path = (args.root / "latest/sp_estadual.jsonl").resolve()
+        coverage = path.with_name("coverage.json")
+        if coverage.is_file():
+            expected = json.loads(coverage.read_text()).get("output_sha256")
+            return json_rows(path, expected), str(path)
     elif source in {"federal", "cvm"} and (args.root / "workers" / source / "with-annexes" / f"{source}.jsonl").is_file():
         path = (args.root / "workers" / source / "with-annexes" / f"{source}.jsonl").resolve()
     elif (args.root / "workers" / source / f"{source}.jsonl").is_file():
