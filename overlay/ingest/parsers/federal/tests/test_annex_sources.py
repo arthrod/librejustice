@@ -60,3 +60,27 @@ def test_gazette_columns_require_complete_unit_counts_and_enacting_total(monkeyp
     assert gazette_columns.extract("gazette.pdf", region).count("12.222") == 2
     with pytest.raises(ValueError, match="reconcile"):
         gazette_columns.extract("gazette.pdf", dict(region,total=24445))
+
+
+def test_april_printed_budget_reconciles_each_programme_and_ministry():
+    from pathlib import Path
+
+    table = Path(__file__).resolve().parents[1] / "reviewed/april-1988-budget.tsv"
+    ministry_totals = {}
+    programme_counts = 0
+    for line in table.read_text().splitlines():
+        columns = line.split("\t")
+        if not columns[0] and columns[1].startswith("MINISTÉRIO"):
+            ministry = columns[1]
+            ministry_totals[ministry] = 0
+        if columns[0][:1].isdigit():
+            programme_counts += 1
+            total = int(columns[2].replace(".", ""))
+            entries = [entry.split("/") for entry in columns[3].split()]
+            assert all(len(entry) == 3 for entry in entries)
+            assert sum(int(entry[2].replace(".", "")) for entry in entries) == total
+            ministry_totals[ministry] += total
+    assert programme_counts == 19
+    assert ministry_totals == {"MINISTÉRIO DO TRABALHO": 383480,
+                               "MINISTÉRIO DOS TRANSPORTES": 1214000}
+    assert sum(ministry_totals.values()) == 1597480
