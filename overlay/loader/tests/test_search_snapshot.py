@@ -31,3 +31,34 @@ def test_export_prepares_reusable_full_text_snapshot(tmp_path, monkeypatch):
     )
     update.replace(file)
     assert answer("Qual a lei 100?", store_dir=store)["citations"] == []
+
+
+def test_explicit_document_type_filters_before_the_candidate_limit(tmp_path):
+    import sqlite3
+    from overlay.loader.snapshot import build, query
+
+    store = tmp_path / "store"
+    store.mkdir()
+    def act(number, kind):
+        return {"id": str(number), "number": str(number), "jurisdiction": "br.sp.estadual",
+                "doc_type": kind, "title": "Licenciamento", "text": "Regula o licenciamento."}
+    decrees = [act(i, "decreto") for i in range(70)]
+    statute = dict(act(100, "lei"), title="Lei estadual", text="Temas diversos. " * 200 + "Licenciamento.")
+    (store / "sp_estadual.jsonl").write_text("".join(json.dumps(d) + "\n" for d in [*decrees, statute]))
+    database = tmp_path / "search.sqlite"
+    with sqlite3.connect(database) as db:
+        build(db, store, lambda doc: None, "signature")
+    assert list(query(database, {"licenciamento"}, jurisdiction="br.sp.estadual", kind="lei")) == [statute]
+
+
+def test_older_search_snapshot_still_filters_by_kind(tmp_path):
+    import sqlite3
+    from overlay.loader.snapshot import query
+
+    database = tmp_path / "legacy.sqlite"
+    doc = {"id": "a", "doc_type": "lei"}
+    with sqlite3.connect(database) as db:
+        db.execute("CREATE TABLE docs(id TEXT, jurisdiction TEXT, number TEXT, payload TEXT)")
+        db.execute("INSERT INTO docs VALUES(?,?,?,?)", ("a", "br.federal", "10", json.dumps(doc)))
+    assert list(query(database, number="10", kind="lei")) == [doc]
+    assert not list(query(database, number="10", kind="decreto"))
