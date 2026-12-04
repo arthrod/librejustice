@@ -50,3 +50,13 @@ def test_reviewed_gazette_rejects_changed_bytes(tmp_path):
     assert not assets
     assert len(gaps) == 2
     assert gaps[-1]["reason"] == "reviewed_gazette_digest_changed"
+
+
+def test_gazette_columns_require_complete_unit_counts_and_enacting_total(monkeypatch):
+    import pytest
+    from overlay.ingest.parsers.federal import gazette_columns
+    monkeypatch.setattr(gazette_columns, "crop", lambda *args: ["SUPLEMENTAÇÃO\nTOTAL - GERAL 12.222"])
+    region = {"spans":[[9,9,[[0,0,20,20],[21,0,20,20]]]], "heading":"SUPLEMENTAÇÃO", "tables":2, "total":24444}
+    assert gazette_columns.extract("gazette.pdf", region).count("12.222") == 2
+    with pytest.raises(ValueError, match="reconcile"):
+        gazette_columns.extract("gazette.pdf", dict(region,total=24445))
