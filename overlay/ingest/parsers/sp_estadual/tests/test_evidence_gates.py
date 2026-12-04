@@ -195,3 +195,15 @@ def test_browser_windows_encoding_keeps_controls_and_typographic_punctuation():
 
     page = b'<meta charset="windows-1252"><p>\x93Fundos Especiais\x94\x9d</p>'
     assert decode_html(page).endswith("<p>“Fundos Especiais”\x9d</p>")
+
+
+def test_original_articles_inside_title_precede_rectification():
+    title = "LEI N. 21, DE 1 DE FEVEREIRO DE 2026"
+    doc = run(f'<html><body><p class="TITULO"><font>{title}<br>'
+              'Artigo 1.º - Fica aprovado o orçamento da unidade hospitalar.<br>'
+              'Artigo 2.º - Fica suplementada a dotação consignada.</font></p>'
+              '<p>Retificação: leia-se criada a dotação consignada.</p></body></html>')
+    assert doc["title"] == title
+    assert "Fica aprovado o orçamento" in doc["text"]
+    assert "Retificação: leia-se" in doc["text"]
+    assert [article["number"] for article in doc["articles"]] == ["1", "2"]
