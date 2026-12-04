@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+from xml.etree import ElementTree
 from urllib.parse import urljoin, urlsplit
 
 from .annexes import acquire, blob, digest
@@ -93,7 +94,11 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--retry", action="store_true")
+    parser.add_argument("--neighbour-store", type=Path, help="Search other federal acts printed in the same DOU issues")
+    parser.add_argument("--publication-cache", type=Path, help="Original Senate XML cache for neighbouring act dates")
     args = parser.parse_args()
+    if bool(args.neighbour_store) != bool(args.publication_cache):
+        parser.error("--neighbour-store and --publication-cache are required together")
     state = args.archive / "alternative-sources"
     state.mkdir(parents=True, exist_ok=True)
 
@@ -108,8 +113,20 @@ def main():
         temp.replace(path)
 
     with args.receipts.open() as src, ThreadPoolExecutor(max_workers=args.workers) as pool:
-        identifiers = [r["id"] for r in map(json.loads, src) if r["status"] == "unresolved"]
-        list(pool.map(capture, identifiers))
+        gaps = [r for r in map(json.loads, src) if r["status"] == "unresolved"]
+        identifiers = {r["id"] for r in gaps}
+        if args.neighbour_store:
+            issues = {entry["fonte"] for r in gaps for entry in r.get("gazette_catalogue", {}).get("publications", [])}
+            with args.neighbour_store.open() as docs:
+                for doc in map(json.loads, docs):
+                    urn = doc["id"]
+                    xml = args.publication_cache / ("senado_urn_" + digest(urn.encode())[:16] + ".xml")
+                    if xml.is_file():
+                        catalogue = ElementTree.parse(xml)
+                        if any(p.findtext("fonte") in issues for p in catalogue.findall(".//publicacoes/publicacao")
+                               if p.findtext("tipo") == "PUB"):
+                            identifiers.add(urn)
+        list(pool.map(capture, sorted(identifiers)))
 
 
 if __name__ == "__main__":
