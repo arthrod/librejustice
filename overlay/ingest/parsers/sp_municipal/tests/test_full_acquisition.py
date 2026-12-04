@@ -585,3 +585,19 @@ def test_selects_only_target_entries_in_a_shared_gazette_rectification():
     doc = pdf_document(ROW, MANIFEST, [original, notice, other, ours], SOURCE, b"%PDF-")
     assert original in doc["text"] and ours in doc["text"] and other not in doc["text"]
     assert doc["source_page_sections"] == [{"first": 1, "last": 2}, {"first": 4, "last": 4}]
+
+
+def test_scanned_act_annexes_use_both_city_publisher_indexes(tmp_path):
+    from overlay.ingest.parsers.sp_municipal import attachments, full_text
+    url = full_text.archive_url(ROW)
+    pdf = b"%PDF-1.4 original scan"
+    consolidated, original = full_text.prefeitura_urls(ROW)
+    targets = {url: pdf, consolidated: b"<html></html>", original: b'<a href="/anexo/test.pdf">Anexo I</a>',
+               "https://legislacao.prefeitura.sp.gov.br/anexo/test.pdf": b"%PDF-1.4 annex"}
+    captures = full_text.Captures(tmp_path / "captures", targets.__getitem__)
+    result = attachments.capture_act({**ROW, "source_url": url, "prefeitura_inventory_url": SOURCE,
+                                      "capture": {"media_type": "application/pdf",
+                                                  "sha256": hashlib.sha256(pdf).hexdigest()}}, captures)
+    assert not result["failures"] and len(result["attachments"]) == 1
+    assert {i["source_url"] for i in result["publisher_indexes"]} == {consolidated, original}
+    assert result["source_sha256"] == hashlib.sha256(pdf).hexdigest()
