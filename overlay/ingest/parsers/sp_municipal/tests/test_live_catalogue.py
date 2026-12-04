@@ -150,3 +150,17 @@ def test_default_ingest_reports_coverage_against_published_rows(monkeypatch, tmp
     assert code == 0
     assert report["index_count"] == 2
     assert report["coverage_ratio"] == 0.5
+
+
+@pytest.mark.parametrize("heading", ["Art. l.o", "Art. l.º", "Art 1.o", "DECRETA:<br /> Art. 1º"])
+def test_first_article_survives_historical_heading(heading):
+    html = (
+        '<html><body><div class="col s12 customStyle">'
+        f'<p>{heading} — Fica aprovada a medida.</p>'
+        '<p>Art. 2º — Este decreto entra em vigor.</p></div></body></html>'
+    )
+    doc = parser._parse_html_document(
+        html.encode(), {}, source_url="https://legislacao.prefeitura.sp.gov.br/decreto-4892-de-11-de-outubro-de-1960/consolidado"
+    )
+    assert [article["number"] for article in doc["articles"]] == ["1", "2"]
+    assert "Fica aprovada a medida." in doc["text"]
