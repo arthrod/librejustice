@@ -11,6 +11,7 @@ ADD --checksum=sha256:c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed5
     /app/site/ocr/por.traineddata
 RUN chmod 0644 /app/site/ocr/por.traineddata
 ENV PYTHONDONTWRITEBYTECODE=1 JL_OVERLAY_STORE_DIR=/data/store
+ENV LEPTOS_HASH_FILES=true LEPTOS_OUTPUT_NAME=lj-web LEPTOS_SITE_PKG_DIR=pkg
 COPY overlay /app/overlay
 COPY overlay/docker/check-runtime /usr/local/bin/check-runtime
 USER 1000:1000
