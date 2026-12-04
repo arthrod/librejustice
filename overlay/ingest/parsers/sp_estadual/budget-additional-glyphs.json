@@ -144,7 +144,9 @@
     {"url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2026/2026060809265656848.png", "sha256": "9c6776907de3f6e6c4a4036163b803684facf5ad258fbd7fdfedba4bc34df21d"},
     {"url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2026/2026091510490629649.png", "sha256": "ee9d6cbbd72f5513abd50b1981e8e6f11b7d4bbff23e7cd86267722bfb9779a0"},
     {"url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2025/2025071711302488844.png", "sha256": "3b08879b4baddb30a900d752ee704e79dfc1823bf0e258cdd1806e744675670e"},
-    {"url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2026/2026041609183578647.png", "sha256": "b3d054d99ad138ce5bc4133d6b2e23f204f0761502cbda680f2cfa147b68418e"}
+    {"url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2026/2026041609183578647.png", "sha256": "b3d054d99ad138ce5bc4133d6b2e23f204f0761502cbda680f2cfa147b68418e"},
+    {"url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2026/2026111708171911355.png", "sha256": "c90e067067b05e1c3b7df7369f3a25f814da34126b13dad8aa91eeff74301cb6"},
+    {"url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2026/2026111708171913949.png", "sha256": "dc2f8b4a088727f3f5b5cb8d88931a7d73bffdac9b4699123c50ffce235f89c7"}
   ],
   "glyphs": [
     ["4:3f,1,10,10,0,8,8,4|4:ff,f7,70,78,78,38,3c,1c@0", "7", 0, 24, 15, "6fc218d2a5a9a51246879b57e98b8156b0031cdbc879fcaa2d4a92881a3cd439"],
@@ -640,7 +642,12 @@
     ["4:e7,42,22,20,24,14,18,8|4:ff,f7,f7,f7,ff,be,3e,3e@0", "V", 113, 19, 53, "f1e5df64dec282356a232bbe37af658b9a0f280eb6bbba18e379f42cab45c326"],
     ["4:1e,21,1,40,40,1,21,1e|4:ff,ff,1e7,1e7,1c7,1e7,ff,ff@0", "O", 113, 22, 64, "ed49d970c2b8a81f2301d28c994733b5622c2e2eb2c60164daee2796b0b12fbc"],
     ["1:20,18,0,1e,18,28,24,44,7c,2,c7|1:f8,7e,e,3f,17c,17e,17e,1ff,1ff,1e7,1ff@0", "Á", 114, 26, 20, "38d7d8c297d79f343cf650a446b2d229cd82fc218dbe67818404c64b4ae6f435"],
-    ["4:8,0,4,4,2,2,1,1|2:e0,f0,70,78,38,3c,1c,1e,e,e,f@0", "/", 115, 59, 11, "6241ae1755eec06d903a5cadc93e69ba64dd0ee778d403ddaf245db7eebe0ad2"]
+    ["4:8,0,4,4,2,2,1,1|2:e0,f0,70,78,38,3c,1c,1e,e,e,f@0", "/", 115, 59, 11, "6241ae1755eec06d903a5cadc93e69ba64dd0ee778d403ddaf245db7eebe0ad2"],
+    ["4:6,4,4,4,4,4,4,1f|4:1f,1f,1c,1c,1c,1c,1c,ff@0", "1", 145, 6, 2, "9e2b140427ef39ad65a7c77e03c3f8403d7db4cf6b17dc1cba97e964a3577ed1"],
+    ["4:ef,42,42,42,42,42,44,38|4:1ff,e7,e7,e7,e7,e7,ff,1fe@0", "U", 145, 6, 36, "860b38b930e6064b8b76e5cb00d5c9bfc6da057e9fa7feff035d55052eded4c3"],
+    ["4:3f,22,2,22,1e,12,2,67|4:7f,77,f7,ff,ff,bf,7f,ff@0", "R", 145, 18, 22, "cafdd69de6a697dc0eac7f586f9e4c43a8bdc15a1ac5b8ed447008a54e068f8a"],
+    ["11:3|4:40,0,0,0,0,0,f,4f@2", ".", 145, 18, 24, "d4f776fd3d00d73ceb7748d77cbd6ac471d375a84df2115d8a1d663314c8582d"],
+    ["4:3c,42,40,1,1,40,42,3c|4:7f,ff,e7,e3,e3,e7,ff,ff@0", "O", 145, 43, 23, "99c532c3929dee56a195ad573aaf3ceeefbf0eee3b229714b030fb64c2565bcf"]
   ],
   "edges": [
     ["|5:1,0,0,0,0,1,1@7", "011b8877c6d6cfab588f1415d2cbab6569f83c03e1ee98860de803b0b2f5b4d3", 116, 1, 1],
@@ -802,6 +809,15 @@
     ["|4:1,1,1@7", "d790d86141b5ee4fac0fa3f5af3195e78ba484e9aeb08f8ff9a4c3ae895ec15a", 21, 50, 27],
     ["|4:1,0,0,0,0,0,0,1@8", "ade65eb5420af0d61863106d958bffd310e5e0dc613b3297fd62d754e7eea54a", 143, 9, 12],
     ["|6:1,1,1,1@7", "ca913b90167749f295a19aa8c1bd9be55d1d8fda23ceec42f7c24c96873425f0", 7, 18, 46],
-    ["|5:1,1,1,1,1,1@8", "5e6b10a991ff844b2bb2d088d3bfb216cacb6e850079b48626e63b1ac1aacaa8", 7, 18, 52]
+    ["|5:1,1,1,1,1,1@8", "5e6b10a991ff844b2bb2d088d3bfb216cacb6e850079b48626e63b1ac1aacaa8", 7, 18, 52],
+    ["|4:80,0,0,0,0,0,0,1@0", "8c82639a5b1be17864b2d30315d7c015db31887a311701b7defdb81be1702f74", 145, 6, 39],
+    ["|4:1,0,0,0,0,0,0,1@7", "28c6b93a1944a10286fbbb62ad475f045fa7a83390f776abbea91d155ad7868a", 145, 18, 31],
+    ["|4:1,0,0,0,0,0,0,1@8", "d378968b5f1bf38681b58036b0a52e1de39885affd42155c3886ba98931b0e0f", 145, 18, 36],
+    ["|5:1,1,1,1,1,1@7", "9bd997c13c1ab6b3385afecb939a23d1de41141c9222cabb068ef267f1e0a918", 145, 18, 41],
+    ["|4:1,0,0,0,0,0,0,1@7", "4634d1eded2c54fbfae1dee19a3feace5d008885527ffb31d090c1468830f258", 145, 18, 59],
+    ["|4:1,0,0,0,0,0,0,1@8", "ded4eb76c0941f90a1368ab408600f9d0ad126325fb3b925f5845843045dc61b", 145, 43, 20],
+    ["|5:1,1,1,1,1,1@8", "5145df09acaacc90ad837f24c92c02186cddb8d664ca68957227504d6d241d25", 145, 43, 28],
+    ["|4:80,0,0,0,0,0,0,81@0", "bab063d7eec13c3b0d5b77fb89e394edc9c6b1463b13ce6a769097635c1ed3ef", 146, 3, 55],
+    ["|4:1,100,100,100,100,100,100,1@0", "930a0ca7951ff10409e14cbbfb9e5e669dcc221a324002e8a6e76e2bb6a60c80", 146, 23, 28]
   ]
 }

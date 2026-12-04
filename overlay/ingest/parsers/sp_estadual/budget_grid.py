@@ -94,9 +94,10 @@ def read(raw):
         for cell in missing:
             col = cell["column"]
             context = ";".join(masks[col - 1:col + 2]) if 0 < col < 81 else None
-            if cell["glyph"].startswith("|") and context is not None:
+            if context is not None:
                 neighbors = original.crop((xs[col - 1], top, xs[col + 2], end))
-                if context in calibration()[1] or (cell["glyph"], native_signature(neighbors, col)) in native_calibration()[1]:
+                known_bleed = cell["glyph"].startswith("|") and context in calibration()[1]
+                if known_bleed or (cell["glyph"], native_signature(neighbors, col)) in native_calibration()[1]:
                     chars[col] = " "
                     continue
             unknown.append(cell)
