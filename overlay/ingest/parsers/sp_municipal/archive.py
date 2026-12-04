@@ -144,6 +144,16 @@ def lookup(row, number, captures, *, detail=None, expected_url=None, any_year=Fa
                     return [inflections.get(term, term) for term in text.split()]
                 equivalent = next((s for s in subjects if inflected(s) == inflected(subject)), None)
                 reason = "subject_inflection_and_printed_heading"
+                if not equivalent:
+                    # These misspellings occur in the São Paulo catalogues.
+                    # Keep the source strings and require the independently dated PDF title.
+                    def corrected(text):
+                        words = inflected(text)
+                        normalized = " ".join(words).replace("patrimonais eda", "patrimoniais e da")
+                        normalized = normalized.replace("patrimoniaise da", "patrimoniais e da")
+                        return re.sub(r"\bvia publicoas\b", "via publica", normalized)
+                    equivalent = next((s for s in subjects if corrected(s) == corrected(subject)), None)
+                    reason = "catalogue_typography_and_printed_heading"
                 if not equivalent and printed_text:
                     for candidate in subjects:
                         witness = _printed_subject_witness(candidate, subject, printed_text)
