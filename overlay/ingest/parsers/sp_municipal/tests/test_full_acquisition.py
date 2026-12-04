@@ -726,3 +726,32 @@ def test_plp_compiled_edition_preserves_raw_revision_and_reads_current_provision
     assert "Promulga" in doc["text"] and "Prefeitura Municipal" in doc["text"]
     with pytest.raises(ValueError, match="identity"):
         plp.resolve({**ROW, "date": "2002-07-16"}, MANIFEST, captures, "13392")
+
+
+def test_wholly_repealed_plp_body_preserves_historical_articles_and_repeal_citation(tmp_path):
+    from overlay.ingest.parsers.sp_municipal import full_text, plp
+    title = "LEI Nº 13.392, DE 17 DE JULHO DE 2002"
+    html = (f"<html><head><title>{title}</title></head><body>"
+            f"<!-- #BeginEditable 'epigrafe' --><div>{title}</div><!-- #EndEditable -->"
+            "<!-- #BeginEditable 'revoga/vigencia/vide/ementa' --><div class='vigencia'>"
+            "<a>Revogada por Lei nº 14.485 de 2007</a></div><!-- #EndEditable -->"
+            "<!-- #BeginEditable 'artigos' --><div class='preambulo'><span class='tachado'>"
+            "<p>Art. 1º - Disposição histórica.</p></span></div><!-- #EndEditable --></body></html>").encode()
+    captures = full_text.Captures(tmp_path / "captures", lambda url: ACT.read_bytes() if url.endswith("/detalhe") else html)
+    doc = full_text.with_publisher_status(plp.resolve(ROW, MANIFEST, captures, "13392"), ROW, captures)
+    assert doc["status"] == "revoked" and "histórica" in doc["text"]
+    assert doc["status_evidence"]["sha256"] == hashlib.sha256(html).hexdigest()
+
+
+def test_plp_archives_only_annex_for_same_published_act(tmp_path):
+    from overlay.ingest.parsers.sp_municipal import attachments, full_text, plp
+    source = plp.ENDPOINT + "?ANO=1995&DOCUMENTO=Atualizado&NUMERO=11935&TIPO=LEI"
+    linked = plp.ENDPOINT + "?TIPO=Lei&NUMERO=11935&ANO=1995&DOCUMENTO=ANEXO&Anexo=1"
+    other = linked.replace("11935", "11936")
+    body = f'<a href="{linked}">Anexo único</a><a href="{other}">Outro ato</a>'.encode()
+    captures = full_text.Captures(tmp_path / "captures", {source: body, linked: b"%PDF-1.6 annex"}.__getitem__)
+    doc = {"id": ROW["id"], "source_url": source, "capture": {"sha256": hashlib.sha256(body).hexdigest()}}
+    report = attachments.capture_act(doc, captures)
+    assert not report["failures"]
+    [annex] = report["attachments"]
+    assert annex["source_url"] == linked and annex["media_type"] == "application/pdf"
