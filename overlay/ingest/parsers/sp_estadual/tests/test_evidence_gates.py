@@ -150,6 +150,7 @@ def test_same_day_unnumbered_laws_require_distinct_subjects_and_matching_printed
     assert set(candidates) == {"2"}
     doc = {**BASE, "number": "0", "doc_type": "decreto", "text": subjects[2]}
     assert unnumbered_identity(doc, "Decreto de 1 de fevereiro de 2026", subjects[2], candidates["2"])
+    assert unnumbered_identity(doc, "Decreto de 1.º de fevereiro de 2026", subjects[2], candidates["2"])
     assert not unnumbered_identity(doc, "Decreto de 1 de fevereiro de 2026", subjects[1], candidates["2"])
 
 
@@ -180,3 +181,10 @@ def test_legacy_encoding_preserves_the_caption_of_an_extensionless_annex():
     page = ('<html><meta charset="windows-1252"><body><h1>Lei 21</h1>'
             '<a href="/servlet/parte?id=23">Apêndice complementar</a></body></html>')
     assert asset_urls(page.encode("cp1252"), SOURCE) == ["https://www.al.sp.gov.br/servlet/parte?id=23"]
+
+
+def test_printed_month_and_year_can_omit_preposition():
+    from overlay.ingest.parsers.sp_estadual.normalize import title_match
+    title = "DECRETO N. 28.965, DE 6 DE JULHO 1957"
+    assert title_match(title, "decreto", "28965", "1957-07-06")
+    assert not title_match(title, "decreto", "28965", "1957-07-05")

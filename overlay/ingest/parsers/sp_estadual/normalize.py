@@ -31,7 +31,7 @@ def title_match(body, kind, number, iso_date):
     year, month, day = map(int, iso_date.split("-"))
     kind = r"[ .-]+".join(re.escape(t) for t in fold(kind).split("."))
     heading = re.compile(r"^" + kind + r"\s+(?:n(?:o|umero)?\s*)?(\d+(?:-[a-z]+)?)\s*,?\s+"
-                         r"(?:de\s+)?(\d{1,2})(?:o)?\s+(?:de\s+)?([a-z]+)\s+de\s+(\d{4})[.;]?$")
+                         r"(?:de\s+)?(\d{1,2})(?:o)?\s+(?:de\s+)?([a-z]+)\s+(?:de\s+)?(\d{4})[.;]?$")
     lines = [fold(line).replace(".", "") for line in body.splitlines() if line.strip()]
     for i, line in enumerate(lines):
         for candidate in (line, " ".join(lines[i:i + 2])):
@@ -69,7 +69,8 @@ def unnumbered_identity(doc, heading, body, subject):
     year, month, day = map(int, doc["date"].split("-"))
     kind = fold(doc["doc_type"]).replace(".", " ")
     caption = f"{kind} de {day} de {MONTHS[month - 1]} de {year}"
-    return subject_key(heading) == caption and (subject_key(body) + " ").startswith(subject + " ")
+    printed = re.sub(r"\b1\.?o\b", "1", fold(heading))
+    return subject_key(printed) == caption and (subject_key(body) + " ").startswith(subject + " ")
 
 
 def contradictory_heading(title, doc):
