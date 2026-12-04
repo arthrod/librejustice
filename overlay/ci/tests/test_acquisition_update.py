@@ -224,3 +224,26 @@ def test_municipal_gazette_leaves_are_verified_before_publication(tmp_path):
     cache(page_url, b"changed")
     with pytest.raises(ValueError, match="digest mismatch"):
         list(update.municipal_rows(root))
+
+
+def test_multipart_municipal_gazette_rejects_missing_or_corrupted_middle_page(tmp_path):
+    import gzip
+    from overlay.ingest.parsers.sp_municipal.integrity import verify_document_sources
+    leaves = []
+    for number in [64, 65, 66]:
+        data = f"newspaper page {number}".encode()
+        url = f"https://publisher.example/page{number}.pdf"
+        key = hashlib.sha256(url.encode()).hexdigest()
+        path = tmp_path / "captures" / key[:2] / (key + ".gz")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(gzip.compress(data))
+        leaves.append({"page": number, "source_url": url, "sha256": hashlib.sha256(data).hexdigest()})
+    doc = {"id": "budget", "source_url": leaves[0]["source_url"], "capture": {"sha256": leaves[0]["sha256"]},
+           "capture_scope": "first_gazette_page", "transcription": {"pages": 3}, "gazette_pages": leaves}
+    verify_document_sources(tmp_path, doc)
+    with pytest.raises(ValueError, match="Incomplete"):
+        verify_document_sources(tmp_path, {**doc, "gazette_pages": [leaves[0], leaves[2]]})
+    digest = hashlib.sha256(leaves[1]["source_url"].encode()).hexdigest()
+    (tmp_path / "captures" / digest[:2] / (digest + ".gz")).write_bytes(gzip.compress(b"corrupted"))
+    with pytest.raises(ValueError, match="digest"):
+        verify_document_sources(tmp_path, doc)
