@@ -35,3 +35,24 @@ def test_archive_audit_requires_note_in_published_text(tmp_path):
     source.write_bytes(data)
     assert primary_gaps(source, "Art. 1.")[0]["reason"] == "word_note_text_requires_reconciliation"
     assert primary_gaps(source, extract_text_from_docx_bytes(data)) == []
+
+
+@pytest.mark.parametrize(("markers", "archived"), [
+    (["true"], True), (["off"], False), (["1", "false"], False), ([], False)
+])
+def test_historical_note_requires_every_reference_to_be_struck(markers, archived):
+    from xml.etree import ElementTree
+    from overlay.ingest.parsers.cvm.historical_notes import WORD, struck_notes
+
+    body = ElementTree.Element(WORD + "document")
+    for marker in markers:
+        run = ElementTree.SubElement(body, WORD + "r")
+        properties = ElementTree.SubElement(run, WORD + "rPr")
+        ElementTree.SubElement(properties, WORD + "strike", {WORD + "val": marker})
+        ElementTree.SubElement(run, WORD + "footnoteReference", {WORD + "id": "1"})
+    note = ElementTree.Element(WORD + "footnote", {WORD + "id": "1"})
+    ElementTree.SubElement(note, WORD + "t").text = "Texto histórico"
+    results = struck_notes(body, [note], "footnote")
+    assert bool(results) == archived
+    if archived:
+        assert "Texto histórico" in results["1"]["source_xml"]

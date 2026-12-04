@@ -12,6 +12,7 @@ from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
 from . import cvm_sources
+from .historical_notes import struck_notes
 
 # Visually verified Brazil coat of arms from CVM Resolution 175 Annex I, page 1.
 CVM_CREST = "5b12cc436016c656c9437a4619e98ba14ab58d2b1d79b4bbaa7aeb448f21501e"
@@ -48,7 +49,7 @@ def annex_links(wrapper, source_url):
     return found
 
 
-def primary_gaps(source, published_text=None):
+def primary_gaps(source, published_text=None, historical=None):
     if source.suffix.lower() == ".pdf":
         # Image objects can contain operative diagrams, signatures or letterhead.
         result = subprocess.run(["pdfimages", "-list", str(source)], check=True,
@@ -115,8 +116,13 @@ def primary_gaps(source, published_text=None):
                         label = "nota de rodapé" if kind == "footnote" else "nota de fim"
                         notes = [node for node in tree.findall(word + kind)
                                  if any((text.text or "").strip() for text in node.iter(word + "t"))]
+                        archived = {}
+                        if historical is not None:
+                            archived = struck_notes(body, notes, kind)
+                            historical.extend(archived.values())
                         covered = bool(notes) and extracted == published_text and all(
-                            f"[{label} {node.get(word + 'id')}: " in published_text for node in notes
+                            f"[{label} {node.get(word + 'id')}: " in published_text or node.get(word + "id") in archived
+                            for node in notes
                         )
                         if not covered:
                             gaps.append({"reason": "word_note_text_requires_reconciliation", "part": part})
@@ -137,9 +143,12 @@ def audit_doc(doc, cache, originals, attachments):
     key = hashlib.sha256(url.encode()).hexdigest()[:24]
     wrapper = cache / f"cvm_{key}.html"
     source = originals.get(digest)
-    gaps = primary_gaps(source, doc.get("text")) if source else [{"reason": "primary_bytes_missing"}]
+    historical = []
+    gaps = primary_gaps(source, doc.get("text"), historical) if source else [{"reason": "primary_bytes_missing"}]
     assets = []
     receipt = dict(id=doc["id"], publication_sha256=digest, assets=assets, gaps=gaps)
+    if historical:
+        receipt["historical_notes"] = historical
     if wrapper.is_file():
         receipt["publisher_page_sha256"] = sha(wrapper)
         for href, label in annex_links(wrapper.read_bytes(), url).items():
