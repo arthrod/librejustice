@@ -115,6 +115,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--deployment", choices=("full", "partial"), required=True)
     parser.add_argument("--base-url", default="http://127.0.0.1:3000")
+    parser.add_argument("--store-dir", type=Path, help="Exact immutable corpus served by the full deployment")
     args = parser.parse_args()
     key = os.environ.get("JL_HTTP_READ_KEY")
     if not key:
@@ -126,8 +127,9 @@ def main():
             doc = json.loads((ROOT / "eval/dl7_partial.json").read_text())
             documents = {doc["id"]: doc}
         else:
-            store = Path(temp) / "store"
-            prepare(store)
+            store = args.store_dir or Path(temp) / "store"
+            if args.store_dir is None:
+                prepare(store)
             documents = {}
             for path in store.glob("*.jsonl"):
                 with path.open(encoding="utf-8") as stream:
