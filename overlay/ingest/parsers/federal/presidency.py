@@ -9,6 +9,9 @@ import json
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
+from threading import Lock
+from time import monotonic, sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import urlopen
 
@@ -18,9 +21,34 @@ from .annexes import blob, digest
 MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 
 
-def read(url):
-    with urlopen(url, timeout=35) as response:
-        return response.read()
+class ArchiveTransport:
+    def __init__(self, spacing=2):
+        self.spacing = spacing
+        self.lock = Lock()
+        self.next_request = 0.0
+
+    def __call__(self, url):
+        for attempt in range(3):
+            with self.lock:
+                sleep(max(0, self.next_request - monotonic()))
+                self.next_request = monotonic() + self.spacing
+            try:
+                with urlopen(url, timeout=35) as response:
+                    return response.read()
+            except HTTPError as error:
+                if error.code not in {429, 502, 503, 504} or attempt == 2:
+                    raise
+                delay = error.headers.get("Retry-After", "")
+                backoff = int(delay) if delay.isdecimal() else 15 * (attempt + 1)
+            except URLError:
+                if attempt == 2:
+                    raise
+                backoff = 15 * (attempt + 1)
+            with self.lock:
+                self.next_request = max(self.next_request, monotonic() + backoff)
+
+
+read = ArchiveTransport()
 
 
 def archived(url, archive, mime):
