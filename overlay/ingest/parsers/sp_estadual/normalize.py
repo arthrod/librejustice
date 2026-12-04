@@ -142,6 +142,9 @@ class ActBody(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "pre":
             self.preformatted = False
+        if tag == "p" and self.caption_fragments and not self.started:
+            self.caption_fragments.clear()
+            self.first_visible = False
         if tag == "a" and self.anchor:
             path, label, pos = self.anchor
             self.anchor = None
@@ -177,8 +180,8 @@ class ActBody(HTMLParser):
                     self.heading.append(caption)
                     return
                 if len(self.caption_fragments) < 3 and re.fullmatch(
-                    r"(?:decreto(?:[- ]lei| legislativo)?|lei(?: complementar)?|resolucao)\s+"
-                    r"n[.o° ]*\d[.\d-]*,?(?:\s+de\s+\d{1,2}\s+de\s+[a-z]+)?", folded
+                    r"(?:decreto(?:[- ]lei| legislativo)?|lei(?: complementar)?|resolucao)\s*"
+                    r"(?:n[.o° ]*(?:\d[.\d-]*,?(?:\s+de\s+\d{1,2}\s+de\s+[a-z]+)?)?)?", folded
                 ):
                     self.caption_fragments.append(data.strip())
                     return

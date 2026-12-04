@@ -33,3 +33,12 @@ def test_source_whitespace_within_preformatted_tables_is_preserved():
     body = normalize.ActBody()
     body.feed("<body><h1>LEI</h1><pre>1   20\n2   30</pre></body>")
     assert "1   20\n2   30" in "".join(body.body)
+
+
+def test_first_word_export_heading_can_split_kind_number_and_date_across_spans():
+    body = normalize.ActBody()
+    body.feed("<body><p>&nbsp;</p><p><b>Decreto <span>Nº</span> 52.806, de 14 de março de 2008</b></p><p>Artigo 1º - Texto.</p></body>")
+    assert normalize.title_match(" ".join(body.heading),"decreto","52806","2008-03-14")
+    unrelated = normalize.ActBody()
+    unrelated.feed("<body><p>Decreto</p><p>Nº 52.806, de 14 de março de 2008</p></body>")
+    assert not unrelated.started
