@@ -825,3 +825,22 @@ def test_multipart_gazette_requires_every_original_leaf_and_retains_table_extent
     corrupted = full_text.Captures(tmp_path / "other/captures", source.__getitem__)
     with pytest.raises(ValueError, match="page 67"):
         gazette.resolve(row, MANIFEST, corrupted)
+
+
+def test_historical_plp_edition_after_archive_miss(tmp_path):
+    from overlay.ingest.parsers.sp_municipal import full_text, plp
+    row = {**ROW, "date": "1979-10-29", "number": "8989",
+           "id": "urn:jl:sp_municipal:lei:1979-10-29;8989",
+           "source_url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-8989-de-29-de-outubro-de-1979"}
+    heading = "LEI Nº 8.989, DE 29 DE OUTUBRO DE 1979"
+    html = (f"<html><head><title>{heading}</title></head><body><!-- #BeginEditable 'epigrafe' -->{heading}<!-- #EndEditable -->"
+            "<!-- #BeginEditable 'artigos' --><p>Art. 1º - Disposição de teste.</p><!-- #EndEditable --></body></html>").encode()
+    seen = []
+    def fetch(url):
+        seen.append(url)
+        if url.startswith(plp.ENDPOINT):
+            return html
+        raise FileNotFoundError(url)
+    doc = full_text.resolve(row, MANIFEST, full_text.Captures(tmp_path / "captures", fetch))
+    assert doc["id"] == row["id"] and doc["capture"]["sha256"] == hashlib.sha256(html).hexdigest()
+    assert seen.index(full_text.archive_url(row)) < next(i for i, url in enumerate(seen) if url.startswith(plp.ENDPOINT))

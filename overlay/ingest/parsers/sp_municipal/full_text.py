@@ -412,11 +412,18 @@ def resolve(row, manifest, captures):
     if row["id"] == gazette.CASE["id"]:
         return with_publisher_status(gazette.resolve(row, manifest, captures), row, captures)
     number = published_number(row)
-    if row["date"][:4] >= "1990" and row["doc_type"] in plp.KINDS and number.isdigit():
+    plp_supported = row["doc_type"] in plp.KINDS and number.isdigit()
+    prefer_plp = row["date"][:4] >= "1990"
+
+    def try_plp():
         try:
             return with_publisher_status(plp.resolve(row, manifest, captures, number), row, captures)
         except (OSError, ValueError, parser.IncompleteInventoryError) as exc:
             errors.append(f"PLP edition: {exc}")
+            return None
+
+    if plp_supported and prefer_plp and (doc := try_plp()):
+        return doc
 
     url = archive_url(row)
     if url:
@@ -491,6 +498,8 @@ def resolve(row, manifest, captures):
                     errors.append(f"{url} ({method}): {exc}")
         except (OSError, ValueError, parser.IncompleteInventoryError) as exc:
             errors.append(f"{url}: {exc}")
+    if plp_supported and not prefer_plp and (doc := try_plp()):
+        return doc
     if detail:
         from overlay.ingest.parsers.sp_municipal import archive
         try:
