@@ -989,5 +989,31 @@
         ]
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-06-21;96192": {
+    "parent_sha256": "e385571504bd64a8ff763320aef0b050ea9a04037a36a63354ff9921ab71bc52",
+    "source_url": "http://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and96192-88.pdf",
+    "sha256": "795f95ac10d0a20eb97e5dd737e6d6aa339b81aead16a7454b3beebf27134f80",
+    "regions": [
+      {
+        "label": "Anexo I — Suplementação",
+        "transcript_file": "96192-anexo-I.txt",
+        "page_regions": [
+          {
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Anexo I>>"
+      },
+      {
+        "reason": "heading_without_content",
+        "label": "TABELA."
+      }
+    ]
   }
 }
