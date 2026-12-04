@@ -94,6 +94,9 @@ def run(*, citations_only=False, questions_path=None):
         totals["advice"] += refusal
         totals["quotes"] += len(response["quotes"])
         if citations_only:
+            missing = sorted(expected.difference(response["citations"]))
+            if missing:
+                print(f"{q['id']} missing {', '.join(missing)}; retrieved {', '.join(response['citations']) or '∅'}")
             violations = ["unknown_citation"] if any(cid not in sources for cid in response["citations"]) else []
         else:
             violations = inspect_answer(response, sources, jl, refusal, case, q.get("as_of") or fixed_day)

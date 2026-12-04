@@ -130,3 +130,16 @@ def test_general_subject_request_prefers_principal_scope_over_amending_cross_ref
 def test_subordinate_legal_attribution_is_not_the_scope_of_the_act():
     doc = {"text": "Cria a praça pública, criada, respectivamente, pelos arts. 12 e 15 da Lei da Defesa das Águas."}
     assert "aguas" not in qa.subject_words(qa.subject_line(doc))
+
+
+def test_named_plan_lookup_prefers_enacting_scope_over_deadline_extension(monkeypatch):
+    def law(summary):
+        return {"title": "Lei Municipal", "number": "123", "doc_type": "lei",
+                "jurisdiction": "br.sp.municipal.sao_paulo", "text": summary,
+                "articles": [{"number": "1", "text": "O Plano de Arborização entra em vigor."}]}
+    extension = law("Prorroga o prazo previsto na Lei nº 54, que institui o Plano de Arborização.")
+    named = law("Plano de Arborização.")
+    principal = law("Aprova a política ambiental e o Plano de Arborização do Município.")
+    monkeypatch.setattr(qa, "documents", lambda *args, **kwargs: [extension, named, principal])
+    assert qa.retrieve("Qual lei municipal reúne o Plano de Arborização?", None, None)[0] == principal
+    assert qa.subject_line(extension).endswith("Lei nº 54")
