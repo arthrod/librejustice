@@ -141,7 +141,7 @@ _AMENDED_BY_RE = re.compile(
 )
 
 _ART_START_RE = re.compile(
-    r"^Art(?:igo|\.)?\s*(\d+(?:\.\d{3})*)(?:\s*[ºo°])?((?:-[A-Za-z]+)*)(?:\s*[ºo°])?(?=\s|[.\-–—]|$)",
+    r"^Art(?:igo|\.)?\s*(\d+(?:\.\d{3})*|l(?=\.[ºo°]\s*[-–—]))(?:\s*[ºo°])?((?:-[A-Za-z]+)*)(?:\s*[ºo°])?(?=\s|[.\-–—]|$)",
     re.IGNORECASE,
 )
 _PAR_START_RE = re.compile(
@@ -1047,9 +1047,11 @@ def _extract_articles_and_units(
             if op_notes:
                 saw_notes = True
 
+            if current_art_key is None:
+                clean_op = re.sub(r"^DECRETA\s*[:;]\s*(?=Art\b)", "", clean_op, flags=re.IGNORECASE)
             m_art = _ART_START_RE.match(clean_op)
             if m_art:
-                art_num = m_art.group(1).replace(".", "") + m_art.group(2).upper()
+                art_num = m_art.group(1).lower().replace("l", "1").replace(".", "") + m_art.group(2).upper()
                 current_art_key = art_num
                 in_caput = True
                 active_target_key = art_num
@@ -1111,7 +1113,7 @@ def _extract_articles_and_units(
 
             m_del_art = _ART_START_RE.match(clean_del)
             if m_del_art:
-                d_art = m_del_art.group(1).replace(".", "") + m_del_art.group(2).upper()
+                d_art = m_del_art.group(1).lower().replace("l", "1").replace(".", "") + m_del_art.group(2).upper()
                 # Inline <del>Art. 13 ...</del> inside Art. 12's <p> must not clobber active Art. 12
                 if not active_clean:
                     del_art_key = d_art
