@@ -73,7 +73,7 @@ def check_identity(raw, record):
     with tempfile.NamedTemporaryFile(suffix=".pdf") as pdf:
         pdf.write(raw)
         pdf.flush()
-        p = subprocess.run(["pdftotext", "-f", "1", "-l", "24", "-layout", pdf.name, "-"],
+        p = subprocess.run(["pdftotext", "-layout", pdf.name, "-"],
                            capture_output=True, timeout=45)
     if p.returncode:
         return False
@@ -88,7 +88,7 @@ def recover(root, follow=False):
     while True:
         rows = db.execute("""SELECT a.id,a.listing FROM acts a LEFT JOIN finance_review f ON a.id=f.id
                              LEFT JOIN finance_revision v ON a.id=v.id
-                             WHERE a.state IN ('no_link','unavailable') AND (f.id IS NULL OR v.revision IS NULL OR v.revision!=2)""").fetchall()
+                             WHERE a.state IN ('no_link','unavailable') AND (f.id IS NULL OR v.revision IS NULL OR v.revision!=3)""").fetchall()
         for id_, listed in rows:
             record = json.loads(listed)
             status = "no_matching_budget"
@@ -112,7 +112,7 @@ def recover(root, follow=False):
                 break
             with db:
                 db.execute("INSERT OR REPLACE INTO finance_review VALUES(?,?)", (id_, status))
-                db.execute("INSERT OR REPLACE INTO finance_revision VALUES(?,2)", (id_,))
+                db.execute("INSERT OR REPLACE INTO finance_revision VALUES(?,3)", (id_,))
         if not follow:
             return
         time.sleep(30)
