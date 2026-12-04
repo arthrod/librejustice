@@ -45,7 +45,7 @@ def _initialize(db, inventory):
 
 
 def _audit_saved_pdf_boundaries(db):
-    check = "bound-volume-act-extent-and-transcription-v4"
+    check = "bound-volume-act-extent-and-transcription-v5"
     db.execute("CREATE TABLE IF NOT EXISTS snapshot_checks(name TEXT PRIMARY KEY)")
     if db.execute("SELECT 1 FROM snapshot_checks WHERE name=?", (check,)).fetchone():
         return
@@ -63,7 +63,8 @@ def _audit_saved_pdf_boundaries(db):
         except ValueError:
             scoped = None
         numbers = [full_text.article_number(m) for m in full_text.ARTICLE.finditer(doc["text"])]
-        if scoped != doc["text"].strip() or numbers != [a["number"] for a in doc["articles"]]:
+        correction = "leia-se como segue" in doc["text"].casefold()
+        if correction or scoped != doc["text"].strip() or numbers != [a["number"] for a in doc["articles"]]:
             reprocess.append((key,))
     with db:
         db.executemany("UPDATE acts SET status='pending',body=NULL WHERE id=?", reprocess)

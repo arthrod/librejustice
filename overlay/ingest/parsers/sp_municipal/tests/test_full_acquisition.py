@@ -528,3 +528,18 @@ def test_facsimile_pass_accepts_publisher_pdf_that_self_identifies_an_unlisted_a
     monkeypatch.setattr(pdf_text, "embedded", lambda _: ["LEI Nº 13.392 DE 17 DE JULHO DE 2002"])
     result = facsimiles.original(ROW, cap)
     assert result["source_url"] == url and result["identity_method"] == "official_pdf_heading"
+
+
+def test_repeated_heading_on_rectification_keeps_the_promulgated_law():
+    from overlay.ingest.parsers.sp_municipal import full_text
+    text = ("LET Nº 11.862 » DE 11 DE SETEMBRO DE 1995\n"
+            "A Câmara decretou e eu promulgo a seguinte lei:\n"
+            ". Art. 1º - Fica instituído o Dia do Corinthians.\n"
+            ") Art.. 2º - Esta lei entra em vigor na data da publicação.\n"
+            "Retificação da publicação do dia 12/setembro/1995\n\n"
+            "LEI Nº 11.862, DE 11 DE SETEMBRO DE 1995\nNo secretariado - Leia-se como segue.")
+    row = {"doc_type": "lei", "number": "11862", "date": "1995-09-11"}
+    assert full_text.isolate_act(text, row, {"camara_date": row["date"]}) == text
+    assert [full_text.article_number(mark) for mark in full_text.ARTICLE.finditer(text)] == ["1", "2"]
+    unrelated = text.replace("LET Nº 11.862", "LET Nº 11.861")
+    assert "Corinthians" not in full_text.isolate_act(unrelated, row, {"camara_date": row["date"]})

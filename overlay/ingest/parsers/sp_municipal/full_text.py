@@ -193,6 +193,20 @@ def isolate_act(source_text, row, catalogue=None):
             raise ValueError("PDF heading does not establish inventory identity")
         return source_text
     index = matches[0]
+    # A rectification can repeat a much clearer typeset title than the original scan.
+    # Retain the promulgated text when both publications independently identify the same law.
+    first_match = titles[index][0]
+    prefix = source_text[:first_match]
+    correction = re.search(r"(?im)^Retifica[çc][ãa]o da publica[çc][ãa]o[^\n]*\s*$", prefix)
+    if correction and catalogue and not prefix[correction.end():].strip():
+        first_line = prefix.lstrip().splitlines()[0]
+        numbers = [number.replace(".", "") for number in re.findall(r"(?<!\d)\d[\d.]*", first_line)]
+        other_titles = [identity for _, identity in titles[:index]]
+        if (expected[1] in numbers and re.search(r"promulgo a seguinte lei", prefix, re.I)
+                and all(identity and identity[:2] == expected for identity in other_titles)):
+            if all(identity and identity[:2] == expected and identity[2] in accepted_dates
+                   for _, identity in titles[index:]):
+                return source_text.strip()
     start = titles[index][0]
     for offset, next_id in titles[index+1:]:
         if next_id and next_id[:2] == expected and next_id[2] in accepted_dates:
@@ -204,7 +218,7 @@ def isolate_act(source_text, row, catalogue=None):
     return source_text[start:].strip()
 
 
-ARTICLE = re.compile(r"(?im)^\s*Art(?:igo|[.,])?\s*([1-9]\d*(?:-[A-Z])?|[lI](?=[.º°])|[úu]nico)(?=[\s.º°o-]|,[º°])")
+ARTICLE = re.compile(r"(?im)^[ \t]*(?:[.:|)—–-][ \t]*){0,4}Art(?:igo|[.,]{1,2})?\s*([1-9]\d*(?:-[A-Z])?|[lI](?=[.º°])|[úu]nico)(?=[\s.º°o-]|,[º°])")
 
 
 def article_number(match):
