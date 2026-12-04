@@ -188,3 +188,10 @@ def test_printed_month_and_year_can_omit_preposition():
     title = "DECRETO N. 28.965, DE 6 DE JULHO 1957"
     assert title_match(title, "decreto", "28965", "1957-07-06")
     assert not title_match(title, "decreto", "28965", "1957-07-05")
+
+
+def test_browser_windows_encoding_keeps_controls_and_typographic_punctuation():
+    from overlay.ingest.parsers.sp_estadual.normalize import decode_html
+
+    page = b'<meta charset="windows-1252"><p>\x93Fundos Especiais\x94\x9d</p>'
+    assert decode_html(page).endswith("<p>“Fundos Especiais”\x9d</p>")
