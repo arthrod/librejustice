@@ -247,7 +247,12 @@ def isolate_act(source_text, row, catalogue=None):
     return source_text[start:].strip()
 
 
-ARTICLE = re.compile(r"(?im)^[ \t]*(?:[.:|)—–-][ \t]*){0,4}Art(?:igo|[.,]{1,2})?\s*([1-9]\d*(?:-[A-Z])?|[lI](?=[.º°])|[úu]nico)(?=[\s.º°o-]|,[º°])")
+ARTICLE = re.compile(
+    r"(?im)^[ \t]*(?:[.:|)—–-][ \t]*){0,4}"
+    # A damaged "At." is accepted only before an ordinal and a provision dash.
+    r"(?:Art(?:igo|[.,:]{1,2})?|At\.(?=[ \t]*[1-9]\d*\.[º°][ \t]*[—–-]))\s*"
+    r"([1-9]\d*(?:-[A-Z])?|[lI](?=[.º°])|[úu]nico)(?=[\s.º°o-]|,[º°])"
+)
 
 
 def article_number(match):

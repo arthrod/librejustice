@@ -859,3 +859,15 @@ def test_unnumbered_retirement_decree_requires_operative_text_and_dated_signatur
                        body.replace("5 de janeiro de 1942.", "6 de janeiro de 1942.")):
         with pytest.raises(ValueError, match="no identifiable statutory article"):
             pdf_document(row, MANIFEST, [incomplete], SOURCE, b"original")
+
+
+def test_archived_decreto_279_article_labels_preserve_ocr():
+    from overlay.ingest.parsers.sp_municipal.full_text import pdf_document
+    row = dict(ROW, doc_type="decreto", number="279", date="1941-12-20")
+    body = ("DECRETO N.º 279, DE 20 DE DEZEMBRO DE 1941\nDecreta:\n"
+            "Art: 1.º — Pica aprovado o plano de modificação.\n"
+            "At. 2.º — Revogam-se as disposições em contrário.\nAt. 3 páginas de arquivo.")
+    doc = pdf_document(row, MANIFEST, [body], SOURCE, b"original")
+    assert [a["number"] for a in doc["articles"]] == ["1", "2"]
+    assert doc["articles"][0]["text"].startswith("Art: 1.º — Pica")
+    assert doc["text"] == body
