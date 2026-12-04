@@ -574,3 +574,14 @@ def test_printed_historical_month_uses_the_date_parser_accent_normalization():
 def test_punctuation_between_printed_heading_fields(title, expected):
     from overlay.ingest.parsers.sp_municipal.full_text import pdf_heading
     assert pdf_heading(title) == expected
+
+
+def test_selects_only_target_entries_in_a_shared_gazette_rectification():
+    from overlay.ingest.parsers.sp_municipal.full_text import pdf_document
+    original = "LEI Nº 13.392, DE 17 DE JULHO DE 2002\nArt. 1º - Fica vigente a lei."
+    notice = "Retificação da publicação do dia 16/julho/2002"
+    other = "LEI Nº 13.390, DE 17 DE JULHO DE 2002\nLeia-se segunda via do outro ato."
+    ours = "LEI Nº 13.392, DE 17 DE JULHO DE 2002\nLeia-se a data correta."
+    doc = pdf_document(ROW, MANIFEST, [original, notice, other, ours], SOURCE, b"%PDF-")
+    assert original in doc["text"] and ours in doc["text"] and other not in doc["text"]
+    assert doc["source_page_sections"] == [{"first": 1, "last": 2}, {"first": 4, "last": 4}]

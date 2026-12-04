@@ -241,14 +241,51 @@ def article_number(match):
     return "1" if token in {"i", "l"} else match.group(1)
 
 
+def rectification_sections(text, row, catalogue):
+    """Locate one law and its own entries in a shared Gazette rectification notice."""
+    notice = re.search(r"(?im)^Retifica[çc][ãa]o da publica[çc][ãa]o[^\n]*", text)
+    if not notice:
+        return None
+    expected = (row["doc_type"], published_number(row))
+    dates = {row["date"], (catalogue or {}).get("camara_date")}
+    headings = list(TITLE_LINE.finditer(text))
+    originals = [m for m in headings if m.start() < notice.start()]
+    corrections = [m for m in headings if m.start() > notice.end()]
+    if len(originals) != 1 or len(corrections) < 2:
+        return None
+    original = pdf_heading(text[originals[0].start():])
+    if not original or original[:2] != expected or original[2] not in dates:
+        return None
+    if text[notice.end():corrections[0].start()].strip():
+        return None
+    spans = [(originals[0].start(), notice.end())]
+    for index, heading in enumerate(corrections):
+        end = corrections[index+1].start() if index+1 < len(corrections) else len(text)
+        block = text[heading.start():end]
+        identity = pdf_heading(block)
+        if not identity or not re.search(r"(?i)Leia-se|Onde se l[êe]", block):
+            return None
+        if identity[:2] == expected:
+            if identity[2] not in dates:
+                return None
+            spans.append((heading.start(), end))
+    return spans if len(spans) > 1 else None
+
+
 def pdf_document(row, manifest, pages, url, data, *, catalogue=None):
     watermark = re.compile(r"(?im)^.*?Câmara Municipal de São Paulo\s*/\s*SGP\s*/.*$")
     readable = [watermark.sub("", text).strip() for text in pages]
     if not readable or any(len(re.findall(r"\w+", page)) < 4 for page in readable):
         raise ValueError("PDF page has no usable text layer")
     complete_pages = "\n\n".join(readable)
-    source_text = isolate_act(complete_pages, row, catalogue)
-    start = complete_pages.index(source_text)
+    sections = rectification_sections(complete_pages, row, catalogue)
+    if sections:
+        source_text = "\n\n".join(complete_pages[a:b].strip() for a, b in sections)
+        start, end = sections[0][0], sections[-1][1]
+    else:
+        source_text = isolate_act(complete_pages, row, catalogue)
+        start = complete_pages.index(source_text)
+        end = start + len(source_text)
     offsets = []
     position = 0
     for page in readable:
@@ -256,7 +293,7 @@ def pdf_document(row, manifest, pages, url, data, *, catalogue=None):
         position += len(page) + 2
     signature = signed_closing(complete_pages, row, catalogue)
     page_range = {"first": bisect_right(offsets, start),
-                  "last": bisect_right(offsets, start + len(source_text) - 1), "total": len(readable)}
+                  "last": bisect_right(offsets, end - 1), "total": len(readable)}
     header = parser._clean_text(source_text[:1200])
     marks = list(ARTICLE.finditer(source_text))
     if not marks:
@@ -267,7 +304,9 @@ def pdf_document(row, manifest, pages, url, data, *, catalogue=None):
         articles.append({"number": article_number(mark),
                          "text": source_text[mark.start():end].strip(), "history": "unavailable"})
     retrieved = now_iso_utc()
-    return {**row, **({"printed_signature": signature} if signature else {}), "number": published_number(row), "title": row.get("title") or header, "jurisdiction": parser.JURISDICTION,
+    return {**row, **({"source_page_sections": [{"first": bisect_right(offsets, a), "last": bisect_right(offsets, b - 1)}
+                                                for a, b in sections]} if sections else {}),
+            **({"printed_signature": signature} if signature else {}), "number": published_number(row), "title": row.get("title") or header, "jurisdiction": parser.JURISDICTION,
             "text": source_text, "articles": articles, "availability": "full_text", "source_page_range": page_range,
             "consolidated": False, "status": "unknown", "licence": manifest["licence_note"],
             "source_url": url, "schema_version": "1.1.0", "fetched_at": retrieved,
