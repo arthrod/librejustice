@@ -799,3 +799,29 @@ def test_gazette_leaf_retains_official_provenance_separately_from_legal_annexes(
     assert not unresolved and not failures
     assert pages[0]["cited_url"] == cited and pages[0]["source_url"] == url
     assert pages[0]["sha256"] == hashlib.sha256(data.getvalue()).hexdigest()
+
+
+def test_multipart_gazette_requires_every_original_leaf_and_retains_table_extents(tmp_path, monkeypatch):
+    from overlay.ingest.parsers.sp_municipal import full_text, gazette
+    leaves = []
+    source = {}
+    for n in range(64, 70):
+        url = f"https://publisher.example/page-{n}.pdf"
+        raw = f"%PDF-page-{n}".encode()
+        leaves.append({"page": n, "source_url": url, "sha256": hashlib.sha256(raw).hexdigest()})
+        source[url] = raw
+    monkeypatch.setitem(gazette.CASE, "pages", leaves)
+    monkeypatch.setattr(gazette, "table_text", lambda _, leaf, top, bottom: f"table from page {leaf['page']}")
+    row = {**ROW, "id": gazette.CASE["id"], "doc_type": "decreto.lei", "date": "1940-11-29"}
+    captures = full_text.Captures(tmp_path / "acquisition/captures", source.__getitem__)
+    doc = gazette.resolve(row, MANIFEST, captures)
+    assert [a["number"] for a in doc["articles"]] == [str(i) for i in range(1, 9)]
+    assert [leaf["page"] for leaf in doc["gazette_pages"]] == list(range(64, 70))
+    assert [part["page"] for part in doc["articles"][2]["gazette_table_regions"]] == list(range(64, 70))
+    assert "table from page 68" in doc["text"]
+    assert doc["capture_scope"] == "first_gazette_page"
+    assert doc["transcription"]["table_quality"] == "machine_transcription_unreviewed"
+    source[leaves[3]["source_url"]] += b"changed"
+    corrupted = full_text.Captures(tmp_path / "other/captures", source.__getitem__)
+    with pytest.raises(ValueError, match="page 67"):
+        gazette.resolve(row, MANIFEST, corrupted)
