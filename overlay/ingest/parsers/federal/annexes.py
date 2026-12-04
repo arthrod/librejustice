@@ -1,6 +1,7 @@
 """Inventory publisher annex references and retain source-bound evidence."""
 import argparse
 import base64
+from collections import defaultdict
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -206,10 +207,18 @@ def main():
     reports.mkdir()
     name = "federal-annexes.jsonl"
     inspected = complete = 0
+    requests = defaultdict(list)
     with (args.store / "federal.jsonl").open() as src, (reports / name).open("w") as side, (args.output / "federal.jsonl").open("w") as out:
         for line in src:
             doc = json.loads(line)
             receipt = inspect(doc, args.cache, args.archive, acquire)
+            if receipt["gaps"]:
+                publications = receipt.get("gazette_catalogue", {}).get("publications") or [{}]
+                for pub in publications:
+                    requests[pub.get("fonte") or "sem referência confirmada"].append({
+                        "id": doc["id"], "page": pub.get("pagina"), "column": pub.get("coluna"),
+                        "known_gaps": receipt["gaps"], "publication_sha256": receipt["publication_sha256"],
+                    })
             seen = set()
             for asset in receipt["assets"]:
                 for transcription in asset.get("transcriptions", []):
@@ -217,7 +226,13 @@ def main():
                         continue
                     seen.add(transcription["sha256"])
                     text = (args.archive / transcription["capture_path"]).read_text().strip()
-                    doc["articles"].append({"number": f"anexo-fonte-{len(seen)}", "text": text, "source_url": asset["source_url"]})
+                    article = {"number": f"anexo-fonte-{len(seen)}", "text": text, "history": "unavailable",
+                               "source_url": asset["source_url"], "source_sha256": asset["sha256"],
+                               "transcription_sha256": transcription["sha256"]}
+                    if "page" in asset:
+                        article["source_page"] = asset["page"]
+                        article["source_box_points"] = asset["box_points"]
+                    doc["articles"].append(article)
                     doc["text"] += "\n\n" + text
             out.write(json.dumps(doc, ensure_ascii=False) + "\n")
             side.write(json.dumps(receipt, ensure_ascii=False) + "\n")
@@ -228,6 +243,8 @@ def main():
     report = json.loads((args.store / "reports/federal.json").read_text())
     report["annex_inventory"] = summary
     (reports / "federal.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    (reports / "federal-gazette-recovery.json").write_text(
+        json.dumps(dict(sorted(requests.items())), ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(summary))
 
 
