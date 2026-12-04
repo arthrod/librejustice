@@ -45,3 +45,20 @@ def test_inventory_label_without_text_or_provenance_is_not_verified(tmp_path):
         doc, status = recover(db, tmp_path, {"id_norma":"1","availability":"full_text","text":""}, has_assets=False)
     assert status == "absent_from_listing"
     assert doc["availability"] == "metadata_only"
+
+
+def test_existing_user_output_survives_publication(tmp_path, monkeypatch):
+    monkeypatch.delenv("JL_ALESP_DATABASE", raising=False)
+    with sqlite3.connect(tmp_path / "acquisition.sqlite") as db:
+        db.execute("CREATE TABLE acts(id,listing,state,url,sha,fetched)")
+        db.execute("INSERT INTO acts VALUES('1','{}','pending',NULL,NULL,NULL)")
+    inventory = tmp_path / "original.jsonl"
+    inventory.write_text('{"id_norma":"1"}\n')
+    work, output = tmp_path/"work", tmp_path/"output"
+    work.mkdir()
+    output.mkdir()
+    (output/"current").write_text("owner data")
+    import pytest
+    with pytest.raises(FileExistsError):
+        publisher.publish(tmp_path, inventory, output, work)
+    assert (output/"current").read_text() == "owner data"
