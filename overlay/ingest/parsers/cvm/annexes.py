@@ -14,6 +14,7 @@ from xml.etree import ElementTree
 from . import cvm_sources
 from .historical_notes import struck_notes
 from .published_annexes import append_published_pieces
+from .pdf_navigation import internal_link
 
 # Visually verified Brazil coat of arms from CVM Resolution 175 Annex I, page 1.
 CVM_CREST = "5b12cc436016c656c9437a4619e98ba14ab58d2b1d79b4bbaa7aeb448f21501e"
@@ -50,7 +51,7 @@ def annex_links(wrapper, source_url):
     return found
 
 
-def primary_gaps(source, published_text=None, historical=None):
+def primary_gaps(source, published_text=None, historical=None, navigation=None):
     if source.suffix.lower() == ".pdf":
         # Image objects can contain operative diagrams, signatures or letterhead.
         result = subprocess.run(["pdfimages", "-list", str(source)], check=True,
@@ -81,7 +82,20 @@ def primary_gaps(source, published_text=None, historical=None):
                 pending.add(number)
             if pending:
                 return [{"reason": "pdf_images_require_review", "pages": sorted(pending)}]
+            page_numbers = {(page.indirect_reference.idnum, page.indirect_reference.generation): number
+                            for number, page in enumerate(reader.pages, 1)}
             for number, page in enumerate(reader.pages, 1):
+                annotations = page.get("/Annots")
+                if annotations:
+                    unresolved = False
+                    for ref in annotations.get_object():
+                        link = internal_link(ref.get_object(), page_numbers, number)
+                        if link and navigation is not None:
+                            navigation.append(link)
+                        else:
+                            unresolved = True
+                    if unresolved:
+                        gaps.append({"reason": "pdf_annotations_require_review", "page": number})
                 content = page.get_contents()
                 if content is None:
                     continue
@@ -96,8 +110,6 @@ def primary_gaps(source, published_text=None, historical=None):
                     if op in graphics or op in {b"Do", b"INLINE IMAGE"}:
                         gaps.append({"reason": "pdf_graphics_require_review", "page": number})
                         break
-                if page.get("/Annots"):
-                    gaps.append({"reason": "pdf_annotations_require_review", "page": number})
         return gaps
     if source.suffix.lower() == ".docx":
         with zipfile.ZipFile(source) as zf:
@@ -145,9 +157,12 @@ def audit_doc(doc, cache, originals, attachments):
     wrapper = cache / f"cvm_{key}.html"
     source = originals.get(digest)
     historical = []
-    gaps = primary_gaps(source, doc.get("text"), historical) if source else [{"reason": "primary_bytes_missing"}]
+    navigation = []
+    gaps = primary_gaps(source, doc.get("text"), historical, navigation) if source else [{"reason": "primary_bytes_missing"}]
     assets = []
     receipt = dict(id=doc["id"], publication_sha256=digest, assets=assets, gaps=gaps)
+    if navigation:
+        receipt["internal_page_links"] = navigation
     if historical:
         receipt["historical_notes"] = historical
     if wrapper.is_file():

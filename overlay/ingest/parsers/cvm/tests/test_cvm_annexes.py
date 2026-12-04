@@ -49,3 +49,18 @@ def test_matching_header_dimensions_do_not_clear_other_image_bytes(tmp_path, mon
     listing = f"1 0 image 725 129 rgb 3 8 jpeg no {ref.idnum} 0"
     monkeypatch.setattr(annexes.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(stdout=listing))
     assert primary_gaps(path) == [{"reason": "pdf_images_require_review", "pages": [1]}]
+
+
+def test_pdf_page_navigation_preserves_destination_and_rejects_extra_actions():
+    from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject, NameObject, NumberObject
+    from overlay.ingest.parsers.cvm.pdf_navigation import internal_link
+
+    dest = ArrayObject([IndirectObject(7, 0, None), NameObject("/Fit")])
+    action = DictionaryObject({NameObject("/S"): NameObject("/GoTo"), NameObject("/D"): dest})
+    annotation = DictionaryObject({NameObject("/A"): action, NameObject("/Subtype"): NameObject("/Link"),
+                                   NameObject("/Rect"): ArrayObject([NumberObject(i) for i in (1, 2, 5, 7)])})
+    assert internal_link(annotation, {(7, 0): 4}, 2) == dict(
+        page=2, target_page=4, rectangle=[1, 2, 5, 7], destination=["/Fit"])
+    assert internal_link(annotation, {}, 2) is None
+    action[NameObject("/Next")] = DictionaryObject()
+    assert internal_link(annotation, {(7, 0): 4}, 2) is None
