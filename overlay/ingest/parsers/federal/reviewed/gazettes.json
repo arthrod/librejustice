@@ -421,5 +421,128 @@
         "label": "<<Tabela>>"
       }
     ]
+  },
+  "urn:lex:br:federal:decreto:1988-02-08;95705": {
+    "parent_sha256": "4b4370f775488631fae4642ed75915b3f028a147ab29e7d938de02ea0f2441c8",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95705-88.pdf",
+    "sha256": "7d62c25c4bd6ac6c2782a979cecd9f85e76de3e8924a95f6a816bbcea8b5f38a",
+    "regions": [
+      {
+        "label": "Anexo I",
+        "reviewed_table": "95705-I",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          1350,
+          859
+        ],
+        "pixel_dimensions": [
+          1350,
+          859
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95705-II",
+        "page": 2,
+        "pixel_box": [
+          0,
+          0,
+          1350,
+          863
+        ],
+        "pixel_dimensions": [
+          1350,
+          863
+        ]
+      }
+    ],
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo I deste decreto"
+      },
+      {
+        "reason": "referenced_annex_absent_after_signature",
+        "label": "Anexo II deste decreto"
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-02-23;95747": {
+    "parent_sha256": "9dca85e45d2414e2cedd89acc884af6cad164d399da10cb95f1cc15f6ae07a4e",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/anexo/and95747-88.pdf",
+    "sha256": "4456f65d910b7ddf5f8e2d2deb187a41374d3c283776493752f95885d9cdfb55",
+    "regions": [
+      {
+        "label": "Anexo I",
+        "reviewed_table": "95747-I",
+        "page": 1,
+        "pixel_box": [
+          0,
+          0,
+          859,
+          1350
+        ],
+        "pixel_dimensions": [
+          859,
+          1350
+        ]
+      },
+      {
+        "label": "Anexo II",
+        "reviewed_table": "95747-II",
+        "page": 2,
+        "pixel_box": [
+          0,
+          0,
+          863,
+          1350
+        ],
+        "pixel_dimensions": [
+          863,
+          1350
+        ]
+      }
+    ],
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Anexos>>"
+      },
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      }
+    ]
+  },
+  "urn:lex:br:federal:decreto:1988-01-27;95676": {
+    "parent_sha256": "88865d3315a99205e73d2821eed34f88785a98738fe9dbde3ee8d9be86f3d0de",
+    "source_url": "https://www.planalto.gov.br/cciVil_03/decreto/1980-1989/anexo/and95676-88.pdf",
+    "sha256": "1570e9a6349a1b109669e3a1bcf9007f42a7ac609becc5d612d0e377f2257048",
+    "regions": [
+      {
+        "label": "Funções de confiança — situações anterior e nova",
+        "transcript_file": "95676-funcoes.tsv",
+        "page_regions": [
+          {
+            "page": 1
+          },
+          {
+            "page": 2
+          }
+        ]
+      }
+    ],
+    "resolved_labels": [
+      {
+        "reason": "publisher_placeholder",
+        "label": "<<Tabela>>"
+      }
+    ]
   }
 }
