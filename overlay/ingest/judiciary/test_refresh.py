@@ -27,13 +27,14 @@ def test_reused_archive_does_not_skip_a_fresh_database(tmp_path, monkeypatch):
             return SimpleNamespace(stdout="\n".join(loaded))
         elif "input" in kwargs:
             assert command[-1] == "day=2021-01-04"
+            assert imports == [str(bundle / "stj.jsonl"), "resync-corpus-counts"]
             loaded.add(day.isoformat())
 
     monkeypatch.setattr(worker.subprocess, "run", run)
     worker.refresh(day, tmp_path, 1)
     worker.refresh(day, tmp_path, 1)
     assert verified == [bundle]
-    assert imports == [str(bundle / "stj.jsonl")]
+    assert imports == [str(bundle / "stj.jsonl"), "resync-corpus-counts"]
 
 
 def test_existing_delivery_matches_source_bytes_and_import_rows(tmp_path):

@@ -55,6 +55,7 @@ def refresh(since, root, limit):
                             str(Path(__file__).with_name("load.sql").resolve())], cwd=bundle,
                            env=pg_env, check=True)
             subprocess.run(["lj-ingest", "load-stj", str(bundle / "stj.jsonl")], check=True)
+            subprocess.run(["lj-ingest", "resync-corpus-counts"], check=True)
             # The native loader is idempotent if interrupted before this receipt.
             subprocess.run(
                 psql + ["-v", f"day={day.isoformat()}"],
