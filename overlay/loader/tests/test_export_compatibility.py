@@ -135,3 +135,26 @@ def test_cdc_reader_carries_source_commencement_separately_from_capture_date():
     assert "Início de vigência do ato: 1991-03-11." in article["nota"]
     assert record["fetched_at"][:10] in article["nota"]
     assert "histórico" in article["nota"]
+
+
+def test_revoked_act_with_open_article_version_reaches_index_and_dated_answer(tmp_path):
+    original = {
+        "text": "Art. 1º Antiga redação.", "effective_from": "2000-01-01",
+        "effective_to": "2004-12-31", "status": "superseded", "amended_by": None,
+        "evidence": "publication",
+    }
+    later = dict(original, text="Art. 1º Nova redação.", effective_from="2005-01-01",
+                 effective_to=None, status="in_force")
+    seed(tmp_path, status="revoked", articles=[{
+        "number": "1", "text": later["text"], "history": "verified",
+        "versions": [original, later],
+    }])
+    [path] = export_corpus(tmp_path, tmp_path / "state")
+    versions = json.loads(path.read_text())["articles"][0]["versions"]
+    assert versions[-1]["status"] == "revoked"
+    assert versions[0]["status"] == "superseded"
+    for day, expected in [("2002-02-02", "superseded"), ("2010-01-01", "unknown"),
+                          ("2026-12-02", "revoked"), ("2026-12-05", "revoked")]:
+        reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path, as_of=day)
+        assert reply["citation_details"][0]["status"] == expected
+        assert bool(reply["quotes"]) == (expected == "superseded")
