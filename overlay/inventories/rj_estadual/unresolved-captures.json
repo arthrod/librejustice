@@ -76,5 +76,13 @@
     "detail": "All four main annex sections are present. Ten tables fail alignment checks, and some printed ranges are ambiguous. The salary annex numbering jumps from III to V. Its Article 3 also includes superseded text and a replacement attributed to Law 701/1983.",
     "printed_signature_date": "1982-11-30",
     "publisher_reported_publication_date": "1982-12-01"
+  },
+  {
+    "publisher_id": "f46400ecb28fce1403256b6d004dc3d5",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/f46400ecb28fce1403256b6d004dc3d5?OpenDocument",
+    "sha256": "cf77d97c1118bf96a325603ebc7066de5ba7c085fbbaf3932e9f239f2835ddc8",
+    "capture_path": "unresolved-blobs/cf77d97c1118bf96a325603ebc7066de5ba7c085fbbaf3932e9f239f2835ddc8.gz",
+    "reason": "publisher_placeholder_without_enactment_text",
+    "detail": "The publisher page has an empty Texto da Lei section. Its technical sheet expressly warns that fictional values were entered in unspecified mandatory fields. The capture does not verify the printed act, publication date or legal status."
   }
 ]

@@ -40,9 +40,11 @@ def enumerate_pages(root, limit=None, client=None):
         for act, row in rows.items():
             label = row["publisher_status"]
             valid_identity = row["year"] is not None and row["number"].isdigit() and int(row["number"]) > 0
+            summary = row["summary"] or ""
+            absent = summary.casefold().rstrip(".") == "obs. esta lei não consta em nenhum arquivo"
             statuses[act] = {
-                "status": verified(label) if valid_identity else "unknown",
-                "evidence": evidence(receipt, "Status", label),
+                "status": verified(label) if valid_identity and not absent else "unknown",
+                "evidence": evidence(receipt, "Ementa", summary) if absent else evidence(receipt, "Status", label),
                 "retrieved_at": receipt["fetched_at"],
                 **({} if valid_identity else {"reason": "missing numbered and dated law identity"}),
             }
