@@ -370,3 +370,12 @@ def test_law_250_publisher_edition_skips_article_eight():
     assert law["availability"] == "metadata_only"
     assert law["metadata_only_reason"] == "article_8_absent_from_publisher_edition"
     assert law["articles"] == [] and law["capture"]["role"] == "act_record"
+
+
+def test_law_255_requires_both_pay_tables_named_by_article_three():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "255"]
+    assert law["availability"] == "metadata_only" and law["articles"] == []
+    assert law["metadata_only_reason"] == "missing_pay_tables_i_and_ii"

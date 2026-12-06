@@ -100,7 +100,7 @@ def extract(body):
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
-    if hashlib.sha256(body).hexdigest() in {MISSING_CAREER_ANNEX_CAPTURE, MISSING_ARTICLE_8_CAPTURE}:
+    if hashlib.sha256(body).hexdigest() in {MISSING_CAREER_ANNEX_CAPTURE, MISSING_ARTICLE_8_CAPTURE, MISSING_PAY_SCHEDULES}:
         return title, identity[1], date.isoformat(), [], publisher_status, ""
     if ((identity[1], identity[2]) == ("176", "1977")
             and re.search(r"discriminação dos anexos.*?desdobramento sintético", plain(article_section[0]), re.I)
@@ -208,6 +208,9 @@ SIGNED_DATES = {
 }
 
 
+# Law 255 article 3 incorporates two pay schedules absent from the archived text.
+MISSING_PAY_SCHEDULES = "3914b4980f5886c7f65fd59b04a3657b5246f64265d83a69dc061f76b1f358c9"
+
 # Law 250/1979 moves directly from article 7 to chapter II and article 9.
 MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d886b6326c069bc"
 
@@ -227,6 +230,8 @@ def parse(raw_input, manifest):
     reason = "missing_detailed_budget_annexes" if digest in INCOMPLETE_BUDGET_CAPTURES else None
     if digest == MISSING_CAREER_ANNEX_CAPTURE:
         reason = "missing_career_positions_annex"
+    if digest == MISSING_PAY_SCHEDULES:
+        reason = "missing_pay_tables_i_and_ii"
     if digest == MISSING_ARTICLE_8_CAPTURE:
         reason = "article_8_absent_from_publisher_edition"
     doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract,
