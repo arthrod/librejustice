@@ -3157,7 +3157,7 @@ captures:
     fetched_at: "2026-12-06T08:55:50.862401+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/legisla.json
-    sha256: 81f6a07310d7c071b6b3a10d484e3c05369db52dfb4cff95bbe548c10724a98b
+    sha256: e6ea39b69cdebbdec2058b1cc77415bc440cbde4a42d6e42ed8b926079e9e21c
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/sapl/am/legisla.json
@@ -3476,3 +3476,10 @@ captures:
     role: original_text
     url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/2019/11/135
     fetched_at: "2026-12-06T09:09:59.792464+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/967-legisla.html
+    sha256: c99761bc224b09eb487bf004346e06803f5cb4fe92d0740706078662b34ce984
+    media_type: text/html
+    role: original_text
+    url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/2016/6/1353
+    fetched_at: "2026-12-06T09:12:24.278407+00:00"
