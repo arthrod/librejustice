@@ -34,7 +34,7 @@ def original_publication_pieces(record, evidence):
         if commencement := record.get("commencement_date"):
             note += f" Início de vigência do ato: {commencement}."
         yield {
-            "num": f"Art. {number} (publicação original)", "num_key": f"jl-original-{number}",
+            "num": f"{number} (publicação original)", "num_key": f"jl-original-{number}",
             "nota": note,
             "versions": [{"status": "unknown", "date_debut": published, "source_asof": published,
                           "source_url": evidence["source_url"], "texte": article["text"]}],
