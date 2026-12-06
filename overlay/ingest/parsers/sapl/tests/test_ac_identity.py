@@ -69,3 +69,14 @@ def test_actual_scan_has_facsimile_without_assumed_identity():
     assert result["sha256"] == "875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d"
     assert result["bucket"] == "metadata_only"
     assert result["reason"] == "scan_without_reviewed_transcription"
+
+
+def test_municipal_law_with_matching_number_and_date(tmp_path):
+    local_law = LAW.copy()
+    local_law[1] = "O PREFEITO DO MUNICIPIO DE RIO BRANCO, Estado do Acre, sanciona a seguinte lei:"
+    assert assess(tmp_path, local_law)["bucket"] == "metadata_only"
+
+
+def test_mention_of_capital_in_incomplete_article_is_not_a_closing(tmp_path):
+    result = assess(tmp_path, LAW[:2] + ["Art. 1o O Estado cria em Rio Branco uma escola."])
+    assert result["bucket"] == "metadata_only"

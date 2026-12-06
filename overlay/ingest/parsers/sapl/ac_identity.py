@@ -15,8 +15,8 @@ HEADING = re.compile(
     re.M,
 )
 ARTICLE = re.compile(r"^[ \t]*art(?:igo|\.)?\s*(\d+)(?:[º°o]|\b)", re.M)
-CLOSING = re.compile(r"\b(?:rio branco|palacio rio branco|governador(?:a)? do estado|"
-                     r"(?:sala|mesa diretora) das? sessoes|assembleia legislativa do estado do acre)\b")
+CLOSING = re.compile(r"^[ \t]*(?:rio branco(?=[,\s]+\d)|palacio rio branco|governador(?:a)? do estado|"
+                     r"(?:sala|mesa diretora) das? sessoes|assembleia legislativa do estado do acre)\b", re.M)
 TYPES = {2: {"lei complementar"}, 3: {"lei", "lei ordinaria"}, 5: {"lei complementar consolidada"},
          6: {"emenda constitucional"}}
 
@@ -60,6 +60,9 @@ def _assess_text(row, text):
     articles = list(ARTICLE.finditer(folded, heading.end()))
     if not articles or [int(m[1]) for m in articles] != list(range(1, len(articles) + 1)):
         return "incomplete_or_ambiguous_article_sequence", evidence
+    preamble = folded[heading.end():articles[0].start()]
+    if not re.search(r"\b(?:governador(?:a)? do estado|assembleia legislativa)\b", preamble):
+        return "unverified_issuing_authority_identity", evidence
     end = CLOSING.search(folded, articles[-1].end())
     if not end or not all(
         len(re.findall(r"[a-z]{2,}", folded[m.end():stop])) >= 3
