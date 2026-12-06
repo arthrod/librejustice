@@ -58,8 +58,13 @@ def parse(raw_input, manifest):
 
 def parse_inventory(raw_input, manifest):
     from pathlib import Path
-    from overlay.ingest.core.runner import InventoryResult
+    from overlay.ingest.core.runner import InventoryResult, REPO_ROOT
     from overlay.ingest.parsers.pr_estadual.catalog import parse_catalog
+    if isinstance(raw_input, (str, Path)) and Path(raw_input).is_dir():
+        from overlay.ingest.parsers.pr_estadual.assembly import combine, parse_assembly
+        query = manifest["index_count_query"]
+        casa = parse_catalog(REPO_ROOT / query["casa_civil_archive"], manifest, parse)
+        return combine(casa, parse_assembly(Path(raw_input) / "alep", manifest))
     if isinstance(raw_input, (str, Path)) and str(raw_input).endswith(".tar.gz"):
         return parse_catalog(raw_input, manifest, parse)
     return InventoryResult(1, parse(raw_input, manifest), index_count=1)
