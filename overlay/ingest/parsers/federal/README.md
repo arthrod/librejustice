@@ -173,3 +173,38 @@ All-type annual reconciliation and the tenth paired year remain open. The
 1988 Senate annual response is missing from the freeze. The prior Senate robots
 403 precludes fetching it in this run. A secondary archive or two individually
 located laws cannot establish the missing annual enumeration.
+
+### Offline Senate acquisition (F3, F6, F7)
+
+Run from the checkout root with the overlay Python dependencies installed.
+
+```sh
+python -m overlay.ingest.parsers.federal.senate_acquisition /tmp/senate-acquisition
+cmp /tmp/senate-acquisition/summary.json overlay/inventories/federal/senate/acquisition-summary.json
+```
+
+The default denominator is the nine frozen F1 annual lists. Supply
+`--generation DIR` for a completed F1 detail freeze and repeat `--cache DIR` for
+additional official publication and URN captures in the existing collector's
+filename format. The command works entirely offline. The prior identified
+collector received HTTP 403 at the Senate robots endpoint.
+
+The ledger contains one row per Senate ID. Each acquired version has a role,
+publisher URL, raw SHA-256, text and parsed articles. The bundled captures
+include the three matching Senate URN responses and their Câmara compilations
+distributed by the Senate. The CDC also has a Câmara original linked from its
+official landing page in the federal sample fixture. No matching Senate original
+was available. The complete sequence of base article numbers was checked for
+each of these four bodies. Scan references remain metadata. Missing local detail
+is an acquisition gap and provides no evidence about what the publisher holds.
+The ledger preserves publication references and vides where captured for the
+separate status and refresh work.
+
+| Frozen tier | Full text | Metadata only | Failed |
+| --- | ---: | ---: | ---: |
+| A | 3 | 2,898 | 0 |
+| B | 0 | 8,244 | 0 |
+| C | 0 | 3,931 | 0 |
+
+All 15,076 distinct IDs reconcile. The 99% A and 98% B text targets remain
+open. The other years since 1889 and their nationwide denominator remain unknown.
