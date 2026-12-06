@@ -27,7 +27,7 @@ def plain(fragment):
     return " ".join("".join(parser.parts).split())
 
 
-def parse_capture(raw, manifest, host, locality, extract):
+def parse_capture(raw, manifest, host, locality, extract, *, metadata_only_reason=None):
     receipt = manifest["index_count_query"]["capture"]
     body = raw if isinstance(raw, bytes) else Path(raw).read_bytes()
     if body.startswith(b"\x1f\x8b"):
@@ -39,14 +39,16 @@ def parse_capture(raw, manifest, host, locality, extract):
     if url.scheme != "https" or url.hostname != host:
         raise ValueError("act source differs from the official publisher")
     title, number, date, articles, status, text = extract(body)
-    if not articles or len({article["number"] for article in articles}) != len(articles):
+    if (not articles and not metadata_only_reason) or len({article["number"] for article in articles}) != len(articles):
         raise ValueError("missing or ambiguous article boundaries")
     return [{
         "id": f"urn:lex:br;{locality}:estadual:lei:{date};{number}",
         "source_id": manifest["source_id"], "jurisdiction": manifest["jurisdiction"],
         "doc_type": "lei", "number": number, "date": date, "title": title,
-        "text": text,
-        "articles": articles, "consolidated": False, "availability": "full_text",
+        "text": "" if metadata_only_reason else text,
+        "articles": [] if metadata_only_reason else articles, "consolidated": False,
+        "availability": "metadata_only" if metadata_only_reason else "full_text",
+        **({"metadata_only_reason": metadata_only_reason} if metadata_only_reason else {}),
         "status": status, "licence": manifest["licence_note"], "source_url": receipt["url"],
         "fetched_at": receipt["fetched_at"], "schema_version": "1.1.0",
         "capture": {"sha256": digest, "media_type": "text/html", "role": "act_record",
