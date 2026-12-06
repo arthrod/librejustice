@@ -551,6 +551,28 @@
       }
     ]
   },
+  "ctn": {
+    "title": "Code du travail numérique, respostas e fichas",
+    "body": [
+      [
+        {
+          "type": "Text",
+          "text": "O Justiça Livre reúne respostas e fichas do Code du travail numérique, site do Ministério do Trabalho da França."
+        }
+      ]
+    ],
+    "reuse": [
+      {
+        "type": "Link",
+        "label": "Licence Ouverte 2.0",
+        "href": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+      },
+      {
+        "type": "Text",
+        "text": ", com indicação da fonte e da data da última atualização."
+      }
+    ]
+  },
   "fedlex": {
     "title": "Fedlex, direito federal suíço",
     "body": [
@@ -1457,7 +1479,7 @@
       [
         {
           "type": "Text",
-          "text": "Gallica, a biblioteca digital da Biblioteca Nacional da França, disponibiliza os volumes da Coletânea de acórdãos do Conseil d'État (Recueil Lebon) de 1848 a 1954. O Justiça Livre segmenta o texto reconhecido pelo Gallica nessas páginas em decisões do Conseil d'État e do Tribunal des conflits, com número, data, órgão julgador e página da Coletânea."
+          "text": "Gallica, a biblioteca digital da Biblioteca Nacional da França, disponibiliza os volumes da Coletânea de acórdãos do Conseil d'État (Recueil Lebon) de 1821 a 1954. O Justiça Livre segmenta o texto reconhecido pelo Gallica nessas páginas em decisões do Conseil d'État e do Tribunal des conflits, com número, data, órgão julgador e página da Coletânea."
         }
       ]
     ],
@@ -1483,7 +1505,7 @@
       [
         {
           "type": "Text",
-          "text": "A Revue générale du droit publica on-line decisões do Conseil d'État e do Tribunal des conflits, do século XIX até os dias atuais, com o nome pelo qual são citadas. O Justiça Livre incorpora o texto e esse nome."
+          "text": "A Revue générale du droit publica on-line decisões do Conseil d'État e do Tribunal des conflits, do século XIX até os dias atuais."
         }
       ]
     ],
