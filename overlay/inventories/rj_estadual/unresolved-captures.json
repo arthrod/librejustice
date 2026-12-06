@@ -47,5 +47,16 @@
     "capture_path": "unresolved-blobs/fab5a9a5cacf917d481abd77c53a8a9ddf00abcf89c6d58e1669ae0a3f33f2ea.gz",
     "reason": "missing_referenced_salary_annex",
     "detail": "Article 4 § 3 refers to the law’s salary-percentage annex. The captured text ends at the signature after Article 13 and lacks the annex."
+  },
+  {
+    "publisher_id": "45942d7e60f8e2cd0325658b00677755",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/45942d7e60f8e2cd0325658b00677755?OpenDocument",
+    "sha256": "3b882bd2f5d522ce613b6719ade19e5fe988abbfea33c7b49ffa6eef0de9e1c3",
+    "capture_path": "unresolved-blobs/3b882bd2f5d522ce613b6719ade19e5fe988abbfea33c7b49ffa6eef0de9e1c3.gz",
+    "reason": "unresolved_publisher_chronology",
+    "catalogue_date": "1982-10-16",
+    "printed_signature_date": "1982-10-26",
+    "publisher_reported_publication_date": "1980-10-27",
+    "detail": "The heading and catalogue give 16 October 1982. The signature reads 26 October 1982, and the technical sheet reports publication on 27 October 1980."
   }
 ]
