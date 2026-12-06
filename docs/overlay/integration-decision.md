@@ -27,6 +27,7 @@ allowed_core_files:
   - packages/lj-web/src/i18n/mod.rs
   - packages/lj-web/src/jurisdiction.rs
   - packages/lj-web/src/app.rs
+  - packages/lj-web/src/pages/law_page.rs
   - apps/lj-server/src/main.rs
   - apps/lj-ingest/src/pipeline/slugs.rs
   - mcp/lj_mcp.py
@@ -93,3 +94,7 @@ Upstream already provides clean boundaries for almost the entire system:
 2. **Additive-only revision window**: Until each source (`federal`, `sp_estadual`, `sp_municipal`, `cvm`) completes its first real-data parse in S3–S6, contract amendments are **additive only** (new optional fields, extended metadata, never breaking existing required fields or removing enum values).
 3. **Single merge gate**: Any proposed contract amendment or threshold tuning must land via an explicit PR against the S1 contracts branch (or `overlay/contracts/` after S1 merges) with updated schema tests in `overlay/contracts/tests/` passing `make -C overlay test`.
 4. **Core-file escalation**: No session may edit a core file outside `allowed_core_files` above without first amending this `allowed_core_files` list via PR review and re-running the S9 core-diff guard.
+
+## Brazilian article validity (Plan 2 R1–R3)
+
+The approved article-page hook renders Brazilian version status in the headline and timeline. It distinguishes an observed copy from a version with verified commencement.
