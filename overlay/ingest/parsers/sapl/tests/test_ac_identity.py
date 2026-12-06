@@ -149,3 +149,12 @@ def test_fallback_only_attests_matched_facsimile(tmp_path, monkeypatch):
 def test_official_heading_can_omit_de_before_year(tmp_path):
     lines = [LAW[0].replace("MARCO DE 1999", "MARCO 1999")] + LAW[1:]
     assert assess(tmp_path, lines)["evidence"]["identity_verified"]
+
+
+def test_external_table_reference_is_not_a_missing_annex_of_this_act(tmp_path):
+    article = "Art. 1o O preco sera fixado conforme a tabela anexa a Instrucao Especial INCRA n. 1/72 e a Tabela Price."
+    result = assess(tmp_path, LAW[:2] + [article] + LAW[3:])
+    assert result["bucket"] == "full_text"
+    assert "tabela anexa" in result["text"]
+    result = assess(tmp_path, LAW[:2] + [article + " Aprova-se o anexo desta lei."] + LAW[3:])
+    assert result["bucket"] == "metadata_only"

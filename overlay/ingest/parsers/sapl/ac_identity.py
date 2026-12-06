@@ -60,7 +60,10 @@ def _assess_text(row, text):
     if not re.search(r"\b(?:governador(?:a)? do estado|assembleia legislativa)\b", preamble):
         return "unverified_issuing_authority_identity", evidence
     evidence["identity_verified"] = True
-    if re.search(r"\b(?:anex[oa]s?|apendices?|tabelas?|quadros? anexos?)\b|\ufffc", folded):
+    # Exclude explicit external references from the gap check, leaving source text intact.
+    annex_context = re.sub(r"\btabela anexa a instrucao especial incra n[.o°\s]*\d+/\d+|\btabela price\b",
+                          "", folded)
+    if re.search(r"\b(?:anex[oa]s?|apendices?|tabelas?|quadros? anexos?)\b|\ufffc", annex_context):
         return "attachment_or_table_requires_review", evidence
     if "\ufffd" in text or "\x00" in text:
         return "damaged_transcription", evidence
