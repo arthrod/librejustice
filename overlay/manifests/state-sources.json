@@ -67,7 +67,14 @@
     "text_publisher": "SAPL da Assembleia Legislativa",
     "survey_fixture": "overlay/fixtures/raw/al_e1/e1-survey.json",
     "official_status": "Governor’s text establishes school mental-health policy in art. 1 and cites the supplementary DOE of 21 September as authoritative.",
-    "publication": "pending"
+    "publication": "pending",
+    "verified_ingest": {
+      "scope_pt": "Catálogo SAPL completo em 41 páginas.",
+      "partial_inventory_count": 4068,
+      "full_text": 1,
+      "metadata_only": 4067,
+      "failed": 0
+    }
   },
   {
     "uf": "AM",
@@ -963,7 +970,8 @@
         "revoked": 27,
         "unknown": 1
       },
-      "independent_casa_civil_snapshot": "overlay/fixtures/raw/rj_estadual/casa_civil_register.audit.json"
+      "independent_casa_civil_snapshot": "overlay/fixtures/raw/rj_estadual/casa_civil_register.audit.json",
+      "scope_pt": "Primeiras dezesseis páginas do catálogo de leis ordinárias da ALERJ."
     },
     "filtered_result": {
       "scope_pt": "Identificadores distintos nas primeiras 16 páginas de leis ordinárias da ALERJ, em ordem crescente",
@@ -1063,7 +1071,14 @@
     },
     "inventory_scope": "Assembly SAPL norms of multiple types. The count is the total reported by its paginated API.",
     "legislation_publisher": "Diário Oficial do Estado de Rondônia",
-    "scope": "Complete DOE edition 100 of 4 June 2024. Page 1 publishes Lei Complementar 1.233/2024."
+    "scope": "Complete DOE edition 100 of 4 June 2024. Page 1 publishes Lei Complementar 1.233/2024.",
+    "verified_ingest": {
+      "scope_pt": "Catálogo SAPL completo em 126 páginas.",
+      "partial_inventory_count": 12506,
+      "full_text": 1,
+      "metadata_only": 12505,
+      "failed": 0
+    }
   },
   {
     "uf": "RR",
