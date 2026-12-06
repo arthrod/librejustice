@@ -615,6 +615,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 596 gives dimensions but omits the newsstand models required by Article 8.
+    "483e3e37f08e5b32b7fce18e9eb1cf335cd27a80d4280eabcd965ba6bfce8602": "missing_newsstand_model_annexes",
     # Law 583 omits the investment schedules incorporated by Article 2.
     "30a6adf295a04c465e3a762cbdac7752247b115b9f54e00fc0d32ee0bc674a4d": "missing_investment_budget_annexes",
     # Law 582 gives the 1983 budget summary without the detailed annexes.
