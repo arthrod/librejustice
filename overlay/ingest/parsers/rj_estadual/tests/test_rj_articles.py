@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 9983
-    assert report["inventory_count"] == 9982
+    assert report["inventory"]["catalogue_records"] == 9997
+    assert report["inventory_count"] == 9996
     for number, date, publication, count in [
         ("661", "1983-05-23", "1983-05-24", 3),
         ("662", "1983-06-15", "1983-06-16", 2),
