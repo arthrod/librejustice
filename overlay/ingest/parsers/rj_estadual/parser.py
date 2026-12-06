@@ -4,6 +4,7 @@ from datetime import datetime
 
 from overlay.ingest.parsers.state_act_capture import parse_capture, plain
 from overlay.ingest.parsers.rj_estadual.tables import legal_text
+from overlay.ingest.parsers.rj_estadual.status import evidence, verified
 from overlay.ingest.parsers.statutory_articles import start_article
 
 
@@ -30,11 +31,11 @@ def extract(body):
         raise ValueError("ALERJ text heading and catalog number disagree")
 
     situation = re.search(r"Texto da Lei\s*\[\s*([^\]]+?)\s*\]", plain(section), re.I)
-    status = {"em vigor": "in_force", "revogada": "revoked", "revogado": "revoked"}.get(
-        situation[1].casefold() if situation else "", "unknown")
+    publisher_status = situation[1].strip() if situation else None
     # The dateline precedes the governor's signature after the last provision.
-    article_section = re.split(r'<div\b[^>]*>\s*(?:<(?:b|font)\b[^>]*>\s*)*\s*Rio\s+de\s+Janeiro,\s*\d',
-                               section, maxsplit=1, flags=re.I)
+    dateline = (r'(?:(?:<div\b[^>]*>|<b>|<font\b[^>]*>)\s*)+'
+                r'(?:Rio\s+de\s+Janeiro,\s*\d|Assembl[eé]ia Legislativa do Estado do Rio de Janeiro,\s*em\s+\d)')
+    article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
     content = article_section[0]
@@ -67,25 +68,51 @@ def extract(body):
         if chapter:
             fragment = fragment[:chapter.start()]
         articles.append(start_article(number, legal_text(fragment), []))
-    return title, identity[1], date.isoformat(), articles, status, legal_text(section[heading.start():])
+    return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(re.split(r"</b>", section, maxsplit=1, flags=re.I)[-1])
 
 
 def parse(raw_input, manifest):
-    return parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract)
+    doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract)
+    label = doc["status"]
+    doc["status"] = verified(label)
+    if label:
+        doc["status_evidence"] = evidence(manifest["index_count_query"]["capture"], "Texto da Lei", label)
+    return [doc]
 
 
 def parse_inventory(raw_input, manifest):
-    import json
     from pathlib import Path
+    from overlay.ingest.core.runner import InventoryResult
+
+    if not isinstance(raw_input, (str, Path)) or not Path(raw_input).is_dir():
+        return InventoryResult(1, parse(raw_input, manifest), index_count=1)
+    root = Path(raw_input)
+    if (root / "index.json").is_file():
+        return _parse_archive(root, manifest)
+
+    # The source manifest combines the independent 2024 act with the numbered
+    # acts in the 1975 archive. The raw inventory audit retains the 0/0 placeholder.
+    query = manifest["index_count_query"]
+    historical = _parse_archive(root / query["historic_archive"], manifest, numbered_only=True)
+    current, = parse(root / query["capture"]["filename"], manifest)
+    documents = [current, *historical.documents]
+    if len({d["id"] for d in documents}) != len(documents):
+        raise ValueError("overlapping law identities in ALERJ act corpora")
+    count = historical.inventory_count + 1
+    return InventoryResult(count, documents, historical.failures, index_count=count)
+
+
+def _parse_archive(root, manifest, numbered_only=False):
+    import json
     from overlay.ingest.core.publisher_archive import observe
     from overlay.ingest.core.runner import FailedRecord, InventoryResult
     from overlay.ingest.parsers.rj_estadual.inventory import DOC
     from overlay.ingest.parsers.rj_estadual.acquire import ORIGIN
 
-    if not isinstance(raw_input, (str, Path)) or not Path(raw_input).is_dir():
-        return InventoryResult(1, parse(raw_input, manifest))
-    root = Path(raw_input)
     planned = json.loads((root / "index.json").read_bytes())
+    if numbered_only:
+        planned = {key: entry for key, entry in planned.items()
+                   if not (entry.get("number") == "0" and entry.get("year") is None)}
     documents = []
     failures = []
     for key, entry in planned.items():

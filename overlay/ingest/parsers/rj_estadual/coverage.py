@@ -1,0 +1,59 @@
+"""Reconcile official ALERJ catalog records and their captured operative text."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import yaml
+
+from overlay.ingest.parsers.rj_estadual.pagination import enumerate_pages
+from overlay.ingest.parsers.rj_estadual.parser import parse_inventory
+
+
+def reconcile(catalog, act_archive, manifest, pages):
+    index = enumerate_pages(catalog, limit=pages)
+    acts = parse_inventory(act_archive, manifest)
+    records = {}
+    for key, row in index["records"].items():
+        status = index["statuses"][key]
+        records[key] = dict(number=row["number"], year=row["year"], status=status["status"],
+                            source=status["evidence"], bucket="metadata_only")
+        if "reason" in status:
+            records[key].update(bucket="failed", reason=status["reason"])
+    for failure in acts.failures:
+        if failure.id not in records:
+            raise ValueError("captured act is outside the frozen catalog")
+        records[failure.id].update(bucket="failed", reason=failure.error)
+    for doc in acts.documents:
+        key = urlsplit(doc["source_url"]).path.rsplit("/", 1)[-1].lower()
+        if key not in records or not doc["articles"]:
+            raise ValueError("act has no matching catalog record or verified articles")
+        row = records[key]
+        if row["number"] != doc["number"] or row["year"] != int(doc["date"][:4]):
+            raise ValueError("catalog and act identities disagree")
+        if row["status"] != doc["status"]:
+            row.update(status="unknown", status_conflict=doc.get("status_evidence"))
+        row.update(bucket="full_text", article_count=len(doc["articles"]), act_sha256=doc["capture"]["sha256"])
+    return {
+        "inventory_count": index["count"], "catalog_complete": index["complete"],
+        "next_publisher_offset": index["next_start"],
+        "buckets": {b: sum(r["bucket"] == b for r in records.values())
+                    for b in ("full_text", "metadata_only", "failed")},
+        "statuses": dict(sorted(Counter(r["status"] for r in records.values()).items())),
+        "records": records,
+    }
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("catalog", type=Path)
+    cli.add_argument("acts", type=Path)
+    cli.add_argument("manifest", type=Path)
+    cli.add_argument("--pages", required=True, type=int)
+    cli.add_argument("--summary", action="store_true")
+    args = cli.parse_args()
+    report = reconcile(args.catalog, args.acts, yaml.safe_load(args.manifest.read_bytes()), args.pages)
+    if args.summary:
+        report.pop("records")
+    print(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False))
