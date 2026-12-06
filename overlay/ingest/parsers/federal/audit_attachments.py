@@ -112,6 +112,9 @@ def _external(line, marks):
     patterns = (
         r"^acompanham? a mencionada portaria [A-Z]{2,6} n[º°]\s*\d+/\d{2,4}\b",
         rf"^anex[oa]s?(?:\s+{NUMBER})?\s+(?:(?:da|do|ao)\s+(?:lei|decreto(?:-lei)?)\s+n[º°o.]|ao orçamento geral da união)",
+        r"^em anexo ao orçamento geral da união\b",
+        r"^planta [A-Z]{2}-[0-9]+(?:[.-][0-9]+)+-[A-Z]+ [0-9]+, constante proc\. "
+        r"MME n[°º]\s*\d{5}\.\d{6}/\d{2}-\d{2}\b",
         r"^planta(?: [A-Z]{2}-[0-9]+(?:[.-][0-9]+)+-[A-Z]+ [0-9]+)? constante do processo "
         r"(?:MME|PRONI) n[°º]\s*\d{5}\.\d{6}/\d{2}-\d{2}\b",
         # A period inside the publisher's drawing number is not a sentence break.
