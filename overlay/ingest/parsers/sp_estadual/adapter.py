@@ -1,5 +1,4 @@
 """São Paulo adapter for ALESP's official XML inventory and act HTML."""
-import re
 
 from overlay.ingest.core.state_adapter import Act, StateCapture
 from . import alesp
@@ -58,12 +57,12 @@ class StateAdapter:
         if selected:
             self.amending_acts[act["doc_type"], act["number"], act["date"]] = alesp._build_amending_info_from_doc(doc)
         doc.update({k: act[k] for k in ("id_norma", "propositura", "source_situation") if k in act})
-        doc["status"] = self.status(act)
+        inventory_status = self.status(act)
+        if doc["status"] != "revoked" or inventory_status == "revoked":
+            doc["status"] = inventory_status
+            doc["status_evidence"] = {"source_url": act["source_url"], "capture": act["capture"],
+                                      "title": act["title"]}
         return doc
 
     def status(self, act: Act) -> str:
-        situation = act.get("source_situation")
-        if situation == "1":
-            revoked = re.search(r"\(\s*revogad[ao]\s*\)|^\s*revogad[ao]\b", act["title"], re.I)
-            return "revoked" if revoked else "in_force"
-        return "revoked" if situation == "5" else "unknown"
+        return alesp.act_status(act["title"], act.get("source_situation"))
