@@ -75,7 +75,8 @@ def revoked_article(doc, article):
             # With no repeal date, the open wording cannot establish when the
             # revocation occurred. Keep the text available for inspection.
             before = date.fromisoformat(observed) - timedelta(days=1)
-            versions.append({**version, "status": "unknown", "effective_to": before.isoformat()})
+            status = "unknown" if version["status"] in {"in_force", "superseded"} else version["status"]
+            versions.append({**version, "status": status, "effective_to": before.isoformat()})
     versions.append({
         "text": article["text"], "effective_from": observed, "effective_to": None,
         "status": "revoked",

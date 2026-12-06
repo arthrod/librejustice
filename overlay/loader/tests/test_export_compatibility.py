@@ -165,7 +165,7 @@ def test_annex_cannot_establish_commencement_for_enclosing_law():
 
     article = {"number": "4", "title_path": "ANEXO II",
                "text": "Art. 4º Este decreto entra em vigor na data de sua publicação."}
-    assert _act_commencement([article], "2020-01-01") is None
+    assert _act_commencement([article], "2020-01-01", "decreto") is None
 
 
 def test_act_revocation_preserves_verified_earlier_vacatio(tmp_path):
