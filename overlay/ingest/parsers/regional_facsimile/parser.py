@@ -6,10 +6,11 @@ import subprocess
 
 from overlay.ingest.core.runner import InventoryResult, MANIFESTS_DIR, REPO_ROOT
 from overlay.ingest.core.state_adapter import StateCapture
+from .tocantins import annotated_body
 from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, start_article
 
 
-def verified_body(content, profile):
+def verified_body(content, profile, *, uf=None):
     # Keep form feeds: RS is a complete gazette and several acts cross pages.
     output = subprocess.run(
         ["pdftotext", "-" + profile.get("extraction_order", "layout"), "-enc", "UTF-8", "-", "-"],
@@ -32,6 +33,15 @@ def verified_body(content, profile):
     if sha256(text.encode()).hexdigest() != profile["body_sha256"]:
         raise ValueError("Extracted statutory text differs from verified transcription")
 
+    expected = [str(n) for n in range(1, profile["article_count"] + 1)]
+    if uf == "to":
+        return annotated_body(body, expected)
+    if reviewed := profile.get("reviewed_transcription"):
+        # Roraima's scanned page is legible, but its embedded OCR corrupts even
+        # the article numbers. Use the transcription only after both hash checks.
+        body = Path(__file__).with_name(reviewed).read_text(encoding="utf-8").splitlines()
+        text = "\n".join(body)
+
     articles = []
     for line in body:
         number = ALESP.match_article_start(line)
@@ -39,7 +49,6 @@ def verified_body(content, profile):
             articles.append(start_article(number, line, []))
         elif articles:
             append_paragraph(articles[-1], line)
-    expected = [str(n) for n in range(1, profile["article_count"] + 1)]
     if [article["number"] for article in articles] != expected:
         raise ValueError("Official article boundaries differ from frozen evidence")
     return text, articles
@@ -51,6 +60,7 @@ class StateAdapter:
         self.manifest = manifest
         uf = manifest["source_id"].removesuffix("_estadual")
         profiles = json.loads(Path(__file__).with_name("evidence.json").read_bytes())
+        self.uf = uf
         self.profile = profiles[uf.upper()]
         survey = json.loads((MANIFESTS_DIR / "state-sources.json").read_bytes())
         row, = [row for row in survey if row["uf"] == uf.upper()]
@@ -94,7 +104,7 @@ class StateAdapter:
                     or body_capture.fetched_at != gazette["fetched_at"]
                     or body_capture.sha256 != gazette["sha256"]):
                 raise ValueError("Gazette differs from the frozen official edition")
-        text, articles = verified_body(body_capture.content, profile)
+        text, articles = verified_body(body_capture.content, profile, uf=self.uf)
         reason = profile.get("metadata_only_reason")
         doc = {
             "id": self.identifier, "source_id": self.manifest["source_id"],
@@ -102,11 +112,11 @@ class StateAdapter:
             "number": profile["number"], "date": profile["date"], "title": sample["title"],
             "text": "" if reason else text, "articles": [] if reason else articles,
             "availability": "metadata_only" if reason else "full_text",
-            "consolidated": False, "status": self.status(sample),
+            "consolidated": profile.get("capture_role") == "consolidated_text", "status": self.status(sample),
             "licence": self.manifest["licence_note"], "source_url": capture.url,
             "fetched_at": capture.fetched_at, "schema_version": self.manifest["schema_version"],
             "capture": {"sha256": sample["sha256"], "media_type": "application/pdf",
-                        "role": "original_text", "retrieved_at": capture.fetched_at},
+                        "role": profile.get("capture_role", "original_text"), "retrieved_at": capture.fetched_at},
             "facsimile": {"source_url": body_capture.url, "capture_path": body_capture.act["path"],
                           "pages": profile["pages"], "article_page_start": profile["page_start"],
                           "article_page_end": profile["page_end"], "identity_method": "official_pdf_heading"},

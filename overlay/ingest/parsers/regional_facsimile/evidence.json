@@ -101,6 +101,19 @@
     "skip_lines": [],
     "body_sha256": "6a2d27a4d37714925a8dbfb186f69fbf8ed53afc0f0d7f935d66ba9675dbede4"
   },
+  "RR": {
+    "number": "1956",
+    "date": "2024-03-13",
+    "heading": "LEI N9 1.956, DE 13 DE MARÇO DE 2024",
+    "pages": 2,
+    "page_start": 1,
+    "page_end": 1,
+    "last_line": "Art. 3P Esta Lei entra em vigor na data de sua publicação",
+    "article_count": 3,
+    "skip_lines": [],
+    "reviewed_transcription": "rr-1956.txt",
+    "body_sha256": "d4fe1e8c6739f0b3872d597c995528f5584275d251ed5570931d072fd2cc8272"
+  },
   "RS": {
     "number": "15149",
     "date": "2018-04-16",
@@ -112,5 +125,18 @@
     "article_count": 2,
     "skip_lines": [],
     "body_sha256": "467e3ffd48f78fc51901b7f9a1189daa07c81f5d77d990f74a48a3c0e92233f6"
+  },
+  "TO": {
+    "number": "1307",
+    "date": "2002-03-22",
+    "heading": "LEI Nº 1.307, DE 22 DE MARÇO DE 2002.",
+    "pages": 18,
+    "page_start": 1,
+    "page_end": 18,
+    "last_line": "Art. 41. Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 41,
+    "skip_lines": [],
+    "capture_role": "consolidated_text",
+    "body_sha256": "5cd7bca88051982baae89983f7f10800f078ddadbc6ee613a546fd97a2bd7c36"
   }
 }
