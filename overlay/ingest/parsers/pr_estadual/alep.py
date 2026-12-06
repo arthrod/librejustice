@@ -35,27 +35,25 @@ def verified_response(root, ledger, key):
     return json.loads(body), meta["request"]
 
 
+def complete_type(root, ledger, code):
+    key = "all-1" if code == 1 else f"type-{code}"
+    response, query = verified_response(root, ledger, key)
+    probe, probe_query = verified_response(root, ledger, f"total-{code}")
+    validate_result(probe, code, require_complete=False)
+    total = probe["totalRegistrosSemLimitador"]
+    if (probe_query != {"codigoTipoNormaLegal": code, "numeroMaximoRegistro": 1}
+            or query != {"codigoTipoNormaLegal": code, "numeroMaximoRegistro": max(1, total)}
+            or response["totalRegistrosSemLimitador"] != total):
+        raise ValueError("ALEP capture disagrees with the independent total probe or type filter")
+    return validate_result(response, code), ledger[key], total
+
+
 def audit(root):
     root = Path(root)
     ledger = json.loads((root / "receipts.json").read_bytes())
     report = {}
     for code, name in TYPES.items():
-        probe, query = verified_response(root, ledger, f"total-{code}")
-        if query != {"codigoTipoNormaLegal": code, "numeroMaximoRegistro": 1}:
-            raise ValueError("wrong ALEP total probe")
-        validate_result(probe, code, require_complete=False)
-        declared = probe["totalRegistrosSemLimitador"]
-        rows = []
-        for key, meta in ledger.items():
-            fields = meta["request"]
-            if fields.get("codigoTipoNormaLegal") != code or key.startswith("total-"):
-                continue
-            payload, _ = verified_response(root, ledger, key)
-            if code == 1 and key == "type-1":
-                # This capped unfiltered preview overlaps the annual partitions.
-                validate_result(payload, code, require_complete=False)
-                continue
-            rows.extend(validate_result(payload, code, fields.get("ano")))
+        rows, _, declared = complete_type(root, ledger, code)
         ids = {row["codigo"] for row in rows}
         years = Counter(str(row["ano"]) for row in rows)
         report[name] = {

@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from overlay.ingest.core.publisher_archive import observe
 from overlay.ingest.core.publisher_http import PublisherClient
-from overlay.ingest.parsers.pr_estadual.alep import ENDPOINT, TYPES, validate_result, verified_response
+from overlay.ingest.parsers.pr_estadual.alep import ENDPOINT, TYPES, complete_type, validate_result
 
 
 def refresh(root, client):
@@ -41,9 +41,8 @@ def grouped(root):
     ledger = json.loads((root / "receipts.json").read_bytes())
     records = defaultdict(list)
     for code in TYPES:
-        key = "all-1" if code == 1 else f"type-{code}"
-        payload, _ = verified_response(root, ledger, key)
-        for row in validate_result(payload, code):
+        rows, _, _ = complete_type(root, ledger, code)
+        for row in rows:
             records[f"{code}/{row['codigo']}"].append(row)
     return records
 

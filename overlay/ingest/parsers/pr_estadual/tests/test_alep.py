@@ -65,3 +65,26 @@ def test_second_six_request_observation_has_identical_bytes_at_later_times():
         assert before["url"] == after["url"] and before["request"] == after["request"]
         assert before["sha256"] == after["sha256"]
         assert datetime.fromisoformat(after["fetched_at"]) > datetime.fromisoformat(before["fetched_at"])
+
+
+def test_diff_refuses_self_consistent_truncation_and_wrong_filter(tmp_path):
+    import gzip
+    import hashlib
+    import json
+    import shutil
+    from pathlib import Path
+    from overlay.ingest.parsers.pr_estadual.alep_refresh import changes
+    original = Path(__file__).resolve().parents[5] / "overlay/inventories/pr_estadual/alep"
+    copy = tmp_path / "snapshot"
+    shutil.copytree(original, copy)
+    ledger = json.loads((copy / "receipts.json").read_bytes())
+    meta = ledger["type-2"]
+    response = json.loads(gzip.decompress((copy / "blobs" / (meta["sha256"] + ".gz")).read_bytes()))
+    response["lista"].pop()
+    response["totalRegistrosSemLimitador"] -= 1
+    body = json.dumps(response).encode()
+    meta["sha256"] = hashlib.sha256(body).hexdigest()
+    (copy / "blobs" / (meta["sha256"] + ".gz")).write_bytes(gzip.compress(body))
+    (copy / "receipts.json").write_text(json.dumps(ledger))
+    with pytest.raises(ValueError, match="independent"):
+        changes(original, copy)
