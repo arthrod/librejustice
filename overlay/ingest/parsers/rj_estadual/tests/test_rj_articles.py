@@ -130,6 +130,11 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert [article["number"] for article in law665["articles"]] == ["1", "2"]
     assert law665["publication_date"] == law665["commencement_date"] == "1983-07-08"
     assert law665["status"] == "in_force"
+    law666, = [doc for doc in docs if doc["number"] == "666" and doc.get("date") == "1983-07-21"]
+    assert [article["number"] for article in law666["articles"]] == ["1", "2"]
+    assert law666["catalogue_date"] == "1983-06-23"
+    assert law666["publication_date"] == law666["commencement_date"] == "1983-07-27"
+    assert law666["status"] == "revoked"
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
