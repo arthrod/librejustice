@@ -8,7 +8,7 @@ SQLite support through Python and a Linux Docker VM with cgroup v2
 `lj-ingest` binary. The Python overlay is mounted from this checkout.
 
 ```sh
-bash docs/benchmarks/wave1/native/run.sh \
+bash docs/overlay/wave1/native/run.sh \
   "$snapshots/20261204T140218Z-db99040b0b9f" "$PWD/new-native-result.json"
 ```
 

@@ -32,7 +32,7 @@ scratch=$(mktemp -d)
 git clone --quiet --shared --no-checkout . "$scratch/importer"
 git -C "$scratch/importer" checkout --quiet --detach 6581b16042814aa9eeaac64034a64e0496ff974d
 uv run --no-project --with 'openpyxl==3.1.5' --with 'PyYAML==6.0.4' --with 'jsonschema==4.26.0' \
-  python docs/benchmarks/wave1/pr-rj/measure.py "$scratch/importer" > "$scratch/result.json"
+  python docs/overlay/wave1/pr-rj/measure.py "$scratch/importer" > "$scratch/result.json"
 ```
 
 Add `--historic-only` to the measurement command for the two 1975 acts. Use `--backfill-only` for the nonzero, independently replayed historical backfill. For the 16-page inventory, check out `4d42f164a2d34cc9853eeebe4ea82cf2e2af0efc` in the private importer clone and use `--portal-only`.
