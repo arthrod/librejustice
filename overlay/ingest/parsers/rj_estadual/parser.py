@@ -419,7 +419,7 @@ def extract(body):
             # A preceding amendment names the nested provision in another act.
             target = re.search(
                 r"\bart(?:\.|igo)\s*(\d+)(?: e seu parágrafo único)?\s+d[ao] (?:Decreto-lei|Lei)\b"
-                r".*(?:passa a (?:vigor(?:ar)? com|ter) a seguinte redação|"
+                r".*(?:passa (?:a )?vigor(?:ar)? com a seguinte redação|passa a ter a seguinte redação|"
                 r"fica acrescido do seguinte inciso|parágrafo único com a seguinte redação):\s*$",
                 previous_line, re.I,
             )

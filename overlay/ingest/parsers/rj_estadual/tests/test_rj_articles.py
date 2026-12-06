@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 9409
-    assert report["inventory_count"] == 9408
+    assert report["inventory"]["catalogue_records"] == 9423
+    assert report["inventory_count"] == 9422
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -1571,3 +1571,20 @@ def test_meier_lodge_law_uses_replacement_article_without_losing_original():
     assert articles[0]["text"] == "Art. 1º - É concedido o Título de Utilidade Pública a Loja Méier - AMORC, com sede neste Estado."
     assert articles[0]["editorial_notes"] == ["Nova redação dada pela Lei nº 693/1983."]
     assert "Art. 1º - É concedido o Título de Utilidade Pública a LOJA CAPÍTULO MÉIER-AMORC" in rendition
+
+
+def test_prison_benefit_act_retains_quoted_amendments_and_veto():
+    import gzip
+
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    captures = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    raw = gzip.decompress(
+        (captures / "1771c6bbe8d2f38d804580e5c6aa265c9c4b7bc5a20a90c0efe4c32caf5c073b.gz").read_bytes()
+    )
+    _, number, _, articles, _, _ = extract(raw)
+    assert number == "660"
+    assert [article["number"] for article in articles] == ["1", "2", "3", "4"]
+    assert "Art. 13 -" in articles[0]["text"]
+    assert "(VETADO)" in articles[0]["text"]
+    assert "Art. 19 -" in articles[1]["text"]
