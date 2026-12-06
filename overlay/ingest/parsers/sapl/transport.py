@@ -1,25 +1,43 @@
 """Serial identified acquisition with resumable, URL-bound page receipts."""
 
 from hashlib import sha256
+from math import isfinite
 import json
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener
-from urllib.robotparser import RobotFileParser
 
-from ...core.state_adapter import STATE_USER_AGENT
 from ..federal.senate_transport import NoRedirect
 from .inventory import atomic, inspect, origin, page_url, parse_page, save
+from .robots import Policy
+
+
+STATE_USER_AGENT = "JusticaLivre/1.0 (+https://librejustice.org; https://github.com/arthrod/librejustice/issues)"
 
 
 class Client:
-    def __init__(self, uf):
+    def __init__(self, uf, root=None):
         self.origin = origin(uf)
         self.open = build_opener(NoRedirect()).open
         self.last = None
         self.interval = 1
         self.rules = None
+        self.clock_path = root / "last-request.json" if root is not None else None
+        self.wall_start = None
+        if self.clock_path and self.clock_path.exists():
+            clock = json.loads(self.clock_path.read_bytes())
+            if clock["origin"] != self.origin:
+                raise ValueError("request clock origin mismatch")
+            started, interval = clock["started"], clock["interval"]
+            if not isfinite(started) or not isfinite(interval) or interval < 1:
+                raise ValueError("invalid SAPL request clock")
+            self.interval = interval
+            self.last = time.monotonic() - max(0, time.time() - started)
+
+    def _save_clock(self):
+        if self.clock_path is not None and self.wall_start is not None:
+            save(self.clock_path, dict(origin=self.origin, started=self.wall_start, interval=self.interval))
 
     def _read(self, url):
         parts = urlsplit(url)
@@ -29,6 +47,8 @@ class Client:
             if self.last is not None:
                 time.sleep(max(0, self.last + self.interval - time.monotonic()))
             self.last = time.monotonic()
+            self.wall_start = time.time()
+            self._save_clock()
             try:
                 req = Request(url, headers={"User-Agent": STATE_USER_AGENT})
                 with self.open(req, timeout=60) as response:
@@ -36,7 +56,7 @@ class Client:
                         raise ValueError(f"unexpected HTTP {response.status}")
                     return response.read()
             except HTTPError as exc:
-                if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                if exc.code not in (408, 500, 502, 503, 504) or attempt == 2:
                     raise
                 delay = exc.headers.get("Retry-After")
                 if delay and not delay.isdecimal():
@@ -57,22 +77,22 @@ class Client:
                 if exc.code not in (404, 410):
                     raise
                 data = ""
-            rules = RobotFileParser()
-            rules.parse(data.splitlines())
-            rate = rules.request_rate("JusticaLivre")
-            self.interval = max(1, rules.crawl_delay("JusticaLivre") or 0,
-                                rate.seconds / rate.requests if rate else 0)
-            self.rules = rules
-        if not self.rules.can_fetch("JusticaLivre", url):
+            self.rules = Policy(data)
+            self.interval = self.rules.interval
+            self._save_clock()
+        if not self.rules.permits(url):
             raise PermissionError(f"robots disallows {url}")
         return self._read(url)
 
 
 def acquire(uf, root):
-    client = Client(uf)
+    client = Client(uf, root)
     page = 1
     seen = set()
     expected = None
+    if (root / "manifest.json").exists():
+        # Keep the prior digest evidence, but revoke completion while revalidating.
+        save(root / "acquisition-report.json", dict(uf=uf, status="in_progress"))
     try:
         while True:
             url = page_url(uf, page)
