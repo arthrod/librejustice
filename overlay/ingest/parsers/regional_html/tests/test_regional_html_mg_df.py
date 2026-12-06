@@ -24,6 +24,11 @@ def test_mg_keeps_quoted_amendment_in_its_enacting_article():
     assert doc["text"].endswith("ROMEU ZEMA NETO")
 
 
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])
+def test_mg_preserves_the_same_legal_text_in_both_publisher_encodings(encoding):
+    assert mg.extract(MG.decode("cp1252").encode(encoding)) == mg.extract(MG)
+
+
 def test_df_keeps_amendments_vetoes_suspension_and_republication():
     doc = df.extract(DF)
     assert (doc["number"], doc["date"], doc["publication_date"]) == (

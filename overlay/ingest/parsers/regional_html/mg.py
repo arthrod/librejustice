@@ -29,7 +29,11 @@ def table_rows(table):
 
 
 def extract(content: bytes) -> dict:
-    html = re.sub(r"<table\b[^>]*>.*?</table>", table_rows, content.decode("cp1252"), flags=re.I | re.S)
+    try:
+        html = content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        html = content.decode("cp1252")
+    html = re.sub(r"<table\b[^>]*>.*?</table>", table_rows, html, flags=re.I | re.S)
     lines = [b.text for b in read_blocks(html, "class", "WordSection1")]
     heading = HEADING.fullmatch(lines[0])
     if not heading or lines.count("ROMEU ZEMA NETO") != 1:
