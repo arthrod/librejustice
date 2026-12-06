@@ -33,6 +33,39 @@ from .strike import StrikeMarkup
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
+# ALESP DPAAN, Situações das Normas (idSituacao).
+SITUATIONS = {
+    "0": "Não informada", "1": "Sem revogação expressa", "2": "Declarada inconstitucional",
+    "3": "Eficácia suspensa", "4": "Eficácia exaurida", "5": "Revogada", "6": "Anulada",
+}
+
+
+def act_status(title, situation=None):
+    marker = r"\(\s*revogad[ao](?:\s+pel[ao]\s+[^)]+)?\s*\)|^\s*revogad[ao](?:\s+pel[ao]\b|[.\s]*$)"
+    if situation == "5" or re.search(marker, title, re.I):
+        return "revoked"
+    return "unknown"
+
+
+def status_observation_date(doc):
+    capture = (doc.get("status_evidence") or {}).get("capture") or {}
+    return (capture.get("retrieved_at") or doc.get("fetched_at") or "")[:10]
+
+
+def version_status(doc, version):
+    if ((doc.get("source_situation") in {"2", "3", "4", "6"} or doc.get("status") == "revoked")
+            and version["status"] == "in_force" and not version.get("effective_to")):
+        return "unknown"
+    return version["status"]
+
+
+def safe_record(doc):
+    """Reconcile legacy ALESP defaults without changing verified article history."""
+    if doc.get("source_id") == "sp_estadual" and doc.get("status") == "in_force":
+        return dict(doc, status=act_status(doc.get("title", ""), doc.get("source_situation")))
+    return doc
+
+
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 LEXML_URN_RE = re.compile(
     r"^urn:lex:br([;:][a-z0-9._-]+)+:[0-9]{4}(-[0-9]{2}-[0-9]{2})?;[a-z0-9._-]+$"
@@ -844,6 +877,8 @@ def _extract_commencement_from_articles(
 ) -> tuple[str, str, str] | None:
     """Return (effective_from, prev_end, evidence) if commencement rule is verifiable."""
     for art in articles:
+        if re.search(r"\b(?:anexo|regulamento|apêndice)\b", art.get("title_path", ""), re.I):
+            continue
         text = str(art.get("text") or "")
         # Match the act's operative clause, excluding quoted drafting examples.
         clause = re.match(
@@ -858,9 +893,9 @@ def _extract_commencement_from_articles(
         text = text[clause.end():]
 
         # Pattern 1: "entra em vigor após decorridos N (...) dias de sua publicação oficial"
-        m_vac = re.match(
+        m_vac = re.fullmatch(
             r"entra(?:r[áa])?\s+em\s+vigor\s+(?:ap[óo]s\s+decorridos|no\s+prazo\s+de)\s+"
-            r"(\d+)\s*(?:\([^)]+\))?\s*dias,?\s+(?:de|a\s+partir\s+da(?:\s+data\s+de)?)\s+(?:sua\s+)?publica[çc][ãa]o",
+            r"(\d+)\s*(?:\([^)]+\))?\s*dias,?\s+(?:de|a\s+partir\s+da(?:\s+data\s+de)?)\s+(?:sua\s+)?publica[çc][ãa]o(?:\s+oficial)?[.]?",
             text,
             re.IGNORECASE,
         )
@@ -874,8 +909,8 @@ def _extract_commencement_from_articles(
             return eff_date.isoformat(), prev_end.isoformat(), "commencement_clause"
 
         # Pattern 2: "entra em vigor na data de sua publicação"
-        if re.match(
-            r"entra(?:r[áa])?\s+em\s+vigor\s+na\s+data\s+de\s+sua\s+publica[çc][ãa]o",
+        if re.fullmatch(
+            r"entra(?:r[áa])?\s+em\s+vigor\s+na\s+data\s+de\s+sua\s+publica[çc][ãa]o[.]?",
             text,
             re.IGNORECASE,
         ):
@@ -885,9 +920,9 @@ def _extract_commencement_from_articles(
                 return pub.isoformat(), prev_end.isoformat(), "commencement_clause"
 
         # Pattern 3: explicit calendar date "entra em vigor em DD de <mes> de YYYY"
-        m_date = re.match(
+        m_date = re.fullmatch(
             r"entra(?:r[áa])?\s+em\s+vigor\s+(?:em|no\s+dia)\s+(\d{1,2})[ºo°]?\s+de\s+"
-            r"([A-Za-zÀ-ÖØ-öø-ÿ]+)\s+de\s+(\d{4})",
+            r"([A-Za-zÀ-ÖØ-öø-ÿ]+)\s+de\s+(\d{4})[.]?",
             text,
             re.IGNORECASE,
         )
@@ -979,11 +1014,12 @@ def _find_amending_act_for_notes(
             cand = f"{int(m.group('year')):04d}-{int(m.group('month')):02d}-{int(m.group('day')):02d}"
             if _is_valid_iso_date(cand):
                 cite_date = cand
-        if cite_date and (dt, num, cite_date) in amending_index:
-            return amending_index[(dt, num, cite_date)]
-        for (idx_dt, idx_num, _idx_date), info in amending_index.items():
-            if idx_dt == dt and idx_num == num:
-                return info
+        if cite_date:
+            return amending_index.get((dt, num, cite_date))
+        matches = [info for (kind, number, _), info in amending_index.items()
+                   if (kind, number) == (dt, num)]
+        if len(matches) == 1:
+            return matches[0]
     return None
 
 
@@ -1230,9 +1266,7 @@ def parse_act_html(
         else ("original_text" if articles else "act_record")
     )
 
-    status = "in_force"
-    if "revogada" in title.lower() or "revogado" in title.lower():
-        status = "revoked"
+    status = act_status(title)
 
     doc: dict[str, Any] = {
         "id": urn,
@@ -1263,6 +1297,9 @@ def parse_act_html(
     }
     if pub_date is not None:
         doc["publication_date"] = pub_date
+    commencement = _extract_commencement_from_articles(articles, pub_date)
+    if commencement:
+        doc["commencement_date"] = commencement[0]
     return doc
 
 
@@ -1607,13 +1644,13 @@ def parse_sample_json_payload(
     raw_bytes: bytes | None = None,
 ) -> list[dict[str, Any]]:
     if isinstance(payload, dict) and "records" in payload and isinstance(payload["records"], list):
-        return [r for r in payload["records"] if isinstance(r, dict)]
+        return [safe_record(r) for r in payload["records"] if isinstance(r, dict)]
     if isinstance(payload, list):
-        return [r for r in payload if isinstance(r, dict)]
+        return [safe_record(r) for r in payload if isinstance(r, dict)]
     if not isinstance(payload, dict):
         raise ValueError("Unsupported JSON payload for sp_estadual parser")
     if "id" in payload and "source_id" in payload and "alesp_html" not in payload and "lexml_xml" not in payload:
-        return [payload]
+        return [safe_record(payload)]
 
     cap_bytes = (
         raw_bytes
@@ -1717,7 +1754,18 @@ def resolve_article_at(
             "amended_by": None,
         }
 
-    if matched_art.get("status") == "revoked" and as_of == (doc.get("fetched_at") or "")[:10]:
+    commencement = doc.get("commencement_date")
+    if commencement and as_of < commencement and not matched_art.get("versions"):
+        return {
+            "doc_id": doc.get("id"), "article": matched_art["number"], "as_of": as_of,
+            "text": matched_art["text"], "status": "not_yet_in_force", "history": "verified",
+            "evidence": "commencement_clause", "effective_from": commencement,
+            "effective_to": None, "amended_by": None,
+        }
+
+    observed = status_observation_date(doc)
+    act_revoked = doc.get("status") == "revoked" and observed and as_of >= observed
+    if act_revoked or (matched_art.get("status") == "revoked" and as_of == (doc.get("fetched_at") or "")[:10]):
         return {
             "doc_id": doc.get("id"), "article": matched_art["number"], "as_of": as_of,
             "text": matched_art["text"], "status": "revoked", "history": "unavailable",
@@ -1745,13 +1793,14 @@ def resolve_article_at(
         eff_from = str(ver.get("effective_from", ""))
         eff_to = ver.get("effective_to")
         if eff_from <= as_of and (eff_to is None or as_of <= str(eff_to)):
+            status = version_status(doc, ver)
             return {
                 "doc_id": doc.get("id"),
                 "article": matched_art["number"],
                 "as_of": as_of,
                 "text": ver.get("text", matched_art.get("text", "")),
-                "status": ver.get("status", "unknown"),
-                "history": "verified",
+                "status": status,
+                "history": "unavailable" if status == "unknown" else "verified",
                 "evidence": ver.get("evidence"),
                 "effective_from": eff_from,
                 "effective_to": eff_to,

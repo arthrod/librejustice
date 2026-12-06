@@ -67,3 +67,62 @@ LEI_11030_PARAGRAPH = (
     b'Secret&aacute;rio do Governo e Gest&atilde;o Estrat&eacute;gica<br />\r\n'
     b'Publicada na Assessoria T&eacute;cnico-Legislativa, aos 4 de janeiro de 2002.</p>'
 )
+
+
+def test_whole_act_vacatio_and_legacy_reader():
+    from overlay.loader.corpus import corpus_document
+
+    path = RAW / "lc944_2003.html"
+    doc = parse_act_html(path.read_bytes(), MANIFEST)
+    assert doc["commencement_date"] == "2003-07-27"
+    assert resolve_article_at(doc, "1", "2003-07-26")["status"] == "not_yet_in_force"
+    assert resolve_article_at(doc, "1", "2003-07-27")["status"] == "unknown"
+    for code, label in [("1", "Sem revogação expressa"), ("3", "Eficácia suspensa"), ("6", "Anulada")]:
+        legacy = dict(doc, status="in_force", source_situation=code)
+        entry = corpus_document(legacy)["articles"][0]
+        assert entry["versions"][-1]["status"] == "unknown"
+        assert label in entry["nota"]
+
+
+@pytest.mark.parametrize("heading,ending", [("ANEXO I", "."), ("", ", exceto o artigo 1º.")])
+def test_only_unqualified_act_clause_establishes_commencement(heading, ending):
+    from overlay.ingest.parsers.sp_estadual.alesp import _extract_commencement_from_articles
+
+    article = {"title_path": heading, "text": "Artigo 2º - Esta lei entra em vigor na data de sua publicação" + ending}
+    assert _extract_commencement_from_articles([article], "2003-06-27") is None
+
+
+def test_native_vacatio_window_and_normalized_replay():
+    from overlay.ingest.parsers.sp_estadual import parse
+    from overlay.native.export import native_document
+
+    doc = parse_act_html((RAW / "lc944_2003.html").read_bytes(), MANIFEST)
+    legacy = dict(doc, status="in_force", source_situation="1")
+    replay, = parse(legacy, MANIFEST)
+    assert replay["status"] == "unknown"
+    first = native_document(legacy)["articles"][0]["versions"][0]
+    assert (first["date_debut"], first["date_fin"], first["status"]) == (
+        "2003-06-27", "2003-07-26", "not_yet_in_force")
+
+
+def test_suspended_act_with_open_amendment_preserves_closed_history():
+    from overlay.native.export import native_document
+
+    path = RAW / "lc863_1999_versioned.html"
+    doc = parse_act_html(path.read_bytes(), MANIFEST, source_path=path)
+    doc["source_situation"] = "3"
+    exported = next(a for a in native_document(doc)["articles"] if a["num"] == "6")
+    assert [v["status"] for v in exported["versions"]] == ["superseded", "unknown"]
+    assert resolve_article_at(doc, "6", doc["fetched_at"][:10])["status"] == "unknown"
+
+
+def test_inventory_observation_does_not_backdate_repeal_to_text_capture():
+    from overlay.native.export import native_document
+
+    doc = parse_act_html((RAW / "lc944_2003.html").read_bytes(), MANIFEST, fetched_at="2020-01-01T00:00:00Z")
+    doc.update(status="revoked", source_situation="5",
+               status_evidence={"capture": {"retrieved_at": "2022-01-01T00:00:00Z"}})
+    entry = native_document(doc)["articles"][0]
+    assert entry["versions"][-1]["date_debut"] == "2022-01-01"
+    assert "2022-01-01" in entry["nota"]
+    assert resolve_article_at(doc, "1", "2022-01-01")["status"] == "revoked"

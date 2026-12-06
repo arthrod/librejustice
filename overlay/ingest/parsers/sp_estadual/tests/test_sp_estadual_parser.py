@@ -129,7 +129,7 @@ def test_sp_estadual_sentinels_and_sample_json_lexml_snippets() -> None:
     assert ce["date"] == "1989-10-05"
     assert ce["consolidated"] is True
     assert ce["availability"] == "full_text"
-    assert ce["status"] == "in_force"
+    assert ce["status"] == "unknown"
     assert ce["capture"]["sha256"] == _load_capture("overlay/fixtures/raw/sp_estadual/sample.json")["sha256"]
     assert ce["capture"]["media_type"] == "application/json"
 
@@ -588,7 +588,7 @@ def test_alesp_single_digit_day_lookup_and_situacao_1_revogacao_ementa(tmp_path:
     assert art1["versions"][1]["amended_by"] == "urn:lex:br;sao.paulo:estadual:lei:2003-03-06;123"
     assert art1["versions"][1]["effective_from"] == "2003-03-07"
 
-    # situacao == 1 with active "Declara revogados..." must stay in_force; explicit "(Revogada)" becomes revoked
+    # situacao == 1 with active "Declara revogados..." has unknown status; explicit "(Revogada)" becomes revoked
     xml_bytes = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<normas fetched_at="2026-12-03T00:00:00Z">\n'
@@ -600,7 +600,7 @@ def test_alesp_single_digit_day_lookup_and_situacao_1_revogacao_ementa(tmp_path:
     ).encode("utf-8")
     inv = parse_inventory(xml_bytes, manifest)
     by_num = {d["number"]: d for d in inv.documents}
-    assert by_num["10"]["status"] == "in_force"
+    assert by_num["10"]["status"] == "unknown"
     assert by_num["11"]["status"] == "revoked"
 
 
