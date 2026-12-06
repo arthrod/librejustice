@@ -118,6 +118,11 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
         assert law["publication_date"] == "1982-07-01"
         assert len(law["articles"]) == article_count
         assert law["status"] == status
+    budget, = [d for d in docs if d["number"] == "553" and d["date"] == "1982-07-08"]
+    assert budget["date_source"] == "publisher_heading"
+    assert budget["printed_signature_date"] == "1982-07-09"
+    assert budget["publication_date"] == "1982-07-19"
+    assert [article["number"] for article in budget["articles"]] == ["1", "2"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"

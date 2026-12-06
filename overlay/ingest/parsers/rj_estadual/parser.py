@@ -35,6 +35,7 @@ CENTERED_DATELINES = {
 VETERANS_DAY_390 = "40bc94dbc3b61082a8574de9f81298a28007436472272eb3e0903c10e9e07ba2"
 POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
 FORENSIC_STAFFING_550 = "cfbb64f96b6dc8d144ced5af608fc3b2c8e2e10d358669fe202964dea3ee9d27"
+SPLIT_HEADING_553 = "53651a7debb8bebf7f3817a341e76f50050aaedb35033a5c9696124ec8e39bc4"
 TAX_APPEALS_547 = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70"
 AMENDMENT_SEQUENCES = {
     TAX_APPEALS_547: [1, 255, 256, 260, 263, 265, 266, 267, 268, 271, 2, 3, 4],
@@ -183,6 +184,14 @@ def extract(body):
     date = datetime.strptime(act_date[1], "%m/%d/%Y").date()
     if date.year != int(identity[2]):
         raise ValueError("conflicting ALERJ identity years")
+    if digest == SPLIT_HEADING_553:
+        # The publisher splits the law label, number and date across font runs.
+        section = re.sub(
+            r'<b><font face="Arial">LEI N</font></b><font face="Arial">º</font>'
+            r'<b><font face="Arial"> </font></b><b><font face="Arial \(W1\)">(\d+, )</font></b>'
+            r'<b><font face="Arial">(DE [^<]+)</font></b>',
+            r'<b>LEI Nº \1\2</b>', section, count=1,
+        )
     heading = next((tag for tag in re.finditer(r"<b>(.*?)</b>", section, re.I | re.S)
                     if re.match(r"^LEI\s+N\s*[º°]", plain(tag[1]), re.I)), None)
     title = plain(heading[1]) if heading else ""
@@ -797,6 +806,10 @@ def parse(raw_input, manifest):
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
     if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544}:
         doc["consolidated"] = True
+    if digest == SPLIT_HEADING_553:
+        doc.update(date_source="publisher_heading", printed_signature_date="1982-07-09",
+                   publisher_edition_note="O cabeçalho e o cadastro indicam 8 de julho de 1982. "
+                                          "O fecho indica 9 de julho, e a ficha técnica registra publicação em 19 de julho.")
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
     if digest in {
