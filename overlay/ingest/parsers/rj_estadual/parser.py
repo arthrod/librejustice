@@ -276,3 +276,13 @@ def _parse_archive(root, manifest, numbered_only=False):
         except (OSError, KeyError, ValueError) as exc:
             failures.append(FailedRecord(key, str(exc), url))
     return InventoryResult(len(planned), documents, failures, index_count=len(planned))
+
+
+def parse_snapshot(raw_input, manifest):
+    from pathlib import Path
+    from .catalogue import catalogue_snapshot
+
+    acts = parse_inventory(raw_input, manifest)
+    if isinstance(raw_input, (str, Path)) and (Path(raw_input) / manifest["index_count_query"]["historic_archive"]).is_dir():
+        return catalogue_snapshot(acts, manifest)
+    return acts, {"status": "partial", "eligible_observed": acts.inventory_count}

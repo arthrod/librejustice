@@ -16,9 +16,11 @@ Source manifests, normalized documents, sentinels, dated lookups, and evaluation
 Every document `id` MUST match either the LexML URN grammar (preferred when a LexML URN exists) or the synthetic `urn:jl:` grammar for publisher records without LexML coverage:
 
 - lexml_urn_regex: `^urn:lex:br([;:][a-z0-9._-]+)+:[0-9]{4}(-[0-9]{2}-[0-9]{2})?;[a-z0-9._-]+$`
-- synthetic_urn_regex: `^urn:jl:(?:[a-z0-9_]+:[a-z0-9._-]+:[0-9]{4}-[0-9]{2}-[0-9]{2};[a-zA-Z0-9._-]+|(?:ac|al|am|ro)_estadual:sapl:[1-9][0-9]*)$`
+- synthetic_urn_regex: `^urn:jl:(?:[a-z0-9_]+:[a-z0-9._-]+:[0-9]{4}-[0-9]{2}-[0-9]{2};[a-zA-Z0-9._-]+|(?:ac|al|am|ro)_estadual:sapl:[1-9][0-9]*|rj_estadual:alerj:[a-f0-9]{32})$`
 
 Acre and Rondônia SAPL records use `urn:jl:<source_id>:sapl:<publisher ID>`. The signature date may be null when the source supplies only a year.
+
+Year-only ALERJ catalogue entries use `urn:jl:rj_estadual:alerj:<publisher ID>` with the 32 hexadecimal digits from the official act link. Distinct publisher entries can share a number and year. When an original establishes the full date, the snapshot replaces that entry with its dated act.
 
 Other synthetic IDs follow the template:
 
