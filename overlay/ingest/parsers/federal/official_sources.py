@@ -70,8 +70,12 @@ _SENADO_TIPO_TO_DOC_TYPE = {
 class _ParagraphHTMLParser(HTMLParser):
     """Extract clean block-level paragraphs while skipping revoked/strikeout & chrome tags."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, legin_layout=False) -> None:
         super().__init__(convert_charrefs=True)
+        self.legin_layout = legin_layout
+        self.blocks = _BLOCK_TAGS | {"center"} if legin_layout else _BLOCK_TAGS
+        self.indented_quotes = []
+        self.quoted_paragraphs = set()
         self.paragraphs: list[str] = []
         self._buf: list[str] = []
         self._skip_stack: list[str] = []
@@ -83,8 +87,10 @@ class _ParagraphHTMLParser(HTMLParser):
             return
         if self._skip_stack:
             return
-        if t in _BLOCK_TAGS:
+        if t in self.blocks:
             self._flush()
+        if self.legin_layout and t == "dir":
+            self.indented_quotes.append(None)
         elif t in {"br", "td", "th"}:
             self._buf.append(" ")
 
@@ -97,11 +103,16 @@ class _ParagraphHTMLParser(HTMLParser):
                 idx = len(self._skip_stack) - 1 - self._skip_stack[::-1].index(t)
                 del self._skip_stack[idx:]
             return
-        if t in _BLOCK_TAGS:
+        if t in self.blocks:
             self._flush()
+
+        if self.legin_layout and t == "dir" and self.indented_quotes:
+            self.indented_quotes.pop()
 
     def handle_data(self, data: str) -> None:
         if not self._skip_stack:
+            if self.indented_quotes and self.indented_quotes[-1] is None and data.strip():
+                self.indented_quotes[-1] = data.lstrip().startswith(('"', "“"))
             self._buf.append(data)
 
     def _flush(self) -> None:
@@ -111,6 +122,8 @@ class _ParagraphHTMLParser(HTMLParser):
         text = re.sub(r"\s+", " ", text).strip()
         self._buf.clear()
         if text:
+            if any(self.indented_quotes):
+                self.quoted_paragraphs.add(len(self.paragraphs))
             self.paragraphs.append(text)
 
     def finish(self) -> list[str]:
@@ -155,6 +168,8 @@ def _extract_articles_from_paragraphs(
     paragraphs: list[str],
     *,
     allow_quoted: bool = False,
+    quoted_paragraphs=frozenset(),
+    legin_layout=False,
 ) -> tuple[str, list[dict[str, Any]]]:
     articles: list[dict[str, Any]] = []
     heading_stack: list[tuple[int, str, str]] = []
@@ -162,8 +177,19 @@ def _extract_articles_from_paragraphs(
     body_paragraphs: list[str] = []
     seen_first_article = False
 
-    for para in paragraphs:
+    for index, para in enumerate(paragraphs):
+        if index in quoted_paragraphs and current_art is not None:
+            append_paragraph(current_art, para)
+            body_paragraphs.append(para)
+            continue
         art_num = _federal_article_number(para, allow_quoted)
+        if art_num is None and legin_layout:
+            # An opening percentage is the subject of some distribution laws.
+            percent = re.match(r"(?i)^Art\.\s*(\d+)[º°]\s+\d+(?:,\d+)?%", para)
+            if percent:
+                art_num = percent[1]
+            elif re.match(r"(?i)^Art(?:igo|\.)\s+[úu]nico[.\s–—-]", para):
+                art_num = "único"
         if art_num is not None:
             seen_first_article = True
             if current_art is not None:
@@ -244,15 +270,17 @@ def _publication_gaps(html_text, text, articles):
     return gaps
 
 
-def extract_articles_from_html(html_text: str) -> tuple[str, list[dict[str, Any]]]:
+def extract_articles_from_html(html_text: str, *, legin_layout=False) -> tuple[str, list[dict[str, Any]]]:
     """Parse statutory HTML into (full_text, articles[]) with number, text, and title_path."""
     html_text, embedded = _publication_body(html_text)
-    parser = _ParagraphHTMLParser()
+    parser = _ParagraphHTMLParser(legin_layout=legin_layout)
     parser.feed(html_text)
     parser.close()
     paragraphs = parser.finish()
 
-    full_text, articles = _extract_articles_from_paragraphs(paragraphs, allow_quoted=False)
+    full_text, articles = _extract_articles_from_paragraphs(
+        paragraphs, quoted_paragraphs=parser.quoted_paragraphs, legin_layout=legin_layout,
+    )
     if not articles:
         q_full_text, q_articles = _extract_articles_from_paragraphs(paragraphs, allow_quoted=True)
         if q_articles:
@@ -672,7 +700,7 @@ def _annotate_commencement_versions(
 
 _CAMARA_HEADER_RE = re.compile(
     r"(LEI(?:\s+COMPLEMENTAR|\s+DELEGADA)?|DECRETO-LEI|DECRETO\s+LEGISLATIVO|DECRETO|MEDIDA\s+PROVIS[ÓO]RIA|EMENDA\s+CONSTITUCIONAL)"
-    r"\s+N[ºo°]?\s*([\d.]+)\s*,\s*DE\s+(\d{1,2})[ºo°]?\s+DE\s+([a-zç]+)\s+DE\s+(\d{4})",
+    r"\s+N[ºo°]?\s*([\d.]+(?:-[A-Z]+)?)\s*,\s*DE\s+(\d{1,2})[ºo°]?\s+DE\s+([a-zç]+)\s+DE\s+(\d{4})",
     re.IGNORECASE,
 )
 
@@ -696,6 +724,7 @@ def parse_camara_html_document(
     source_url: str | None = None,
     fetched_at: str | None = None,
     publication_date: str | None = None,
+    legin_layout: bool = False,
 ) -> dict[str, Any]:
     """Parse a Câmara dos Deputados HTML norm file into a normalized 1.1.0 document."""
     if isinstance(raw_input, bytes):
@@ -730,7 +759,7 @@ def parse_camara_html_document(
     if not title:
         title = source_path.stem if source_path else f"{doc_type} {number}"
 
-    full_text, articles = extract_articles_from_html(html_text)
+    full_text, articles = extract_articles_from_html(html_text, legin_layout=legin_layout)
     _annotate_commencement_versions(articles, doc_date)
     if not full_text:
         full_text = title

@@ -209,6 +209,68 @@ separate status and refresh work.
 All 15,076 distinct IDs reconcile. The 99% A and 98% B text targets remain
 open. The other years since 1889 and their nationwide denominator remain unknown.
 
+### Câmara publication acquisition for the F2 matches (F3, #641)
+
+On 6 December 2026, all 57 frozen pairs had a linked original publication and
+15 also had a LegIn updated HTML edition. All 57 acts were Tier A and previously
+metadata only. The gate accepted **52 original editions and 10 updated editions**.
+The updated editions add a version of an already counted act. The other 42
+detail pages offered no qualifying updated edition in this freeze.
+
+| Population | Full text | Metadata only | Failed | Full-text gain |
+| --- | ---: | ---: | ---: | ---: |
+| F2 matched acts | 52 | 5 | 0 | +52 |
+| Frozen Tier A | 55 | 2,846 | 0 | +52 |
+| Frozen Tier B | 0 | 8,244 | 0 | 0 |
+| Frozen Tier C | 0 | 3,931 | 0 | 0 |
+| All nine frozen Senate years | 55 | 15,021 | 0 | +52 |
+
+Five acts have an incomplete original. Lei 3.991/1920 has an unresolved article
+boundary and an unreviewed 14-page credit schedule. Lei 4.050/1920 refers to
+tables A–E absent from the publication. Lei 4.230/1920 prints two distinct
+articles numbered 60. Lei 3/1946 summarizes appropriations and refers to
+missing schedules 1–22. LC 214/2025 has unresolved article numbering and annex
+material. Its separate republication annex is captured under its own URL.
+The five incomplete updated editions are LC 8, 151, 175, 176 and 214.
+The replay ledger preserves the publisher text and the individual reasons.
+
+The edition check binds the Senate ID and the Câmara record to the frozen
+year/type results, verifies the publisher edition label and statutory identity,
+and runs the federal article, visible-text and attachment checks. Reviewed
+annex tables for LC 173 and LC 176 are pinned to the exact edition and PDF
+hashes. LC 173's compiled HTML also matches the reviewed table cell by cell.
+LC 176's compiled annex differs from the reviewed PDF and remains incomplete.
+
+**Offline reproduction.** From the checkout root with the overlay Python
+dependencies installed, run:
+
+```sh
+python -m overlay.ingest.parsers.federal.camara_acquisition /tmp/camara-f3
+cmp /tmp/camara-f3/summary.json overlay/inventories/federal/camara/publication-summary.json
+```
+
+The summary pins the generated ledger SHA-256, gives the three buckets by
+year and tier, and lists Senate IDs missing each complete edition role.
+The 57-row ledger includes complete versions, incomplete editions, annex
+receipts and errors. The scanner also verifies the prior 15,076-row ledger
+digest before computing the change in coverage. The 1988 Câmara results have
+no matching frozen Senate year.
+
+The [capture archive](../../../inventories/federal/camara/publication-captures.zip)
+contains 136 URL receipts and their SHA-256-addressed response bodies: 57
+catalogues, 72 editions, five annex PDFs and two policy responses. Source:
+Câmara dos Deputados, LegIn; the attached gazette pages identify their issuing
+authorities. The archive is 3,968,562 bytes, SHA-256
+`43a5f74ee38da2a7f2c4a59c99a6cce57e0379727bffb43317909db66f98b323`.
+
+For a new acquisition use `--live --source CACHE_DIRECTORY` with a fresh
+directory. The scanner uses only the HTTPS LegIn origin, checks the reviewed
+robots and terms, declines redirects, identifies itself as JusticaLivre with
+the project URL, and waits at least two seconds after each request. The live
+cache supports resuming an interrupted run. During discovery one link in
+LC 214 led to a different Câmara act, LC 227/2026. Its response is excluded
+from the freeze and the scanner now rejects that cross-act attachment binding.
+
 ## Federal act status and history (F5)
 
 The normalized schema spells the plan's `not_verified` value `unknown`. A Senate detail contributes its incoming `vides` to `act_history` in publisher order, including the later act, edition, publication particulars and affected provisions. `status_evidence` identifies the Senate XML by URL and SHA-256, lists the publication records and gives zero-based indexes into that history. The separate document capture identifies the selected text. Discovery-only records retain the supplier's claim in `discovery_status`.
