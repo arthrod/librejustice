@@ -827,3 +827,24 @@ def test_law_455_indexes_inserted_articles_and_editorial_provenance():
         assert "Incluído pela" not in added["text"]
         assert added["editorial_notes"] == ["Incluído pela Lei 8593/2019."]
     assert body.count("Incluído pela Lei 8593/2019.") == 2
+
+
+def test_laws_400_and_464_preserve_articles_and_centered_datelines():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    cases = [
+        ("053a68e332c72a39124aec82f05d7fc14861a265590f3893c0c4779fabcc55b1",
+         "400", "1981-01-05", "PASCHOAL CITTADINO", "Rio de Janeiro 6 de janeiro de 1981"),
+        ("8fbf7f2badbc4455087a94b48d3dfcfd49e843d9b511d4b601b36081ca01306f",
+         "464", "1981-10-20", "CHAGAS FREITAS", "Rio de Janeiro , 20 de outubro de 1981"),
+    ]
+    for digest, expected_number, expected_date, signer, dateline in cases:
+        _, number, date, articles, _, body = extract(gzip.open(archive / (digest + ".gz")).read())
+        assert (number, date) == (expected_number, expected_date)
+        assert [article["number"] for article in articles] == ["1", "2"]
+        assert signer not in articles[1]["text"]
+        assert signer in body and dateline in body
+        if number == "400":
+            assert "promulga a lei nº 400, de 5 de janeiro de 1981" in body
