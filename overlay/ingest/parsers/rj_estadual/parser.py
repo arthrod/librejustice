@@ -13,6 +13,7 @@ FUNARJ_291 = "adcaeb7e996bae57f51affddd55d3ff4beb58e39104f8700801767a3b737b09f"
 TAX_CONTEST_283 = "3a80d9e4d78de77cab53db9387abbd96017c758fa4c9332378361a16b7d8616e"
 JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea56ce57"
 
+PAY_CEILING_374 = "e028b4a4277c1646b36707b24cc92c9fb91d0192fdbb33066895756e025fafa2"
 POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
 AMENDMENT_SEQUENCES = {
     # Law 339 reproduces the former state law’s first article inside its own first article.
@@ -152,6 +153,9 @@ def extract(body):
     # In these editions bold marks the amending law's own articles.
     # Verify the independent visible sequence including every quoted article.
     digest = hashlib.sha256(body).hexdigest()
+    if digest == PAY_CEILING_374:
+        # The publisher places a standalone footnote marker before article 5.
+        content = content.replace('<b><font color="#0000FF" face="Arial">*</font></b><b><s>', '<b><s>', 1)
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -410,6 +414,11 @@ def parse(raw_input, manifest):
         for article in (first, third):
             article["text"] = article["text"].replace(" * " + note, "")
             article["editorial_notes"] = [note]
+        doc["consolidated"] = True
+    if digest == PAY_CEILING_374:
+        fifth = doc["articles"][4]
+        _, note = fifth["text"].rsplit("* - (", 1)
+        fifth["text"] = "Art. 5º - " + note.rstrip(")")
         doc["consolidated"] = True
     if digest == FUNARJ_291:
         doc["consolidated"] = True
