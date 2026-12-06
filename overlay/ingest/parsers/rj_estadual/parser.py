@@ -1080,7 +1080,10 @@ def parse(raw_input, manifest):
                 "O fecho indica 3 de janeiro de 1983."
             ),
         )
-    if digest == "7d4d75fa20d31ab0d6f68743a57d203a99c1f58d39c7252baaf5b7aff15b50be":
+    if digest in {
+        "7d4d75fa20d31ab0d6f68743a57d203a99c1f58d39c7252baaf5b7aff15b50be",
+        "d8c7579fe864951b60474aa5a8d33329f25198dc13c6245ab269f247bc87aa7c",
+    }:
         doc.update(
             date_source="publisher_heading", printed_signature_date="1983-01-14",
             publisher_edition_note=(
