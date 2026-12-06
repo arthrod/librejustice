@@ -874,6 +874,15 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1982-07-09",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 8 de julho de 1982. "
                                           "O fecho indica 9 de julho, e a ficha técnica registra publicação em 19 de julho.")
+    if digest == "916fe6e98d010f33be0ac4a7930b54995c63c26365f5e8c411053c86c7929cb5":
+        doc.update(date_source="publisher_heading", printed_signature_date="1982-12-23",
+                   publisher_edition_note="O cabeçalho e o cadastro indicam 23 de setembro de 1982 e a "
+                                          "ficha técnica indica publicação no dia seguinte. O fecho indica 23 de dezembro.")
+    if digest == "1c0297afe617c159b466f862e6eaa684ad31c587b75a64e8b4908aa13c39a208":
+        doc["publisher_edition_note"] = (
+            "A ficha registra 8 de julho de 1999 no campo de publicação de partes vetadas. "
+            "O texto capturado não identifica partes vetadas."
+        )
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
     if digest in {
