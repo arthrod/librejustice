@@ -74,12 +74,16 @@ def validate_unavailable(row, case, source_url, observed):
 
 def verify_case(base, key, case, question, doc):
     day = case["as_of"]
-    excluded = doc["availability"] == "metadata_only"
-    if excluded and not (
-        case["id"] == "DL-7" and case["expected_status"] == "unknown"
-        and case["expected_history"] == "unavailable"
-        and {"reason": "partial_republication"} in doc.get("publication_gaps", [])
-    ):
+    excluded = case["id"] == "DL-7"
+    if excluded:
+        if not (
+            doc["availability"] == "metadata_only"
+            and {"reason": "partial_republication"} in doc.get("publication_gaps", [])
+            and case["expected_status"] == "unknown"
+            and case["expected_history"] == "unavailable"
+        ):
+            raise ValueError("DL-7 requires a metadata-only partial republication with unavailable history")
+    elif doc["availability"] != "full_text":
         raise ValueError("Expected a full-text publication for the native dated check")
     reply = request(base, "/api/overlay/answer", payload={
         "question": question, "jurisdiction": case["expected_jurisdiction"], "as_of": day,

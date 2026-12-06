@@ -75,3 +75,5 @@ def test_metadata_only_dated_gate_requires_answer_and_two_exact_native_misses(tm
         gate.verify_case("offline", "credential", case, question, doc)
     with pytest.raises(ValueError, match="full-text publication"):
         gate.verify_case("offline", "credential", gate.dated_cases()["DL-1"], question, doc)
+    with pytest.raises(ValueError, match="metadata-only partial republication"):
+        gate.verify_case("offline", "credential", case, question, doc | {"availability": "full_text"})
