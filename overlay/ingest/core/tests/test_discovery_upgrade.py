@@ -38,3 +38,18 @@ def test_state_identifier_migration_preserves_old_full_text(tmp_path):
     store.upsert(original)
     store.upsert(dict(id=new, id_norma="42", availability="metadata_only"))
     assert store.records() == [dict(original, id=new)]
+
+
+def test_alesp_inventory_revocation_updates_status_and_keeps_text_capture(tmp_path):
+    store = JsonlStore("sp_estadual", tmp_path)
+    original = dict(id="law", id_norma="12", availability="full_text", status="in_force",
+                    text="Art. 1º", capture={"role": "original_text", "sha256": "a" * 64})
+    store.upsert(original)
+    inventory = dict(id="law", id_norma="12", availability="metadata_only", source_situation="5",
+                     status="revoked", capture={"role": "inventory", "sha256": "b" * 64},
+                     source_url="https://www.al.sp.gov.br/norma/12")
+    assert store.upsert(inventory) == "updated"
+    stored, = store.records()
+    assert stored["status"] == "revoked" and stored["capture"] == original["capture"]
+    assert stored["status_evidence"]["capture"] == inventory["capture"]
+    assert store.upsert(inventory) == "duplicate"
