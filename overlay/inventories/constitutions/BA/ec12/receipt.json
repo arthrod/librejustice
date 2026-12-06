@@ -1,0 +1,35 @@
+{
+  "uf": "BA",
+  "publisher": "Tribunal de Justiça do Estado da Bahia, Primeira Vice-Presidência",
+  "source_url": "https://www.tjba.jus.br/primeiravice/wp-content/uploads/2018/02/constituicaoestadualbahia.pdf",
+  "source_sha256": "90561f9ab312e0c15e6b4f0494affc23d9e80b126c0eaf578fcb5c6309302fbf",
+  "source_bytes": 807198,
+  "captured_http_date": "2026-12-06T05:21:14+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "pdf_pages": 143,
+  "pdf_digital_signatures": 0,
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "5033c68e50eeac1ba60a1e12cdc0bf296fd0553f0943cc0eac6bfb2b40f37311",
+  "extracted_sha256": "726ad19089cbf423c8bf88ad1a0bf512fb0069b4fa25a23bdd831e90496b82ad",
+  "extraction": "Poppler 26.11.0 pdftotext -layout, complete UTF-8 output with form feeds, gzip.",
+  "edition": "Constituição do Estado da Bahia, compilation through EC 12 of 8 November 2006.",
+  "promulgated": "1989-10-05",
+  "amendment_cutoff": 12,
+  "amendment_date": "2006-11-08",
+  "coverage": "Cover lists the assembly amendments through EC 12. The full EC 12 text is appended. Main text of art. 100 § 3 specifies 1 January for taking office. Includes original wording and index. All integer article headings occur in sequence within each section. This verifies numbering only; suffixed articles, illustrations and clause-level integrity have not been exhaustively compared.",
+  "article_sections": {
+    "main": {
+      "first": 1,
+      "last": 291,
+      "from_line": 228,
+      "through_line": 3451
+    },
+    "transitional": {
+      "first": 1,
+      "last": 66,
+      "from_line": 3452,
+      "through_line": 3759
+    }
+  }
+}
