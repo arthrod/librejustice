@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 268,
-    "metadata_only": 3988
+    "full_text": 269,
+    "metadata_only": 3987
   },
   "catalog_complete": false,
   "failed_records": [
@@ -22,7 +22,7 @@
     "missing_commissioned_post_allocation_annex": 1,
     "missing_detailed_budget_annexes": 3,
     "missing_pay_tables_i_and_ii": 1,
-    "no_verified_original_in_import": 3980
+    "no_verified_original_in_import": 3979
   },
   "next_publisher_offset": 4257,
   "statuses": {

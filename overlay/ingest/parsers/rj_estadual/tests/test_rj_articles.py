@@ -408,3 +408,17 @@ def test_law_263_preserves_conflicting_printed_headcounts():
     first = law["articles"][0]["text"]
     assert "27 (vinte e cinco)" in first and "136 (cento e trinta e seis)" in first
     assert "O total impresso é 136" in law["publisher_edition_note"]
+
+
+def test_judiciary_code_amendments_and_district_schedule_stay_in_article_one():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import JUDICIARY_CODE_272, extract
+
+    blobs = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    _, number, date, articles, _, _ = extract(gzip.decompress((blobs / (JUDICIARY_CODE_272 + ".gz")).read_bytes()))
+    assert (number, date) == ("272", "1979-11-07")
+    assert [a["number"] for a in articles] == list(map(str, range(1, 22)))
+    assert "Art. 262" in articles[0]["text"]
+    assert "QUADRO ANEXO" in articles[0]["text"]
+    assert "Miguel Pereira" in articles[0]["text"]
+    assert articles[1]["text"].startswith("Art. 2ª")

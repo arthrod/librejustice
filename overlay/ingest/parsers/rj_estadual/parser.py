@@ -9,7 +9,16 @@ from overlay.ingest.parsers.rj_estadual.status import evidence, verified
 from overlay.ingest.parsers.statutory_articles import start_article
 
 
+JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea56ce57"
+
 AMENDMENT_SEQUENCES = {
+    # Article 1 of Law 272 reproduces amendments and the new judicial district schedule.
+    JUDICIARY_CODE_272: [
+        1, *range(10, 24), *range(30, 34), 41, 42, *range(44, 50), 30,
+        51, 52, 53, 59, 63, 64, *range(158, 162), *range(163, 173),
+        174, 179, 183, 184, 186, 192, 193, 195, 198, 201, 202, 208, 212,
+        215, 220, 222, 226, 262, *range(2, 22),
+    ],
     # Law 235 reproduces two articles of Decree-Law 13 within its own articles.
     "2abe6e7a15a3826852e8baf99c4307aba15f452ca5fa347b5d6b2fccf0f2ebd4": [1, 1, 2, 2, 3],
     # Law 55/1976 extends the three quoted scholarship provisions.
@@ -132,7 +141,7 @@ def extract(body):
             continue
         if not re.match(r"^Art\.\s*\d", label, re.I):
             continue
-        article = re.fullmatch(r"Art\.\s*([\d.]+(?:-[A-Z]+)?)[º°]?\s*[-–—]?", label, re.I)
+        article = re.fullmatch(r"Art\.\s*([\d.]+(?:-[A-Z]+)?)[º°ª]?\s*[-–—]?", label, re.I)
         if not article:
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
@@ -168,6 +177,11 @@ def extract(body):
         if [n for _, n in markers] != ["1", "2", "3", "2"]:
             raise ValueError("unexpected quoted articles in ALERJ Law 155")
         markers = [markers[0], markers[-1]]
+    if digest == JUDICIARY_CODE_272:
+        # Both the enacted and quoted provisions are bold. The unique printed
+        # feminine ordinal resumes the outer act after its district schedule.
+        second, = (i for i, (match, _) in enumerate(markers) if plain(match[1]) == "Art. 2ª")
+        markers = [markers[0], *markers[second:]]
     expected = list(range(1, len(markers) + 1))
     if replacement_articles:
         raise ValueError("incomplete quoted ALERJ amendment")
