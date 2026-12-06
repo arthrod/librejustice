@@ -16,7 +16,7 @@ WORDS = re.compile(
     r"vide original|ver original|não reproduzid[oa]s?)\b", re.I,
 )
 NUMBER = r"(?:[IVXLCDM]+|\d+|[ÚU]NICO)"
-HEADING = re.compile(rf"(anexo|apêndice|tabela|quadro|mapa|figura)\s*({NUMBER})?[. :–-]*", re.I)
+HEADING = re.compile(rf"(anexo|apêndice|tabelas?|quadro|mapa|figura)\s*({NUMBER})?[. :–-]*", re.I)
 ANNEX_IDS = re.compile(rf"\banex[oa]s?\s+({NUMBER}\b(?:\s*(?:,|e|a)\s*{NUMBER}\b)*)", re.I)
 PLACEHOLDER = re.compile(r"<<\s*[^<>\n]{1,180}>+")
 MEDIA = {"img": "src", "v:imagedata": "src", "image": "href", "object": "data",
@@ -90,6 +90,28 @@ def _read_attachment(url, original, archive):
     raise ValueError("no authenticated linked asset")
 
 
+def _external(line, marks):
+    """Close only references with an explicit external instrument or custodian."""
+    patterns = (
+        rf"^anex[oa]s?(?:\s+{NUMBER})?\s+(?:(?:da|do|ao)\s+(?:lei|decreto(?:-lei)?)\s+n[º°o.]|ao orçamento geral da união)",
+        r"^plantas? de situação[^.;]{0,140}(?:aprovad[oa]s? mediante ato|constantes? do processo)",
+    )
+    return all(any(re.search(pattern, line[m.start():], re.I) for pattern in patterns)
+               for m in marks)
+
+
+def _missing_lines(lines, body, start):
+    missing = []
+    for line in lines:
+        needle = _norm(line)
+        found = body.find(needle, start)
+        if found < 0:
+            missing.append(line)
+        else:
+            start = found + len(needle)
+    return missing
+
+
 def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
                       annex_root: Path | None = None) -> dict:
     """Record each lexical reference and media element, including unresolved ones.
@@ -113,6 +135,10 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
 
     refs, defects, gaps = [], [], []
     body_text = _norm(candidate.get("text") or "")
+    supplemented = any(a.get("source_sha256") for a in candidate["articles"])
+    signature = next((i for i, v in enumerate(reader.lines) if re.match(r"Brasília[, -]", v, re.I)
+                      and "república" in v.casefold()), None)
+    signature_end = signature is not None and len(reader.lines) - signature <= 6
     headings = {}
     for i, line in enumerate(reader.lines):
         match = HEADING.fullmatch(line)
@@ -130,6 +156,17 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
             gaps.append({"line": i + 1, "reason": "placeholder requires independently matched supplement"})
         elif i in headings:
             entry["kind"] = "printed_heading"
+            following = reader.lines[i + 1:i + 2]
+            boundary = not following or i + 1 in headings or re.match(
+                r"(?:A Secretaria.Geral .* depositária|Em fé do que|Pelo Governo|Brasília[, -])",
+                following[0], re.I)
+            if re.fullmatch(r"TABELAS?[.: ]*", line, re.I) and boundary:
+                if supplemented or reader.media:
+                    gaps.append({"line": i + 1, "reason": "empty table slot requires matching attachment"})
+                else:
+                    defects.append({"line": i + 1, "reason": "empty table slot without supplement",
+                                    "next_line": following[0] if following else None})
+                continue
             end = next((j for j in headings if j > i), len(reader.lines))
             content = [v for v in reader.lines[i + 1:end] if not PLACEHOLDER.search(v)]
             # A linked facsimile label by itself supplies no printed text.
@@ -138,7 +175,8 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
             if not content:
                 gaps.append({"line": i + 1, "reason": "empty printed annex"})
             else:
-                missing = [v for v in content if _norm(v) not in body_text]
+                heading_start = body_text.find(_norm(line))
+                missing = _missing_lines(content, body_text, max(heading_start, 0))
                 if missing:
                     defects.append({"line": i + 1, "reason": "printed annex lines absent from body",
                                     "missing": missing})
@@ -146,6 +184,17 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
             entry["kind"] = "prose"
             ids = [n.casefold() for m in ANNEX_IDS.finditer(line)
                    for n in re.findall(rf"\b{NUMBER}\b", m[1], re.I)]
+            if _external(line, marks):
+                entry["kind"] = "external_reference"
+                continue
+            explicit_own = any(re.match(r"\s+(?:deste|desta|do presente|da presente)\s+"
+                                        r"(?:decreto|lei|protocolo|regulamento)\b",
+                                        line[m.end():], re.I) for m in ANNEX_IDS.finditer(line))
+            if (explicit_own and ids and not headings and signature_end and not supplemented
+                    and not reader.media and not re.search(r"<table\b", source, re.I)):
+                defects.append({"line": i + 1, "reason": "act requires numbered annexes but ends at signatures",
+                                "missing": ids})
+                continue
             # Only an explicit one-to-one numbered reference can be closed by
             # an inline heading. Ranges and other attachment terms need review.
             if (not ids or any(("anexo", n) not in headings.values() for n in ids)

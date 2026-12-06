@@ -36,3 +36,24 @@ class AttachmentAuditTest(TestCase):
     def test_decorative_wrapper_does_not_add_references(self):
         source = '<html><body><img src="logo.png"><html><body><p>Art. 1º.</p></body></html></body></html>'
         self.assertEqual(self.audit(source)["references"], [])
+
+    def test_own_numbered_annex_absent_at_signature(self):
+        src = ("<p>Art. 1º Aplicam-se os Anexos I e II deste decreto.</p>"
+               "<p>Brasília, 2 de maio de 1988; 100º da República.</p><p>Ministro</p>")
+        self.assertEqual(self.audit(src)["status"], "defect")
+
+    def test_table_slot_followed_by_certification(self):
+        src = ("<p>ANEXO II</p><p>TABELAS.</p>"
+               "<p>A Secretaria-Geral da Associação será depositária deste Protocolo.</p>")
+        result = self.audit(src, "A Secretaria-Geral da Associação será depositária deste Protocolo.")
+        self.assertEqual(result["status"], "defect")
+
+    def test_external_annex_is_recorded(self):
+        src = "<p>Aplicam-se os valores do Anexo II da Lei nº 7.624, de 1987.</p>"
+        result = self.audit(src)
+        self.assertEqual(result["status"], "reviewed")
+        self.assertEqual(result["references"][0]["kind"], "external_reference")
+
+    def test_repeated_inline_cell_requires_second_occurrence(self):
+        src = "<p>ANEXO I</p><table><tr><td>Linha</td><td>100</td><td>100</td></tr></table>"
+        self.assertEqual(self.audit(src, "ANEXO I Linha 100")["status"], "defect")
