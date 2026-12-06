@@ -75,23 +75,32 @@ def _ro_body(doc, proof):
 def _apply_reviewed_acre_budget(doc, row):
     reviewed = Path(__file__).with_name("ac_reviewed")
     originals = ROOT / "overlay/verification/q1-651/observations/ac"
-    receipt = json.loads((originals / "1513.json").read_bytes())["receipt"]
+    uid = row["id"]
+    if uid == 1196:
+        originals = ROOT / "overlay/verification/ac-645/originals"
+    receipt = json.loads((originals / f"{uid}.json").read_bytes())["receipt"]
     digest = receipt["sha256"]
     entry = json.loads((reviewed / "reviews.json").read_bytes())[digest]
     if any(row.get(key) != value for key, value in entry["inventory"].items()):
         return
     review = entry["review"]
-    transcript = (reviewed / "1513.txt").read_bytes()
+    transcript = (reviewed / f"{uid}.txt").read_bytes()
     if (sha256(transcript).hexdigest() != review["text_sha256"]
             or sha256((originals / digest).read_bytes()).hexdigest() != digest
             or receipt["url"] != row["texto_integral"].replace("http://", "https://", 1)):
-        raise ValueError("Acre law 502 source or transcription differs from the reviewed evidence")
+        raise ValueError("Acre budget law source or transcription differs from the reviewed evidence")
     text = transcript.decode("utf-8")
-    provisions = text.split("Rio Branco, 3 de setembro de 1973,", 1)[0]
+    provisions = re.split(r"(?m)^\s*Rio Branco, ", text, maxsplit=1)[0]
     parts = re.split(r"(?m)^[ \t]*(?=Art\. [123]º)", provisions)
     if len(parts) != 4:
-        raise ValueError("Acre law 502 provision boundaries differ from the review")
+        raise ValueError("Acre budget law provision boundaries differ from the review")
     articles = [start_article(str(i), part.strip(), []) for i, part in enumerate(parts[1:], 1)]
+    if uid == 1196:
+        annexes = re.split(r"(?m)^[\f \t]*(?=ANEXO I{1,2}[ \t]*$)", text)
+        if len(annexes) != 3:
+            raise ValueError("Acre law 214 requires both budget annexes")
+        for label, body in zip(("I", "II"), annexes[1:], strict=True):
+            articles.append(start_article(f"anexo-{label}", body.strip(), []))
     doc.pop("metadata_only_reason")
     doc.update(text=text, articles=articles, availability="full_text", date_source="original_text",
                source_url=receipt["url"], fetched_at=receipt["fetched_at"],
@@ -153,7 +162,7 @@ def normalize_record(uf, row, page, page_sha256, manifest, *, include_acquisitio
             raise ValueError(f"{uf.upper()} inventory conflicts with the verified law")
         doc.update(original)
         doc.pop("metadata_only_reason", None)
-    if uf == "ac" and identity == 1513 and include_acquisition:
+    if uf == "ac" and identity in (1196, 1513) and include_acquisition:
         _apply_reviewed_acre_budget(doc, row)
     if uf == "ac" and identity == 2508:
         verified = _acre_body(row, record_url)
