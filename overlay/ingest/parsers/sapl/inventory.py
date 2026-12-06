@@ -1,4 +1,4 @@
-"""Freeze and compare Acre and Rondônia SAPL inventory responses offline."""
+"""Freeze and compare official state SAPL inventory responses offline."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -12,8 +12,11 @@ from tempfile import NamedTemporaryFile
 
 
 
+SUPPORTED_UFS = ("ac", "al", "am", "ro")
+
+
 def origin(uf):
-    if uf not in ("ac", "ro"):
+    if uf not in SUPPORTED_UFS:
         raise ValueError("unsupported SAPL legislature")
     return f"https://sapl.al.{uf}.leg.br"
 
@@ -153,7 +156,7 @@ def diff(before, after):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("acquire", "replay", "freeze", "diff"))
-    parser.add_argument("uf", choices=("ac", "ro"))
+    parser.add_argument("uf", choices=SUPPORTED_UFS)
     parser.add_argument("root", type=Path)
     parser.add_argument("other", nargs="?", type=Path)
     args = parser.parse_args()
