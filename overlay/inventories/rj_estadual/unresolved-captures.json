@@ -39,5 +39,13 @@
     "capture_path": "unresolved-blobs/7d0c2418032d540f97bbc5ffccc5632ad26214290f954b848b2442d95b7098b4.gz",
     "publication_date": "1981-11-20",
     "detail": "The edition prints a bare item 4 after item 3 and then Article 5. Whether the bare item is Article 4 requires confirmation from the gazette."
+  },
+  {
+    "publisher_id": "a49034e71044987e032565840062dbc7",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/a49034e71044987e032565840062dbc7?OpenDocument",
+    "sha256": "fab5a9a5cacf917d481abd77c53a8a9ddf00abcf89c6d58e1669ae0a3f33f2ea",
+    "capture_path": "unresolved-blobs/fab5a9a5cacf917d481abd77c53a8a9ddf00abcf89c6d58e1669ae0a3f33f2ea.gz",
+    "reason": "missing_referenced_salary_annex",
+    "detail": "Article 4 § 3 refers to the law’s salary-percentage annex. The captured text ends at the signature after Article 13 and lacks the annex."
   }
 ]
