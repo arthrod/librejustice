@@ -1,5 +1,7 @@
 """Bootstrap a disposable production generation from reviewed bytes only."""
+from contextlib import contextmanager
 from datetime import date
+import fcntl
 import hashlib
 import json
 import os
@@ -120,6 +122,20 @@ def load_generation(db, state, run):
         db.execute("INSERT INTO jl_reviewed_generation VALUES(true,%s)", (fingerprint,))
 
 
+@contextmanager
+def staging_directory(parent):
+    # The native reader keeps this descriptor through exec and owns the staged
+    # store until the process exits. A competing reader cannot remove its files.
+    with (parent / ".jl-reviewed.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        os.set_inheritable(lock.fileno(), True)
+        for stale in parent.glob("jl-reviewed-*"):
+            if stale.is_dir() and not stale.is_symlink():
+                shutil.rmtree(stale)
+        with tempfile.TemporaryDirectory(prefix="jl-reviewed-", dir=parent) as directory:
+            yield Path(directory)
+
+
 def main():
     import psycopg
     from overlay.native.export import export
@@ -130,14 +146,13 @@ def main():
     if commit != os.environ["LIBREJUSTICE_API_VERSION"]:
         raise ValueError("packaged binary and requested deployment commit differ")
     evidence = Path("/review")
-    with tempfile.TemporaryDirectory() as directory:
-        state = Path(directory)
+    with staging_directory(Path(tempfile.gettempdir())) as state:
         store = state / "store"
         store.mkdir()
         paths = stage(Path("/candidate"), evidence, evidence / "RELEASE_GATE.md", commit, store)
         snapshot(store, state, VALIDATOR.validate)
         export(paths, state)
-        os.environ.update(JL_OVERLAY_STORE_DIR=str(store), LIBREJUSTICE_STATE_DIR=directory)
+        os.environ.update(JL_OVERLAY_STORE_DIR=str(store), LIBREJUSTICE_STATE_DIR=str(state))
         with psycopg.connect(os.environ["LIBREJUSTICE_DB_URL"], autocommit=True) as db:
             load_generation(db, state, subprocess.run)
         os.execvp("lj-server", ["lj-server"])
