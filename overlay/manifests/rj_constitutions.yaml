@@ -1,0 +1,16 @@
+source_id: rj_constitutions
+url: fixture://overlay/inventories/constitutions/RJ
+inventory_scope: Retained constitutional edition observations in RJ. The publisher's total inventory is unknown.
+format: edition_receipts
+parser: constitutional_editions
+jurisdiction: br.rj.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms for the edition remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:rj_constitutions:constituicao_estadual:1989-10-05;87db6ec9c2b36dc1414ce930d5f37a6c03b245382b3374e1768385d434613de0
+index_count_query:
+  receipts:
+    receipt.json: e259649e62e6934045854ed69665fd17e845ebfb99d077c7dcf79fb934091ae4
+schema_version: "1.1.0"

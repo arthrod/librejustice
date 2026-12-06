@@ -12,5 +12,8 @@
   "artifact": "edition.txt.gz",
   "artifact_sha256": "b85c0defd9f6e13760f79835c295c49dc1d6012db848cca52f854a807be2d85f",
   "representation": "pdf_layout_text",
-  "retained_scope": "whole_file"
+  "retained_scope": "whole_file",
+  "promulgated_on": "1989-10-05",
+  "promulgation_witness": "Vitória, 05 de outubro de 1989. Alcino Santos, Presidente",
+  "amendment_cutoff": 110
 }

@@ -19,5 +19,20 @@
   "artifact": "edition.txt.gz",
   "artifact_sha256": "d9f17884419b58ccf821e13b08d4b78732a92277ad93eb887816f0b80100d9b5",
   "representation": "pdf_layout_text",
-  "retained_scope": "whole_file"
+  "retained_scope": "whole_file",
+  "article_sections": {
+    "main": {
+      "first": 1,
+      "last": 268,
+      "from_line": 34,
+      "through_line": 3923
+    },
+    "transitional": {
+      "first": 1,
+      "last": 67,
+      "from_line": 3947,
+      "through_line": 4540
+    }
+  },
+  "amendment_cutoff": 78
 }

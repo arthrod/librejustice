@@ -1,0 +1,16 @@
+source_id: df_constitutions
+url: fixture://overlay/inventories/constitutions/DF
+inventory_scope: Retained constitutional edition observations in DF. The publisher's total inventory is unknown.
+format: edition_receipts
+parser: constitutional_editions
+jurisdiction: br.df.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms for the edition remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:df_constitutions:lei_organica:1993-06-08;32b99b809deeb10228157c13facf34181c627345dc9eba75f3b34d82fc1a6c70
+index_count_query:
+  receipts:
+    receipt.json: b1f8851328e965f5bb91514ad53c0bad36a5bcf3e6cf8cf42b1bd588465bdb0b
+schema_version: "1.1.0"

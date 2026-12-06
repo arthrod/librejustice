@@ -453,6 +453,8 @@ def recover_capture(db, root, doc, *, has_assets, has_gazette=False, unique_subj
 
 
 def enriched(root, documents):
+    from .constitutions import with_constitution
+
     db = sqlite3.connect(f"{database_path(root).resolve().as_uri()}?mode=ro", uri=True, timeout=60)
     try:
         db.execute("BEGIN")
@@ -466,6 +468,9 @@ def enriched(root, documents):
                 updated, state = doc, "source_archive_missing"
             except (gzip.BadGzipFile, EOFError):
                 updated, state = doc, "source_archive_unreadable"
+            edition = with_constitution(updated)
+            if edition is not updated:
+                updated, state = edition, "verified"
             if state not in ("verified", "previously_verified"):
                 updated = {**updated, "acquisition_status": state}
             yield updated, state

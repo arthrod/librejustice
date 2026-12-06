@@ -1,0 +1,18 @@
+source_id: ba_constitutions
+url: fixture://overlay/inventories/constitutions/BA
+inventory_scope: Retained constitutional edition observations in BA. The publisher's total inventory is unknown.
+format: edition_receipts
+parser: constitutional_editions
+jurisdiction: br.ba.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms for the edition remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:ba_constitutions:constituicao_estadual:1989-10-05;90561f9ab312e0c15e6b4f0494affc23d9e80b126c0eaf578fcb5c6309302fbf
+  - urn:jl:ba_constitutions:constituicao_estadual:1989-10-05;97a474c0c83f5a93c5762605f0d549ad653732b40ff29c1cff7a9b84f4b505f3
+index_count_query:
+  receipts:
+    ec12/receipt.json: 7efdb8e495d364cdb4f6d6c1fced36d48f8ad54cc3e7b9a6a0b6a766c772cfa1
+    receipt.json: 4e9b9eeffb29451e479ec64433fe54055d418ae749ea985696c80cec96293bdb
+schema_version: "1.1.0"

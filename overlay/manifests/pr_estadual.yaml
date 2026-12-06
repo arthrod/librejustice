@@ -9,7 +9,7 @@ licence_status: unverified
 invalid_ratio_threshold: 0.05
 core_set:
 - urn:lex:br;parana:estadual:lei:2024-07-18;22058
-inventory_scope: All three ALEP API law categories, combined with 58 Casa Civil ordinary-law annual lists (1968–2026 except 2020). Independent records match only on unambiguous type, number and enactment date. Constitution, full-text acquisition and operative status remain incomplete.
+inventory_scope: All three ALEP API law categories, combined with 58 Casa Civil ordinary-law annual lists (1968–2026 except 2020). Records match by unambiguous type, number and date, followed by unique type, number and complete normalized ementa. An ALEP-only date is a publisher-reported date. Constitution, full-text acquisition and operative status remain incomplete.
 index_count_query:
   casa_civil_archive: overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.tar.gz
   receipt_path: overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.json
