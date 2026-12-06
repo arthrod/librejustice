@@ -38,22 +38,35 @@ STATE_INVENTORY = Path(__file__).resolve().parents[1] / "inventories/sp_estadual
 
 
 def alesp_inventory_ids(directory):
+    from overlay.ingest.parsers.sp_estadual.alesp import DEFAULT_ID_TIPO_MAP, _build_urn, _parse_xml_date
+
     summary = json.loads((directory / "summary.json").read_text())
     with gzip.open(directory / "normas.xml.gz", "rb") as capture:
         if hashlib.file_digest(capture, "sha256").hexdigest() != summary["sha256"]:
             raise ValueError("ALESP inventory digest mismatch")
         capture.seek(0)
-        identifiers = set()
+        identifiers = {}
+        multiplicity = Counter()
         for _, row in ET.iterparse(capture):
             if row.tag == "norma":
                 identifier = (row.findtext("idNorma") or "").strip()
                 if not identifier or identifier in identifiers:
                     raise ValueError("Missing or duplicate ALESP inventory identifier")
-                identifiers.add(identifier)
+                kind = DEFAULT_ID_TIPO_MAP.get((row.findtext("idTipo") or "").strip(), "norma")
+                date = _parse_xml_date(row.findtext("data"))
+                number = (row.findtext("numero") or "").strip()
+                if kind == "constituicao" and date and number in {"", "0"}:
+                    number = date[:4]
+                urn = _build_urn(doc_type=kind, date_str=date, number=number, id_norma=identifier) if date else None
+                identifiers[identifier] = (urn, kind, date)
+                multiplicity[urn] += 1
                 row.clear()
     if not identifiers or len(identifiers) != summary["inventory_count"]:
         raise ValueError("ALESP inventory count mismatch")
-    return identifiers
+    return {
+        key: (f"urn:jl:sp_estadual:{kind}:{date};{key}" if urn and multiplicity[urn] > 1 else urn)
+        for key, (urn, kind, date) in identifiers.items()
+    }
 
 
 def audit_source(source, store, baseline, gaps, *, state_inventory=STATE_INVENTORY):
@@ -84,7 +97,8 @@ def audit_source(source, store, baseline, gaps, *, state_inventory=STATE_INVENTO
         if source == "sp_estadual":
             publisher_id = str(doc.get("id_norma", ""))
             if publisher_id in publisher_ids:
-                publisher_ids.remove(publisher_id)
+                if publisher_ids.pop(publisher_id) != identifier:
+                    gap("mismatched_publisher_identity", identifier)
             else:
                 gap("unknown_or_duplicate_publisher_id", identifier)
 
