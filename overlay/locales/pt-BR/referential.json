@@ -161,6 +161,7 @@
     "arms": {
       "": "Tipo não informado",
       "ACCORD": "Acordo",
+      "ACCORD_ENTREPRISE": "Acordo coletivo de empresa",
       "ACCORD_FONCTION_PUBLIQUE": "Acordo da função pública",
       "ACPR": "Instruções e recomendações da ACPR",
       "ACT": "Ato",
@@ -290,6 +291,7 @@
     "arms": {
       "codes": "Códigos",
       "constitution": "Constituições",
+      "accords_entreprise": "Acordos coletivos de empresa",
       "conventions_collectives": "Convenções coletivas",
       "doctrine_administrative": "Doutrina administrativa",
       "information_publique": "Informação pública",

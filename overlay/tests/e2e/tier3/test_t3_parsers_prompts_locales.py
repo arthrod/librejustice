@@ -218,14 +218,14 @@ def test_t3_f6_f7_cvm_revoked_and_unknown_history_prompt_grounding(
 def test_t3_f1_f7_all_26_ptbr_locale_modules_parity_and_readability(
     overlay_root: Path,
 ) -> None:
-    """T3-09: F1/Audit × F7 (Pending M3) — All 26 pt-BR locale modules (1,260 fields / 34 structs) pass schema parity and Flesch >= 50."""
+    """T3-09: F1/Audit × F7 (Pending M3) — All 26 pt-BR locale modules (1,274 fields / 34 structs) pass schema parity and Flesch >= 50."""
     locales = import_target("overlay.locales")
     prompts = import_target("overlay.prompts")
 
     extracted = locales.extract_schema()
     assert extracted["summary"]["modules_with_fields"] == 26
     assert extracted["summary"]["total_structs"] == 34
-    assert extracted["summary"]["total_pub_fields"] == 1260
+    assert extracted["summary"]["total_pub_fields"] == 1274
 
     schema = locales.load_base_schema()
     pt_br_dir = overlay_root / "locales" / "pt-BR"

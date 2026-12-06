@@ -2499,7 +2499,7 @@ def validate_all_locales(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Extract and verify the 1,260-field Rust i18n schema."
+        description="Extract and verify the 1,274-field Rust i18n schema."
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument(
@@ -2537,9 +2537,9 @@ def main(argv: list[str] | None = None) -> int:
 
     extracted = extract_schema(i18n_dir=args.i18n_dir)
     s = extracted["summary"]
-    if s["total_structs"] != 34 or s["total_pub_fields"] != 1260:
+    if s["total_structs"] != 34 or s["total_pub_fields"] != 1274:
         print(
-            f"ERROR: expected 34 structs / 1260 pub fields, got {s['total_structs']} / {s['total_pub_fields']}",
+            f"ERROR: expected 34 structs / 1274 pub fields, got {s['total_structs']} / {s['total_pub_fields']}",
             file=sys.stderr,
         )
         return 1
