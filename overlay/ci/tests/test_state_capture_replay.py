@@ -81,3 +81,34 @@ def test_provincial_orthography_without_modern_dash(tmp_path):
     with CaptureVerifier(tmp_path) as verifier:
         row = verifier.replay(BASE, claim(tmp_path, raw))
     assert "Fica autorizada" in row["text"]
+
+
+def test_replays_ordered_annexes_from_verified_bytes(tmp_path):
+    from overlay.ingest.parsers.sp_estadual.assets import asset_path
+
+    row = claim(tmp_path, BODY.replace(b"</body>", b"<a href='anexo.csv'>Anexo</a></body>"))
+    url = URL.rsplit("/", 1)[0] + "/anexo.csv"
+    payload = "Grupo;Valor\nA;12".encode()
+    path = tmp_path / asset_path(url)
+    path.parent.mkdir(parents=True)
+    path.write_bytes(gzip.compress(payload))
+    row["attachment_captures"] = [{
+        "url": url, "media_type": "text/csv", "sha256": hashlib.sha256(payload).hexdigest(),
+        "status": "transcribed", "retrieved_at": row["capture"]["retrieved_at"],
+    }]
+    with CaptureVerifier(tmp_path) as verifier:
+        parsed = verifier.replay(BASE, row)
+        assert parsed["text"].endswith("Grupo\tValor\nA\t12")
+        row["attachment_captures"][0]["sha256"] = "0" * 64
+        with pytest.raises(ValueError, match="source_digest_mismatch"):
+            verifier.replay(BASE, row)
+
+
+def test_bare_heading_does_not_identify_catalog_suffix(tmp_path):
+    row = claim(tmp_path, BODY.replace(b"<a href='/norma/42'>Ficha informativa</a>", b""))
+    listing = tmp_path / "listing/0000.json.gz"
+    records = json.loads(gzip.decompress(listing.read_bytes()))
+    records["content"][0]["dsComplementoNorma"] = "A"
+    listing.write_bytes(gzip.compress(json.dumps(records).encode()))
+    with CaptureVerifier(tmp_path) as verifier, pytest.raises(ValueError, match="identity"):
+        verifier.replay(BASE, row)
