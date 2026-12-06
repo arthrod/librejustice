@@ -286,6 +286,18 @@ fn main() {
     println!("cargo:rerun-if-changed={}", dir.display());
     let schema = serde_json::from_slice(&fs::read(dir.join("base_schema.json")).unwrap()).unwrap();
     let catalogue = Catalogue { dir, schema };
+    let legal = catalogue.read("jl.json");
+    let disclaimer = legal["jl"]["disclaimer"]["short"].as_str().unwrap();
+    let referral = legal["jl"]["referral"]["defensoria_publica"]
+        .as_str()
+        .unwrap();
+    fs::write(
+        PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("br_legal_notice.rs"),
+        format!(
+            "const BR_DISCLAIMER: &str = {disclaimer:?}; const BR_REFERRAL: &str = {referral:?};"
+        ),
+    )
+    .unwrap();
     let ui = catalogue.structure("Ui", &catalogue.read("mod.json")["ui"]);
     fs::write(
         PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("pt.rs"),
