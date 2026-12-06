@@ -689,6 +689,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 628 Article 1 incorporates three staffing annexes omitted from the page.
+    "90ac35f36706708c31c8cf8c093a098dcb41b624a9d5ecf729d65f5b58f55199": "missing_staffing_annexes_i_to_iii",
     # Law 616 Article 1 incorporates two staffing annexes omitted from the page.
     "5e506633a2f802ccc34d0057da587f2f57756ac1cca3cd6965ce8f144551b114": "missing_loterj_staffing_annexes",
     # Article 6 announces two teaching areas, but the capture ends its list after item I.
