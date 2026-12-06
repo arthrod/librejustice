@@ -38,6 +38,10 @@ def extract(body):
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
+    if ((identity[1], identity[2]) == ("176", "1977")
+            and re.search(r"discriminação dos anexos.*?desdobramento sintético", plain(article_section[0]), re.I)
+            and not re.search(r"\bANEXO\s+(?:I|1)\b", plain(article_section[1]), re.I)):
+        raise ValueError("ALERJ budget summary refers to detailed annexes absent from the captured publication")
     content = article_section[0]
     # Some originals print the ordinal in the same regular-weight font as its text.
     content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
