@@ -2652,3 +2652,16 @@ captures:
     role: original_text
     url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/1993/6631/6631_texto_integral.pdf
     fetched_at: "2026-12-06T08:11:56.819286+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/6815.pdf
+    sha256: 461b4395e4a50b3b62cfe36981e48fe3ace847b99ddf06c0cec68f8680201bd1
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/1995/6815/6815_texto_integral.pdf
+    fetched_at: "2026-12-06T08:12:55.346043+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/transcriptions.json
+    sha256: 411f4b70836da1a38e91f093d5f6b7a892025448dc8808e8d021f20f3d5792b0
+    role: generated_record
+    media_type: application/json
+    url: fixture://overlay/fixtures/raw/sapl/am/transcriptions.json
