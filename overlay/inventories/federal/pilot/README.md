@@ -21,7 +21,7 @@ The 801 editions comprise 760 originals, 32 compilations and 9 republications. T
 
 ## Reproduction
 
-Run from the repository root with Python, PyYAML and jsonschema installed. Choose a fresh output directory outside the three inputs.
+The ledger and summary below pin the pre-F4 candidate. To regenerate those historical bytes, run from revision `ad16d9221bb98ccc9aa7164df58017f9738f15d1` with Python, PyYAML and jsonschema installed. The [F4 audit and corrected replay](f4/README.md) use the same 790 originating records. Choose a fresh output directory outside the three inputs.
 
 ```sh
 data="$HOME/_data/librejustice"

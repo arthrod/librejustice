@@ -68,3 +68,11 @@ def test_missing_schedules_in_signed_budget_act():
             "JOSÉ SARNEY")
     assert [g["label"] for g in text_gaps(body)] == ["Anexo II deste decreto", "conforme indicado no Anexo I"]
     assert not text_gaps(body + "\nANEXO I\nRecursos A 500\nANEXO II\nDotações B 100")
+
+
+def test_numbered_own_annexes_missing_at_signature(tmp_path):
+    text = ("Art. 1° A classificação observará os Anexos I e II deste decreto.\n"
+            "Brasília, 29 de janeiro de 1988; 167° da Independência e 100° da República.\n"
+            "Presidente\nMinistro")
+    assert audit(tmp_path, "", text)["status"] == "unresolved"
+    assert audit(tmp_path, "", text.replace("deste decreto", "do decreto anterior"))["status"] == "complete"
