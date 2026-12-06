@@ -1233,6 +1233,15 @@ def parse(raw_input, manifest):
             "O cabeçalho indica 14 de dezembro de 1983. A fórmula de promulgação indica "
             "13 de dezembro, e o cadastro, 7 de dezembro. O fecho informa apenas o mês e o ano."
         )
+    if digest == "bc75edc9b22e4b0f2bfd3d86a4b3dcba3fc81f4330946394e6ac25e99b337791":
+        doc.update(
+            date_source="publisher_heading",
+            printed_signature_date="1984-12-21",
+            publisher_edition_note=(
+                "O cabeçalho e o cadastro indicam 21 de dezembro de 1983. O fecho indica "
+                "21 de dezembro de 1984, após a publicação de 22 de dezembro de 1983."
+            ),
+        )
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
         doc["date_source"] = date_source
