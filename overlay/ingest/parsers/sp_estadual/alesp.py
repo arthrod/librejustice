@@ -1644,6 +1644,7 @@ def parse_alesp_normas_xml(
             )
 
     if not inventory_only:
+        adapter.index_selected(documents)
         hydrated = []
         for doc_rec in documents:
             if fetch_acts or doc_rec.get("id_norma") in full_text_acts:
