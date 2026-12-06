@@ -1,0 +1,73 @@
+{
+  "id_norma": "37111",
+  "dates": {
+    "catalogue_act": "1956-11-06",
+    "catalogue_publication": "1956-11-08",
+    "printed_heading": "1956-11-06",
+    "printed_dateline": "1956-11-08",
+    "printed_publication_statement": "1956-11-06"
+  },
+  "captures": [
+    {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37111/lei-3571.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3571-06.11.1956.html",
+      "sha256": "f89cb41d81e0fd4745708b1458394f5e7e07607892afdf62c3e25eaa081d791e",
+      "retrieved_at": "2026-12-06T15:28:48.170559+00:00"
+    },
+    {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-1.jpg",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei%20n.3.571,%20de%2006.11.1956_1.JPG",
+      "sha256": "64078cf1f4900672302c524f26149ce69a7e442b548d49635bd6b2aad60dc868",
+      "retrieved_at": "2026-12-06T15:29:11.763609+00:00"
+    },
+    {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-2.jpg",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei%20n.3.571,%20de%2006.11.1956_2.JPG",
+      "sha256": "8e17c2b57003fb212920249ee30e63cc360b816ee5d416eff81a2a982998dd87",
+      "retrieved_at": "2026-12-06T15:29:12.615600+00:00"
+    }
+  ],
+  "transcription": {
+    "parent_article": "1",
+    "item_i": "serem suprimidos os juros do empréstimo que venciam em favor do Estado;",
+    "item_ii": "ser estabelecido o seguinte plano de resgate do principal:",
+    "currency": "Cr$",
+    "principal_installments": [
+      {
+        "date": "1956-07-01",
+        "value_centavos": 100000000,
+        "capture": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-1.jpg"
+      },
+      {
+        "date": "1957-07-01",
+        "value_centavos": 150000000,
+        "capture": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-1.jpg"
+      },
+      {
+        "date": "1958-07-01",
+        "value_centavos": 150000000,
+        "capture": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-1.jpg"
+      },
+      {
+        "date": "1959-07-01",
+        "value_centavos": 180000000,
+        "capture": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-1.jpg"
+      },
+      {
+        "date": "1960-07-01",
+        "value_centavos": 180000000,
+        "capture": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-2.jpg"
+      },
+      {
+        "date": "1961-07-01",
+        "value_centavos": 180000000,
+        "capture": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-2.jpg"
+      },
+      {
+        "date": "1962-07-01",
+        "value_centavos": 60000000,
+        "capture": "overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-2.jpg"
+      }
+    ]
+  }
+}
