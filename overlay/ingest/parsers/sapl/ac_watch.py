@@ -5,9 +5,10 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import time
 
-from .ac_progress import progress
 from .inventory import save
 
 
@@ -19,7 +20,13 @@ def running(pid):
         return False
 
 
-def watch(root, pid, *, replay=progress, sleep=time.sleep, alive=running):
+def snapshot(root):
+    # Each checkpoint uses the currently checked-out offline classifier.
+    subprocess.run([sys.executable, "-m", "overlay.ingest.parsers.sapl.ac_progress", str(root)], check=True)
+    return json.loads((root / "progress.json").read_bytes())
+
+
+def watch(root, pid, *, replay=snapshot, sleep=time.sleep, alive=running):
     draw = json.loads((root / "draw.json").read_bytes())
     q2 = {f"{uid}.json" for uid in draw["ids"]}
     total = draw["tier_a_count"]

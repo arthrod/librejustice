@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from .ac_identity import classify
+from .ac_identity import classify, fallback
 from .ac_queue import draw
 from .acquire_ac import source_url
 from .inventory import atomic, save
@@ -65,6 +65,7 @@ def progress(root):
                 result["bucket"] = "failed"
         if result["bucket"] not in BUCKETS:
             raise ValueError(f"unknown coverage bucket: {uid}")
+        result["fallback"] = fallback(row, result)
         statuses[result["status"]] += 1
         counts[result["bucket"]] += 1
         acts.append(result)
