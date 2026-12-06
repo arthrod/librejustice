@@ -19,6 +19,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+from overlay.ingest.core.state_adapter import STATE_USER_AGENT
 from overlay.ingest.core.runner import (
     FailedRecord,
     IncompleteInventoryError,
@@ -286,7 +287,7 @@ def fetch_bytes_with_retry(url: str, *, retries: int = 3, timeout: int = 25) -> 
             req = urllib.request.Request(
                 url,
                 headers={
-                    "User-Agent": "Mozilla/5.0 (compatible; JusticaLivre/1.0)",
+                    "User-Agent": STATE_USER_AGENT,
                     "Accept": "*/*",
                 },
             )
