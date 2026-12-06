@@ -152,6 +152,9 @@ def observed_topic(article):
 
 
 def transcription_note(doc, article):
+    if (doc["source_id"] == "ac_estadual" and doc.get("facsimile", {}).get("transcription_sha256")
+            and article["number"].startswith("anexo-")):
+        return f"Consulte a disposição das colunas no documento original da Assembleia Legislativa do Acre: {doc['source_url']}"
     methods = {"ocr_por", "pdf_with_ocr_por", "publisher_budget_grid"}
     transcription = doc.get("transcription") or {}
     if (doc.get("extraction_method") in methods

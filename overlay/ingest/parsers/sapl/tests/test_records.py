@@ -112,6 +112,7 @@ def test_acre_law_214_exports_both_budget_annexes():
     assert [p["num"] for p in passages] == ["1", "2", "3", "anexo-I", "anexo-II"]
     for p, heading in zip(passages[-2:], ["CRÉDITOS SUPLEMENTARES", "ANULAÇÕES"], strict=True):
         assert heading in p["versions"][0]["texte"]
+        assert doc["source_url"] in p["nota"]
 
 
 def test_acre_law_502_exports_the_whole_single_annex():
@@ -125,6 +126,8 @@ def test_acre_law_502_exports_the_whole_single_annex():
     doc = normalize("ac", row, hashlib.sha256(raw).hexdigest())
     passages = corpus_document(doc)["articles"]
     assert [p["num"] for p in passages] == ["1", "2", "3", "anexo-unico"]
+    assert doc["source_url"] in passages[-1]["nota"]
+    assert all("disposição das colunas" not in p.get("nota", "") for p in passages[:-1])
     source = Path(records.__file__).with_name("ac_reviewed") / "1513.txt"
     annex = source.read_text().split("ANEXO ÚNICO", 1)[1]
     assert passages[-1]["versions"][0]["texte"] == ("ANEXO ÚNICO" + annex).strip()
