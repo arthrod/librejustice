@@ -142,6 +142,7 @@ def noise_law_articles(content):
 
 LAND_DISCRIMINATION_508 = "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3db968527230"
 HAZARD_PAY_581 = "6112e16f529921aba9153f1491b2148ce5141222a41ef92feada67c926968c17"
+FULL_TIME_589 = "eaa0a650c14075c68731a041e0b6330c1fcc7768876c59b7e49f72740b11ab52"
 SPECIAL_PENSION_588 = "add29e323dc0d97b2116378f839182e20a5e2e88936f00690d5272229050a2dc"
 PENSION_REVIEW_579 = "48da9c5bb2ce7c641906523dea526388c08ad39c87de9e1865030b2f599bc6fa"
 MILITARY_STAFFING_544 = "ff9d94cc6384d9089f95b091786b8048e5386e48f4cd21b2be5360d62506df98"
@@ -344,7 +345,12 @@ def extract(body):
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
     # Compare independently against visible line starts. Reject unsupported hierarchy.
-    paragraph_tags = "br|div|p" if digest in {LAND_DISCRIMINATION_508, MILITARY_STAFFING_544, PENSION_REVIEW_579, HAZARD_PAY_581, SPECIAL_PENSION_588} else "br|div"
+    paragraph_tags = "br|div"
+    if digest in {
+        LAND_DISCRIMINATION_508, MILITARY_STAFFING_544, PENSION_REVIEW_579,
+        HAZARD_PAY_581, SPECIAL_PENSION_588, FULL_TIME_589,
+    }:
+        paragraph_tags += "|p"
     parts = re.split(rf"(</ul\s*>|<(?:{paragraph_tags})\b[^>]*>)", content, flags=re.I)
     lines = []
     visible = []
