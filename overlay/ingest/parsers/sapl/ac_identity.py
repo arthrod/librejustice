@@ -16,7 +16,7 @@ HEADING = re.compile(
     re.M,
 )
 ARTICLE = re.compile(r"^[ \t]*art(?:igo|\.)?\s*(\d+)(?:[º°o]|\b)", re.M)
-CLOSING = re.compile(r"^[ \t]*(?:rio branco(?=[,\s]+\d)|palacio rio branco|governador(?:a)? do estado|"
+CLOSING = re.compile(r"^[ \t]*(?:rio[ \t]+branco(?=[,\s]+(?:em\s+)?\d)|palacio rio branco|governador(?:a)? do estado|"
                      r"(?:sala|mesa diretora) das? sessoes|assembleia legislativa do estado do acre)\b", re.M)
 STATE_ISSUER = re.compile(
     r"^[ \t]*(?:(?:o|a)\s+)?(?:(?:vice[- ])?governador(?:a)?|"
@@ -88,6 +88,8 @@ def _assess_text(row, text):
     ):
         return "missing_operative_body_or_closing", evidence
     evidence["article_count"] = len(articles)
+    # Folding changes character offsets but preserves the source line boundaries.
+    evidence["article_lines"] = [folded.count("\n", 0, match.start()) for match in (*articles, end)]
     return "verified_original_text", evidence
 
 
@@ -143,13 +145,14 @@ def _classify(row: dict, path: Path) -> dict:
     except (OSError, subprocess.SubprocessError, UnicodeError) as exc:
         result["reason"] = f"extraction_unavailable:{type(exc).__name__}"
         return result
+    text = text.strip()
     reason, evidence = _assess_text(row, text)
     result.update(reason=reason if reason == "mismatched_source_identity" else gap or reason, evidence=evidence)
     if gap:
         evidence["text_assessment"] = reason
         evidence["format_gap"] = gap
     elif reason == "verified_original_text":
-        result.update(bucket="full_text", text=text.strip())
+        result.update(bucket="full_text", text=text)
     return result
 
 

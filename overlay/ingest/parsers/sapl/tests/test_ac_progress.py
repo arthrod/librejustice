@@ -55,9 +55,14 @@ def test_normal_parser_replays_bound_acquisition_read_only(tmp_path, monkeypatch
     save(root / "responses" / (sha256(url.encode()).hexdigest() + ".json"), response)
     save(root / "receipts" / f"{row['id']}.json",
          dict(response, id=row["id"], status="captured"))
+    original_text = ("LEI Nº 123, DE 1 DE MARÇO DE 2000\n"
+                     "Art. 1º Fica instituído o programa estadual.\n"
+                     "Parágrafo único. A União poderá aderir.\n"
+                     "Art. 2º Esta Lei entra em vigor na data da publicação.\n"
+                     "Rio Branco, 1 de março de 2000.")
     monkeypatch.setattr(ac_progress, "classify", lambda row, raw: dict(
-        sha256=digest, kind="pdf", bucket="full_text", text="Official text",
-        evidence={}, reason="verified_original_text",
+        sha256=digest, kind="pdf", bucket="full_text", text=original_text,
+        evidence={"article_lines": [1, 3, 4]}, reason="verified_original_text",
     ))
 
     manifest = dict(source_id="ac_estadual", jurisdiction="br.ac.estadual",
@@ -71,7 +76,13 @@ def test_normal_parser_replays_bound_acquisition_read_only(tmp_path, monkeypatch
     assert document["capture"]["sha256"] == digest
     assert document["capture"]["retrieved_at"] == response["fetched_at"]
     assert document["source_url"] == url
-    assert document["text"] == "Official text"
+    assert document["text"] == original_text
+    assert [(article["number"], article["text"]) for article in document["articles"]] == [
+        ("1", "Art. 1º Fica instituído o programa estadual.\nParágrafo único. A União poderá aderir."),
+        ("2", "Art. 2º Esta Lei entra em vigor na data da publicação."),
+    ]
+    assert all(article["history"] == "unavailable" for article in document["articles"])
+    assert document["status"] == "unknown"
     assert not (root / "progress.json").exists()
 
     (root / "blobs" / digest).write_bytes(b"tampered original")

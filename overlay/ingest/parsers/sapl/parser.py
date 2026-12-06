@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from overlay.ingest.core.runner import InventoryResult
+from overlay.ingest.parsers.statutory_articles import start_article
 from overlay.verification.ro_publication import verified_publication
 from .inventory import state_tier
 from .records import survey_document, is_bill, normalize_record, original_link_status
@@ -27,9 +28,15 @@ def _apply_acre_original(document, original):
         raise ValueError("Acre capture belongs to a different inventory page")
     media_type = {"pdf": "application/pdf", "doc": "application/msword",
                   "rtf": "application/rtf"}.get(original["kind"], "application/octet-stream")
+    articles = []
+    if original["reason"] == "verified_original_text":
+        boundaries = original["evidence"]["article_lines"]
+        lines = original["text"].split("\n")
+        articles = [start_article(str(number), "\n".join(lines[first:after]).strip(), [])
+                    for number, (first, after) in enumerate(zip(boundaries, boundaries[1:]), 1)]
     document.pop("metadata_only_reason")
     document.update(
-        text=original["text"], availability="full_text", source_url=receipt["url"],
+        text=original["text"], articles=articles, availability="full_text", source_url=receipt["url"],
         fetched_at=receipt["fetched_at"],
         capture=dict(sha256=receipt["sha256"], media_type=media_type,
                      role="original_text", retrieved_at=receipt["fetched_at"]),
