@@ -361,10 +361,16 @@ def parse(raw_input, manifest):
         wording, note = first["text"].split("*(Parágrafo acrescentado pelo ")
         first.update(text=wording.rstrip(), editorial_notes=["Parágrafo acrescentado pelo " + note.rstrip(")")])
         doc["consolidated"] = True
-    signed = SIGNED_DATES.get(doc["capture"]["sha256"])
+    date_source = "signed_original"
+    signed = SIGNED_DATES.get(digest)
+    if digest == "e85440a55e24e345faae4e3e2a6c1606728e5426b077a1f737629a1dce923556":
+        # Both the promulgation and the heading identify the act as June 30.
+        signed = "1980-06-30"
+        date_source = "publisher_heading"
+        doc["printed_signature_date"] = "1980-07-03"
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
-        doc["date_source"] = "signed_original"
+        doc["date_source"] = date_source
         doc["id"] = f"urn:lex:br;rio.de.janeiro:estadual:lei:{signed};{doc['number']}"
         doc["date"] = signed
     label = doc["status"]
