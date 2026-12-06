@@ -53,5 +53,27 @@
     "sent_date_utc": "2026-12-06",
     "status": "sent",
     "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7451870125"
+  },
+  {
+    "id": "almt",
+    "jurisdiction": "MT",
+    "publisher": "Assembleia Legislativa de Mato Grosso — Secretaria de Serviços Legislativos",
+    "contact": "legislacao@al.mt.gov.br",
+    "contact_source": "https://www.al.mt.gov.br/build/arquivos/institucional/carta-de-servicos-ao-cidadao-2024.pdf#page=106",
+    "subject": "Consulta sobre acesso em lote à legislação estadual de Mato Grosso",
+    "sent_date_utc": "2026-12-06",
+    "status": "sent",
+    "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7460791760"
+  },
+  {
+    "id": "doe-to",
+    "jurisdiction": "TO",
+    "publisher": "Casa Civil do Tocantins — Diário Oficial do Estado",
+    "contact": "doe@casacivil.to.gov.br",
+    "contact_source": "https://central3.to.gov.br/arquivo/459444/#page=15",
+    "subject": "Consulta sobre acesso em lote às edições do Diário Oficial do Tocantins",
+    "sent_date_utc": "2026-12-06",
+    "status": "sent",
+    "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7460791760"
   }
 ]
