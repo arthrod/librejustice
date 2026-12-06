@@ -92,6 +92,15 @@ class StateAdapter:
         legal_id = alesp._build_urn(doc_type=act["doc_type"], date_str=act["date"], number=act["number"])
         if doc["id"] != legal_id or (selected and not doc["articles"]):
             raise ValueError(f"Official text does not identify or contain articles for {act['id']}")
+        record_id = act.get("id_norma")
+        if act["id"] != legal_id and record_id:
+            from .acquire import linked_ficha
+            linked_id = linked_ficha(capture.content)
+            curated_url = self.selected_urls.get(record_id)
+            curated = curated_url == capture.url and list(self.selected_urls.values()).count(curated_url) == 1
+            exact_ficha = capture.url == alesp.ALESP_NORMA_URL.format(id_norma=record_id)
+            if (linked_id and linked_id != record_id) or not (linked_id or curated or exact_ficha):
+                raise ValueError(f"Ambiguous official record identity for {act['id']}")
         doc["id"] = act["id"]
         doc.update({k: act[k] for k in ("id_norma", "propositura", "source_situation") if k in act})
         doc["status"] = self.status(act)
