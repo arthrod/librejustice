@@ -48,16 +48,14 @@ class StateAdapter:
         selected = act.get("id_norma") in self.selected_urls
         doc = alesp.parse_act_html(
             capture.content, self.manifest, source_url=capture.url, fetched_at=capture.fetched_at,
-            urn_override=None if selected else act["id"],
-            doc_type_override=None if selected else act["doc_type"],
-            number_override=None if selected else act["number"],
-            date_override=None if selected else act["date"],
             publication_date_override=act.get("publication_date"), discover_siblings=False,
             amending_acts=self.amending_acts,
         )
+        legal_id = alesp._build_urn(doc_type=act["doc_type"], date_str=act["date"], number=act["number"])
+        if doc["id"] != legal_id or (selected and not doc["articles"]):
+            raise ValueError(f"Official text does not identify or contain articles for {act['id']}")
+        doc["id"] = act["id"]
         if selected:
-            if doc["id"] != act["id"] or not doc["articles"]:
-                raise ValueError(f"Official text does not identify or contain articles for {act['id']}")
             self.amending_acts[act["doc_type"], act["number"], act["date"]] = alesp._build_amending_info_from_doc(doc)
         doc.update({k: act[k] for k in ("id_norma", "propositura", "source_situation") if k in act})
         doc["status"] = self.status(act)
