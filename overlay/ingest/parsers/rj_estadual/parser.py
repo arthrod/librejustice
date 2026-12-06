@@ -22,6 +22,12 @@ ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0
 FIRST_INSTANCE_420 = "4f2d741c621484be3bfda0abdf9bab23c1d2bd6fa36a9bea77888edd1f320fee"
 DEVELOPMENT_COUNCIL_421 = "33b7f1c9a4a8638c735264a637d56ef83b93135f0489f73d1f9b26dc062d667c"
 BAND_OFFICERS_457 = "74e0fe648d1d5df1d9f630b41d606b14eeef535b11a6564ed3c865505e9395b9"
+ASSEMBLY_PROMULGATION_400 = "053a68e332c72a39124aec82f05d7fc14861a265590f3893c0c4779fabcc55b1"
+CENTERED_DATELINES = {
+    "dd3f769d6840bc2ea70061251d37314ecefe3126cdbc3b8beba78ec5445995e0": "Rio de Janeiro 04 de dezembro de 1980",
+    ASSEMBLY_PROMULGATION_400: "Rio de Janeiro 6 de janeiro de 1981",
+    "8fbf7f2badbc4455087a94b48d3dfcfd49e843d9b511d4b601b36081ca01306f": "Rio de Janeiro , 20 de outubro de 1981",
+}
 POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
 AMENDMENT_SEQUENCES = {
     BAND_OFFICERS_457: [1, 6, 15, 18, 2],
@@ -156,9 +162,10 @@ def extract(body):
     if hashlib.sha256(body).hexdigest() == "8ff1c6c0a5edfa4326f4b8423a70a40d2173b8a3134a4b348a8187654c8468aa":
         # This edition omits the second r in the closing dateline.
         dateline = dateline.replace("Janeiro", "Janeio", 1)
-    if hashlib.sha256(body).hexdigest() == "dd3f769d6840bc2ea70061251d37314ecefe3126cdbc3b8beba78ec5445995e0":
-        # This edition prints the closing date without a comma after the city.
-        dateline = r'<div align="center">\s*<b>\s*<font[^>]*>Rio de Janeiro 04 de dezembro de 1980'
+    centered_dateline = CENTERED_DATELINES.get(hashlib.sha256(body).hexdigest())
+    if centered_dateline:
+        # These editions omit the comma or print a space before it.
+        dateline = r'<div align="center">\s*<b>\s*<font[^>]*>' + re.escape(centered_dateline)
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) == 1:
         # Some editions print the centered governor signature without a dateline.
@@ -596,6 +603,10 @@ def parse(raw_input, manifest):
         wording, note = first["text"].split("*(Parágrafo acrescentado pelo ")
         first.update(text=wording.rstrip(), editorial_notes=["Parágrafo acrescentado pelo " + note.rstrip(")")])
         doc["consolidated"] = True
+    if digest == ASSEMBLY_PROMULGATION_400:
+        doc.update(date_source="publisher_heading", printed_signature_date="1981-01-06",
+                   publisher_edition_note="O cabeçalho e a fórmula de promulgação identificam a lei "
+                                          "como de 5 de janeiro de 1981. A assinatura é de 6 de janeiro.")
     if digest == POLICE_MEDALS_455:
         doc["consolidated"] = True
     date_source = "signed_original"
