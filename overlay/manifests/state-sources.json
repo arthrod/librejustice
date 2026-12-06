@@ -480,7 +480,7 @@
     "uf": "RS",
     "publisher": "Assembleia Legislativa do Rio Grande do Sul",
     "legislature_host": "www.al.rs.gov.br",
-    "status": "blocked",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.al.rs.gov.br/legislativo/legislacaoestadual.aspx",
@@ -489,14 +489,24 @@
       }
     ],
     "enumeration": null,
-    "text_format": null,
+    "text_format": "PDF",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null,
-    "access_request_id": "casa-civil-rs"
+    "sample": {
+      "title": "Lei nº 15.149, de 16 de abril de 2018",
+      "publisher": "Diário Oficial do Estado do Rio Grande do Sul, hosted by the Procuradoria-Geral do Estado",
+      "url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
+      "record_url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
+      "path": "overlay/fixtures/raw/rs_estadual/diario_2018_04_17.pdf",
+      "fetched_at": "2026-12-06T04:33:10.939304+00:00",
+      "sha256": "ec94b20a4a295b428961f0299e832ec91a55b57afc402afb7f00c6d5eb4d9fb8",
+      "page": 5
+    },
+    "access_request_id": "casa-civil-rs",
+    "inventory_note": "The Gazette verifies this act on page 5. No statewide enumerable export has been verified; the Casa Civil bulk-access request is pending."
   },
   {
     "uf": "SC",
