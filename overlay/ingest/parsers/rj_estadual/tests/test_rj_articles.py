@@ -537,3 +537,16 @@ def test_police_staffing_table_stays_with_its_amending_article():
     for provision in ("Art. 9º", "Coronel PM Médico", "Capitão PM Médico", "Quadro Suplementar"):
         assert provision in first["text"]
     assert "data de sua publicação" in second["text"]
+
+
+def test_ipalerj_mixed_editions_stay_metadata_only():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    laws = {doc["number"]: doc for doc in docs}
+    pension = laws["320"]
+    assert pension["availability"] == "metadata_only"
+    assert pension["metadata_only_reason"] == "pension_amendment_versions_require_review"
+    assert not pension["articles"]
+    for number in ("319", "321"):
+        assert [article["number"] for article in laws[number]["articles"]] == ["1", "2"]

@@ -259,6 +259,8 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 320 combines the original IPALERJ rules, later replacements, and editorial notes.
+    "e22b382381b9e11b06bf883699a1c51a961852ec43b885aed80413937aea6a9c": "pension_amendment_versions_require_review",
     # Law 285 interleaves superseded and replacement pension provisions.
     "e15139c5203bf1be6cbada020ff2a500ea30678434c09a4ef0c6eaac2337a925": "pension_amendment_versions_require_review",
     # Law 278 incorporates the three-year allocation schedules in article 2.
