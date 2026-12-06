@@ -18,3 +18,14 @@ def test_frozen_catalog_counts_every_distinct_publisher_record():
     assert law["date"] == "1968-12-27" and law["publication_date"] == "1968-12-28"
     assert law["availability"] == "metadata_only" and not law["articles"] and not law["text"]
     assert law["capture"]["role"] == "inventory"
+
+
+def test_publisher_duplicates_survive_without_overwriting_the_canonical_law():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/pr_estadual.yaml").read_text())
+    raw = REPO_ROOT / manifest["url"].removeprefix("fixture://")
+    result = resolve_parser("pr_estadual").parse_inventory(raw, manifest)
+    assert [f.id for f in result.failures] == ["258039"]
+    duplicates = [d for d in result.documents if "publisher_law_reference" in d]
+    assert len(duplicates) >= 403
+    assert all(d["id"].startswith("urn:jl:pr_estadual:lei:") for d in duplicates)
+    assert sum("REPUBLICADA" in d["title"] for d in result.documents) == 5

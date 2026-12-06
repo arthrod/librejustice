@@ -14,7 +14,7 @@ from overlay.ingest.parsers.pr_estadual.inventory import annual_records
 
 
 def metadata(aid, row, receipt, manifest):
-    heading = re.fullmatch(r"Lei\s+([\d.]+)\s*-\s*(\d{1,2})[º°]?\s+de\s+(\w+)\s+de\s+(\d{4})[./]?",
+    heading = re.fullmatch(r"Lei\s+([\d.]+)\s*-\s*(\d{1,2})[º°]?\s+de\s+(\w+)\s+de\s+(\d{4})[./]?(?:\s*-\s*REPUBLICADA)?",
                            row["title"], re.I)
     if not heading:
         raise ValueError("unrecognized published law heading")
@@ -90,11 +90,9 @@ def parse_catalog(archive, manifest, parse_act):
         except ValueError as exc:
             failures.append(FailedRecord(aid, str(exc), receipt["url"]))
     identities = Counter(doc["id"] for doc in documents)
-    verified = []
     for doc in documents:
         if identities[doc["id"]] > 1:
-            failures.append(FailedRecord(doc["publisher_id"], "distinct publisher IDs have the same law identity",
-                                         doc["source_url"]))
-        else:
-            verified.append(doc)
-    return InventoryResult(len(rows), verified, failures, index_count=len(rows))
+            # Each official entry remains addressable; their number and date coincide.
+            doc["publisher_law_reference"] = doc["id"]
+            doc["id"] = f"urn:jl:pr_estadual:lei:{doc['date']};portal-{doc['publisher_id']}"
+    return InventoryResult(len(rows), documents, failures, index_count=len(rows))

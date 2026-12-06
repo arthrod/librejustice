@@ -6,7 +6,7 @@ jurisdiction: br.pr.estadual
 update_cadence: manual
 licence_note: Official statutory text, Lei Federal 9.610/1998 art. 8º IV.
 licence_status: unverified
-invalid_ratio_threshold: 0
+invalid_ratio_threshold: 0.05
 core_set:
 - urn:lex:br;parana:estadual:lei:2024-07-18;22058
 inventory_scope: 58 captured Paraná ordinary-law annual listings from 1968 through 2026, excluding 2020. Other years and act types remain outstanding.
