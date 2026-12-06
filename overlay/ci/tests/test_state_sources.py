@@ -97,3 +97,20 @@ class StateSources(unittest.TestCase):
         self.assertEqual(len(links), 9)
         self.assertEqual(sorted(links), partial["act_paths"])
         self.assertIn("/empresas/legislacao_tributaria/leis/2024/l25087_2024.html", links)
+
+    def test_survey_evidence(self):
+        for row in self.rows:
+            if "legislation_publisher" not in row:
+                continue
+            with self.subTest(uf=row["uf"]):
+                self.assertTrue(row["enumeration"])
+                self.assertTrue(row["scope"])
+                if row["sample"]:
+                    sample = row["sample"]
+                    self.assertLessEqual(date.fromisoformat(sample["law_date"]),
+                                         datetime.fromisoformat(sample["fetched_at"].replace("Z", "+00:00")).date())
+                    self.assertTrue(sample["url"].startswith("https://"))
+                else:
+                    obstacle = row["access_obstacle"]
+                    response = (ROOT / obstacle["response_path"]).read_bytes()
+                    self.assertEqual(hashlib.sha256(response).hexdigest(), obstacle["sha256"])

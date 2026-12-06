@@ -190,7 +190,7 @@
     "uf": "DF",
     "publisher": "Câmara Legislativa do Distrito Federal",
     "legislature_host": "www.cl.df.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.sinj.df.gov.br/sinj/",
@@ -198,14 +198,27 @@
         "bytes": 75406
       }
     ],
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://www.sinj.df.gov.br/sinj/default.aspx",
+    "text_format": "text/html",
     "compiled_text": null,
-    "revocation_evidence": null,
+    "revocation_evidence": "Article 4 of the sample names the repealed provisions.",
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 7.586, de 2024-11-28",
+      "law_date": "2024-11-28",
+      "publication_date": "2024-11-29",
+      "record_url": "https://www.sinj.df.gov.br/sinj/Norma/43755320e8774e288dbdc2b93e55cffd/Lei_7586_2024.html",
+      "url": "https://www.sinj.df.gov.br/sinj/Norma/43755320e8774e288dbdc2b93e55cffd/Lei_7586_2024.html",
+      "path": "overlay/fixtures/raw/df_estadual/lei-7586-2024.html",
+      "fetched_at": "2026-12-06T04:37:38.255159+00:00",
+      "sha256": "90c2ca157e5cb029b5b08735220857c62fe392113418f7bb6eb9d2db6f5ab554"
+    },
+    "legislation_publisher": "Sistema Integrado de Normas Jurídicas do Distrito Federal (SINJ-DF)",
+    "scope": "Advanced search for executive and legislative laws, portarias, decrees and other acts.",
+    "publication_evidence": "Republished after correction of final wording in DODF 217 on 2026-11-24. The HTML cites both gazette publications and disclaims substitution. Article 4 identifies provisions of Lei 4.949/2012 repealed by this act.",
+    "scope_source": "https://www2.tc.df.gov.br/consultas-e-servicos/legislacao/legislacao-do-df-sinj/"
   },
   {
     "uf": "ES",
@@ -233,7 +246,7 @@
     "uf": "GO",
     "publisher": "Assembleia Legislativa de Goiás",
     "legislature_host": "portal.al.go.leg.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://legisla.casacivil.go.gov.br/",
@@ -241,14 +254,26 @@
         "bytes": 1164
       }
     ],
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://legisla.casacivil.go.gov.br/pesquisa_legislacao",
+    "text_format": "application/pdf",
     "compiled_text": null,
-    "revocation_evidence": null,
+    "revocation_evidence": "Article 1 of the sample identifies the repealed provisions. Search results have a situação field.",
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 22.941, de 2024-08-23",
+      "law_date": "2024-08-23",
+      "publication_date": "2024-08-26",
+      "record_url": "https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/109402/pdf",
+      "url": "https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/109402/pdf",
+      "path": "overlay/fixtures/raw/go_estadual/lei-22941-2024.pdf",
+      "fetched_at": "2026-12-06T04:37:59.998386+00:00",
+      "sha256": "c42f29877ef7e144ff98bbb4146ae93d146c6ca4d33e07ee1394140621812ca1"
+    },
+    "legislation_publisher": "Secretaria de Estado da Casa Civil de Goiás (Legisla Goiás)",
+    "scope": "Advanced search covers legal and subordinate executive acts, with gazette, date and situação columns.",
+    "publication_evidence": "Article 1 expressly repeals provisions of Lei 21.792/2023. The PDF names the governor and identifies the Diário Oficial publication as authoritative."
   },
   {
     "uf": "MA",
@@ -326,31 +351,58 @@
     "uf": "MS",
     "publisher": "Assembleia Legislativa de Mato Grosso do Sul",
     "legislature_host": "www.al.ms.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf",
+    "text_format": "text/html",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 6.278, de 2024-07-16",
+      "law_date": "2024-07-16",
+      "publication_date": "2024-07-17",
+      "record_url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/4693f97af1a2d6b704258b5d006e0093",
+      "url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/4693f97af1a2d6b704258b5d006e0093",
+      "path": "overlay/fixtures/raw/ms_estadual/lei-6278-2024.html",
+      "fetched_at": "2026-12-06T04:37:38.988171+00:00",
+      "sha256": "1c1d9a7c97d4528ee7a72db1e8363f07c4b956e1890cab392a5fe81bf0ce90ba"
+    },
+    "legislation_publisher": "Governo de Mato Grosso do Sul (Legislação Governadoria)",
+    "scope": "Domino database exposes a search form and expandable subject views for state legislation.",
+    "publication_evidence": "Assembly-promulgated statute of legislative employees. The HTML identifies Diário Oficial 11.558, extra edition, pp. 2–61, and reserves legal effect to gazette publication."
   },
   {
     "uf": "MT",
     "publisher": "Assembleia Legislativa de Mato Grosso",
     "legislature_host": "www.al.mt.gov.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://www.al.mt.gov.br/norma-juridica/urn%3Alex%3Abr%3Bmato.grosso%3Aestadual%3Alei.ordinaria%3A2024-03-01%3B12434/gerar-pdf-redacao",
+        "http_status": 302,
+        "bytes": 176
+      }
+    ],
+    "enumeration": "https://www.al.mt.gov.br/norma-juridica",
     "text_format": null,
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "legislation_publisher": "Assembleia Legislativa do Estado de Mato Grosso",
+    "scope": "Assembly legal-norm search and per-law PDF identified by legislative URN. The Assembly service charter describes publication and compilation.",
+    "access_obstacle": {
+      "observed_on": "2026-12-06",
+      "reason": "Law PDF request returned a redirect to /challenge. Stopped before following it.",
+      "response_path": "overlay/fixtures/raw/mt_estadual/challenge-redirect.html",
+      "sha256": "18220b036835f2034c375b742175dfd9655c48d4e0bb77afa23e79d7adc37deb"
+    },
+    "scope_source": "https://www.al.mt.gov.br/build/arquivos/institucional/carta-de-servicos-ao-cidadao-2024.pdf#page=106"
   },
   {
     "uf": "PA",
@@ -649,7 +701,7 @@
     "uf": "SC",
     "publisher": "Assembleia Legislativa de Santa Catarina",
     "legislature_host": "www.alesc.sc.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://leis.alesc.sc.gov.br/",
@@ -657,14 +709,28 @@
         "bytes": 82818
       }
     ],
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://leis.alesc.sc.gov.br/legislativo",
+    "text_format": "text/html",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "ALESC describes unrestricted public consultation. Bulk access and reuse conditions are unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 18.969, de 2024-07-08",
+      "law_date": "2024-07-08",
+      "publication_date": "2024-07-09",
+      "record_url": "https://leis.alesc.sc.gov.br/ato-normativo/22475",
+      "url": "https://leis.alesc.sc.gov.br/ato-normativo/22475",
+      "path": "overlay/fixtures/raw/sc_estadual/lei-18969-2024.html",
+      "fetched_at": "2026-12-06T04:38:17.561832+00:00",
+      "sha256": "cefe1187aad7e6341b13f027a7c8d2d7e1e14a3880ad8eeacef9e652cb38b898"
+    },
+    "legislation_publisher": "Assembleia Legislativa de Santa Catarina (ALESC/GCAN)",
+    "scope": "Search lists mixed legislative acts. The 2024 filter displayed 1–5 of 419, including Atos da Mesa and laws. This is a filtered result count.",
+    "publication_evidence": "Articles 1–3 and the annex amend the public-utility list. The text cites DOE 22.304-A. ALESC describes its online texts as informational and provides a separate consolidation collection.",
+    "terms_source": "https://leis.alesc.sc.gov.br/sumario",
+    "scope_source": "https://leis.alesc.sc.gov.br/legislativo?ano=2024"
   },
   {
     "uf": "SE",
