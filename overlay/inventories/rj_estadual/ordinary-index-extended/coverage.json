@@ -1,0 +1,24 @@
+{
+  "buckets": {
+    "failed": 1,
+    "full_text": 102,
+    "metadata_only": 1662
+  },
+  "catalog_complete": false,
+  "failed_records": [
+    {
+      "number": "0",
+      "publisher_id": "99c5dfbca0b119d383257e68007a0959",
+      "reason": "missing ALERJ document identity",
+      "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/99c5dfbca0b119d383257e68007a0959?OpenDocument",
+      "year": null
+    }
+  ],
+  "inventory_count": 1765,
+  "next_publisher_offset": 1765,
+  "statuses": {
+    "in_force": 1449,
+    "revoked": 282,
+    "unknown": 34
+  }
+}
