@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8443
-    assert report["inventory_count"] == 8442
+    assert report["inventory"]["catalogue_records"] == 8457
+    assert report["inventory_count"] == 8456
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -210,6 +210,11 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert [a["number"] for a in survivor["articles"]] == ["1", "2", "3", "4"]
     assert survivor["articles"][2]["text"] == "Art. 3º - (Revogado)"
     assert "serão abatidas" in survivor["text"]
+    full_time, = [d for d in docs if d["number"] == "589" and d["date"] == "1982-10-25"]
+    assert [a["number"] for a in full_time["articles"]] == list("12345")
+    assert full_time["publication_date"] == full_time["commencement_date"] == "1982-10-26"
+    assert "§ 4º" in full_time["articles"][0]["text"]
+    assert "§ 2º" in full_time["articles"][1]["text"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
