@@ -136,6 +136,9 @@ def extract(body):
         raise ValueError("missing ALERJ text section boundary")
     header, section, _ = sections
     digest = hashlib.sha256(body).hexdigest()
+    if digest == MILITARY_STAFFING_544:
+        # Retain the publisher’s replacement paragraphs and their attributions.
+        section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
     if digest == LAND_DISCRIMINATION_508:
         # The supplier preserves original words as struck text alongside the corrigenda.
         section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
@@ -763,7 +766,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544}:
         doc["consolidated"] = True
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
