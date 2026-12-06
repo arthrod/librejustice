@@ -67,8 +67,32 @@ def parse_page(raw, number):
     return total, pages, start, end, rows
 
 
+def state_tier(row):
+    # SAPL's tipo IDs belong to each legislature. Its display title starts
+    # with the publisher's type name followed by the official number.
+    title = row.get("__str__")
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("missing SAPL type label")
+    kind = re.split(r"\s+n[º°]\s*|,\s+de\b", title.casefold(), maxsplit=1)[0]
+    kind = " ".join(kind.split())
+    if kind in {
+        "constituição", "constituição estadual", "constituição do estado",
+        "constituição do estado do amazonas", "constituição do estado de alagoas",
+        "emenda constitucional", "emenda à constituição", "emenda à constituição estadual",
+        "lei", "lei ordinária", "lei complementar",
+    }:
+        return "A"
+    number = str(row.get("numero") or "").strip().replace(".", "")
+    if kind in {"decreto-lei", "decreto lei"} or (
+        kind == "decreto" and re.fullmatch(r"[1-9][0-9]*", number)
+    ):
+        return "B"
+    return "C"
+
+
 def inspect(uf, root, *, freeze=None):
     errors, receipts, records = [], {}, {}
+    tiers = Counter(A=0, B=0, C=0) if uf in ("am", "al") else None
     total = pages = None
     last_page = last_end = 0
     files = sorted((int(m[1]), p) for p in root.glob("*.json*")
@@ -111,6 +135,9 @@ def inspect(uf, root, *, freeze=None):
                 raise ValueError("conflicting page positions")
             if any(row["id"] in records for row in rows):
                 raise ValueError("duplicate id across pages")
+            if tiers is not None:
+                # Validate the whole page before adding any of its counts.
+                tiers.update([state_tier(row) for row in rows])
             for row in rows:
                 records[row["id"]] = row
             receipts[str(n)] = digest
@@ -138,6 +165,8 @@ def inspect(uf, root, *, freeze=None):
                   total_entries=total, total_pages=pages, unique_ids=len(records),
                   missing_pages=missing, errors=errors, by_year=years, by_tipo=types,
                   by_year_tipo=dict(cross), sha256=receipts)
+    if tiers is not None:
+        report["by_tier"] = tiers
     if freeze:
         conflicts = [error for error in errors if error not in ("incomplete coverage", "final manifest missing")]
         if conflicts:
