@@ -1,0 +1,26 @@
+{
+  "by_id_tipo": {
+    "1": 23,
+    "12": 1606,
+    "14": 1080,
+    "19": 960,
+    "2": 1421,
+    "21": 1789,
+    "22": 3408,
+    "23": 37,
+    "25": 3484,
+    "28": 2566,
+    "3": 129626,
+    "55": 118,
+    "59": 9,
+    "9": 35233
+  },
+  "inventory_count": 181360,
+  "sha256": "629718343b6ae7f13d4ae520b0798dde776b553e2f5186f9d08d9fbead61dedd",
+  "source_url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/normas.xml",
+  "tiers": {
+    "A": 36781,
+    "B": 126857,
+    "C": 17722
+  }
+}
