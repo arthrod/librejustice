@@ -10,6 +10,8 @@ from overlay.ingest.parsers.statutory_articles import start_article
 
 
 AMENDMENT_SEQUENCES = {
+    # Law 235 reproduces two articles of Decree-Law 13 within its own articles.
+    "2abe6e7a15a3826852e8baf99c4307aba15f452ca5fa347b5d6b2fccf0f2ebd4": [1, 1, 2, 2, 3],
     # Law 55/1976 extends the three quoted scholarship provisions.
     "ad74d1dbf8fd89ce5a87108d9d0f0313542c52209a87969970e8b7fa68726754": [1, 1, 2, 3, 2],
     # Law 96/1976 quotes articles 8, 48 and 274 of the amended legislation.

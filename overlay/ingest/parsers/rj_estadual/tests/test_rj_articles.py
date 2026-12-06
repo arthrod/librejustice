@@ -298,3 +298,15 @@ def test_law_233_keeps_the_amended_contribution_rule_under_article_one():
     assert first["number"] == "1" and "Art.11" in first["text"]
     assert "30 (trinta) dias do término do mandato" in first["text"]
     assert last["number"] == "2" and "data de sua publicação" in last["text"]
+
+
+def test_law_235_retains_each_metropolitan_council_amendment():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "235"]
+    first, second, third = law["articles"]
+    assert "Conselho Consultivo da Região Metropolitana" in first["text"]
+    assert "lista tríplice organizada pelo Prefeito" in second["text"]
+    assert "coincidirá com o do Governador" in second["text"]
+    assert "data de sua publicação" in third["text"]
