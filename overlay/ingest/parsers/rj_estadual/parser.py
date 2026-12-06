@@ -211,6 +211,12 @@ def extract(body):
     visible_expected = reviewed_sequence or expected
     if visible != visible_expected or [n for _, n in markers] != [str(n) for n in expected]:
         raise ValueError("ambiguous ALERJ article boundaries")
+    single = [m for m in re.finditer(r"<b>(.*?)</b>", content, re.I | re.S)
+              if re.fullmatch(r"Artigo único\s*[-–—]?", plain(m[1]), re.I)]
+    if single:
+        if markers or len(single) != 1 or sum(bool(re.match(r"^Artigo único\b", line, re.I)) for line in lines) != 1:
+            raise ValueError("ambiguous ALERJ single article")
+        markers = [(single[0], "único")]
     articles = []
     for i, (match, number) in enumerate(markers):
         if not number:
@@ -326,6 +332,11 @@ def parse(raw_input, manifest):
             "O cabeçalho e a assinatura indicam 24 de novembro de 1979. "
             "A ficha técnica informa publicação em 25 de setembro de 1979."
         )
+    if digest == "8b5d5018377a101c2afa4d6111c39c6737971de86cf7b1632e278d4f50fd0c95":
+        second = doc["articles"][1]
+        note = "Nova redação dada pelo artigo único da Lei 326/80"
+        second.update(text=second["text"].replace(" *" + note, ""), editorial_notes=[note])
+        doc["consolidated"] = True
     if digest == FUNARJ_291:
         doc["consolidated"] = True
         first = doc["articles"][0]

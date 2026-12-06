@@ -578,3 +578,19 @@ def test_planhap_guarantee_remains_in_the_consolidated_edition():
     assert "Em garantia dos empréstimos" in first["text"]
     assert "Parágrafo acrescentado" not in first["text"]
     assert first["editorial_notes"] == ["Parágrafo acrescentado pelo artigo 2º da Lei nº 540/82"]
+
+
+def test_single_article_amends_the_medical_residency_rule():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    laws = {doc["number"]: doc for doc in docs}
+    amendment, = laws["326"]["articles"]
+    assert amendment["number"] == "único"
+    wording = amendment["text"].split("seguinte redação: ", 1)[1]
+    assert wording.startswith("A remuneração") and wording.endswith("anos.")
+    target = laws["239"]["articles"][1]
+    assert laws["239"]["consolidated"] and wording in target["text"]
+    assert "§ 2º" in target["text"]
+    assert "Nova redação" not in target["text"]
+    assert target["editorial_notes"] == ["Nova redação dada pelo artigo único da Lei 326/80"]
