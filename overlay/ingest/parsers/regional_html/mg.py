@@ -1,5 +1,6 @@
 """Read the law embedded in SEF/MG's Word HTML export."""
 
+from overlay.ingest.parsers.commencement import publication_clause
 from overlay.ingest.parsers.statutory_articles import (
     ALESP,
     append_paragraph,
@@ -27,6 +28,7 @@ def extract(content: bytes) -> dict:
     if [a["number"] for a in articles] != ["1", "2"]:
         raise ValueError("incomplete MG articles")
     return {
+        **publication_clause(articles, "2024-12-24"),
         "number": "25087",
         "date": "2024-12-23",
         "publication_date": "2024-12-24",
