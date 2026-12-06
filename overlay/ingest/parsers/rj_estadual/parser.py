@@ -15,6 +15,8 @@ JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea
 
 POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
 AMENDMENT_SEQUENCES = {
+    # Law 339 reproduces the former state law’s first article inside its own first article.
+    "e1f9ec95ea5add6440ba57e0b9089cbc5d90cff9378d8801a1999fe43c1306f6": [1, 1, 2],
     # Law 323 reproduces two provisions of the military police statute inside article 1.
     "8c3a218fd7d414dba8c5a6db2817bf4ba4d4e8d998f11b753f9c877717c670f0": [1, 91, 92, 2],
     POLICE_STAFFING_312: [1, 9, 2],

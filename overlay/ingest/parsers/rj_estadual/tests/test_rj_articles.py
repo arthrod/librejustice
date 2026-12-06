@@ -647,3 +647,16 @@ def test_assembly_designations_preserve_three_distinct_printed_dates():
         assert law["date_source"] == "publisher_heading"
         assert law["printed_signature_date"] == "1980-07-03"
         assert law["catalogue_date"] == "1980-07-30"
+
+
+def test_former_state_hospital_designation_stays_in_amending_article():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    laws = {doc["number"]: doc for doc in docs}
+    first, second = laws["339"]["articles"]
+    assert [first["number"], second["number"]] == ["1", "2"]
+    assert "lei nº 7221" in first["text"] and "Associação Hospitalar Armando Vidal" in first["text"]
+    assert "São Fidélis" in first["text"] and "data de sua publicação" in second["text"]
+    privileges = laws["342"]["articles"][1]
+    assert privileges["number"] == "2" and "prerrogativas e imunidade" in privileges["text"]
