@@ -235,6 +235,8 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 289 article 2 incorporates Table II. The archived text ends at the signature.
+    "2dbf43624e16dfbe59bf5c5009d212dfcafe5cdf68b29100c13a65892a74344f": "missing_table_ii",
     # Article 1 of Law 269 refers to its own staffing annex as well as Decree-Law 416.
     "f08696b4815b95062cf4305472680318d36490728ffa10de12b5808447a3fde4": "missing_commissioned_post_allocation_annex",
     MISSING_ARTICLE_8_CAPTURE: "article_8_absent_from_publisher_edition",

@@ -435,3 +435,17 @@ def test_budget_for_1980_uses_signed_date_and_discloses_missing_annexes():
     assert law["availability"] == "metadata_only"
     assert law["metadata_only_reason"] == "missing_detailed_budget_annexes"
     assert not law.get("articles")
+
+
+def test_annexes_of_referenced_acts_and_missing_table_of_law_289():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    by_number = {doc["number"]: doc for doc in docs}
+    pay, amendment, fees = (by_number[n] for n in ("286", "289", "290"))
+    assert pay["availability"] == fees["availability"] == "full_text"
+    assert "anexo do mesmo diploma legal" in pay["articles"][0]["text"]
+    assert amendment["availability"] == "metadata_only"
+    assert amendment["metadata_only_reason"] == "missing_table_ii"
+    assert [article["number"] for article in fees["articles"]] == ["1", "2"]
+    assert "§ 2º" in fees["articles"][0]["text"]
