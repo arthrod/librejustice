@@ -1,0 +1,14 @@
+source_id: sc_estadual
+url: https://leis.alesc.sc.gov.br/ato-normativo/22475
+format: html
+parser: regional_html
+jurisdiction: br.sc.estadual
+update_cadence: frozen
+licence_note: Official online text for public consultation. Bulk reuse terms remain unverified.
+licence_status: unverified
+inventory_scope: Single frozen survey act, Lei 18969/2024.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:sc_estadual:lei:2024-07-08;18969
+index_count_query: Frozen verified sample
+schema_version: "1.1.0"

@@ -1,0 +1,14 @@
+source_id: ms_estadual
+url: https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/4693f97af1a2d6b704258b5d006e0093
+format: html
+parser: regional_html
+jurisdiction: br.ms.estadual
+update_cadence: frozen
+licence_note: Official online text for public consultation. Bulk reuse terms remain unverified.
+licence_status: unverified
+inventory_scope: Single frozen survey act, Lei 6278/2024.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:ms_estadual:lei:2024-07-16;6278
+index_count_query: Frozen verified sample
+schema_version: "1.1.0"
