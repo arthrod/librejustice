@@ -8,7 +8,7 @@ sources, indexed **129,484 full texts** and published the search database in
 
 Issue #609 measures the files available on 6 December 2026. The full-size
 search build uses the two federal and São Paulo JSONL files identified in the
-[original X7 baseline](../../overlay/full-corpus-acceptance.md#x7-capacity-baseline-before-wave-1).
+[original X7 baseline](../full-corpus-acceptance.md#x7-capacity-baseline-before-wave-1).
 The five other states have different levels of evidence. A publisher register
 row, a normalized record and a searchable full-text document have separate
 denominators.
@@ -143,7 +143,7 @@ and 410,549 article rows, with municipal rows predominating. Its five measured
 legal relations used 1,117,184,000 table bytes and 749,199,360 attached index
 bytes. The snapshot's whole database occupied 10,621,015,743 bytes including
 unrelated decisions. Its population differs from both private databases and
-the combined overlay index. [Original native measurements](../../overlay/full-corpus-acceptance.md#postgresql-allocation-and-read-costs)
+the combined overlay index. [Original native measurements](../full-corpus-acceptance.md#postgresql-allocation-and-read-costs)
 
 ## Capacity decision
 
@@ -173,5 +173,5 @@ the combined overlay index. [Original native measurements](../../overlay/full-co
   concurrent searches and production cutover still lack an end-to-end time
   and memory measurement. Keep the earlier X7 national scenarios conditional.
 
-Run `python3 docs/benchmarks/wave1/verify.py` to reconcile the committed
+Run `python3 docs/overlay/wave1/verify.py` to reconcile the committed
 evidence without the gigabyte-scale input files.

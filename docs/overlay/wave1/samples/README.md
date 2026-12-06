@@ -5,7 +5,7 @@ The source tree at `4690325273789d06db13660e4e491335d47848d9` contains the three
 From the repository root, with Python, PyYAML 6.0.3, jsonschema 4.25.1, SQLite FTS5/dbstat and Poppler on PATH, run
 
 ```sh
-python docs/benchmarks/wave1/samples/measure.py .
+python docs/overlay/wave1/samples/measure.py .
 ```
 
 Each invocation creates a private temporary directory and removes it on exit. For each phase it launches a new normal importer process per source in BA, MG, RS order. It then opens the normal overlay search snapshot in a fourth process. The replay reads the same source files into the populated store. The tool verifies unchanged corpus digests and checks that the FTS query matches all three acts. All six importer processes produce licence-status warnings recorded by the source manifests.

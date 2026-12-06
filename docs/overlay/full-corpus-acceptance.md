@@ -133,7 +133,7 @@ production headroom.
 
 ### Wave 1 measurements
 
-[Issue #609 measurements and reproduction instructions](../benchmarks/wave1/README.md)
+[Issue #609 measurements and reproduction instructions](wave1/README.md)
 extend the #491 baseline with isolated imports, historical snapshot replacement,
 and repeated native PostgreSQL deltas. Use the source and phase denominators in
 that report when sizing a deployment.
