@@ -864,3 +864,15 @@ def test_replay_after_interrupted_checkpoint_replacement(tmp_path, monkeypatch, 
     assert resumed == run_ingest(**dict(args, store_dir=clean))
     assert store.path.read_bytes() == (clean / store.path.name).read_bytes()
     assert not store.checkpoint_dir.exists()
+
+
+def test_hydration_error_rejects_refresh_even_with_tolerant_threshold(tmp_path, capsys):
+    records = _load_fixture_records()
+    records[1].update(availability="metadata_only", text_acquisition_error="publisher unavailable")
+    raw = _write_raw(tmp_path, records)
+    manifest = _write_manifest(tmp_path, {"url": f"file://{raw}", "invalid_ratio_threshold": 1.0})
+    store = tmp_path / "store"
+    code, report, _ = _run_cli(["--manifest", str(manifest), "--store-dir", str(store)], capsys)
+    assert code != 0
+    assert any("publisher unavailable" in message for message in report["errors"])
+    assert _read_store(store) == []
