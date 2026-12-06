@@ -93,6 +93,20 @@ def _read_attachment(url, original, archive):
     raise ValueError("no authenticated linked asset")
 
 
+def _staff_membership(line, mark):
+    before, after = line[:mark.start()], line[mark.end():]
+    if mark[0].casefold() == "quadros":
+        return bool(re.search(r"(?:integrantes de seus|pessoas estranhas aos) $", before, re.I))
+    if mark[0].casefold() != "quadro":
+        return False
+    return bool(
+        (re.search(r"oficial[-‑]general do $", before, re.I)
+         and re.match(r" de médicos do corpo de saúde da marinha\b", after, re.I))
+        or (re.search(r"cada corpo ou $", before, re.I)
+            and re.match(r" da respectiva força\b", after, re.I))
+    )
+
+
 def _external(line, marks):
     """Close only references with an explicit external instrument or custodian."""
     patterns = (
@@ -226,9 +240,7 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
             numbered = list(ANNEX_IDS.finditer(line))
             ids = [n.casefold() for m in numbered
                    for n in re.findall(rf"\b{NUMBER}\b", m[1], re.I)]
-            if all(m[0].casefold() == "quadros" and re.search(
-                r"(?:integrantes de seus|pessoas estranhas aos) $", line[:m.start()], re.I
-            ) for m in marks):
+            if all(_staff_membership(line, mark) for mark in marks):
                 entry["kind"] = "staff_membership"
                 continue
             if _external(line, marks):
