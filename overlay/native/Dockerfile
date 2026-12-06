@@ -11,6 +11,7 @@ COPY overlay/config overlay/config
 COPY overlay/manifests/state-sources.json overlay/manifests/access-requests.json overlay/manifests/
 COPY overlay/inventories/federal/senate/summary.json overlay/inventories/federal/senate/acquisition-summary.json overlay/inventories/federal/senate/
 COPY overlay/inventories/federal/camara/sources.json overlay/inventories/federal/camara/crosscheck.json overlay/inventories/federal/camara/
+COPY overlay/inventories/sapl/al/report.json overlay/inventories/sapl/al/report.json
 COPY overlay/inventories/sapl/ac/report.json overlay/inventories/sapl/ac/report.json
 COPY overlay/inventories/sapl/ro/report.json overlay/inventories/sapl/ro/report.json
 COPY overlay/inventories/sp_estadual/coverage-4141571c.json overlay/inventories/sp_estadual/coverage-4141571c.json

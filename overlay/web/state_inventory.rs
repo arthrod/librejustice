@@ -169,6 +169,7 @@ pub(super) fn state_inventory(sp_coverage: impl Fn() -> AnyView) -> impl IntoVie
             .expect("checked access requests");
     let sapl_reports = [
         include_str!("../inventories/sapl/ac/report.json"),
+        include_str!("../inventories/sapl/al/report.json"),
         include_str!("../inventories/sapl/ro/report.json"),
     ]
     .map(|raw| serde_json::from_str::<Sapl>(raw).expect("checked SAPL inventory"));
@@ -328,6 +329,12 @@ mod tests {
         assert!(unit("RO").contains("Publicação do inventário SAPL pendente"));
         assert!(unit("PA").contains("30515"));
         assert!(unit("SC").contains("Total da fonte não informado"));
+        for (uf, total, metadata) in [("AL", 4068, 4067), ("RO", 12506, 12505)] {
+            let row = unit(uf).replace("<!>", "");
+            assert!(row.contains(&format!("coleta completa: {total}")));
+            assert!(row.contains(&format!("{total} inventariados · 1 com texto integral · {metadata} somente com metadados")));
+        }
+        assert!(unit("RJ").contains("dezesseis páginas"));
         let pr = unit("PR").replace("<!>", "");
         assert!(pr.contains(
             "17724 inventariados · 1 com texto integral · 17722 somente com metadados · 1 com falha"
