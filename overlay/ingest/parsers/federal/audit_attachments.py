@@ -107,6 +107,22 @@ def _staff_membership(line, mark):
     )
 
 
+def _map_sheet_source(line, mark):
+    """Recognize cartography credited in a perimeter's terminal source list."""
+    citation = re.search(r"\(fontes? de referência:\s*([^()]+)\)\.?$", line, re.I)
+    if not citation or not citation.start(1) <= mark.start() < citation.end(1):
+        return False
+    sources = citation[1]
+    return bool(
+        re.match(r"(?:plantas? (?:da |de demarcação|topográfica)|mapas? (?:topográficos?|geral do loteamento))\b",
+                 line[mark.start():], re.I)
+        and re.search(r"\b(?:IBGE|DSG|Diretoria de Serviços Geográficos do Brasil|MME|RADAMBRASIL)\b", sources, re.I)
+        and re.search(r"\bfolhas?[ ,–-]+(?:n[º°]\s*)?(?=[A-Z0-9.\-]*\d)[A-Z0-9]+(?:[.\-][A-Z0-9]+)*\b", sources, re.I)
+        and re.search(r"\bescala (?:de )?1\s*:\s*\d+(?:\.\d{3})*\b", sources, re.I)
+        and not re.search(r"\b(?:anex\w*|apens\w*|acompanha\w*|integra\w*|presente decreto)\b", sources, re.I)
+    )
+
+
 def _survey_source(line, mark):
     """Identify a credited survey used to write the perimeter description."""
     if mark[0].casefold() != "planta":
@@ -143,7 +159,7 @@ def _external(line, marks):
         r"aprovadas? mediante ato do diretor da divisão\b",
         r"^plantas? de situação[^.;]{0,140}(?:aprovad[oa]s? mediante ato|constantes? do processo)",
     )
-    return all(_survey_source(line, m) or any(re.search(pattern, line[m.start():], re.I) for pattern in patterns)
+    return all(_map_sheet_source(line, m) or _survey_source(line, m) or any(re.search(pattern, line[m.start():], re.I) for pattern in patterns)
                for m in marks)
 
 
