@@ -44,7 +44,9 @@ BUDGET_REVISIONS_559 = "03533aaba8b7cf05f8f0d7128966483dc49e8b2c1f59d455729e14da
 IPALERJ_BENEFITS_491 = "bb030874fac9adfcecca32d257079e13645cf892858067f1ebb4370814bfb540"
 MUNICIPAL_SEATS_541 = "f7545fdeab863832632262c6ef54c347d08117da51c28c48ac63f98fbe59783b"
 ADMIN_APPEALS_598 = "6538588683f63d4dd19b7503e0bca84032e79203195bd21e782877c765230acf"
+JUDICIARY_REORGANIZATION_606 = "f53f3648959030a0a02a8c5d70d08af9d69d81d20bcfb24c87748aedc6edc095"
 AMENDMENT_SEQUENCES = {
+    JUDICIARY_REORGANIZATION_606: [1, 2, 17, 18, 31, 32, 33, 34, 3, 4, 5],
     ADMIN_APPEALS_598: [1, 2, 3, 4, 5, 8, 15, 16, 17, 2, 3],
     # Law 585 quotes three articles of the judicial code in regular weight.
     "bb2b6f62e20ea0011b1bea0e80317c49cc8d838dec2141cdcb729e305f064087": [1, 3, 29, 115, 2],
@@ -454,6 +456,11 @@ def extract(body):
         if [int(number) for _, number in markers] != reviewed_sequence:
             raise ValueError("unexpected quoted articles in ALERJ Law 547")
         markers = [markers[0], *markers[-3:]]
+    if digest == JUDICIARY_REORGANIZATION_606:
+        # Article 2 also bolds the six amended judiciary code article labels.
+        if [int(number) for _, number in markers] != reviewed_sequence:
+            raise ValueError("unexpected quoted judiciary code articles")
+        markers = [*markers[:2], *markers[-3:]]
     if digest == TAX_FEES_383:
         # Article 2 quotes twelve Tax Code provisions in bold.
         if [int(number) for _, number in markers] != reviewed_sequence:

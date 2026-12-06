@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8667
-    assert report["inventory_count"] == 8666
+    assert report["inventory"]["catalogue_records"] == 8695
+    assert report["inventory_count"] == 8694
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -1371,3 +1371,20 @@ def test_law_550_keeps_both_annexes_and_the_later_attribution():
     assert "ANEXO I" not in articles[11]["text"]
     assert "Perito Criminal Auxiliar | Categoria Única | 79.442,00 | 51" in articles[12]["text"]
     assert "investigações necessárias à complementação dos exames periciais" in articles[13]["text"]
+
+
+def test_judiciary_reorganization_keeps_six_amended_articles_in_article_two():
+    import gzip
+
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    captures = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    raw = gzip.decompress(
+        (captures / "f53f3648959030a0a02a8c5d70d08af9d69d81d20bcfb24c87748aedc6edc095.gz").read_bytes()
+    )
+    _, number, date, articles, _, _ = extract(raw)
+
+    assert (number, date) == ("606", "1982-11-25")
+    assert [article["number"] for article in articles] == ["1", "2", "3", "4", "5"]
+    for amended_number in (17, 18, 31, 32, 33, 34):
+        assert f"Art. {amended_number} -" in articles[1]["text"]
