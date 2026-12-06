@@ -1,4 +1,4 @@
-"""Read an act's express publication commencement and any distinct retrospective date."""
+"""Read an act's express commencement and any distinct retrospective date."""
 from datetime import date
 import re
 import unicodedata
@@ -13,9 +13,10 @@ MONTHS = "janeiro fevereiro marco abril maio junho julho agosto setembro outubro
 PUBLICATION = re.compile(
     r"(?:artigo|art\.?)\s*\d+(?:\.?[º°o])?\s*[.\-–—]?\s*"
     r"(?:esta|este)\s+(?:lei(?: complementar)?|decreto(?:-lei)?|resolucao)\s+"
-    r"entra(?:ra)? em vigor na data (?:de sua|da) publicacao"
+    r"entra(?:ra)? em vigor (?:na data (?:de sua|da) publicacao"
+    r"|(?:em|a partir de) (?P<day>\d{1,2})(?:\.?[º°o])? de (?P<month>[a-z]+) de (?P<year>\d{4}))"
     r"(?:,?\s+retroagindo (?:os )?seus efeitos a\s+"
-    r"(\d{1,2})(?:\.?[º°o])? de ([a-z]+) de (\d{4}))?"
+    r"(?P<effect_day>\d{1,2})(?:\.?[º°o])? de (?P<effect_month>[a-z]+) de (?P<effect_year>\d{4}))?"
     r"(?:, revogadas as disposicoes em contrario)?\.?"
 )
 
@@ -37,14 +38,22 @@ def publication_clause(articles, publication):
         match = PUBLICATION.fullmatch(" ".join(folded(article.get("text", "")).split()))
         if not match:
             continue
-        fields = {"commencement_date": published.isoformat()}
-        if match[1]:
-            try:
-                effects = date(int(match[3]), MONTHS.index(match[2]) + 1, int(match[1]))
-            except ValueError:
+        try:
+            commencement = published
+            if match["day"]:
+                commencement = date(int(match["year"]), MONTHS.index(match["month"]) + 1, int(match["day"]))
+            if commencement < published:
                 continue
-            if effects > published:
-                continue
-            fields["retroactive_effects_from"] = effects.isoformat()
+            fields = {"commencement_date": commencement.isoformat()}
+            if match["effect_day"]:
+                if match["day"]:
+                    continue
+                effects = date(int(match["effect_year"]), MONTHS.index(match["effect_month"]) + 1,
+                               int(match["effect_day"]))
+                if effects > published:
+                    continue
+                fields["retroactive_effects_from"] = effects.isoformat()
+        except ValueError:
+            continue
         found.append(fields)
     return found[0] if len(found) == 1 else {}
