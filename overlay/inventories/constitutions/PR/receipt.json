@@ -1,0 +1,20 @@
+{
+  "uf": "PR",
+  "publisher": "Arquivo Público do Paraná, Secretaria da Administração e da Previdência; Diário Oficial do Estado do Paraná",
+  "edition": "Original promulgation, Diário Oficial nº 3.116, pp. 1–28, 5 October 1989",
+  "edition_date": "1989-10-05",
+  "promulgated_on": "1989-10-05",
+  "coverage": "Historical original. PDF page 4 contains the opening provision; page 25 reaches permanent art. 255 and begins the ADCT; page 28 reaches transitional art. 60 and the dated Mesa Executiva closing, alongside unrelated administrative acts. The two-column OCR interleaves content and misreads headings. Article-by-article continuity and transcription remain partial.",
+  "archive_listing": "https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Documentos-Historicos-Constituicoes-do-Parana",
+  "pdf_pages": 28,
+  "source_url": "https://www.administracao.pr.gov.br/sites/default/arquivos_restritos/files/documento/2021-10/doe_3116_05_10_1989_constituicao.pdf",
+  "source_sha256": "40e5f84e8b4bfd17e27d1eae5e522da0183930950de101945b8a3c18dea0d329",
+  "source_bytes": 3472834,
+  "http_status": 200,
+  "media_type": "application/pdf",
+  "current_status": "unverified",
+  "response_date": "2026-12-06T05:20:48+00:00",
+  "derivation": "Poppler pdftotext -layout, no OCR correction. Form feeds delimit source PDF pages.",
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "c2c46964aee1ec985bdc2864b1ad5303ea9a527ff7af45eb3730b811c0e0bf23"
+}
