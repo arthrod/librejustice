@@ -59,3 +59,12 @@ def test_annex_pairs_every_office_with_its_published_grade_and_headcount():
     assert "DAS 6 | Inspetor Regional | 9" in first["text"]
     assert "DAS 6 | Diretor de Divisão | 6" in first["text"]
     assert "DAS 6 | Assistente | 10" in first["text"]
+
+
+def test_status_contains_literal_publisher_value_and_byte_receipt():
+    m = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    origin = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    result = resolve_parser("rj_estadual").parse_inventory(origin, m)
+    for doc in result.documents:
+        assert doc["status_evidence"] == {"source_url": doc["source_url"], "sha256": doc["capture"]["sha256"],
+                                          "field": "Texto da Lei", "value": "Revogado"}

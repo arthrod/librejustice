@@ -4,6 +4,7 @@ from datetime import datetime
 
 from overlay.ingest.parsers.state_act_capture import parse_capture, plain
 from overlay.ingest.parsers.rj_estadual.tables import legal_text
+from overlay.ingest.parsers.rj_estadual.status import evidence, verified
 from overlay.ingest.parsers.statutory_articles import start_article
 
 
@@ -30,8 +31,7 @@ def extract(body):
         raise ValueError("ALERJ text heading and catalog number disagree")
 
     situation = re.search(r"Texto da Lei\s*\[\s*([^\]]+?)\s*\]", plain(section), re.I)
-    status = {"em vigor": "in_force", "revogada": "revoked", "revogado": "revoked"}.get(
-        situation[1].casefold() if situation else "", "unknown")
+    publisher_status = situation[1].strip() if situation else None
     # The dateline precedes the governor's signature after the last provision.
     article_section = re.split(r'<div\b[^>]*>\s*(?:<(?:b|font)\b[^>]*>\s*)*\s*Rio\s+de\s+Janeiro,\s*\d',
                                section, maxsplit=1, flags=re.I)
@@ -67,11 +67,16 @@ def extract(body):
         if chapter:
             fragment = fragment[:chapter.start()]
         articles.append(start_article(number, legal_text(fragment), []))
-    return title, identity[1], date.isoformat(), articles, status, legal_text(section[heading.start():])
+    return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(section[heading.start():])
 
 
 def parse(raw_input, manifest):
-    return parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract)
+    doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract)
+    label = doc["status"]
+    doc["status"] = verified(label)
+    if label:
+        doc["status_evidence"] = evidence(manifest["index_count_query"]["capture"], "Texto da Lei", label)
+    return [doc]
 
 
 def parse_inventory(raw_input, manifest):
