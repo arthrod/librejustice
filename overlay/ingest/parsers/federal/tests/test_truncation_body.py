@@ -114,3 +114,16 @@ def test_quoted_number_matches_next_operative_article():
         {"number": "3", "text": lines[-1]},
     ]}
     assert compare_body(raw, doc)["status"] == "matched"
+
+
+def test_number_gap_retains_printed_headings_and_source_positions():
+    lines = ["Decreto", "Art. 8º Regras gerais.", "Art. 90º Beneficiários.", "Art. 10 Disposições finais."]
+    raw = ("<html><body>" + "".join(f"<p>{line}</p>" for line in lines) + "</body></html>").encode()
+    doc = {"text": "\n".join(lines), "articles": [
+        {"number": n, "text": line} for n, line in zip(("8", "90", "10"), lines[1:])
+    ]}
+    report = compare_body(raw, doc)
+    assert report["status"] == "unreviewable"
+    gap, = [g for g in report["source_gaps"] if g["kind"] == "number_gap"]
+    assert (gap["before_line"], gap["after_line"]) == (2, 3)
+    assert (gap["before_heading"], gap["after_heading"]) == tuple(lines[1:3])

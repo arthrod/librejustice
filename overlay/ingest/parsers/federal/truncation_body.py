@@ -176,10 +176,14 @@ def compare_body(raw, candidate):
         source_gaps.append({"kind": "unclosed_amendment_quote"})
     if numbers[0] not in {"1", "I"}:
         source_gaps.append({"kind": "initial_number", "number": numbers[0]})
-    for previous, current in zip(numbers, numbers[1:]):
+    for (left, previous), (right, current) in zip(boundaries, boundaries[1:]):
         a, b = ordinal(previous), ordinal(current)
         if previous.isdecimal() == current.isdecimal() and a is not None and b is not None and b > a + 1:
-            source_gaps.append({"kind": "number_gap", "before": previous, "after": current})
+            source_gaps.append({
+                "kind": "number_gap", "before": previous, "after": current,
+                "before_line": left + 1, "before_heading": lines[left][:160],
+                "after_line": right + 1, "after_heading": lines[right][:160],
+            })
     if not re.search(rb"</html\s*>", raw, re.I):
         source_gaps.append({"kind": "unclosed_publication"})
     operative = None
