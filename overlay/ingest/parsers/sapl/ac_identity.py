@@ -161,7 +161,10 @@ def _reviewed(row, result):
     if receipt is None or any(row.get(k) != v for k, v in receipt["inventory"].items()):
         return result
     review = receipt["review"]
-    result["evidence"] = dict(result["evidence"], identity_verified=True, visual_review=review)
+    status = review.get("identity_status", "verified")
+    result["evidence"] = dict(result["evidence"], identity_verified=status == "verified", visual_review=review)
+    if status != "verified":
+        return dict(result, bucket="metadata_only", reason=status, text="")
     if "text_sha256" in review:
         transcript = (REVIEW_DIR / f"{row['id']}.txt").read_bytes()
         if sha256(transcript).hexdigest() != review["text_sha256"]:
@@ -201,7 +204,7 @@ def fallback(row: dict, result: dict) -> dict:
                         url=url)
     elif assessment == "mismatched_source_identity":
         original["status"] = "identity_mismatch"
-    elif assessment == "attachment_or_other_publication":
+    elif assessment in {"attachment_or_other_publication", "unverified_legislative_attachment"}:
         original["status"] = "attachment_or_other_publication"
     elif result.get("reason") == "scan_without_reviewed_transcription":
         original["status"] = "unverified_scan"

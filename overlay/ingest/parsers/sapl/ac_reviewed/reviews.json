@@ -35,5 +35,35 @@
       "render_sha256": "c18f2a224d1f670514c8c748e59336885c99c670a257e89027e448e30d9497b9",
       "text_sha256": "1dfd3cff0b482ef4a929fb77d5ab67dd9bd4aa676cd89ac94b5281db3e89a6de"
     }
+  },
+  "bd983c489dba1c8b51f2e2c4c5cd3929633fb990c54a9c31321c619533f67a99": {
+    "inventory": {
+      "id": 3647,
+      "numero": "2106",
+      "ano": 2008,
+      "tipo": 3,
+      "data": "2008-12-29",
+      "texto_integral": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3647/3647_texto_integral.pdf"
+    },
+    "review": {
+      "method": "visual inspection of all eight scan pages",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "identity_status": "unverified_legislative_attachment",
+      "heading": "Altera e acresce dispositivos da Lei n. 1.688, de 8 de dezembro de 2005.",
+      "matching_subject_pages": [
+        7,
+        8
+      ],
+      "note": "Pages 1–6 concern a separate DETRAN amendment and its tables. Pages 7–8 match the inventory subject; the law number and enactment date are blank on page 7. Page 8 records the legislative session on 11 December 2008. The inventory lists enacted Law 2106 on 29 December 2008."
+    }
   }
 }

@@ -187,3 +187,17 @@ def test_other_state_issuer_cannot_borrow_acre_from_subject(tmp_path):
     lines = LAW.copy()
     lines[1] = "O GOVERNADOR DO ESTADO DE GOIAS decreta sobre convenio com o Estado do Acre."
     assert assess(tmp_path, lines)["bucket"] == "metadata_only"
+
+
+def test_reviewed_scanned_packet_cannot_become_facsimile_of_enacted_law():
+    import overlay.ingest.parsers.sapl.ac_identity as identity
+    digest, receipt = next((k, v) for k,v in identity.REVIEWS.items() if v["inventory"]["id"] == 3647)
+    row = receipt["inventory"]
+    raw = {"sha256": digest, "kind": "pdf", "text": "", "bucket": "metadata_only", "evidence": {}}
+    result = identity._reviewed(row, raw)
+    assert not result["evidence"]["identity_verified"]
+    assert result["bucket"] == "metadata_only"
+    assert result["reason"] == "unverified_legislative_attachment"
+    result.update(status="captured",receipt={"url": row["texto_integral"].replace("http:", "https:"),
+                                             "id": row["id"], "sha256": digest})
+    assert "url" not in identity.fallback(row, result)["original"]
