@@ -35,13 +35,13 @@ A successful partial run writes `partial/<source_id>.jsonl` and its report under
 
 `index_count` is the publisher's total. `inventory.unique_ids` counts verified rows on observed pages, including bills listed in `inventory.excluded`. The eligible observed rows form the denominator for `full_text`, `metadata_only` and `failed`. Each normalized row retains the publisher fields, record URL, inventory page URL and uncompressed page digest. The SAPL ID remains stable when the publisher corrects an act's year or date.
 
-Acre act 2508 has a reviewed one-page transcription tied to the official PDF's SHA-256. Remaining bodies and Rondônia annex references stay metadata until verified bytes are available. Legal status is unknown throughout.
+Acre act 2508 has a reviewed one-page transcription tied to the official PDF's SHA-256. For Rondônia SAPL ID 12085 (Lei Complementar 1.233/2024), the parser replays the local DOE 100 PDF with Poppler’s `pdftotext` and checks the inventory row against the pinned SAPL specimen. Page 1 contains the three articles and signing protocol 0049364449. Article 3 establishes commencement on publication, 4 June 2024. Current legal status and subsequent article history remain unknown. Other Rondônia records, including unreviewed annex references, stay metadata only.
 
 ### Offline replay on 2026-12-06
 
 | Capture | Verified pages | Observed IDs / publisher total | Full text | Metadata only | Excluded bills | Failed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Acre, final manifest | 38 / 38 | 3,736 / 3,736 | 1 | 3,734 | 1 | 0 |
-| Rondônia, partial | 39 / 126 | 3,900 / 12,506 | 0 | 3,900 | 0 | 0 |
+| Rondônia, partial | 53 / 126 | 5,300 / 12,506 | 1 | 5,299 | 0 | 0 |
 
-The Acre exclusion was SAPL ID 3772 on page 3. The 67 Rondônia summaries mentioning annexes in this capture contributed zero verified attachments. Counts describe these local freezes of the collector, which include more pages than the checked-in samples.
+The Acre exclusion was SAPL ID 3772 on page 3. The Rondônia measurement used a copy of numbered pages 1–53 from `/tmp/lj-plan2-sapl-bulk/ro` while collection was in progress. Page 24 matched the checked-in SAPL specimen (SHA-256 `d5c2e74893ea22cb202412fd49ce50f0315fd5a75044e33ae324751db2247483`). The partial store includes the observed rows only. The publisher total remains 12,506.

@@ -1,10 +1,14 @@
-"""Normalize publisher inventory rows and replay the reviewed Acre facsimile."""
+"""Normalize publisher inventory rows and replay reviewed official facsimiles."""
 from datetime import date
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
 import unicodedata
+
+from overlay.ingest.parsers.commencement import publication_clause
+from overlay.ingest.parsers.statutory_articles import start_article
+from overlay.verification.ro_publication import verified_publication
 
 from .inventory import integer, origin, page_url
 
@@ -44,6 +48,28 @@ def _acre_body(row, record_url):
             or sha256(transcript).hexdigest() != ACRE_TEXT_SHA256):
         raise ValueError("Acre sample PDF or reviewed transcription digest mismatch")
     return sample, transcript.decode("utf-8").strip()
+
+
+def _ro_body(doc, proof):
+    gazette = proof["sources"]["gazette"]
+    page = proof["gazette_page"]
+    fetched = proof["fetched_at"]
+    articles = [
+        start_article(str(article["number"]), f"Art. {article['number']}° {article['text']}", [])
+        for article in proof["articles"]
+    ]
+    del doc["metadata_only_reason"]
+    doc.update(
+        text=proof["act_text"], articles=articles, availability="full_text",
+        date=proof["law_date"], date_source="original_text",
+        publication_date=proof["publication_date"], publication_source=f"{gazette['url']}#page={page}",
+        source_url=gazette["url"], fetched_at=fetched,
+        capture={"sha256": gazette["sha256"], "media_type": "application/pdf",
+                 "role": "original_text", "retrieved_at": fetched},
+        facsimile={"capture_path": gazette["path"], "page": page, "gazette_issue": proof["gazette_issue"],
+                   "protocol": proof["protocol"], "sapl_page": proof["sources"]["sapl_page"]},
+        **publication_clause(articles, proof["publication_date"]),
+    )
 
 
 def normalize_record(uf, row, page, page_sha256, manifest):
@@ -93,4 +119,6 @@ def normalize_record(uf, row, page, page_sha256, manifest):
                                                       "role": "original_text", "retrieved_at": "unrecorded"},
                    facsimile={"capture_path": sample["path"], "page": 1, "method": "reviewed_transcription",
                               "transcription_sha256": ACRE_TEXT_SHA256})
+    if uf == "ro" and (proof := verified_publication(row)):
+        _ro_body(doc, proof)
     return doc
