@@ -8139,3 +8139,11 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/80106460a3e737ca0325657d005eb895.json
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-139049/lei-69.html.gz
+    sha256: 266b82091df157a340614472a0f3e429350215c06deb1af45179e10d23e234c7
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1873/lei-69-20.04.1873.html
+    fetched_at: "2026-12-06T15:42:12.239924+00:00"

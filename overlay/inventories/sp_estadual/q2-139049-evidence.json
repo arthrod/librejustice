@@ -1,0 +1,13 @@
+{
+  "id_norma": "139049",
+  "date": "1873-04-20",
+  "number": "69",
+  "publication_date": "1873-04-20",
+  "review": "A edição traz o número no cabeçalho e a data por extenso no fecho e na publicação.",
+  "capture": {
+    "path": "overlay/fixtures/raw/sp_estadual/q2-139049/lei-69.html.gz",
+    "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1873/lei-69-20.04.1873.html",
+    "sha256": "a592b142659f8cdfb9fdf615fccda589811baca26c4158bb1ebc7f73a62f0138",
+    "retrieved_at": "2026-12-06T15:42:12.239924+00:00"
+  }
+}
