@@ -193,3 +193,23 @@ def test_adapter_conformance_on_signed_annex_table_and_repeal():
     citation = StateCapture(info, "https://www.al.sp.gov.br/repositorio/legislacao/lei/1989/lei-6374-01.03.1989.html",
                             raw, decree.fetched_at)
     check_publisher_capture(adapter, citation, digest="5a55d47c42b8dff5368b47869e6ad7ba533e2a0b89a62e07c75e61063c37c2ea", revoked=("29",), surviving=("19", "2"))
+
+
+def test_publisher_ficha_and_distinct_amenders_cannot_be_overwritten(monkeypatch):
+    import pytest
+    from dataclasses import replace
+    from overlay.ingest.core.state_adapter import StateCapture
+    manifest = yaml.safe_load((OVERLAY / "manifests/sp_estadual.yaml").read_text())
+    adapter = sp_estadual.StateAdapter(manifest, inventory_bytes=(RAW / "alesp_normas_excerpt.xml").read_bytes())
+    rows = {act["id_norma"]: act for act in adapter.inventory().documents}
+    urls = manifest["index_count_query"]["full_text_acts"]
+    amendment = StateCapture(rows["2035"], urls["2035"], (RAW / "lc944_2003.html").read_bytes(), rows["2035"]["fetched_at"])
+    wrong = b'<a href="https://www.al.sp.gov.br/norma/34567">Ficha informativa</a>'
+    with pytest.raises(ValueError, match="record identity"):
+        adapter.parse(replace(amendment, content=wrong + amendment.content))
+    other = replace(amendment, act=dict(rows["2035"], id_norma="34567", id="urn:jl:sp_estadual:lei.complementar:2003-06-26;34567"), url="https://www.al.sp.gov.br/norma/34567")
+    original = StateCapture(rows["8716"], urls["8716"], (RAW / "lc863_1999_versioned.html").read_bytes(), rows["8716"]["fetched_at"])
+    for order in ((amendment, other), (other, amendment)):
+        doc = adapter.parse(replace(original, dependencies=order))
+        article = next(a for a in doc["articles"] if a["number"] == "6")
+        assert all(not v.get("amended_by", "").endswith(";34567") for v in article.get("versions", []))
