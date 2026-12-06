@@ -391,7 +391,7 @@ def _parse_archive(root, manifest, numbered_only=False):
         except (OSError, KeyError, ValueError) as exc:
             failures.append(FailedRecord(key, str(exc), url))
     _apply_verified_payroll_repeal(root, documents)
-    _apply_funarj_transfer_history(documents)
+    _apply_funarj_transfer_history(root, documents)
     return InventoryResult(len(planned), documents, failures, index_count=len(planned))
 
 
@@ -424,12 +424,31 @@ def _apply_verified_payroll_repeal(root, documents):
     ])
 
 
-def _apply_funarj_transfer_history(documents):
+def _apply_funarj_transfer_history(root, documents):
     by_digest = {doc["capture"]["sha256"]: doc for doc in documents}
     act = by_digest.get(FUNARJ_291)
     amendment = by_digest.get("83207cb7cf34c85d139c1c0303a1a4a4c8f5606d14b7c7a56bbe617d82e183da")
     if not act or not amendment:
         return
+    from overlay.ingest.core.publisher_archive import observe
+
+    def original_school_provision(raw):
+        # Blue type marks the replacements and credits. The struck text is the
+        # former caput and school list; the intervening paragraphs are shared.
+        html = raw.decode("cp1252")
+        start = html.index('<b><s><font face="Arial">Art. 1º')
+        end = html.index('<b><font face="Arial">Art. 2º', start)
+        fragment = re.sub(r'<font color="#0000FF"[^>]*>.*?</font>', "", html[start:end], flags=re.S | re.I)
+        return legal_text(fragment)
+
+    key = act["source_url"].split("/")[-1].split("?")[0].lower()
+    original = observe(root, key, act["source_url"], None, original_school_provision)
+    # Article 1 of Law 310 removes the youth centre on publication. Article 3
+    # authorizes a rename. The executive implementation date is not established.
+    act["articles"][0].update(history="verified", versions=[
+        dict(text=original, effective_from="1979-12-11", effective_to="1980-03-26",
+             status="superseded", amended_by=None, evidence="publication"),
+    ])
     article = act["articles"][2]
     exception = amendment["articles"][1]["text"].split(" - ", 1)[1]
     note = " *(Lei 310/80, Art. 2º-" + exception

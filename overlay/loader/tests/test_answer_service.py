@@ -82,8 +82,8 @@ def test_funarj_transfer_answer_at_the_publication_boundary(tmp_path):
     source = [doc for doc in docs if doc["number"] in {"291", "310"}]
     assert len(source) == 2
     (tmp_path / "rj_estadual.jsonl").write_text("".join(json.dumps(doc) + "\n" for doc in source))
-    def lookup(day):
-        return answer("Qual era a redação do art. 3º da Lei nº 291?", jurisdiction="br.rj.estadual",
+    def lookup(day, article=3):
+        return answer(f"Qual era a redação do art. {article}º da Lei nº 291?", jurisdiction="br.rj.estadual",
                       as_of=day, store_dir=tmp_path)
 
     assert not lookup("1979-12-10")["quotes"]
@@ -95,3 +95,9 @@ def test_funarj_transfer_answer_at_the_publication_boundary(tmp_path):
     assert "Fica excluído da transferência" in after["quotes"][0]["quote"]
     assert "amended_by" not in before["citation_details"][0]
     assert after["citation_details"][0]["amended_by"] == "urn:lex:br;rio.de.janeiro:estadual:lei:1980-03-26;310"
+
+    schools = lookup("1980-03-26", article=1)["quotes"][0]["quote"]
+    assert "Fundação de Artes do Rio de Janeiro (FUNARJ)" in schools
+    assert "Centro de Arte e Criatividade Infanto-Juvenil" in schools
+    assert "Lei 310/80" not in schools and "§ 4º" in schools
+    assert lookup("1980-03-27", article=1)["quotes"] == []
