@@ -174,3 +174,10 @@ def test_reviewed_annex_bound_to_exact_original_and_official_row():
     assert sum(receipt["review"]["budget_items_cruzeiros"]) == receipt["review"]["total_cruzeiros"]
     assert identity._reviewed(receipt["inventory"] | {"numero": "501"}, record) == record
     assert identity._reviewed(receipt["inventory"], record | {"sha256": "0" * 64})["text"] == ""
+
+
+def test_explicitly_named_annexes_of_amended_act(tmp_path):
+    lines = LAW[:1] + ["Altera as tabelas constantes dos Anexos IV e V da Lei n. 1.429, de 4 de janeiro de 1998."] + LAW[1:]
+    assert assess(tmp_path, lines)["bucket"] == "full_text"
+    lines[1] = lines[1].replace("1.429", "1.234")
+    assert assess(tmp_path, lines)["bucket"] == "metadata_only"

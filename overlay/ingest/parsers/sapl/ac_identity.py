@@ -64,6 +64,12 @@ def _assess_text(row, text):
     # Exclude explicit external references from the gap check, leaving source text intact.
     annex_context = re.sub(r"\btabela anexa a instrucao especial incra n[.o°\s]*\d+/\d+|\btabela price\b",
                           "", folded)
+    annex_context = re.sub(
+        r"\b(?:tabelas? constantes? dos? )?anexos? [ivxlcdm]+(?: e [ivxlcdm]+)* da lei"
+        r"(?: complementar)? n[.o°\s]*(?P<number>\d[\d.]*\d|\d)\s*,?\s+de\s+" + DATE,
+        lambda match: "" if int(match["number"].replace(".", "")) != expected_number else match[0],
+        annex_context,
+    )
     if re.search(r"\b(?:anex[oa]s?|apendices?|tabelas?|quadros? anexos?)\b|\ufffc", annex_context):
         return "attachment_or_table_requires_review", evidence
     if "\ufffd" in text or "\x00" in text:
