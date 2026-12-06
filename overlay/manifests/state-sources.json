@@ -105,7 +105,8 @@
       "sha256": "b67e34cd716cd1a9c0fba922cd343e27271ce1319197a28daaca3b8b1633d7b4"
     },
     "inventory_note": "LegisBahia is the executive legislation portal. The crawler did not access it after checking robots.txt. SEDUR supplies a single law and no statewide count.",
-    "enumeration_documentation": "https://www.ba.gov.br/casacivil/perguntas-frequentes-faq"
+    "enumeration_documentation": "https://www.ba.gov.br/casacivil/perguntas-frequentes-faq",
+    "access_request_id": "casacivil-ba"
   },
   {
     "uf": "CE",
