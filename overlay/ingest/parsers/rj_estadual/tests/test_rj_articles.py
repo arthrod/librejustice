@@ -156,6 +156,13 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert seats["articles"][1]["text"] == "Art. 2º - (Revogado)"
     assert "Lei 561" in seats["articles"][1]["editorial_notes"][0]
     assert "Fica mantido o atual número de Vereadores" in seats["text"]
+    benefits, = [d for d in docs if d["number"] == "491" and d["date"] == "1981-11-19"]
+    assert benefits["consolidated"]
+    assert [article["number"] for article in benefits["articles"]] == list("1234")
+    fourth = benefits["articles"][3]
+    assert "12 (doze) últimos anos" in fourth["text"]
+    assert "2 (dois) últimos anos" not in fourth["text"]
+    assert fourth["editorial_notes"] == ["Alterações feitas pelo art. 6º da Lei 956/85 V"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"

@@ -29,5 +29,14 @@
     "printed_signature_date": "1982-09-21",
     "publisher_reported_publication_date": "1982-11-30",
     "detail": "The heading and catalogue agree on 21 December, after the stated publication. The signature says 21 September."
+  },
+  {
+    "publisher_id": "7687387a14992eba032565830068f972",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/7687387a14992eba032565830068f972?OpenDocument",
+    "sha256": "7d0c2418032d540f97bbc5ffccc5632ad26214290f954b848b2442d95b7098b4",
+    "reason": "ambiguous ALERJ article boundaries",
+    "capture_path": "unresolved-blobs/7d0c2418032d540f97bbc5ffccc5632ad26214290f954b848b2442d95b7098b4.gz",
+    "publication_date": "1981-11-20",
+    "detail": "The edition prints a bare item 4 after item 3 and then Article 5. Whether the bare item is Article 4 requires confirmation from the gazette."
   }
 ]
