@@ -30,3 +30,17 @@ def test_verified_repeals_are_retained_when_authority_records_match():
         assert "effective_to" not in d
     sample, = [d for d in r.documents if d["availability"] == "full_text"]
     assert sample["status"] == "unknown" and sample["status_lookup"]["result"] == "not_verified"
+
+
+def test_casa_civil_act_date_wins_over_matching_alerp_publication_date():
+    m = yaml.safe_load((REPO_ROOT / "overlay/manifests/pr_estadual.yaml").read_text())
+    r = resolve_parser("pr_estadual").parse_inventory(REPO_ROOT / "overlay/inventories/pr_estadual", m)
+    matched = [d for d in r.documents if d.get("publisher_id") == "10064" or
+               d.get("alep_evidence", {}).get("publisher_id") == 31199]
+    assert len(matched) == 1
+    law = matched[0]
+    assert (law["number"], law["date"], law["publication_date"]) == ("6239", "1971-11-04", "1971-11-09")
+    assert law["alep_evidence"]["reported_date"] == "1971-11-09"
+    assert law["alep_evidence"]["date_relationship"] == "matches_casa_civil_publication"
+    assert all(d["id"].startswith("urn:jl:pr_estadual:") and d["date_basis"] == "alep_reported_date"
+               for d in r.documents if "publisher_id" not in d)
