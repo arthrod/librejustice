@@ -100,7 +100,7 @@ def extract(body):
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
-    if hashlib.sha256(body).hexdigest() == MISSING_CAREER_ANNEX_CAPTURE:
+    if hashlib.sha256(body).hexdigest() in {MISSING_CAREER_ANNEX_CAPTURE, MISSING_ARTICLE_8_CAPTURE}:
         return title, identity[1], date.isoformat(), [], publisher_status, ""
     if ((identity[1], identity[2]) == ("176", "1977")
             and re.search(r"discriminação dos anexos.*?desdobramento sintético", plain(article_section[0]), re.I)
@@ -208,6 +208,9 @@ SIGNED_DATES = {
 }
 
 
+# Law 250/1979 moves directly from article 7 to chapter II and article 9.
+MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d886b6326c069bc"
+
 # Articles 11 and 39 of Law 58/1976 refer to a staffing table absent from the capture.
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
@@ -224,6 +227,8 @@ def parse(raw_input, manifest):
     reason = "missing_detailed_budget_annexes" if digest in INCOMPLETE_BUDGET_CAPTURES else None
     if digest == MISSING_CAREER_ANNEX_CAPTURE:
         reason = "missing_career_positions_annex"
+    if digest == MISSING_ARTICLE_8_CAPTURE:
+        reason = "article_8_absent_from_publisher_edition"
     doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract,
                          metadata_only_reason=reason)
     if digest == "f097ab1225382794aa27316d5f369f3d4934fab890088f5360e194594de4b582":
