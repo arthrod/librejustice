@@ -36,40 +36,40 @@ Latency includes errors. The 95th percentile uses nearest rank. Missing-state ro
 
 Ranking agreement compares the ordered (jurisdiction, act slug, article key) tuples across modes. Pairs with a reader error are unavailable. Across all 37 pairs, different 26, identical 7, unavailable 4.
 
-| Unit | Source | Tier | Cases | Lexical outcome (behavior) | Auto outcome (behavior) | Ranked lists |
-|---|---|---|---|---|---|---|
-| BR | federal | A | 3 | false_positive 1, hit 1, miss 1 (nonempty 3) | false_positive 1, hit 1, reader_error 1 (error 1, nonempty 2) | different 2, unavailable 1 |
-| SP | sp_estadual | A | 2 | miss 2 (nonempty 2) | reader_error 2 (error 2) | unavailable 2 |
-| São Paulo (capital) | sp_municipal | outside_plan | 2 | miss 1, reader_error 1 (error 1, nonempty 1) | miss 1, reader_error 1 (error 1, nonempty 1) | identical 1, unavailable 1 |
-| BR | cvm | C | 2 | hit 1, miss 1 (nonempty 2) | hit 2 (nonempty 2) | different 1, identical 1 |
-| SP | sp_estadual | B | 1 | miss 1 (nonempty 1) | miss 1 (nonempty 1) | identical 1 |
-| BR | federal | B | 1 | false_positive 1 (nonempty 1) | false_positive 1 (nonempty 1) | identical 1 |
-| AC | www.al.ac.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | identical 1 |
-| AL | www.al.al.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | identical 1 |
-| AM | www.aleam.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| AP | al.ap.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| BA | www.al.ba.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| CE | www.al.ce.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| DF | www.cl.df.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| ES | www.al.es.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | identical 1 |
-| GO | portal.al.go.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| MA | www.al.ma.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| MG | www.almg.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| MS | www.al.ms.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| MT | www.al.mt.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| PA | alepa.pa.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| PB | www.al.pb.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| PE | www.alepe.pe.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| PI | www.al.pi.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| PR | www.assembleia.pr.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| RJ | www.alerj.rj.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| RN | www.al.rn.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| RO | www.al.ro.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| RR | al.rr.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| RS | www.al.rs.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| SC | www.alesc.sc.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| SE | al.se.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
-| TO | www.al.to.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 |
+| Unit | Source | Tier | Cases | Lexical outcome (behavior) | Earlier auto outcome (behavior) | Earlier ranked lists | Metal auto outcome |
+|---|---|---|---|---|---|---|---|
+| BR | federal | A | 3 | false_positive 1, hit 1, miss 1 (nonempty 3) | false_positive 1, hit 1, reader_error 1 (error 1, nonempty 2) | different 2, unavailable 1 | false_positive 1, hit 2 |
+| SP | sp_estadual | A | 2 | miss 2 (nonempty 2) | reader_error 2 (error 2) | unavailable 2 | hit 2 |
+| São Paulo (capital) | sp_municipal | outside_plan | 2 | miss 1, reader_error 1 (error 1, nonempty 1) | miss 1, reader_error 1 (error 1, nonempty 1) | identical 1, unavailable 1 | miss 2 |
+| BR | cvm | C | 2 | hit 1, miss 1 (nonempty 2) | hit 2 (nonempty 2) | different 1, identical 1 | hit 2 |
+| SP | sp_estadual | B | 1 | miss 1 (nonempty 1) | miss 1 (nonempty 1) | identical 1 | miss 1 |
+| BR | federal | B | 1 | false_positive 1 (nonempty 1) | false_positive 1 (nonempty 1) | identical 1 | false_positive 1 |
+| AC | www.al.ac.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | identical 1 | missing_unit 1 |
+| AL | www.al.al.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | identical 1 | missing_unit 1 |
+| AM | www.aleam.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| AP | al.ap.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| BA | www.al.ba.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| CE | www.al.ce.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| DF | www.cl.df.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| ES | www.al.es.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | identical 1 | missing_unit 1 |
+| GO | portal.al.go.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| MA | www.al.ma.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| MG | www.almg.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| MS | www.al.ms.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| MT | www.al.mt.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| PA | alepa.pa.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| PB | www.al.pb.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| PE | www.alepe.pe.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| PI | www.al.pi.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| PR | www.assembleia.pr.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| RJ | www.alerj.rj.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| RN | www.al.rn.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| RO | www.al.ro.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| RR | al.rr.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| RS | www.al.rs.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| SC | www.alesc.sc.gov.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| SE | al.se.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
+| TO | www.al.to.leg.br | A | 1 | missing_unit 1 (nonempty 1) | missing_unit 1 (nonempty 1) | different 1 | missing_unit 1 |
 
 ## Timed errors
 
