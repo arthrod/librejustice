@@ -10,6 +10,12 @@ MG = gzip.decompress((RAW / "mg_estadual/lei_25087_2024.html.gz").read_bytes())
 DF = (RAW / "df_estadual/lei-7586-2024.html").read_bytes()
 
 
+def test_mg_rejects_signed_excerpt_with_printed_omissions():
+    raw = gzip.decompress((RAW / "mg_estadual/lei_9520_1987.html.gz").read_bytes())
+    with pytest.raises(ValueError, match="printed omission marker"):
+        mg.extract(raw)
+
+
 def test_mg_keeps_quoted_amendment_in_its_enacting_article():
     doc = mg.extract(MG)
     assert (doc["number"], doc["date"], doc["publication_date"]) == (

@@ -33,6 +33,8 @@ def extract(content: bytes) -> dict:
         html = content.decode("utf-8-sig")
     except UnicodeDecodeError:
         html = content.decode("cp1252")
+    if re.search(r"<p\b[^>]*>\s*\.{6,}\s*</p>", html, re.I):
+        raise ValueError("SEF publication contains a printed omission marker")
     html = re.sub(r"<table\b[^>]*>.*?</table>", table_rows, html, flags=re.I | re.S)
     lines = [b.text for b in read_blocks(html, "class", "WordSection1")]
     heading = HEADING.fullmatch(lines[0])
