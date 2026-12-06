@@ -1,0 +1,12 @@
+{
+  "urn:lex:br:federal:lei:1990-09-11;8078": {
+    "file": "cdc-1990.html.gz",
+    "sha256": "c5101867d26a61105b711e8effbfdf79cb9fd958601cc7f90422d091cc38a7b6",
+    "source_url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-publicacaooriginal-1-pl.html",
+    "publication_date": "1990-09-12",
+    "publication_record": "https://legis.senado.leg.br/norma/549954/publicacao/15763242",
+    "articles": [
+      "49"
+    ]
+  }
+}
