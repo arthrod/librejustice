@@ -1,0 +1,223 @@
+{
+  "source": "sp_estadual",
+  "mode": "lexical",
+  "results": {
+    "unscoped": {
+      "p95_ms": 4145.905955,
+      "samples": [
+        {
+          "query": "educação",
+          "ms": 3029.474497,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 1772.850131,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 5234.517927,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 4145.905955,
+          "hits": 20
+        },
+        {
+          "query": "educação",
+          "ms": 26.498228,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 3.547692,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 4.110779,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 3.258565,
+          "hits": 20
+        },
+        {
+          "query": "educação",
+          "ms": 2.941562,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 4.603074,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 4.48799,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 15.252316,
+          "hits": 20
+        },
+        {
+          "query": "educação",
+          "ms": 4.148571,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 6.053376,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 47.50521,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 6.332336,
+          "hits": 20
+        },
+        {
+          "query": "educação",
+          "ms": 22.505159,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 5.123161,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 3.372523,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 6.843257,
+          "hits": 20
+        }
+      ]
+    },
+    "filtered": {
+      "p95_ms": 10606.097403,
+      "samples": [
+        {
+          "query": "educação",
+          "ms": 2025.778749,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 10606.097403,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 3962.891997,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 15612.592305,
+          "hits": 20
+        },
+        {
+          "query": "educação",
+          "ms": 6.080668,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 4.275613,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 4.520282,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 3.558441,
+          "hits": 20
+        },
+        {
+          "query": "educação",
+          "ms": 5.004369,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 6.184585,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 3.166355,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 3.614358,
+          "hits": 20
+        },
+        {
+          "query": "educação",
+          "ms": 5.089369,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 44.9789,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 8.883396,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 156.404478,
+          "hits": 20
+        },
+        {
+          "query": "educação",
+          "ms": 277.658667,
+          "hits": 20
+        },
+        {
+          "query": "saúde",
+          "ms": 6.753798,
+          "hits": 20
+        },
+        {
+          "query": "transporte",
+          "ms": 16.995078,
+          "hits": 20
+        },
+        {
+          "query": "orçamento",
+          "ms": 9.884612,
+          "hits": 20
+        }
+      ]
+    }
+  },
+  "dataset": {
+    "documents": 65468,
+    "articles": 410549,
+    "database_bytes_approx": "10129 MiB",
+    "reader": "archived local unified reader",
+    "queries_per_scope": 20
+  }
+}
