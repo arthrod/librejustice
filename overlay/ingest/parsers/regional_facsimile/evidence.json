@@ -89,10 +89,34 @@
     "page_start": 1,
     "page_end": 2,
     "regions": [
-      [1, 0, 65, 297, 740],
-      [1, 298, 65, 297, 740],
-      [2, 0, 67, 297, 350],
-      [2, 298, 67, 297, 350]
+      [
+        1,
+        0,
+        65,
+        297,
+        740
+      ],
+      [
+        1,
+        298,
+        65,
+        297,
+        740
+      ],
+      [
+        2,
+        0,
+        67,
+        297,
+        350
+      ],
+      [
+        2,
+        298,
+        67,
+        297,
+        350
+      ]
     ],
     "heading": "LEI Nº 12.265 DE 08 DE MAIO DE 2024",
     "last_line": "TOTAL 02",
@@ -153,5 +177,63 @@
     "article_count": 5,
     "body_sha256": "669ebbd8c659d4b88991c8f71192ebd8f44458e018e1d7af0ab8bed026e4604a",
     "article_last_line": "janeiro de 2025."
+  },
+  "ES": {
+    "number": "12722",
+    "date": "2025-12-29",
+    "heading": "LEI Nº 12.722",
+    "pages": 7,
+    "page_start": 1,
+    "page_end": 1,
+    "last_line": "Palácio Anchieta, em Vitória, 29 de dezembro de 2025.",
+    "article_count": 2,
+    "skip_lines": [],
+    "extraction_order": "raw",
+    "metadata_only_reason": "Anexo Único replaces Tabela IV of Lei nº 7.001/2001. The fee schedule is available in the official PDF and has not been normalized.",
+    "body_sha256": "2aea1ccea5bae88cd70466a98ed119b36773d0612f5cdbf73680c7809814d6cc"
+  },
+  "MT": {
+    "number": "12434",
+    "date": "2024-03-01",
+    "heading": "LEI Nº 12.434, DE 01 DE MARÇO DE 2024.",
+    "pages": 36,
+    "page_start": 2,
+    "page_end": 3,
+    "last_line": "Art. 6º Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 6,
+    "skip_lines": [
+      "GOVERNO DO ESTADO DE MATO GROSSO Secretaria de Estado de Planejamento e Gestão - SEPLAG - Imprensa Oficial - IOMAT Código de Autenticidade: 83c26ce2"
+    ],
+    "extraction_order": "raw",
+    "text_capture": "gazette",
+    "page_header_prefix": "Página 3 01 de Março de 2024 Nº 28.693 Diário Oficial ",
+    "body_sha256": "1633d54a8aa8ad6de9a7aa5ab243f4930811fc7cb77277a493d2c8cb9553e657"
+  },
+  "RR": {
+    "number": "1956",
+    "date": "2024-03-13",
+    "heading": "LEI N9 1.956, DE 13 DE MARÇO DE 2024",
+    "pages": 2,
+    "page_start": 1,
+    "page_end": 1,
+    "last_line": "Art. 3P Esta Lei entra em vigor na data de sua publicação",
+    "article_count": 3,
+    "skip_lines": [],
+    "transcription_sha256": "ba4a9493a0afcdc667459465ff6e4f35a6f12ee4cf5093bf5fb4a2dc5d0ed5a3",
+    "reviewed_transcription": "rr-1956.txt",
+    "body_sha256": "d4fe1e8c6739f0b3872d597c995528f5584275d251ed5570931d072fd2cc8272"
+  },
+  "TO": {
+    "number": "1307",
+    "date": "2002-03-22",
+    "heading": "LEI Nº 1.307, DE 22 DE MARÇO DE 2002.",
+    "pages": 18,
+    "page_start": 1,
+    "page_end": 18,
+    "last_line": "Art. 41. Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 41,
+    "skip_lines": [],
+    "capture_role": "consolidated_text",
+    "body_sha256": "5cd7bca88051982baae89983f7f10800f078ddadbc6ee613a546fd97a2bd7c36"
   }
 }

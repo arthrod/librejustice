@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "next_start": 225,
+  "pages": [
+    1,
+    15,
+    29,
+    43,
+    57,
+    71,
+    85,
+    99,
+    113,
+    127,
+    141,
+    155,
+    169,
+    183,
+    197,
+    211
+  ],
+  "count": 225,
+  "overlapping_rows": 15,
+  "counts_by_year": {
+    "1975": 18,
+    "1976": 92,
+    "1977": 72,
+    "1978": 42,
+    "unknown": 1
+  },
+  "counts_by_publisher_status": {
+    "Em Vigor": 198,
+    "Revogado": 27
+  },
+  "scope": "First 16 ascending ordinary-law pages. The next page is published and the statewide catalog is incomplete."
+}

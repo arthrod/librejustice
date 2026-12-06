@@ -1,0 +1,17 @@
+source_id: to_estadual
+url: fixture://overlay/fixtures/raw/to_estadual_e1/lei-1307-2002.pdf
+text_source: https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/politica-nacional-de-recursos-hidricos/cobranca/LeiTOn1.307_02.pdf
+inventory_scope: "Lei nº 1.307 of 22 March 2002. One annotated copy from ANA's thematic water-use catalogue, citing Diário Oficial nº 1156."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.to.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  Bulk access and reuse terms were not verified in the frozen survey.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:to_estadual:lei:2002-03-22;1307
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"
