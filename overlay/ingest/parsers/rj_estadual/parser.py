@@ -1086,6 +1086,7 @@ def parse(raw_input, manifest):
         "7d4d75fa20d31ab0d6f68743a57d203a99c1f58d39c7252baaf5b7aff15b50be",
         "d8c7579fe864951b60474aa5a8d33329f25198dc13c6245ab269f247bc87aa7c",
         "51b849c7fcafa267f9d3e617be5f0a0a4290ea788c662ec72ec6b5814ce8a524",
+        "95ec066647aa91e142eaa9168ba0737767115625c0b166e375908c286f66d117",
     }:
         doc.update(
             date_source="publisher_heading", printed_signature_date="1983-01-14",
