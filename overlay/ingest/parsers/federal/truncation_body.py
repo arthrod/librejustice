@@ -73,9 +73,10 @@ def publication_dom(raw):
 
 
 DATELINE = re.compile(
-    r"^(?:Bras[ií]lia|Rio de Janeiro|Senado Federal|Congresso Nacional|"
-    r"C[âa]mara dos Deputados|Pal[áa]cio (?:do Planalto|do Congresso Nacional))\s*[,;]"
-    r".*?\d", re.I,
+    r"^(?:EM F[ÉE] DO QUE|EM TESTEMUNHO DO QUE|FEIT[OA] EM |PELO GOVERNO |\(GUIA N[º°.]|"
+    r"(?:Bras[ií]lia(?:[\s(.,-]*D\.?F\.?\)?)?|Rio de Janeiro|Senado Federal|Congresso Nacional|"
+    r"C[âa]mara dos Deputados|Pal[áa]cio (?:do Planalto|do Congresso Nacional))[\s,;-]+"
+    r"(?:(?:em|de) )?\d)", re.I,
 )
 ELISION = re.compile(r"^[\s.º°ª:;,‐–—-]*$")
 ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
