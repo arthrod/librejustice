@@ -10,8 +10,8 @@ from overlay.native.export import native_document
 def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     code, report = run_ingest(source_id="mg_estadual", store_dir=tmp_path)
     assert code == 0, report["errors"]
-    assert (report["inventory_count"], report["index_count"], report["full_text"]) == (231, 231, 40)
-    assert (report["metadata_only"], report["failed"]) == (191, 0)
+    assert (report["inventory_count"], report["index_count"], report["full_text"]) == (231, 231, 42)
+    assert (report["metadata_only"], report["failed"]) == (189, 0)
     registry_path = Path(__file__).resolve().parents[4] / "manifests/state-sources.json"
     state = next(row for row in json.loads(registry_path.read_bytes()) if row["uf"] == "MG")
     coverage = state["verified_ingest"]
@@ -205,3 +205,27 @@ def test_sef_table_rejects_conflicting_spans():
              "<tr><td colspan='2'>overlap</td></tr></table>")
     with pytest.raises(ValueError, match="invalid span"):
         table_rows([table])
+
+
+@pytest.mark.parametrize(("number", "published", "decree"), [
+    ("23628", "2020-04-02", "47.913"),
+    ("23637", "2020-05-01", "47.976"),
+])
+def test_sef_preserves_decree_references_after_signature(number, published, decree):
+    import gzip
+
+    from overlay.ingest.parsers.regional_html.mg import extract
+
+    archive = Path(__file__).resolve().parents[4] / "inventories/mg_estadual/chronological"
+    receipt = json.loads((archive / "receipts" / f"2020-{number}.json").read_bytes())
+    raw = gzip.decompress((archive / "blobs" / f"{receipt['sha256']}.gz").read_bytes())
+    result = extract(raw)
+    assert [article["number"] for article in result["articles"]] == ["1", "2", "3"]
+    assert result["publication_date"] == result["commencement_date"] == published
+    assert f"ROMEU ZEMA NETO\nVide:\n1 - Decreto nº {decree}" in result["text"]
+    assert decree not in result["articles"][-1]["text"]
+
+    unexpected = raw.replace(decree.encode(), b"unknown")
+    assert unexpected != raw
+    with pytest.raises(ValueError, match="unexpected text after MG signature"):
+        extract(unexpected)

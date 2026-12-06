@@ -22,7 +22,7 @@ PYTHONPATH=. uv run --with pyyaml --with jsonschema python overlay/inventories/m
 
 Two responses require checking the body to identify the act. The browser title of Lei 13.438/1999 omits its number. The page for Lei 14.559/2002 displays 14.366 in the browser title and outer heading, while the statutory text opens with 14.559 and the date 30 December 2002. The archive count measures retrieved pages. Completeness, editions and annexes require separate text review.
 
-The normal candidate contains all 231 state-law identities from this fiscal directory. It imports the nine annual laws and thirty-one reviewed chronological laws with their full text. The other 191 records retain the indexed identity and publisher link. Where the directory supplies no act link, the record links to the directory itself. Their text and legal status remain unverified. The previous five additions are 23.705/2020, 23.869/2021, 24.612/2023, 25.359/2025 and 25.525/2025. Their archived copies contain 53 operative articles. References to other laws and their annexes remain inside the amending articles. Lei 25.525 states a ninety-day interval before commencement. The candidate retains that clause and the specific date recorded by the Assembly.
+The normal candidate contains all 231 state-law identities from this fiscal directory. It imports the nine annual laws and thirty-three reviewed chronological laws with their full text. The other 189 records retain the indexed identity and publisher link. Where the directory supplies no act link, the record links to the directory itself. Their text and legal status remain unverified. The previous five additions are 23.705/2020, 23.869/2021, 24.612/2023, 25.359/2025 and 25.525/2025. Their archived copies contain 53 operative articles. References to other laws and their annexes remain inside the amending articles. Lei 25.525 states a ninety-day interval before commencement. The candidate retains that clause and the specific date recorded by the Assembly.
 
 An earlier reviewed batch adds Laws 23.801/2021, 23.894/2021, 24.632/2023, 25.367/2025 and 25.378/2025. Their copies contain 88 numbered articles, including an article that the publisher marks vetoed. Independent comparison retained all 507 annex table rows from Laws 24.632 and 25.367, including publisher placeholders. The text of Law 25.378 preserves its separate periods for fiscal effects.
 
@@ -33,6 +33,8 @@ The verified legacy layout of Law 10.102/1990 places the gazette date under the 
 Laws 24.112/2022 and 25.974/2026 retain all rows of their fee tables, including the two header columns that span two rows. The table replay keeps the values in their original columns. Law 24.313/2023 remains metadata-only because the publisher supplies excerpts.
 
 The [commencement observations](almg-commencement.json) record the Assembly’s published dates for Laws 23.858/2021 and 25.525/2025. Each entry is bound to the SEF capture digest, gazette publication date and operative article. The Assembly pages were consulted individually. The registry records the visible notice and its URL. Direct archive retrieval was unavailable. [Lei 23.858](https://www.almg.gov.br/legislacao-mineira/LEI/23858/2021) · [Lei 25.525](https://www.almg.gov.br/legislacao-mineira/LEI/25525/2025)
+
+Laws 23.628/2020 and 23.637/2020 each retain three operative articles. The SEF editions also retain their numbered references to implementing decrees after the signature. The import keeps those references outside the article text.
 
 ## Statewide candidates
 
