@@ -1,0 +1,1830 @@
+{
+  "tiers": {
+    "A": {
+      "population": 2366,
+      "selected": 400,
+      "statuses": {
+        "both_missing": 399,
+        "missing_historical_text": 1
+      },
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 1,
+      "mismatch_fraction_of_compared": null
+    },
+    "B": {
+      "population": 0,
+      "selected": 0,
+      "statuses": {},
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    },
+    "C": {
+      "population": 1370,
+      "selected": 400,
+      "statuses": {
+        "both_missing": 399,
+        "missing_fresh_text": 1
+      },
+      "compared": 0,
+      "with_historical_text": 1,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    }
+  },
+  "strata": [
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "3",
+      "population": 318,
+      "selected": 53,
+      "statuses": {
+        "both_missing": 53
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "2",
+      "population": 2,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "3",
+      "population": 378,
+      "selected": 64,
+      "statuses": {
+        "both_missing": 63,
+        "missing_historical_text": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "2",
+      "population": 23,
+      "selected": 3,
+      "statuses": {
+        "both_missing": 3
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "3",
+      "population": 233,
+      "selected": 39,
+      "statuses": {
+        "both_missing": 39
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "2",
+      "population": 56,
+      "selected": 9,
+      "statuses": {
+        "both_missing": 9
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "3",
+      "population": 389,
+      "selected": 66,
+      "statuses": {
+        "both_missing": 66
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "5",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "2",
+      "population": 115,
+      "selected": 19,
+      "statuses": {
+        "both_missing": 19
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "3",
+      "population": 850,
+      "selected": 144,
+      "statuses": {
+        "both_missing": 144
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "6",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "8",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "11",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "10",
+      "population": 2,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "11",
+      "population": 376,
+      "selected": 109,
+      "statuses": {
+        "both_missing": 109
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "12",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "7",
+      "population": 184,
+      "selected": 53,
+      "statuses": {
+        "both_missing": 52,
+        "missing_fresh_text": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "8",
+      "population": 513,
+      "selected": 150,
+      "statuses": {
+        "both_missing": 150
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "9",
+      "population": 289,
+      "selected": 84,
+      "statuses": {
+        "both_missing": 84
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "10",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "11",
+      "population": 4,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "12",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "2",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "3",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "5",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "6",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "7",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "8",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "9",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    }
+  ],
+  "draw_sha256": "83391ac84e5c943f50ebd7b37c88d73fb6b79df2a4627e88a11469b45a91f5a4",
+  "frame_sha256": "e1c3e0c7275425cb1a73d7581ae6c592ce11bbdbab7dc099a5fc18c9e1c3264f",
+  "historical_input_sha256": {
+    "ac_estadual.yaml": "9d13cd9fa4db5fad610db53d5cb5c0944246ffaf34f01b987ad445a93c87a962"
+  },
+  "source": "ac",
+  "inventory_scope": {
+    "catalogue": "Complete frozen Acre SAPL NormaJuridica catalogue",
+    "publisher_url": "https://sapl.al.ac.leg.br/api/norma/normajuridica/?page_size=500&page=1&ordering=id",
+    "manifest_sha256": "5091cb59eb87f869875249dc58c1556db611894dfcc06a6951a70417b5cb248b",
+    "page_sha256": {
+      "1": "7f7eebf64e5476844af44e81e11ade7471306344e71df6e0ba0d236322e4e60c",
+      "2": "761e8d01d1c40781ce645041e3cefff6e95463e212b29b69a78c9aff753384c1",
+      "3": "328fe5c4f4dc183a904e38fb0c5cd37f1ab60419948cb62c7e8df47e15e95fdd",
+      "4": "2a4027d3991d158d72b342ba59bdffdc9537d523b8e5a19dedf82904a9521b88",
+      "5": "12666b478ab660ee34e3bf915a91e494dc72d7545930e27c29bc08d23ced744b",
+      "6": "e271f79d3f7f4bccabc94f06a030e0c7003f87230e1aeec69626aa46757b7550",
+      "7": "4f76e565817caf5a4cee40e3177957c830301e544936859d1980535a32878a53",
+      "8": "37dc06dfb7fee5d698feea281b4f2cc98b19153ae5624bf21c6bd9c66fb6e373",
+      "9": "08a62f1a6ed27b3eebd98f9c322e95a11ee493297b925d31ef973078cd420384",
+      "10": "3db6489b178def952df3ff0655859c689e0549f8a4d42a7958d516e5f05841ff",
+      "11": "a74a048453c5cc5964a63ffc66723b11b08ce134a15ab7fafafe7a53023d8376",
+      "12": "f9d06c4c53d33ab73da60c8d21a26fe2aa297193b70bed6b0038290858643101",
+      "13": "1e24431fa0cb50e89bbf73c6618f3fb8b990bdab6950770eb6c1182a8def7728",
+      "14": "856afd54134b0178bf895159613c99bf3a26ad708a03953cd6860d1cabdad7ed",
+      "15": "d0883edc94f388a42b4a5c08fbfeb94c5c37eac7fdca1da7f6414532cbba7e0b",
+      "16": "aae7cf4160ee48daecb5621d5dec3bcb25e189ae7040ddf9d433cdfb482885f3",
+      "17": "bd84a8e890c938445ea050c725e7158a84f70dd867e64cc39cf70ad14e9e8824",
+      "18": "5113c7d1f8f9e91914930568c0ca8f2db7cc03d5d2fbf4d7ccda1344bbe8cf18",
+      "19": "84e5d35206151c786a3ceb173f6527b9c9e9a24a1c54201d9d10090b89d2ed8c",
+      "20": "c4c8becc478d1c24a0bfdf59f2d029c2574ca63c5b754e207d2b1887d2c123d5",
+      "21": "8f23199e4e1d8254d9f73fa9f3af04faf8c9d38e4f7505413cc5f05286fff2ac",
+      "22": "94ecb0fc8fa9ccd58c1a391906702d875521151d8881b69fde0437cc466bab7a",
+      "23": "b28b3eaadb3c5a802aa6bbb91038a76374723ed763d1c78df6f80b2c95d17316",
+      "24": "ff9e885c4d2b5b9f82529e4af5f736bf4ca6afb79cec7f07ed46a3c38751672a",
+      "25": "1f2bbf90608f03a1e7fd1aa9ab381fd2af965b73811a21e256f040afcf4aa263",
+      "26": "ef3a1f073dec26aa95827fb982df8a92af2afefad374e9e3bfefa7b8266e589a",
+      "27": "cc4827b8bf8897b81868717aa3a9a4aac81615b6ec6440dd36de287c28c2c2b1",
+      "28": "2bb117cb816b02bdb7eb1baf2215e791c29ec4d19b79ea40336c20bf357018aa",
+      "29": "4037731ab060ca61adc960c9ada0828392bc3e18e3c277eaa9e8cc3a6ff98248",
+      "30": "fd52c60dc169c316a2fcaab2499bcce393eed430f5ed12fc3455584b81ffe763",
+      "31": "12c22bd7ea2601344f4503406223560bf77e5082c25468099cad55386e33b0b9",
+      "32": "37a5488870ff9341f0c9dfd4ee2d6b4234953890d9cf889cbc1ef2fa63b5e02e",
+      "33": "b9fb6993139bb8a5219548cc74ce142c8190bac5ef3356411cfd9f53609e0e8e",
+      "34": "6d2855cb8bb56e4fea283eda84e3389dab749285746f961a80c015c6e9254243",
+      "35": "9a087fbcbe56d45342a9230f824965304e9e41fd2403cecbe14f4b41a00f403d",
+      "36": "3713f015c7023d7b5b2ab506b1bfc4f044d284c40780afd1c2384bea170de3c3",
+      "37": "aae3ce7c0483a654a8edd889103d5dd474fa0d96281787c2035c81c006a197b3",
+      "38": "2d7ac1a1842cdab86f6d030c92c8305e10d3a4fa570413c4b1f8201b33e7fce7"
+    },
+    "pages": 38,
+    "unique_ids": 3736,
+    "by_tier": {
+      "A": 2366,
+      "B": 0,
+      "C": 1370
+    },
+    "unknown_decade_publisher_years": {
+      "urn:jl:ac_estadual:sapl:2096": 200
+    }
+  },
+  "seed": "librejustice-q1-651-v1",
+  "size_per_tier": 400,
+  "algorithm": "alesp_sample.sample",
+  "schema_version": 1,
+  "sample_sha256": "7c511adf6a9def31f8f6509c6223c64530bc3ce1b5f193fd7f5be425be2dec47",
+  "inventory_count": 3736,
+  "historical_baseline": "repository frozen publisher replay",
+  "observations_supplied": true,
+  "since": "2026-12-06T05:19:00+00:00",
+  "until": "2026-12-06T05:27:00+00:00"
+}
