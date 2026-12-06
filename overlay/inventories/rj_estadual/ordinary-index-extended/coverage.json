@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 210,
-    "metadata_only": 3010
+    "full_text": 220,
+    "metadata_only": 3000
   },
   "catalog_complete": false,
   "failed_records": [
@@ -18,7 +18,7 @@
   "metadata_only_reasons": {
     "missing_career_positions_annex": 1,
     "missing_detailed_budget_annexes": 3,
-    "no_verified_original_in_import": 3006
+    "no_verified_original_in_import": 2996
   },
   "next_publisher_offset": 3221,
   "statuses": {
