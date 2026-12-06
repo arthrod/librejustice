@@ -4,16 +4,16 @@
 use std::sync::LazyLock;
 
 use regex::Regex;
-use serde_json::{Map, Value, json};
+use serde_json::{json, Map, Value};
 use unicode_normalization::UnicodeNormalization;
 
 use lj_core::decision::Decision;
 use lj_core::error::{CoreError, Result};
 
-use crate::ejo::{EjoText, ejo_title_reference};
+use crate::ejo::{ejo_title_reference, EjoText};
 use crate::entscheidsuche::language;
 use crate::juricaf::script_language;
-use crate::justice_lu::{SMALL, small_number, year_in_words};
+use crate::justice_lu::{small_number, year_in_words, SMALL};
 use crate::reflow_page_text;
 
 /// A court read from its own site, under the source its provenances carry.
@@ -1890,12 +1890,10 @@ mod tests {
             .expect("a ruling");
         assert_eq!(parsed.court.code, "dj_cour_constitutionnelle");
         assert_eq!(parsed.decision.source_uid, "journalofficiel-dj/62654");
-        assert!(
-            parsed
-                .decision
-                .texte_integral_clean
-                .starts_with("Décision n° 1/2018/CC du 19 Février 2018")
-        );
+        assert!(parsed
+            .decision
+            .texte_integral_clean
+            .starts_with("Décision n° 1/2018/CC du 19 Février 2018"));
 
         let proclamation = ejo_ruling(&djibouti_ruling(
             "Proclamation n° des résultats des élections législatives du 22 février 2013.",
@@ -2855,12 +2853,10 @@ mod tests {
             parse_site_decision("cc-ma", &entry, &text, false).expect("an Arabic decision");
         assert_eq!(parsed.court.code, "ma_conseil_constitutionnel");
         assert_eq!(parsed.source_fields["lang"], "ara");
-        assert!(
-            parsed
-                .decision
-                .texte_integral_clean
-                .starts_with("المجلس الدستوري، بعد")
-        );
+        assert!(parsed
+            .decision
+            .texte_integral_clean
+            .starts_with("المجلس الدستوري، بعد"));
         assert!(parse_site_decision("cc-ma", &entry, BODY, false).is_err());
     }
 }
