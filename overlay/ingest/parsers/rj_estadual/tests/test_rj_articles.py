@@ -205,3 +205,17 @@ def test_law_116_uses_the_publishers_replacement_and_keeps_its_attribution():
     assert replacement["effective_from"] == "2006-08-22"
     assert replacement["text"] == first["text"]
     assert second["history"] == "unavailable"
+
+
+def test_noise_law_preserves_added_article_and_amended_threshold():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law = next(d for d in docs if d["number"] == "126")
+    articles = {a["number"]: a for a in law["articles"]}
+    assert list(articles) == [*map(str, range(1, 10)), "9-A", "10"]
+    assert "55 decibéis" in articles["3"]["text"]
+    assert "independentemente de medição" not in articles["3"]["text"]
+    assert "cada Município" in articles["9-A"]["text"]
+    assert "DAS DISPOSIÇÕES GERAIS" in articles["9-A"]["title_path"]
+    assert "6410/2013" in articles["9-A"]["editorial_notes"][0]

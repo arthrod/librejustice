@@ -9,6 +9,35 @@ from overlay.ingest.parsers.rj_estadual.status import evidence, verified
 from overlay.ingest.parsers.statutory_articles import start_article
 
 
+def noise_law_articles(content):
+    """Read the reviewed consolidated edition, including its inserted article 9-A."""
+    content = re.sub(r"<s>.*?</s>", "", content, flags=re.I | re.S)
+    articles = []
+    headings = []
+    for fragment in re.split(r"<(?:br|div)\b[^>]*>", content, flags=re.I):
+        line = plain(fragment).lstrip("* ").strip()
+        if not line:
+            continue
+        if line.startswith("TÍTULO "):
+            headings = [line]
+            continue
+        if len(headings) == 1:
+            headings.append(line)
+            continue
+        marker = re.match(r"Art\.\s*(\d+)º?(\s*-A)?\s*[-–]", line)
+        if marker:
+            number = marker[1] + ("-A" if marker[2] else "")
+            articles.append(start_article(number, line, [(0, "TÍTULO", " — ".join(headings))]))
+        elif articles:
+            if line.startswith(("Nova redação dada", "Acrescentado pela", "Incluído pela")):
+                articles[-1].setdefault("editorial_notes", []).append(line)
+            else:
+                articles[-1]["text"] += " " + line
+    if [a["number"] for a in articles] != [*map(str, range(1, 10)), "9-A", "10"]:
+        raise ValueError("unexpected article sequence in ALERJ Law 126/1977")
+    return articles
+
+
 def extract(body):
     html = body.decode("cp1252")
     if "<title>Lei Ordinária</title>" not in html:
@@ -51,6 +80,11 @@ def extract(body):
         if hashlib.sha256(body).hexdigest() in INCOMPLETE_BUDGET_CAPTURES:
             return title, identity[1], date.isoformat(), [], publisher_status, ""
         raise ValueError("ALERJ budget summary refers to detailed annexes absent from the captured publication")
+    if hashlib.sha256(body).hexdigest() == "5129ca631f444998ec94ab1799f32d50826de1693823e8ac434389ef0b584739":
+        articles = noise_law_articles(article_section[0])
+        current_section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
+        return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(
+            re.split(r"</b>", current_section, maxsplit=1, flags=re.I)[-1])
     content = article_section[0]
     # Some originals print the ordinal in the same regular-weight font as its text.
     # Lei 175/1977 prints its five operative labels in bold. Its long

@@ -1,8 +1,8 @@
 [
   {
-    "publisher_id": "e9764a9ddfeb2847032565a10062efee",
-    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/e9764a9ddfeb2847032565a10062efee?OpenDocument",
-    "sha256": "5129ca631f444998ec94ab1799f32d50826de1693823e8ac434389ef0b584739",
-    "reason": "ambiguous ALERJ article boundaries"
+    "publisher_id": "b7c6d76551e6043c032565a10067bfe3",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/b7c6d76551e6043c032565a10067bfe3?OpenDocument",
+    "sha256": "6a72d3c8e4c084b5807a4081a02c7a6458360eb28b4f103dc1bc35304d852434",
+    "reason": "quoted ALERJ article boundary requires review"
   }
 ]
