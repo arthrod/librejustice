@@ -1,0 +1,1678 @@
+[
+  {
+    "page": 10,
+    "blocks": [
+      {
+        "text": "TABELA DE CUSTAS\nPoder Judiciário do Estado do Amazonas\nTABELA I\nI - DAS CAUSAS EM GERAL\n(Cível, Criminal, Fazenda Pública, Família, Juizado Especial, Rescisórias e Depósito Judicial)"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "VALOR DA CAUSA - R$"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "ATOS DO CARTÓRIO"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "ATOS DO CONTADORIA"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "VALOR DAS CUSTAS (sem a taxa judiciária)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "Até 1.042,48"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "144,21"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "72,11"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "216,32"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 1.042,49 até 4.358,04"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "430,71"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "216,30"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "647,01"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 4.358,05 até 8.716,09"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "717,23"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "360,50"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "1.077,73"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 8.716,09 até 26.148,51"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "1.569,50"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "787,87"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "2.357,37"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 26.148,52 até 43.580,68"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "1.842,92"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "920,50"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "2.763,42"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 43.580,69 até 55.642,78"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "2.030,87"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "1.015,29"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "3.046,16"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 55.642,79 até 83.464,17"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "2.846,13"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "1.138,45"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "3.984,58"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 83.464,18 até 111.285,56"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "3.415,36"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "1.366,14"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "4.781,50"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 111.285,57 até 200.314,01"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "4.743,55"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "1.897,43"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "6.640,98"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 200.314,02 até 311.599,57"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "7.589,70"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "3.035,88"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "10.625,58"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 311.599,58 até 445.142,24"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "10.435,84"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "4.174,34"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "14.610,18"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 445.142,25 até 556.427,80"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "11.384,55"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "4.553,82"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "15.938,37"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 556.427,81 até 778.998,92"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "13.277,64"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "5.312,80"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "18.590,44"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 778.998,93 até 890.284,48"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "15.179,39"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "6.071,77"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "21.251,16"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 890.284,49 até 1.001.570,04"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "17.076,50"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "6.830,73"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "23.907,23"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "De 1.001.570,05 em diante - valor fixo"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "18.974,26"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "7.589,70"
+            },
+            {
+              "column": 4,
+              "columns": 1,
+              "rows": 1,
+              "text": "26.563,96"
+            }
+          ]
+        ]
+      },
+      {
+        "text": "*Valor atualizado pelo INPC (IBGE) até Dezembro/2022."
+      }
+    ]
+  },
+  {
+    "page": 11,
+    "blocks": [
+      {
+        "text": "II - PROCEDIMENTOS INCIDENTES"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "ATOS"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "CUSTAS (R$)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "a) desconsideração da personalidade jurídica, inclusive inversa."
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "* valor mínimo das custas"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "b) reconvenção."
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "*sobre o valor da causa do incidente"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "c) impugnação ao cumprimento de sentença."
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "*sobre o valor da causa do incidente"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 2,
+              "text": "d) embargos"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "1) à execução."
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "*sobre o valor da causa do incidente"
+            }
+          ],
+          [
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "2) à arrematação ou à adjudicação."
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "* valor mínimo das custas"
+            }
+          ]
+        ]
+      },
+      {
+        "text": "NOTAS\n1. Ao valor total das custas será incluída taxa judiciária no percentual de 0,5% sobre o valor da\ncausa, respeitando os valores mínimos e máximos da Tabela II.\n2. No âmbito de 1º grau: Mandado de Segurança de Valor Inestimável, Conflitos de Jurisdição\nsuscitados pela parte, Carta Precatória, Carta de Ordem, Carta Rogatória, Justificação e\nProcesso Criminal (incluídos processos da Vara de Transito) - O VALOR DAS CUSTAS\nCORRESPONDE AO TOTAL DO VALOR MÍNIMO DA TABELA.\n3. No âmbito de 2o grau: Mandado de Segurança de Valor Inestimável, Desaforamento, Carta de\nOrdem, Carta Testemunhável, Justificação, Reclamações, Representações, Conflitos de\nJurisdição suscitados pela parte, Processos das Câmaras Criminais - O VALOR DAS CUSTAS\nCORRESPONDE AO TOTAL DO VALOR MÍNIMO DA TABELA.\nTABELA II\nDA TAXA JUDICIÁRIA"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "Será fixada em 0,5% (zero vírgula cinco por cento) sobre o valor da causa."
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) limite mínimo"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "54,08"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "b) limite máximo"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "265.639,60"
+            }
+          ]
+        ]
+      },
+      {
+        "text": "TABELA III\nDOS RECURSOS"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "1) NO ÂMBITO DO 1º GRAU"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "CUSTAS (R$)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) Recursos Cíveis (inclusive as questões que sejam suscitadas através de contrarrazões nos moldes do § 1a do Art. 1009, do NCPC/2015), Criminais e Hierárquicos."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "999,68"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "b) Agravo de Instrumento"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "999,68"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "page": 12,
+    "blocks": [
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "II) NO ÂMBITO DO 2o GRAU"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "CUSTAS (R$)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) Recursos Cíveis (inclusive as questões que sejam suscitadas através de contrarrazões nos moldes do § 1a do Art. 1009, do NCPC/2015), Criminais, Hierárquicos e Agravo Interno."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "999,68"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "b) Recursos para instâncias superiores"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "499,84"
+            }
+          ]
+        ]
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "III) NO ÂMBITO DOS JUIZADOS ESPECIAIS"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "CUSTAS (R$)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 2,
+              "text": "a) Nos juizados especiais cíveis"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "I - Até 20 salários mínimos"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "712,60"
+            }
+          ],
+          [
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "II - Acima de 20 até 40 salários mínimos"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "999,68"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "b) Nos juizados especiais criminais"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "* valor mínimo das custas"
+            }
+          ]
+        ]
+      },
+      {
+        "text": "TABELA IV\nI - ATOS PROCESSUAIS"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "ATOS"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "CUSTAS (R$)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "a) Consulta e diligências a serem efetuadas nos sistemas: RENAJUD, SISBAJUD, INFOJUD, RECEITA FEDERAL, SIEL e afins, (por pessoa e porato)"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "37,55"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "b) desarquivamento de autos (apensos inclusos no valor)."
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "40,70"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "c) Envio de Documentos (AR ou digital)"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "37,55"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 3,
+              "text": "d) Expedição de documentos: - Carta Precatória, de Ordem, Rogatória; - Carta de Arrematação, Adjudicação, Remissão - Certidões; - Ofícios; - Extração de Edital;"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "1. Expedição e envio"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "92,98"
+            }
+          ],
+          [
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "2. Somente expedição"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "55,43"
+            }
+          ],
+          [
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "3. Por folha excedente a uma"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "3,50"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "e) Alvará (excluídos os casos de pensionamento mensal, que será cobrado apenas o valor do primeiro alvará expedido)"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "55,43"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 2,
+              "text": "f) Penhora Eletrônica, o valor de 1% (um por cento) sobre o valor da avaliação, cabendo ao Diretor de Secretaria ou Escrivão a lavratura do termo de penhora e intimação"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "Valor mínimo"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "R$ 28,91"
+            }
+          ],
+          [
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "Valor máximo"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "R$ 2.168,39"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "page": 13,
+    "blocks": [
+      {
+        "text": "II - DESPESAS NO ÂMBITO ADMINISTRATIVO"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "ATOS"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "CUSTAS (R$)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) Requerimento Administrativo"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "74,69"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "b) Recursos e Pedido de Reconsideração de processo administrativo"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "167,88"
+            }
+          ]
+        ]
+      },
+      {
+        "text": "TABELA V\nATOS DOS AUXILIARES DO JUÍZO\nI - DOS OFICIAIS DE JUSTIÇA AVALIADORES"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "DILIGÊNCIA"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "CUSTAS (R$)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "1. Citação, intimação, notificação (área urbana)"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "93,96"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) por pessoa que exceder no mesmo endereço, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "36,14"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "b) por pessoa que exceder em endereço diferente, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "50,60"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "c) por hora certa, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "187,93"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "2. Citação, intimação, notificação (área rural)."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "187,93"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) por pessoa que exceder no mesmo endereço, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "36,14"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "b) por pessoa que exceder em endereço diferente, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "50,60"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "c) por hora certa, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "375,85"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "3. Penhora, avaliação e intimação."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "505,96"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "Obs: penhorado e avaliado o bem e intimado o devedor/depositário, o Oficial de Justiça Avaliador lançará nos autos do processo o importe de custas no valor adicional correspondente ao item 9."
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "4. Verificação."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "289,12"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) Por diligência excedente em endereço diferente, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "108,42"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ]
+        ]
+      },
+      {
+        "text": "5. Busca e apreensão, sequestro, arresto, remoção, restituição de bem e\n650,52\nreintegração de bem móvel, (por cada bem constante no pedido)."
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) Por diligência excedente em endereço diferente, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "108,42"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "6. Despejo, desocupação, imissão/manutenção de posse."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "795,08"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "a) Para cada dia de diligência excedente, acrescido de"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "289,12"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "page": 14,
+    "blocks": [
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "7. Arrolamento de bens."
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "578,24"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "a) Por diligência excedente em endereço diferente, acrescido de"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "289,12"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "8. Busca e Apreensão de menor"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "216,84"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "9. Separação de corpos"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "216,84"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "AVALIAÇÃO (APÓS A DILIGÊNCIA)"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "CUSTAS (R$)"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 2,
+              "text": "8. Reintegração e imissão de posse, o valor de 1% (um por cento) sobre o valor venal ou estimado do imóvel."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "Valor mínimo"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "R$ 939,64"
+            }
+          ],
+          [
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "Valor máximo"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "R$ 7.227,97"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 2,
+              "text": "9. Penhora, avaliação e intimação, o valor de 1% (um por cento) sobre o valor da avaliação, para cada bem penhorado e avaliado)."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "Valor mínimo"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "R$ 216,84"
+            }
+          ],
+          [
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "Valor máximo"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "R$ 7.227,97"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "10. Busca e Apreensão de menor"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "216,84"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": "11. Separação de corpos"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "216,84"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 2,
+              "rows": 1,
+              "text": ""
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": ""
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 2,
+              "text": "12. Restituição de bens, percentual de 1% (um por cento) sobre o valor estimado dos bens."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "Valor mínimo"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "R$ 216,84"
+            }
+          ],
+          [
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "Valor máximo"
+            },
+            {
+              "column": 3,
+              "columns": 1,
+              "rows": 1,
+              "text": "R$ 3.613,98"
+            }
+          ]
+        ]
+      },
+      {
+        "text": "II - DOS LEILOEIROS"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "1. Sobre o valor da arrematação"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "5%"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "2. Sobre o valor da remissão ou acordo, após a realização da praça"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "2%"
+            }
+          ],
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "3. Em caso de adjudicação do bem pelo credor, as custas decorrentes, serão ressarcidas pelo adjudicante."
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "5%"
+            }
+          ]
+        ]
+      },
+      {
+        "text": "III - DOS DEMAIS AUXILIARES DA JUSTIÇA"
+      },
+      {
+        "rows": [
+          [
+            {
+              "column": 1,
+              "columns": 1,
+              "rows": 1,
+              "text": "1. Dos Partidores, Depositários Judiciais, Depositários Públicos, liquidantes Judiciais, inventariantes Judiciais, intérpretes, Tradutores, Testamenteiros, Tutores Judiciais, Peritos, Conciliadores e Mediadores Judiciais"
+            },
+            {
+              "column": 2,
+              "columns": 1,
+              "rows": 1,
+              "text": "* Valor definido pelo Juiz."
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "page": 15,
+    "blocks": [
+      {
+        "text": "NOTAS\n1. Não será devida custas para realização de nova avaliação, caso a nova diligência decorra de\nimpugnaçãodo ato do oficial de justiça avaliador acolhida pelo Juiz;\n2. As despesas com arrombamento ou remoção de bens correrão por conta do interessado que\ndeverá providenciá-las previamente;\n3. As custas pagas remuneram, se foro caso, a necessidade de mais um oficial de justiça atuante;\n4. Não serão antecipadas as custas de diligência para intimação do Órgão do Ministério Público,\ndos Defensores da Defensoria Pública Estadual, salvo, se a medida for requerida por particular,\nnão alcançado pela assistência judiciária gratuita;\n5. Se a diligência a ser cumprida pelo Oficial de Justiça Avaliador não for efetivada em decorrência\nde erro cometido por servidores do Poder Judiciário, a renovação da diligência não importará\nem novo ônus para parte interessada;\n6. O valor das custas da penhora e as da avaliação, separadamente, serão devidas por cada bem\npenhorado e avaliado;\n7. Sendo por hora certa a citação/intimação, será devido o pagamento das diligências exigidas\npor lei para o aperfeiçoamento do ato;\n8. As custas previstas nesta Tabela, na parte referente ao atos dos Oficiais de Justiça Avaliadores,\ntêm como objetivo o custeio de todo o sistema de diligências judiciais de modo a garantir o\npleno acesso à Justiça e, por isso, não serão pagas diretamente aos Serventuários, mas\nrecolhidas para o Tribunal de Justiça do Estado do Amazonas e utilizadas para ressarcimento de\ndespesas de deslocamento suportadas pelos Oficiais de Justiça Avaliadores, cujos critérios\nserão fixados em Resolução do Tribunal Pleno."
+      }
+    ]
+  }
+]

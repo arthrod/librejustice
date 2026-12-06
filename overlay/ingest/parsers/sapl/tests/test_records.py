@@ -214,6 +214,14 @@ def test_amazonas_fee_tables_keep_page_ranges_and_express_commencement():
     assert [(t["first_page"], t["last_page"]) for t in doc["facsimile"]["tables"]] == [
         (10, 11), (11, 11), (11, 12), (12, 13), (13, 15)]
     assert doc["availability"] == "metadata_only" and doc["articles"] == []
+    pages = doc["facsimile"]["schedule_pages"]
+    assert [page["page"] for page in pages] == list(range(10, 16))
+    grids = [block["rows"] for page in pages for block in page["blocks"] if "rows" in block]
+    assert sum(map(len, grids)) == 95
+    assert [c["text"] for c in grids[0][1]] == ["Até 1.042,48", "144,21", "72,11", "216,32"]
+    assert grids[1][-2][0] == dict(column=1, columns=1, rows=2, text="d) embargos")
+    assert grids[1][-1][0]["column"] == 2
+    assert "8. As custas previstas" in pages[-1]["blocks"][-1]["text"]
     changed = dict(publisher_record={**row, "texto_integral": URL + ".old"})
     apply_fee_facsimile(changed)
     assert "commencement_date" not in changed and "facsimile" not in changed
