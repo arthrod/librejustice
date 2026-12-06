@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 9087
-    assert report["inventory_count"] == 9086
+    assert report["inventory"]["catalogue_records"] == 9101
+    assert report["inventory_count"] == 9100
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -275,6 +275,9 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
         law, = [d for d in docs if d["number"] == number and d["date"] == "1982-12-20"]
         assert law["printed_signature_date"] == "1982-12-21"
         assert law["publication_date"] == law["commencement_date"] == "1982-12-22"
+    cabana, = [d for d in docs if d["number"] == "636" and d["date"] == "1982-12-23"]
+    assert cabana["printed_signature_date"] == "1982-12-27"
+    assert cabana["publication_date"] == cabana["commencement_date"] == "1982-12-29"
     assert not newsstands["articles"]
     association, = [d for d in docs if d["number"] == "597" and d["date"] == "1982-11-03"]
     assert [a["number"] for a in association["articles"]] == ["1", "2"]
