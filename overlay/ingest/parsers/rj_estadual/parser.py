@@ -182,11 +182,15 @@ def parse_inventory(raw_input, manifest):
     # acts in the 1975 archive. The raw inventory audit retains the 0/0 placeholder.
     query = manifest["index_count_query"]
     historical = _parse_archive(root / query["historic_archive"], manifest, numbered_only=True)
-    current, = parse(root / query["capture"]["filename"], manifest)
-    documents = [current, *historical.documents]
+    captures = [query["capture"], *query.get("additional_captures", [])]
+    documents = []
+    for receipt in captures:
+        per_act = {**manifest, "index_count_query": {"capture": receipt}}
+        documents.extend(parse(root / receipt["filename"], per_act))
+    documents.extend(historical.documents)
     if len({d["id"] for d in documents}) != len(documents):
         raise ValueError("overlapping law identities in ALERJ act corpora")
-    count = historical.inventory_count + 1
+    count = historical.inventory_count + len(captures)
     return InventoryResult(count, documents, historical.failures, index_count=count)
 
 

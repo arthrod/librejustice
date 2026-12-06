@@ -965,7 +965,7 @@
       "scope_pt": "Primeira página de leis ordinárias da ALERJ em ordem crescente de número"
     },
     "verified_ingest": {
-      "scope": "First 138 ascending ALERJ ordinary-law catalogue pages. The normal import also includes one separately captured 2024 act.",
+      "scope": "First 138 ascending ALERJ ordinary-law catalogue pages. The normal import also includes separately captured acts from 2006 and 2024.",
       "catalog_report": "overlay/inventories/rj_estadual/ordinary-index-extended/coverage.json",
       "ingest_report": "overlay/inventories/rj_estadual/ingest-report.json",
       "partial_inventory_count": 1933,
