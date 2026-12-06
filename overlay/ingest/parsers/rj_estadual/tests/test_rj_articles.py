@@ -15,6 +15,7 @@ def test_captured_alerj_law(tmp_path):
     assert doc["status"] == "in_force"
     assert doc["date"] == "2024-05-23"
     assert doc["publication_date"] == "2024-05-24"
+    assert doc["commencement_date"] == "2024-05-24"
     assert doc["publication_source"] == doc["source_url"] + "#_Section2"
     assert [article["number"] for article in doc["articles"]] == ["1", "2", "3"]
     assert "23 DE OUTUBRO" in doc["articles"][1]["text"]
@@ -106,6 +107,14 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert len({(d["number"], d["year"]) for d in year_only}) < len(year_only)
     assert len({d["source_url"].lower() for d in docs}) == len(docs)
     assert {"10387", "1", "2", "8", "9"} <= {doc["number"] for doc in docs}
+    law = next(doc for doc in docs if doc["number"] == "215" and (doc.get("date") or "").startswith("1978-"))
+    assert law["publication_date"] == law["commencement_date"] == "1978-12-14"
+    assert law["retroactive_effects_from"] == "1974-12-01"
+
+    from overlay.loader.corpus import corpus_document
+    note = corpus_document(law)["articles"][0]["nota"]
+    assert "Início de vigência do ato: 1978-12-14." in note
+    assert "Efeitos retroativos declarados pelo ato: 1974-12-01." in note
 
 
 def test_express_replacement_of_another_laws_article_is_not_a_fourth_article():
@@ -1059,6 +1068,12 @@ def test_land_discrimination_keeps_corrected_articles_and_gazette_notes():
     assert "Rio de Janeiro, 3 de dezembro de 1981." in text
     assert "confinência" not in text
 
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law = next(doc for doc in docs if doc["capture"]["sha256"] == capture.stem)
+    assert law["publication_date"] == law["commencement_date"] == "1981-12-04"
+
 
 
 def test_publication_date_is_drawn_from_a_unique_ficha_tecnica_cell():
@@ -1078,3 +1093,19 @@ def test_publication_date_is_drawn_from_a_unique_ficha_tecnica_cell():
     assert technical_publication(page(veto)) is None
     assert technical_publication(page(publication + row("Data de publicação", "12/05/1981"))) is None
     assert technical_publication(page(row("Data de publicação", "31/12/1981"))) is None
+
+
+
+def test_publication_commencement_ignores_qualified_and_nested_clauses():
+    from overlay.ingest.parsers.commencement import publication_clause
+
+    date = "1981-12-04"
+    starts = "Art. 27 – Esta Lei entrará em vigor"
+    direct = f"{starts} na data de sua publicação, revogadas as disposições em contrário."
+    assert publication_clause([{"text": direct}], date) == {"commencement_date": date}
+    for text in (
+        f"{starts} trinta dias após sua publicação.",
+        direct.rstrip(".") + ", exceto o art. 1º.",
+        "Art. 1º - O art. 27 passa a vigorar com a redação: " + direct,
+    ):
+        assert publication_clause([{"text": text}], date) == {}
