@@ -323,6 +323,11 @@ def test_law_238_keeps_the_budget_caput_and_surviving_paragraphs():
     assert "§ 1º" not in text and "§ 4º" not in text
     assert "§ 5º" in text and "§ 6º" in text
     repealer, = [doc for doc in docs if doc["number"] == "271"]
+    prior, current = law["articles"][4]["versions"]
+    assert (prior["effective_from"], prior["effective_to"]) == ("1979-05-02", "1979-11-14")
+    assert all(f"§ {i}º" in prior["text"] for i in range(1, 7))
+    assert "revogados pela Lei 271" not in prior["text"]
+    assert current["effective_from"] == "1979-11-15" and current["amended_by"] == repealer["id"]
     repeal, salaries, commencement = repealer["articles"]
     assert "§§ 1º, 2º, 3º e 4º do art. 5º da Lei nº 238" in repeal["text"]
     assert "1º de dezembro" in salaries["text"] and "data de sua publicação" in commencement["text"]
