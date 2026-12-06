@@ -42,6 +42,8 @@ def extract(body):
     if ((identity[1], identity[2]) == ("176", "1977")
             and re.search(r"discriminação dos anexos.*?desdobramento sintético", plain(article_section[0]), re.I)
             and not re.search(r"\bANEXO\s+(?:I|1)\b", plain(article_section[1]), re.I)):
+        if hashlib.sha256(body).hexdigest() in INCOMPLETE_BUDGET_CAPTURES:
+            return title, identity[1], date.isoformat(), [], publisher_status, ""
         raise ValueError("ALERJ budget summary refers to detailed annexes absent from the captured publication")
     content = article_section[0]
     # Some originals print the ordinal in the same regular-weight font as its text.
@@ -125,16 +127,17 @@ SIGNED_DATES = {
 
 # The captured budget summaries end at the signatures, before the detailed annexes.
 INCOMPLETE_BUDGET_CAPTURES = {
+    "d5c4525826d748775be2e7dfe789ca876580fef95f5674d852fb1f80b57fd49d",
     "b1a5f92204455e4f5fd43535cf2d2962d3ff043848e06e3231fdf4c16e7fee85",
     "7f45e34ecf88cbe98486d9981d6f2ffd7753454b5efecbc85c1c697b9b6add83",
 }
 
 
 def parse(raw_input, manifest):
-    doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract)
-    if doc["capture"]["sha256"] in INCOMPLETE_BUDGET_CAPTURES:
-        doc.update(availability="metadata_only", text="", articles=[],
-                   metadata_only_reason="missing_detailed_budget_annexes")
+    digest = manifest["index_count_query"]["capture"]["sha256"]
+    reason = "missing_detailed_budget_annexes" if digest in INCOMPLETE_BUDGET_CAPTURES else None
+    doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract,
+                         metadata_only_reason=reason)
     signed = SIGNED_DATES.get(doc["capture"]["sha256"])
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
