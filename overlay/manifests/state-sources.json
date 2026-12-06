@@ -985,8 +985,8 @@
       "ingest_report": "overlay/inventories/rj_estadual/ingest-report.json",
       "partial_inventory_count": 6343,
       "failed": 1,
-      "full_text": 404,
-      "metadata_only": 5938,
+      "full_text": 405,
+      "metadata_only": 5937,
       "status_counts": {
         "in_force": 5602,
         "revoked": 593,
