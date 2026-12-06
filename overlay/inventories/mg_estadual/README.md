@@ -22,6 +22,8 @@ PYTHONPATH=. uv run --with pyyaml --with jsonschema python overlay/inventories/m
 
 Two responses require checking the body to identify the act. The browser title of Lei 13.438/1999 omits its number. The page for Lei 14.559/2002 displays 14.366 in the browser title and outer heading, while the statutory text opens with 14.559 and the date 30 December 2002. The archive count measures retrieved pages. Completeness, editions and annexes require separate text review.
 
+The normal candidate imports the nine annual laws and eighteen reviewed chronological laws. The five most recent additions are 23.705/2020, 23.869/2021, 24.612/2023, 25.359/2025 and 25.525/2025. Their archived copies contain 53 operative articles. References to other laws and their annexes remain inside the amending articles. Lei 25.525 states a ninety-day interval before commencement, which remains in the article text.
+
 ## Statewide candidates
 
 The ALMG documents a statewide CSV beginning in 1947. Previous probes timed out. A third-party coverage note reported a robots exclusion; the current robots check also timed out. The Assembly dataset remains unverified. The executive open-data catalogue returned an administrative HTTP 403 on its robots request. Activity on both sources ended at preflight. [Assembly documentation recorded in the survey](https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira) · [Prior robots observation](https://precedentes.com.br/cobertura)
