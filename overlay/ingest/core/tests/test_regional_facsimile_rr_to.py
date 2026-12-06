@@ -1,5 +1,6 @@
 """Verify the SEFAZ scan and the ANA annotated copy through normal ingestion."""
 import json
+from pathlib import Path
 
 from overlay.ingest.core.__main__ import main
 
@@ -49,3 +50,24 @@ def test_to_annotated_ana_copy(tmp_path):
     assert "Revogado pela Lei" not in doc["text"]
     assert "celebrar consórcios" in articles[40]["text"]
     assert "em vigor" in articles[41]["text"]
+
+
+def test_rr_rejects_incomplete_reviewed_transcription(tmp_path, monkeypatch, capsys):
+    assert ingest("rr", tmp_path)["availability"] == "full_text"
+    output = tmp_path / "rr_estadual.jsonl"
+    before = output.read_bytes()
+    capsys.readouterr()
+    read_bytes = Path.read_bytes
+
+    def drop_inciso(path):
+        data = read_bytes(path)
+        if path.name == "rr-1956.txt":
+            return b"".join(line for line in data.splitlines(keepends=True)
+                            if not line.startswith(b"II -"))
+        return data
+
+    monkeypatch.setattr(Path, "read_bytes", drop_inciso)
+    assert main(["--source", "rr_estadual", "--store-dir", str(tmp_path)]) != 0
+    errors = json.loads(capsys.readouterr().out)["errors"]
+    assert any("Reviewed transcription" in error for error in errors)
+    assert output.read_bytes() == before

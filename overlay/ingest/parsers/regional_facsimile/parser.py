@@ -11,7 +11,7 @@ from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, s
 
 
 def verified_body(content, profile, *, uf=None):
-    # Keep form feeds: RS is a complete gazette and several acts cross pages.
+    # Keep form feeds to select the reviewed pages of multi-act gazettes.
     output = subprocess.run(
         ["pdftotext", "-" + profile.get("extraction_order", "layout"), "-enc", "UTF-8", "-", "-"],
         input=content, capture_output=True, check=True, timeout=60,
@@ -38,8 +38,11 @@ def verified_body(content, profile, *, uf=None):
         return annotated_body(body, expected)
     if reviewed := profile.get("reviewed_transcription"):
         # Roraima's scanned page is legible, but its embedded OCR corrupts even
-        # the article numbers. Use the transcription only after both hash checks.
-        body = Path(__file__).with_name(reviewed).read_text(encoding="utf-8").splitlines()
+        # the article numbers. Check the reviewed text as well as the source.
+        transcription = Path(__file__).with_name(reviewed).read_bytes()
+        if sha256(transcription).hexdigest() != profile["transcription_sha256"]:
+            raise ValueError("Reviewed transcription differs from the verified copy")
+        body = transcription.decode("utf-8").splitlines()
         text = "\n".join(body)
 
     articles = []
