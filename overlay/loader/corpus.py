@@ -10,6 +10,7 @@ import tempfile
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -133,6 +134,23 @@ def observed_topic(article):
     return None
 
 
+def transcription_note(doc, article):
+    methods = {"ocr_por", "pdf_with_ocr_por"}
+    transcription = doc.get("transcription") or {}
+    if (doc.get("extraction_method") in methods
+            or article.get("extraction_method") in methods
+            or transcription.get("quality") == "machine_transcription_unreviewed"
+            or article.get("table_transcription_quality") == "machine_transcription_unreviewed"):
+        return "Texto obtido por reconhecimento óptico (OCR). Confira a publicação oficial."
+    if article["number"] in {"anexos", "body"} and (
+        transcription.get("table_quality") == "machine_transcription_unreviewed"
+        or any(asset.get("status") == "transcribed" and asset.get("extraction_method") in methods
+               for asset in doc.get("attachment_captures", ()))
+    ):
+        return "Inclui texto obtido por reconhecimento óptico (OCR). Confira a publicação oficial."
+    return None
+
+
 def gazette_table_note(doc, article):
     if article.get("table_transcription_quality") == "machine_transcription_unreviewed":
         pages = {region["page"] for region in article["gazette_table_regions"]}
@@ -181,6 +199,8 @@ def corpus_document(doc):
             entry["nota"] = "\n".join(filter(None, (
                 entry.get("nota"), f"Início de vigência do ato: {commencement}."
             )))
+        if disclosure := transcription_note(doc, article):
+            entry["nota"] = "\n".join(filter(None, (entry.get("nota"), disclosure)))
         if note := gazette_table_note(doc, article):
             entry["nota"] = "\n".join(filter(None, (entry.get("nota"), note)))
         output.append(entry)
@@ -191,6 +211,11 @@ def corpus_document(doc):
         jurisdiction=CONFIG["jurisdiction"],
         source=doc["source_id"],
         language=CONFIG["locale"].split("-")[0],
+        translation=doc.get("translation") or (
+            "officiel" if (urlsplit(doc["source_url"]).hostname or "").endswith(
+                (".leg.br", ".gov.br", ".jus.br")
+            ) else "non_officiel"
+        ),
         articles=output,
         date_texte=doc["date"],
         # lj-ingest uses this only for mono-version articles. The snapshot

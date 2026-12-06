@@ -31,5 +31,16 @@
     "sent_date_utc": "2026-12-06",
     "status": "sent",
     "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7451543365"
+  },
+  {
+    "id": "casacivil-ba",
+    "jurisdiction": "BA",
+    "publisher": "Casa Civil do Estado da Bahia — Coordenação de Informação, Legislação e Documentação",
+    "contact": "ciled@casacivil.ba.gov.br",
+    "contact_source": "https://www.ba.gov.br/casacivil/perguntas-frequentes-faq",
+    "subject": "Consulta sobre exportação do acervo LegisBahia",
+    "sent_date_utc": "2026-12-06",
+    "status": "sent",
+    "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7451666404"
   }
 ]

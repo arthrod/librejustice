@@ -3,16 +3,33 @@
     "uf": "AC",
     "publisher": "Assembleia Legislativa do Acre",
     "legislature_host": "www.al.ac.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "url": "https://sapl.al.ac.leg.br/api/norma/normajuridica/",
+        "http_status": 200,
+        "bytes": 7367,
+        "sha256": "2bdd579ce193ab367422adc4292c9f182a9f84883e1d5c7d183d7b7e6a1dde60",
+        "path": "overlay/inventories/sapl/ac/probe.json.gz"
+      }
+    ],
+    "enumeration": "https://sapl.al.ac.leg.br/api/norma/normajuridica/?page_size=500&page=1&ordering=id",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
-    "count": null,
-    "count_source": null,
-    "sample": null
+    "count": 3736,
+    "count_source": "overlay/inventories/sapl/ac/report.json",
+    "sample": {
+      "id": 2508,
+      "title": "Portaria  Secretaria da Mesa nº 55, de",
+      "record_url": "https://sapl.al.ac.leg.br/norma/2508",
+      "original_text_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/2508/2508_texto_integral.pdf",
+      "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/2508/2508_texto_integral.pdf",
+      "sha256": "875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d",
+      "path": "overlay/fixtures/raw/sapl/ac/sample.pdf"
+    },
+    "publication": "pending"
   },
   {
     "uf": "AL",
@@ -63,7 +80,7 @@
     "uf": "BA",
     "publisher": "Assembleia Legislativa da Bahia",
     "legislature_host": "www.al.ba.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.legislabahia.ba.gov.br/",
@@ -72,13 +89,24 @@
       }
     ],
     "enumeration": null,
-    "text_format": null,
+    "text_format": "HTML (embedded escaped law text)",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 14.800, de 17 de dezembro de 2024",
+      "publisher": "Secretaria de Desenvolvimento Urbano do Estado da Bahia",
+      "url": "https://www.ba.gov.br/sedur/lei-estadual-no-148002024-2",
+      "record_url": "https://www.ba.gov.br/sedur/lei-estadual-no-148002024-2",
+      "path": "overlay/fixtures/raw/ba_estadual/lei_14800_2024.html.gz",
+      "fetched_at": "2026-12-06T04:33:53.394860+00:00",
+      "sha256": "b67e34cd716cd1a9c0fba922cd343e27271ce1319197a28daaca3b8b1633d7b4"
+    },
+    "inventory_note": "LegisBahia is the executive legislation portal. The crawler did not access it after checking robots.txt. SEDUR supplies a single law and no statewide count.",
+    "enumeration_documentation": "https://www.ba.gov.br/casacivil/perguntas-frequentes-faq",
+    "access_request_id": "casacivil-ba"
   },
   {
     "uf": "CE",
@@ -184,7 +212,7 @@
     "uf": "MG",
     "publisher": "Assembleia Legislativa de Minas Gerais",
     "legislature_host": "www.almg.gov.br",
-    "status": "blocked",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://dadosabertos.almg.gov.br/api/v2/legislacao/mineira?tipo=LEI&ano=2020&formato=json",
@@ -198,14 +226,44 @@
       }
     ],
     "enumeration": null,
-    "text_format": null,
-    "compiled_text": null,
-    "revocation_evidence": null,
+    "text_format": "HTML",
+    "compiled_text": "ALMG documents links to updated text for amended acts.",
+    "revocation_evidence": "ALMG documents the Situacao field. Snapshot values have not yet been verified.",
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null,
-    "enumeration_documentation": "https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira"
+    "sample": {
+      "title": "Lei nº 25.087, de 23 de dezembro de 2024",
+      "publisher": "Secretaria de Estado de Fazenda de Minas Gerais",
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25087_2024.html",
+      "record_url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25087_2024.html",
+      "path": "overlay/fixtures/raw/mg_estadual/lei_25087_2024.html.gz",
+      "fetched_at": "2026-12-06T04:32:28Z",
+      "sha256": "2c6364a774cbbf3003bbb118a6c73163aa532c711413be368919f8e7b1aa23fd"
+    },
+    "enumeration_documentation": "https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira",
+    "inventory_note": "The statewide Assembly CSV is documented from 1947, but its host timed out during this survey. The separate SEF tax-law collection has narrower scope.",
+    "partial_inventory": {
+      "scope": "SEF/MG ordinary tax laws listed under 2024",
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/leis_ordinarias_2024.html",
+      "path": "overlay/fixtures/raw/mg_estadual/sef_2024_tax_laws.html.gz",
+      "sha256": "0046bead10a095afe2e66a952838a63f6c2a2062f9af7a4f7dbb085b967ac99d",
+      "fetched_at": "2026-12-06T04:34:10.839187+00:00",
+      "year": 2024,
+      "type": "lei",
+      "count": 9,
+      "act_paths": [
+        "/empresas/legislacao_tributaria/leis/2024/l24755_2024.html",
+        "/empresas/legislacao_tributaria/leis/2024/l24756_2024.html",
+        "/empresas/legislacao_tributaria/leis/2024/l24791_2024.html",
+        "/empresas/legislacao_tributaria/leis/2024/l24967_2024.html",
+        "/empresas/legislacao_tributaria/leis/2024/l24987_2024.html",
+        "/empresas/legislacao_tributaria/leis/2024/l25070_2024.html",
+        "/empresas/legislacao_tributaria/leis/2024/l25071_2024.html",
+        "/empresas/legislacao_tributaria/leis/2024/l25087_2024.html",
+        "/empresas/legislacao_tributaria/leis/2024/l25125_2024.html"
+      ]
+    }
   },
   {
     "uf": "MS",
@@ -307,7 +365,7 @@
     "uf": "PR",
     "publisher": "Assembleia Legislativa do Paraná",
     "legislature_host": "www.assembleia.pr.leg.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.legislacao.pr.gov.br/",
@@ -315,20 +373,29 @@
         "bytes": 14384
       }
     ],
-    "enumeration": null,
-    "text_format": null,
-    "compiled_text": null,
+    "enumeration": "https://www.legislacao.pr.gov.br/legislacao/entradaSite.do?action=iniciarProcesso",
+    "text_format": "HTML",
+    "compiled_text": "The official law page offers original and compiled views.",
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 22.058, de 18 de julho de 2024",
+      "publisher": "Sistema Estadual de Legislação do Paraná",
+      "url": "https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=331114&codItemAto=2094597",
+      "record_url": "https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=331114&codItemAto=2094597",
+      "path": "overlay/fixtures/raw/pr_estadual/lei_22058_2024.html.gz",
+      "fetched_at": "2026-12-06T04:34:59.840133+00:00",
+      "sha256": "896d0fb8c36404cd6e92268742739bfbd8a9c2d34e7d8d6bf5cae187fcb5eee7"
+    },
+    "inventory_note": "The state system provides public browse-by-type and year routes. A complete statewide inventory and year/type counts have not yet been verified."
   },
   {
     "uf": "RJ",
     "publisher": "Assembleia Legislativa do Rio de Janeiro",
     "legislature_host": "www.alerj.rj.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.alerj.rj.gov.br/",
@@ -337,13 +404,50 @@
       }
     ],
     "enumeration": null,
-    "text_format": null,
+    "text_format": "HTML (Lotus Notes)",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 10.387, de 23 de maio de 2024",
+      "publisher": "Assembleia Legislativa do Estado do Rio de Janeiro",
+      "url": "https://alerjln1.alerj.rj.gov.br/contlei.nsf/c8aa0900025feef6032564ec0060dfff/b9743798cdbd663203258b2b00639e8e",
+      "record_url": "https://alerjln1.alerj.rj.gov.br/contlei.nsf/c8aa0900025feef6032564ec0060dfff/b9743798cdbd663203258b2b00639e8e",
+      "path": "overlay/fixtures/raw/rj_estadual/lei_10387_2024.html.gz",
+      "fetched_at": "2026-12-06T04:33:48.009523+00:00",
+      "sha256": "070acaa0d8ce620ee8855cf90fed4cccf54868ec0b78bdc7b83db150f172d667"
+    },
+    "inventory_note": "The Assembly identifies its legislative database as covering March 1975 onward. A statewide year/type snapshot has not yet been frozen.",
+    "enumeration_documentation": "https://www.alerj.rj.gov.br/Alerj/Biblioteca",
+    "partial_inventory": {
+      "scope": "First 15 records in ALERJ ordinary laws, sorted by ascending number",
+      "year": 1975,
+      "type": "lei",
+      "count": 15,
+      "act_ids": [
+        "15c3bc18b848fc4b032565aa00751e6e",
+        "1fb751b492836e18032565ae006619e2",
+        "39678cadb4740d8a032565aa0077d08a",
+        "3f71ed2a40c15481032565aa0074ca36",
+        "41ba45caa287fd37032565aa007465b1",
+        "580ffe6b646da25f032565ae0064d7f4",
+        "5f4eedfad9bd2ba0032565ae0065600f",
+        "6b0f8f57a523886d032565aa007496af",
+        "99c5dfbca0b119d383257e68007a0959",
+        "ad01bfcdcc9f1c83032565aa0077f9ec",
+        "bbb27d2931f0fb6b032565aa00737f51",
+        "c25002129cd663d10325660a00004ff5",
+        "d82d0de806ef8f68032565aa0077792d",
+        "e32994cf4e2a9585032565ae0063d2f3",
+        "f63f8ef885b7ba54032565ca0080435c"
+      ],
+      "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=2&url=L0NPTlRMRUkuTlNGL0xlaU9yZEludD9PcGVuRm9ybSZDb3VudD0xNSZSZXNvcnRBc2NlbmRpbmc9MA%3D%3D",
+      "path": "overlay/fixtures/raw/rj_estadual/ordinary_laws_page_1.html.gz",
+      "sha256": "11b61cb5fec1d8202f9e53f3de73e0c5ed190d15cd57d3d7b22ccaed469658a3",
+      "fetched_at": "2026-12-06T04:35:02.399698+00:00"
+    }
   },
   {
     "uf": "RN",
@@ -365,15 +469,24 @@
     "publisher": "Assembleia Legislativa de Rondônia",
     "legislature_host": "www.al.ro.leg.br",
     "status": "unverified",
-    "probe": null,
-    "enumeration": null,
+    "probe": [
+      {
+        "url": "https://sapl.al.ro.leg.br/api/norma/normajuridica/",
+        "http_status": 200,
+        "bytes": 8490,
+        "sha256": "cd58d205a2c0d070314c149ea30cbb125939adb1cb9404b1ad9ff815f454101b",
+        "path": "overlay/inventories/sapl/ro/probe.json.gz"
+      }
+    ],
+    "enumeration": "https://sapl.al.ro.leg.br/api/norma/normajuridica/?page_size=500&page=1&ordering=id",
     "text_format": null,
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
-    "count": null,
-    "count_source": null,
-    "sample": null
+    "count": 12506,
+    "count_source": "overlay/inventories/sapl/ro/report.json",
+    "sample": null,
+    "publication": "pending"
   },
   {
     "uf": "RR",
@@ -394,7 +507,7 @@
     "uf": "RS",
     "publisher": "Assembleia Legislativa do Rio Grande do Sul",
     "legislature_host": "www.al.rs.gov.br",
-    "status": "blocked",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.al.rs.gov.br/legislativo/legislacaoestadual.aspx",
@@ -403,14 +516,24 @@
       }
     ],
     "enumeration": null,
-    "text_format": null,
+    "text_format": "PDF",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null,
-    "access_request_id": "casa-civil-rs"
+    "sample": {
+      "title": "Lei nº 15.149, de 16 de abril de 2018",
+      "publisher": "Diário Oficial do Estado do Rio Grande do Sul, hosted by the Procuradoria-Geral do Estado",
+      "url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
+      "record_url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
+      "path": "overlay/fixtures/raw/rs_estadual/diario_2018_04_17.pdf",
+      "fetched_at": "2026-12-06T04:33:10.939304+00:00",
+      "sha256": "ec94b20a4a295b428961f0299e832ec91a55b57afc402afb7f00c6d5eb4d9fb8",
+      "page": 5
+    },
+    "access_request_id": "casa-civil-rs",
+    "inventory_note": "The Gazette verifies this act on page 5. No statewide enumerable export has been verified; the Casa Civil bulk-access request is pending."
   },
   {
     "uf": "SC",
