@@ -1,0 +1,358 @@
+{
+  "tiers": {
+    "A": {
+      "population": 17724,
+      "selected": 400,
+      "statuses": {
+        "both_missing": 400
+      },
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    },
+    "B": {
+      "population": 0,
+      "selected": 0,
+      "statuses": {},
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    },
+    "C": {
+      "population": 0,
+      "selected": 0,
+      "statuses": {},
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    }
+  },
+  "strata": [
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "lei",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1190,
+      "kind": "lei",
+      "population": 2,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1960,
+      "kind": "lei",
+      "population": 357,
+      "selected": 8,
+      "statuses": {
+        "both_missing": 8
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "lei",
+      "population": 1297,
+      "selected": 29,
+      "statuses": {
+        "both_missing": 29
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1980,
+      "kind": "lei",
+      "population": 1919,
+      "selected": 43,
+      "statuses": {
+        "both_missing": 43
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "lei",
+      "population": 3668,
+      "selected": 82,
+      "statuses": {
+        "both_missing": 82
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "lei",
+      "population": 3597,
+      "selected": 81,
+      "statuses": {
+        "both_missing": 81
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "lei",
+      "population": 3827,
+      "selected": 86,
+      "statuses": {
+        "both_missing": 86
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "lei",
+      "population": 3056,
+      "selected": 69,
+      "statuses": {
+        "both_missing": 69
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1190,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1960,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1980,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1190,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1960,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1980,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    }
+  ],
+  "draw_sha256": "7ab90345175f582077acacf5dbd8cb5c081a65800104952e67e2d40acd7f7f49",
+  "frame_sha256": "558370e7ee869036d527c72c583311c14448fb920aedbd44fbd792651645bfd3",
+  "historical_input_sha256": {
+    "pr_estadual.yaml": "207e45b53dd105ad77888dde8f973f948b4d322e23df69bd54e807f8a8be73b7"
+  },
+  "source": "pr",
+  "inventory_scope": {
+    "scope": "Paraná ordinary-law annual catalog pages, type 1, organization 1100. The 2020 page was rejected for duplicate fields. Acquisition stopped on HTTP 403 after 1968. Older years and other law types remain outstanding.",
+    "complete": false,
+    "inventory_count": 17724,
+    "counts_by_listing_year": {
+      "1968": 186,
+      "1969": 171,
+      "1970": 120,
+      "1971": 82,
+      "1972": 112,
+      "1973": 176,
+      "1974": 148,
+      "1975": 122,
+      "1976": 97,
+      "1977": 133,
+      "1978": 83,
+      "1979": 224,
+      "1980": 159,
+      "1981": 131,
+      "1982": 129,
+      "1983": 139,
+      "1984": 242,
+      "1985": 149,
+      "1986": 225,
+      "1987": 272,
+      "1988": 222,
+      "1989": 251,
+      "1990": 333,
+      "1991": 386,
+      "1992": 345,
+      "1993": 469,
+      "1994": 335,
+      "1995": 274,
+      "1996": 355,
+      "1997": 328,
+      "1998": 432,
+      "1999": 413,
+      "2000": 207,
+      "2001": 387,
+      "2002": 573,
+      "2003": 295,
+      "2004": 330,
+      "2005": 385,
+      "2006": 384,
+      "2007": 407,
+      "2008": 287,
+      "2009": 342,
+      "2010": 419,
+      "2011": 261,
+      "2012": 412,
+      "2013": 453,
+      "2014": 559,
+      "2015": 282,
+      "2016": 258,
+      "2017": 464,
+      "2018": 400,
+      "2019": 320,
+      "2021": 448,
+      "2022": 400,
+      "2023": 522,
+      "2024": 415,
+      "2025": 682,
+      "2026": 590
+    },
+    "ledger_sha256": "7a3e8ed0779f459a16fdb8437b3ba9661daaf97b34b3df8765163d49ce30e991",
+    "absent_years_between_captures": [
+      2020
+    ],
+    "conflicting_ids": [
+      "258039"
+    ],
+    "unrecognized_headings": []
+  },
+  "seed": "librejustice-q1-651-v1",
+  "size_per_tier": 400,
+  "algorithm": "alesp_sample.sample",
+  "schema_version": 1,
+  "sample_sha256": "93560c3991900d49e99ccacdb2d316a3cc4e721bdf6b93053327e4666bfda7c3",
+  "inventory_count": 17724,
+  "historical_baseline": "repository frozen publisher replay",
+  "observations_supplied": false,
+  "since": null,
+  "until": null
+}

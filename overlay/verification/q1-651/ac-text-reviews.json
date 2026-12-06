@@ -1,0 +1,39 @@
+{
+  "b4adc73fe688899c444863e513744578eb82a64bfb39ff773a2d1f662b9bb201": {
+    "inventory": {
+      "id": 1513,
+      "numero": "502",
+      "ano": 1973,
+      "tipo": 3,
+      "data": "1973-09-03",
+      "texto_integral": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1973/1513/1513_texto_integral.doc"
+    },
+    "review": {
+      "method": "visual comparison of all rendered original pages and extracted text",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "heading": "LEI N. 502, DE 3 DE SETEMBRO 1973",
+      "issuer": "O GOVERNADOR DO ESTADO DO ACRE",
+      "closing": "FRANCISCO WANDERLEY DANTAS",
+      "article_count": 3,
+      "annex": "ANEXO ÚNICO",
+      "budget_items_cruzeiros": [
+        60000,
+        50000,
+        240000,
+        100000,
+        200000,
+        360000,
+        100000,
+        1052000,
+        1600000
+      ],
+      "total_cruzeiros": 3762000,
+      "render_sha256": "c18f2a224d1f670514c8c748e59336885c99c670a257e89027e448e30d9497b9",
+      "text_sha256": "1dfd3cff0b482ef4a929fb77d5ab67dd9bd4aa676cd89ac94b5281db3e89a6de"
+    }
+  }
+}

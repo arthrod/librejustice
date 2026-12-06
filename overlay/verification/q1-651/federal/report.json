@@ -1,0 +1,6862 @@
+{
+  "tiers": {
+    "A": {
+      "population": 2901,
+      "selected": 400,
+      "statuses": {
+        "both_missing": 400
+      },
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    },
+    "B": {
+      "population": 8244,
+      "selected": 400,
+      "statuses": {
+        "both_missing": 400
+      },
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    },
+    "C": {
+      "population": 3931,
+      "selected": 400,
+      "statuses": {
+        "both_missing": 400
+      },
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    }
+  },
+  "strata": [
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "CON-nv",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "LEI-n",
+      "population": 8,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1890,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "LEI-n",
+      "population": 4,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1920,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "CON-nv",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "DEL",
+      "population": 1385,
+      "selected": 191,
+      "statuses": {
+        "both_missing": 191
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "LCT",
+      "population": 2,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "LEI-n",
+      "population": 12,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1940,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "DEL",
+      "population": 74,
+      "selected": 10,
+      "statuses": {
+        "both_missing": 10
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "LCP",
+      "population": 5,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "LEI-n",
+      "population": 77,
+      "selected": 10,
+      "statuses": {
+        "both_missing": 10
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "LCP",
+      "population": 2,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "LEI-n",
+      "population": 166,
+      "selected": 23,
+      "statuses": {
+        "both_missing": 23
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "MPV-ss",
+      "population": 163,
+      "selected": 22,
+      "statuses": {
+        "both_missing": 22
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 1990,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "EMC-n",
+      "population": 3,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "LCP",
+      "population": 3,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "LEI-n",
+      "population": 176,
+      "selected": 24,
+      "statuses": {
+        "both_missing": 24
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "MPV-ss",
+      "population": 42,
+      "selected": 5,
+      "statuses": {
+        "both_missing": 5
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2000,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "EMC-n",
+      "population": 6,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "LCP",
+      "population": 5,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "LEI-n",
+      "population": 163,
+      "selected": 22,
+      "statuses": {
+        "both_missing": 22
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "MPV-ss",
+      "population": 43,
+      "selected": 5,
+      "statuses": {
+        "both_missing": 5
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2010,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "EMC-n",
+      "population": 6,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "LCP",
+      "population": 18,
+      "selected": 2,
+      "statuses": {
+        "both_missing": 2
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "LEI-n",
+      "population": 382,
+      "selected": 52,
+      "statuses": {
+        "both_missing": 52
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "MPV-ss",
+      "population": 154,
+      "selected": 21,
+      "statuses": {
+        "both_missing": 21
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "A",
+      "decade": 2020,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "DEC-n",
+      "population": 934,
+      "selected": 45,
+      "statuses": {
+        "both_missing": 45
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1890,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "DEC-n",
+      "population": 628,
+      "selected": 30,
+      "statuses": {
+        "both_missing": 30
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1920,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "DEC-n",
+      "population": 2079,
+      "selected": 101,
+      "statuses": {
+        "both_missing": 101
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1940,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "DEC-n",
+      "population": 1980,
+      "selected": 96,
+      "statuses": {
+        "both_missing": 96
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "DEC-n",
+      "population": 1189,
+      "selected": 58,
+      "statuses": {
+        "both_missing": 58
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1990,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "DEC-n",
+      "population": 328,
+      "selected": 16,
+      "statuses": {
+        "both_missing": 16
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2000,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "DEC-n",
+      "population": 245,
+      "selected": 12,
+      "statuses": {
+        "both_missing": 12
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2010,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "DEC-n",
+      "population": 861,
+      "selected": 42,
+      "statuses": {
+        "both_missing": 42
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 2020,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "DEC-sn",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "DPL-n",
+      "population": 19,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1890,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "DLG",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "DPL-n",
+      "population": 248,
+      "selected": 24,
+      "statuses": {
+        "both_missing": 24
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1920,
+      "kind": "RSF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "DLG",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "RCD",
+      "population": 13,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "RCN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1940,
+      "kind": "RSF",
+      "population": 4,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ACP",
+      "population": 17,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "AILEI",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "DLG",
+      "population": 77,
+      "selected": 7,
+      "statuses": {
+        "both_missing": 7
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "RCD",
+      "population": 28,
+      "selected": 2,
+      "statuses": {
+        "both_missing": 2
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "RCN",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "RISF",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "RSF",
+      "population": 94,
+      "selected": 9,
+      "statuses": {
+        "both_missing": 9
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ADC-n",
+      "population": 5,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ADI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "AILEI",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "APN-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "DLG",
+      "population": 69,
+      "selected": 6,
+      "statuses": {
+        "both_missing": 6
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "EXA",
+      "population": 19,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "RCD",
+      "population": 3,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "RCN",
+      "population": 3,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1990,
+      "kind": "RSF",
+      "population": 88,
+      "selected": 8,
+      "statuses": {
+        "both_missing": 8
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ACD",
+      "population": 3,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ACV-sn",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ADC-n",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ADI",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ADT",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "AILEI",
+      "population": 11,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "AMC-sn",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "APN-n",
+      "population": 44,
+      "selected": 4,
+      "statuses": {
+        "both_missing": 4
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "ASF-n",
+      "population": 3,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "DEC-sn",
+      "population": 328,
+      "selected": 33,
+      "statuses": {
+        "both_missing": 33
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "DLG",
+      "population": 1131,
+      "selected": 113,
+      "statuses": {
+        "both_missing": 113
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "DLN",
+      "population": 23,
+      "selected": 2,
+      "statuses": {
+        "both_missing": 2
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "MSVP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "RCN",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2000,
+      "kind": "RSF",
+      "population": 71,
+      "selected": 7,
+      "statuses": {
+        "both_missing": 7
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ACS",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ADCon",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ADI",
+      "population": 5,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ADO",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ADPF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "AILEI",
+      "population": 26,
+      "selected": 2,
+      "statuses": {
+        "both_missing": 2
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "AMC-n",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "APN-n",
+      "population": 48,
+      "selected": 4,
+      "statuses": {
+        "both_missing": 4
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "DEC-sn",
+      "population": 168,
+      "selected": 16,
+      "statuses": {
+        "both_missing": 16
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "DLG",
+      "population": 294,
+      "selected": 29,
+      "statuses": {
+        "both_missing": 29
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "EXA",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "MSVP",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "RCN",
+      "population": 3,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2010,
+      "kind": "RSF",
+      "population": 20,
+      "selected": 2,
+      "statuses": {
+        "both_missing": 2
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ACD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ACP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ACS",
+      "population": 2,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ACV-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ADC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ADCon",
+      "population": 6,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ADI",
+      "population": 167,
+      "selected": 16,
+      "statuses": {
+        "both_missing": 16
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ADO",
+      "population": 5,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ADPF",
+      "population": 16,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ADT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "AILEI",
+      "population": 9,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "AMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "AMC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "APN-n",
+      "population": 237,
+      "selected": 23,
+      "statuses": {
+        "both_missing": 23
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "ASF-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "CON-nv",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "DEC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "DEC-sn",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "DEL",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "DLG",
+      "population": 446,
+      "selected": 44,
+      "statuses": {
+        "both_missing": 44
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "DLN",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "DPL-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "EMC-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "EXA",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "LCP",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "LCT",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "LEI-n",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "MPV-ss",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "MSVP",
+      "population": 91,
+      "selected": 9,
+      "statuses": {
+        "both_missing": 9
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "RCD",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "RCN",
+      "population": 3,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "RISF",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 2020,
+      "kind": "RSF",
+      "population": 70,
+      "selected": 7,
+      "statuses": {
+        "both_missing": 7
+      }
+    }
+  ],
+  "draw_sha256": "fe709c4ccc3667d5d25304a373cdd1bfe9752aa46e6565525fecc71444047f69",
+  "frame_sha256": "df910cb274b40a5428deabfa5d63c72a395c29c25f44e2fd6fb6afbf1f70b940",
+  "historical_input_sha256": {
+    "senate/acquisition-summary.json": "ca42d85031dfd4d5575d203d52c4834d0e7cffc2da28fc91fcbd03ceda1a7a56",
+    "senate/acquisition-captures.zip": "aa743481e84064b64177de1651461773bf9ec2215da7e891a89e96ff9dea73d8"
+  },
+  "source": "federal",
+  "inventory_scope": {
+    "source": "Senado Federal",
+    "coverage": "annual_list_sample",
+    "summary_sha256": "deeee7d63619560a3209b39f8f736fee5059fcc09c215ab92117f46419574118",
+    "years": {
+      "1891": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1891",
+        "count": 963,
+        "raw_rows": 963,
+        "duplicate_rows_by_id": {},
+        "by_tier": {
+          "A": 9,
+          "B": 934,
+          "C": 20
+        },
+        "by_type": {
+          "CON-nv": 1,
+          "DEC-n": 934,
+          "DEC-sn": 1,
+          "DPL-n": 19,
+          "LEI-n": 8
+        },
+        "publisher_version": "05/12/2026 03:48:13",
+        "sha256": "cf5d77e60c96b716a0ef1d69cb04285a1a0aa780794491d4b84394f67fc86969"
+      },
+      "1920": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1920",
+        "count": 880,
+        "raw_rows": 880,
+        "duplicate_rows_by_id": {},
+        "by_tier": {
+          "B": 628,
+          "C": 248,
+          "A": 4
+        },
+        "by_type": {
+          "DEC-n": 628,
+          "DPL-n": 248,
+          "LEI-n": 4
+        },
+        "publisher_version": "05/12/2026 03:48:16",
+        "sha256": "1ea144fa3f5500d733baa93974caccd8e367c66166c0e9801324b3e89eb7bb63"
+      },
+      "1946": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1946",
+        "count": 3497,
+        "raw_rows": 3497,
+        "duplicate_rows_by_id": {},
+        "by_tier": {
+          "A": 1400,
+          "B": 2079,
+          "C": 18
+        },
+        "by_type": {
+          "CON-nv": 1,
+          "DEC-n": 2079,
+          "DEL": 1385,
+          "DLG": 1,
+          "LCT": 2,
+          "LEI-n": 12,
+          "RCD": 13,
+          "RSF": 4
+        },
+        "publisher_version": "05/12/2026 03:48:20",
+        "sha256": "4ed87d9b6a74a283d0f0e6c2424cd850a95072f52c1d145d11c7db56df3f18ec"
+      },
+      "1970": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1970",
+        "count": 2355,
+        "raw_rows": 2356,
+        "duplicate_rows_by_id": {
+          "17743575": 1
+        },
+        "by_tier": {
+          "C": 219,
+          "B": 1980,
+          "A": 156
+        },
+        "by_type": {
+          "ACP": 17,
+          "AILEI": 1,
+          "DEC-n": 1980,
+          "DEL": 74,
+          "DLG": 77,
+          "LCP": 5,
+          "LEI-n": 77,
+          "RCD": 28,
+          "RCN": 1,
+          "RISF": 1,
+          "RSF": 94
+        },
+        "publisher_version": "05/12/2026 03:48:25",
+        "sha256": "9a2d5125139fe99023b92f37d6d8c19b68e18ffce2932d15b8d41187d22b5773"
+      },
+      "1990": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1990",
+        "count": 1707,
+        "raw_rows": 1707,
+        "duplicate_rows_by_id": {},
+        "by_tier": {
+          "C": 187,
+          "B": 1189,
+          "A": 331
+        },
+        "by_type": {
+          "ADC-n": 5,
+          "DEC-n": 1189,
+          "DLG": 69,
+          "EXA": 19,
+          "LCP": 2,
+          "LEI-n": 166,
+          "MPV-ss": 163,
+          "RCD": 3,
+          "RCN": 3,
+          "RSF": 88
+        },
+        "publisher_version": "05/12/2026 03:48:29",
+        "sha256": "279e80b7acc3c312b65c701de5695f0bce29f5ddc8ea7ab0c4864d0c6164c580"
+      },
+      "2005": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=2005",
+        "count": 2172,
+        "raw_rows": 2183,
+        "duplicate_rows_by_id": {
+          "36657524": 1,
+          "26359498": 1,
+          "43477388": 1,
+          "31240094": 1,
+          "35528459": 1,
+          "35514904": 1,
+          "35094016": 1,
+          "37193659": 1,
+          "31913088": 1,
+          "35110190": 1,
+          "35665294": 1
+        },
+        "by_tier": {
+          "C": 1620,
+          "B": 328,
+          "A": 224
+        },
+        "by_type": {
+          "ACD": 3,
+          "ACV-sn": 1,
+          "ADC-n": 1,
+          "ADI": 1,
+          "ADT": 1,
+          "AILEI": 11,
+          "AMC-sn": 1,
+          "APN-n": 44,
+          "ASF-n": 3,
+          "DEC-n": 328,
+          "DEC-sn": 328,
+          "DLG": 1131,
+          "DLN": 23,
+          "EMC-n": 3,
+          "LCP": 3,
+          "LEI-n": 176,
+          "MPV-ss": 42,
+          "RCN": 1,
+          "RSF": 71
+        },
+        "publisher_version": "05/12/2026 03:48:34",
+        "sha256": "d7f7ea4889987d57b87737cb8667e523819105a226dcbaf6bfd341bef104ad62"
+      },
+      "2015": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=2015",
+        "count": 1028,
+        "raw_rows": 1054,
+        "duplicate_rows_by_id": {
+          "33300812": 1,
+          "30816295": 1,
+          "30745722": 1,
+          "36507320": 1,
+          "17743093": 1,
+          "43491031": 1,
+          "40937789": 1,
+          "26544354": 1,
+          "40430356": 1,
+          "31057669": 1,
+          "43766262": 1,
+          "37885098": 1,
+          "26910584": 1,
+          "32531495": 1,
+          "17734613": 1,
+          "31058422": 1,
+          "27453428": 1,
+          "17717580": 1,
+          "36932320": 1,
+          "26318710": 1,
+          "17742671": 1,
+          "33264185": 1,
+          "17742205": 1,
+          "17742337": 1,
+          "33336532": 1,
+          "31215289": 1
+        },
+        "by_tier": {
+          "C": 566,
+          "B": 245,
+          "A": 217
+        },
+        "by_type": {
+          "ADI": 5,
+          "AILEI": 26,
+          "AMC-n": 1,
+          "APN-n": 48,
+          "DEC-n": 245,
+          "DEC-sn": 168,
+          "DLG": 294,
+          "EMC-n": 6,
+          "LCP": 5,
+          "LEI-n": 163,
+          "MPV-ss": 43,
+          "MSVP": 1,
+          "RCN": 3,
+          "RSF": 20
+        },
+        "publisher_version": "05/12/2026 03:48:38",
+        "sha256": "e89643c0d955c65fc80419e3c55a59973cbd4d70cabcae6f339ff6285b675fc6"
+      },
+      "2020": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=2020",
+        "count": 1184,
+        "raw_rows": 1190,
+        "duplicate_rows_by_id": {
+          "38654622": 1,
+          "35141238": 1,
+          "35694455": 1,
+          "37498831": 1,
+          "43376820": 1,
+          "41416307": 1
+        },
+        "by_tier": {
+          "C": 527,
+          "B": 398,
+          "A": 259
+        },
+        "by_type": {
+          "ACS": 2,
+          "ADCon": 6,
+          "ADI": 132,
+          "ADO": 1,
+          "ADPF": 14,
+          "AILEI": 6,
+          "APN-n": 155,
+          "DEC-n": 398,
+          "DLG": 136,
+          "EMC-n": 3,
+          "EXA": 1,
+          "LCP": 5,
+          "LEI-n": 143,
+          "MPV-ss": 108,
+          "MSVP": 49,
+          "RSF": 25
+        },
+        "publisher_version": "05/12/2026 03:48:02",
+        "sha256": "0d9c778b06963cbbeb8c60a5fa1524d3890479e936bd2c9500365bd334ffcad3"
+      },
+      "2025": {
+        "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=2025",
+        "count": 1290,
+        "raw_rows": 1293,
+        "duplicate_rows_by_id": {
+          "42877217": 1,
+          "43459959": 1,
+          "41452925": 1
+        },
+        "by_tier": {
+          "C": 526,
+          "B": 463,
+          "A": 301
+        },
+        "by_type": {
+          "ADI": 35,
+          "ADO": 4,
+          "ADPF": 2,
+          "AILEI": 3,
+          "APN-n": 82,
+          "DEC-n": 463,
+          "DLG": 310,
+          "EMC-n": 3,
+          "LCP": 13,
+          "LEI-n": 239,
+          "MPV-ss": 46,
+          "MSVP": 42,
+          "RCN": 3,
+          "RSF": 45
+        },
+        "publisher_version": "05/12/2026 03:48:42",
+        "sha256": "638845e71a57ffa191f38af00bfa318d4906b4e889f824c2098a8cf18001870b"
+      }
+    },
+    "distinct_acts": 15076,
+    "raw_rows": 15123
+  },
+  "seed": "librejustice-q1-651-v1",
+  "size_per_tier": 400,
+  "algorithm": "alesp_sample.sample",
+  "schema_version": 1,
+  "sample_sha256": "a81c79be6ab5594ecbf29790388018c4835b7ed50a70db15a23f67e78b64df0e",
+  "inventory_count": 15076,
+  "historical_baseline": "pinned federal acquisition ledger",
+  "observations_supplied": false,
+  "since": null,
+  "until": null
+}
