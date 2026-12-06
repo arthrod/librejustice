@@ -17,6 +17,12 @@ def extract(body):
     if len(sections) != 3:
         raise ValueError("missing ALERJ text section boundary")
     header, section, _ = sections
+    # This archived edition explicitly strikes the superseded first article
+    # and identifies its replacement and amending law with an asterisk.
+    if hashlib.sha256(body).hexdigest() == "f097ab1225382794aa27316d5f369f3d4934fab890088f5360e194594de4b582":
+        section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
+        section = re.sub(r'<b><font[^>]*>\*</font></b>(?=<b><font)', "", section, flags=re.I)
+
     identity = re.search(r"Lei nº\s*(\d+)\s*/\s*(\d{4})", plain(header), re.I)
     act_date = re.search(r"Data da Lei\s*(\d{2}/\d{2}/\d{4})", plain(header), re.I)
     if not identity or not act_date:

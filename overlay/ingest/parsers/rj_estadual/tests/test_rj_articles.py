@@ -186,3 +186,16 @@ def test_law_175_keeps_two_decree_law_amendments_in_their_parent_articles():
     assert "Ao Conselho Penitenciário compete" in articles[3]["text"]
     assert "livramento condicional." in articles[3]["text"]
     assert " ".join(a["text"] for a in articles) in law["text"]
+
+
+def test_law_116_uses_the_publishers_replacement_and_keeps_its_attribution():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law = next(d for d in docs if d["number"] == "116")
+    first, second = law["articles"]
+    assert [first["number"], second["number"]] == ["1", "2"]
+    assert "Dia Estadual do Carteiro e dos Correios" in first["text"]
+    assert "Nova redação dada pela Lei nº 4826/2006" in first["text"]
+    assert "a comemorar-se" not in law["text"]
+    assert first["history"] == "unavailable"
