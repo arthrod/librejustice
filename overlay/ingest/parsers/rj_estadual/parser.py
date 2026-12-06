@@ -31,7 +31,7 @@ def extract(body):
         raise ValueError("ALERJ text heading and catalog number disagree")
 
     situation = re.search(r"Texto da Lei\s*\[\s*([^\]]+?)\s*\]", plain(section), re.I)
-    label = situation[1].strip() if situation else None
+    publisher_status = situation[1].strip() if situation else None
     # The dateline precedes the governor's signature after the last provision.
     article_section = re.split(r'<div\b[^>]*>\s*(?:<(?:b|font)\b[^>]*>\s*)*\s*Rio\s+de\s+Janeiro,\s*\d',
                                section, maxsplit=1, flags=re.I)
@@ -67,7 +67,7 @@ def extract(body):
         if chapter:
             fragment = fragment[:chapter.start()]
         articles.append(start_article(number, legal_text(fragment), []))
-    return title, identity[1], date.isoformat(), articles, label, legal_text(section[heading.start():])
+    return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(section[heading.start():])
 
 
 def parse(raw_input, manifest):
