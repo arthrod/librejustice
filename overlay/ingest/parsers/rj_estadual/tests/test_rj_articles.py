@@ -274,3 +274,16 @@ def test_court_staffing_amendment_keeps_quoted_articles_and_table_rows():
     assert all(label in articles[0]["text"] for label in ("Art. 3º", "Art. 6º", "Art. 13"))
     assert "DAS-6 | Diretor de Divisão | 11 | 10" in articles[2]["text"]
     assert "DAS-6 | Assistente de Conselheiro | 32 | 33" in articles[2]["text"]
+
+
+def test_law_227_discloses_the_different_year_printed_beside_the_signature():
+    from overlay.loader.corpus import corpus_document
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "227"]
+    assert law["date"] == "1979-01-05" and law["date_source"] == "publisher_heading"
+    assert law["printed_signature_date"] == "1978-01-05"
+    exported = corpus_document(law)["articles"]
+    assert [article["num"] for article in exported] == ["1", "2"]
+    assert all(law["publisher_edition_note"] in article["nota"] for article in exported)

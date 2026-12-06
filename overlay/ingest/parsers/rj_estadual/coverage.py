@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from overlay.ingest.core.runner import REPO_ROOT
 from overlay.ingest.parsers.rj_estadual.pagination import enumerate_pages
 from overlay.ingest.parsers.rj_estadual.parser import parse_inventory
 
@@ -21,12 +22,24 @@ def reconcile(catalog, act_archive, manifest, pages):
                             source=status["evidence"], bucket="metadata_only")
         if "reason" in status:
             records[key].update(bucket="failed", reason=status["reason"])
+    # A historical window may share the act archive with a longer frozen catalogue.
+    # Ignore later pages only when their publisher IDs appear in that catalogue.
+    known = records
+    query = manifest["index_count_query"]
+    if pages < query.get("catalogue_pages", pages):
+        known = enumerate_pages(REPO_ROOT / query["catalogue_archive"], limit=query["catalogue_pages"])["records"]
     for failure in acts.failures:
+        if failure.id not in records and failure.id in known:
+            continue
         if failure.id not in records:
             raise ValueError("captured act is outside the frozen catalog")
         records[failure.id].update(bucket="failed", reason=failure.error, act_url=failure.source_url)
     for doc in acts.documents:
         key = urlsplit(doc["source_url"]).path.rsplit("/", 1)[-1].lower()
+        if key not in records and key in known:
+            if (known[key]["number"], known[key]["year"]) != (doc["number"], int(doc["date"][:4])):
+                raise ValueError("catalog and act identities disagree")
+            continue
         if key not in records or (doc["availability"] == "full_text" and not doc["articles"]):
             raise ValueError("act has no matching catalog record or verified articles")
         row = records[key]

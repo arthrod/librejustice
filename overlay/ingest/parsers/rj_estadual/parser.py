@@ -223,6 +223,10 @@ def parse(raw_input, manifest):
                  amended_by="urn:lex:br;rio.de.janeiro:estadual:lei:2006-08-21;4826",
                  evidence="commencement_clause"),
         ])
+    if digest == "01d2a633c25b4a27d6f3244641a305b463639e409fa70b62820f1fc399690c06":
+        doc.update(date_source="publisher_heading", printed_signature_date="1978-01-05",
+                   publisher_edition_note="O cabeçalho da Lei 227 indica 5 de janeiro de 1979. "
+                                          "Ao final, junto à assinatura, consta 5 de janeiro de 1978.")
     signed = SIGNED_DATES.get(doc["capture"]["sha256"])
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
