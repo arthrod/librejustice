@@ -1,4 +1,4 @@
-"""Recover the verified number-only provincial edition used in the São Paulo Q2 draw."""
+"""Recover independently reviewed historical ALESP HTML in an isolated Q2 candidate."""
 import argparse
 import hashlib
 import json
@@ -14,33 +14,35 @@ from overlay.ci.state_recovery_coverage import audit_candidate
 from overlay.ingest.parsers.sp_estadual.normalize import ActBody, decode_html
 
 EVIDENCE = ROOT / "overlay/inventories/sp_estadual/q2-139049-evidence.json"
-ARTICLE = re.compile(r"^Art\. (\d+)\.º\s*-")
+ARTICLE = re.compile(r"^Art(?:\.|igo) (?:(\d+)\.?[º°]?\s*-|(único)\.)")
 
 
-def extract(raw):
+def extract(raw, evidence=None):
+    if evidence is None:
+        evidence = json.loads(EVIDENCE.read_bytes())
     act = ActBody()
     act.feed(decode_html(raw))
     if (not act.complete or act.attachments or act.ambiguous
-            or " ".join("".join(act.heading).split()) != "N. 69"):
-        raise ValueError("Unexpected provincial law heading or source structure")
+            or " ".join("".join(act.heading).split()) != evidence["heading"]):
+        raise ValueError("Unexpected reviewed law heading or source structure")
     lines = [" ".join(line.split()) for line in "".join(act.body).splitlines() if line.strip()]
-    closure = next((i for i, line in enumerate(lines) if line.startswith("Mando, portanto,")), None)
+    closure = next((i for i, line in enumerate(lines) if line.startswith(evidence["closure_prefix"])), None)
     if closure is None:
-        raise ValueError("Missing provincial enactment closure")
-    closing = "\n".join(lines[closure:])
-    if ("Dada no Palacio do Governo de S. Paulo, aos vinte dias do mez de Abril do anno de mil oitocentos setenta e tres." not in closing
-            or "Publicada na Secretaria do Governo de S.Paulo, aos vinte dias do mez de Abril de mil oitocentos setenta e tres." not in closing):
-        raise ValueError("Provincial signature or publication date differs from the review")
+        raise ValueError("Missing reviewed enactment closure")
+    closing = lines[closure:]
+    if evidence["signature"] not in closing or evidence["publication"] not in closing:
+        raise ValueError("Signature or publication statement differs from the review")
     articles = []
+    continuation = evidence.get("continuation_prefix")
     for line in lines[:closure]:
         if marker := ARTICLE.match(line):
-            articles.append({"number": marker[1], "text": line, "history": "unavailable"})
-        elif articles and line.startswith("§ "):
+            articles.append({"number": marker[1] or marker[2], "text": line, "history": "unavailable"})
+        elif articles and (line.startswith("§ ") or (continuation and line.startswith(continuation))):
             articles[-1]["text"] += "\n" + line
-        elif articles:
-            raise ValueError("Unclassified provincial operative paragraph")
-    if [article["number"] for article in articles] != list(map(str, range(1, 10))):
-        raise ValueError("Provincial article sequence differs from the review")
+        elif articles and line != evidence.get("unnumbered_tail"):
+            raise ValueError("Unclassified operative paragraph in reviewed edition")
+    if [article["number"] for article in articles] != evidence["articles"]:
+        raise ValueError("Article sequence differs from the review")
     return "\n".join(lines), articles
 
 
@@ -55,8 +57,8 @@ def restore(base, evidence, archive):
         raise ValueError("The reviewed body does not match the official archive URL")
     digest = receipt["sha256"]
     raw = read_capture(archive / "blobs" / digest[:2] / (digest + ".gz"), digest)
-    text, articles = extract(raw)
-    if (text, articles) != extract(checked_source(ROOT, source)):
+    text, articles = extract(raw, evidence)
+    if (text, articles) != extract(checked_source(ROOT, source), evidence):
         raise ValueError("Preserved archive differs from the newly verified official edition")
     return {
         **base, "text": text, "articles": articles, "availability": "full_text",
@@ -75,22 +77,35 @@ def main():
     cli.add_argument("baseline", type=Path)
     cli.add_argument("archive", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--evidence", type=Path, default=EVIDENCE)
     args = cli.parse_args()
-    evidence = json.loads(EVIDENCE.read_bytes())
-    key = evidence["id_norma"]
+    records = json.loads(args.evidence.read_bytes())
+    if isinstance(records, dict):
+        records = [records]
+    evidence = {row["id_norma"]: row for row in records}
+    if not evidence or len(evidence) != len(records):
+        raise ValueError("Review evidence must identify distinct ALESP rows")
+    matches = {}
     with args.baseline.open("rb") as stream:
-        matches = [row for line in stream if (row := json.loads(line))["id_norma"] == key]
-    if len(matches) != 1:
-        raise ValueError("The baseline must contain exactly one reviewed ALESP row")
-    replacement = restore(matches[0], evidence, args.archive)
+        for line in stream:
+            row = json.loads(line)
+            key = row["id_norma"]
+            if key in evidence:
+                if key in matches:
+                    raise ValueError("Duplicate reviewed ALESP row in the baseline")
+                matches[key] = row
+    if matches.keys() != evidence.keys():
+        raise ValueError("The baseline is missing a reviewed ALESP row")
     schema = json.loads((ROOT / "overlay/contracts/normalized-document.schema.json").read_bytes())
-    jsonschema.validate(replacement, schema)
+    replacements = {key: restore(row, evidence[key], args.archive) for key, row in matches.items()}
+    for replacement in replacements.values():
+        jsonschema.validate(replacement, schema)
     output = new_output(args.output, [args.baseline.parent, ROOT])
     candidate = output / "sp_estadual.jsonl"
     with (output / "original-row.jsonl").open("xb") as prior:
-        verified = write_candidate(args.baseline, candidate, {key: replacement}, prior)
+        verified = write_candidate(args.baseline, candidate, replacements, prior)
     report = audit_candidate(args.baseline, candidate, verified)
-    report["reviewed_evidence_sha256"] = hashlib.sha256(EVIDENCE.read_bytes()).hexdigest()
+    report["reviewed_evidence_sha256"] = hashlib.sha256(args.evidence.read_bytes()).hexdigest()
     report["release_review"] = "pending"
     (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
 
