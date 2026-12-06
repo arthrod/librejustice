@@ -81,6 +81,21 @@ def exercise(image, pg_image, root, *, repository=ROOT):
             compose = ["docker", "compose", "-p", name, "-f", str(repository/"overlay/release/compose.yml"),
                        "-f", str(override), "--profile", "production"]
             generations.append((compose, env))
+            if not wait:
+                cli(*compose, "up", "-d", "--no-build", "--wait", "database", env=env)
+                # A database-local test trigger pauses the second native law import. The
+                # first is already committed and the candidate can be killed deterministically.
+                cli(*compose, "exec", "-T", "database", "psql", "-U", "postgres", "-v", "ON_ERROR_STOP=1", env=env,
+                    input="""CREATE FUNCTION fixture_pause() RETURNS trigger LANGUAGE plpgsql AS $$
+                      BEGIN IF EXISTS (SELECT 1 FROM legal_text) THEN PERFORM pg_sleep(180); END IF;
+                      RETURN NEW; END $$;
+                      CREATE FUNCTION fixture_attach() RETURNS event_trigger LANGUAGE plpgsql AS $$
+                      BEGIN IF to_regclass('public.legal_text') IS NOT NULL AND NOT EXISTS
+                      (SELECT 1 FROM pg_trigger WHERE tgname='fixture_pause') THEN
+                      CREATE TRIGGER fixture_pause BEFORE INSERT ON legal_text
+                      FOR EACH ROW EXECUTE FUNCTION fixture_pause(); END IF; END $$;
+                      CREATE EVENT TRIGGER fixture_attach ON ddl_command_end
+                      WHEN TAG IN ('CREATE TABLE') EXECUTE FUNCTION fixture_attach();""")
             result = subprocess.run([*compose, "up", "-d", "--no-build", *(["--wait"] if wait else []), "reader"],
                                     env=env, text=True, capture_output=True, timeout=240)
             return name, result, compose, env
@@ -102,14 +117,19 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         assert search("girassol") and not search("orquidea")
         name, result, compose, env = start("interrupted", old, old, wait=False)
         assert result.returncode == 0, result.stderr
-        # Interrupt the candidate once the native migration/import process has started.
+        # Interrupt after a partial native commit and confirm the old reader is still serving.
         reader = cli(*compose, "ps", "-q", "reader", env=env)
-        for _ in range(200):
-            processes = cli("docker", "top", reader, "-eo", "comm")
-            if "lj-ingest" in processes:
+        for _ in range(120):
+            live = cli(*compose, "exec", "-T", "database", "psql", "-U", "postgres", "-Atc",
+                       "SELECT count(*) FROM pg_stat_activity WHERE wait_event='PgSleep'", env=env)
+            if live != "0":
+                count = int(cli(*compose, "exec", "-T", "database", "psql", "-U", "postgres", "-Atc",
+                                "SELECT count(*) FROM legal_text", env=env))
+                assert 0 < count < 40, count
+                assert search("girassol") and search("madressilva")
                 cli("docker", "kill", reader)
                 break
-            time.sleep(0.05)
+            time.sleep(0.5)
         else:
             raise AssertionError("native loader never observed before termination")
         assert search("girassol") and search("madressilva")

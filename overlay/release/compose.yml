@@ -13,7 +13,7 @@ services:
     networks: [generation]
     command: [postgres, -c, "shared_preload_libraries=pg_search,vchord,pg_cron", -c, cron.database_name=postgres]
     healthcheck:
-      test: [CMD, pg_isready, -U, postgres]
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres]
       interval: 2s
       retries: 90
   reader:
