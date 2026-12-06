@@ -105,11 +105,21 @@ def compare_body(raw, candidate):
     lines = [s for s in lines if s]
     boundaries = []
     quoted_amendment = False
+    quote_closes_at = -1
     source_gaps = []
     for i, line in enumerate(lines):
         match = ARTICLE.match(line)
         if re.match(r'^[“"«]Art(?:igo)?\.', line, re.I):
             quoted_amendment = True
+            # A quoted provision may have precisely the number of the next
+            # operative article. Locate its closing delimiter independently.
+            quote_closes_at = -1
+            for k in range(i + 1, len(lines)):
+                if re.match(r'^[“"«]Art(?:igo)?\.', lines[k], re.I):
+                    break
+                if re.search(r'[”"»]\.?$', lines[k]):
+                    quote_closes_at = k
+                    break
             if re.search(r'[”"»]\.?$', line[1:]):
                 quoted_amendment = False
             continue
@@ -117,7 +127,7 @@ def compare_body(raw, candidate):
             if re.search(r'[”"»]\.?$', line):
                 quoted_amendment = False
                 continue
-            if (match and boundaries and boundaries[-1][1].isdigit() and
+            if (i > quote_closes_at and match and boundaries and boundaries[-1][1].isdigit() and
                     match["n"] == str(int(boundaries[-1][1]) + 1)):
                 source_gaps.append({"kind": "ambiguous_unclosed_amendment_quote"})
                 quoted_amendment = False

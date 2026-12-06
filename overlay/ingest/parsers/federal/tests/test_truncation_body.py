@@ -102,3 +102,15 @@ def test_attachment_suffix_needs_external_authentication():
     doc["articles"].append({**extra, "number": "anexo-fonte-2"})
     doc["text"] += "\n\n" + extra["text"]
     assert compare_body(RAW, doc)["status"] == "mismatch"
+
+
+def test_quoted_number_matches_next_operative_article():
+    lines = ["Art. 2º Passam a vigorar:", '"Art. 2º Texto substituído.', "Art. 3º Outra disposição.",
+             'Parágrafo único. Fim da citação."', "Art. 3º Entra em vigor."]
+    lines.insert(0, "Art. 1º Objeto.")
+    raw = ("<html><body><p>" + "</p><p>".join(lines) + "</p></body></html>").encode()
+    doc = {"text": "\n".join(lines), "articles": [
+        {"number": "1", "text": lines[0]}, {"number": "2", "text": "\n".join(lines[1:-1])},
+        {"number": "3", "text": lines[-1]},
+    ]}
+    assert compare_body(raw, doc)["status"] == "matched"
