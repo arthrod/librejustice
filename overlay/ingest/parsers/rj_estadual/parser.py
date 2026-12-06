@@ -706,6 +706,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 673 Article 3 repeats the age limit from Article 2 in place of closing hours.
+    "945b8b981bc49c9ae688ada9d6bfd937a0f7fbaa301f001659548369789088f8": "corrupt_article_3_opening_hours",
     # Law 658 Article 1 incorporates a pay scale missing from the published HTML.
     "adf8d3bd88d4c0051189ee7993d0439efb599a101eeecf049f7d24449f633d12": "missing_vertical_pay_scale_annex",
     # Law 628 Article 1 incorporates three staffing annexes omitted from the page.
