@@ -1,0 +1,85 @@
+{
+  "AL": {
+    "number": "8971",
+    "date": "2023-09-20",
+    "heading": "LEI Nº 8.971, DE 20 DE SETEMBRO DE 2023.",
+    "pages": 4,
+    "page_start": 1,
+    "page_end": 4,
+    "last_line": "Art. 9º Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 9,
+    "skip_lines": [
+      "ESTADO DE ALAGOAS",
+      "GABINETE DO GOVERNADOR"
+    ],
+    "body_sha256": "dcb3f21c82fdc4e8b16435a277a6fc16deb96ac390b8cda7ce29d8fdd70742e5"
+  },
+  "AM": {
+    "number": "8637",
+    "date": "2026-11-30",
+    "heading": "LEI Nº 8.637, DE 30 DE NOVEMBRO DE 2026.",
+    "pages": 2,
+    "page_start": 1,
+    "page_end": 2,
+    "last_line": "Art. 8º Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 8,
+    "skip_lines": [
+      "PODER LEGISLATIVO",
+      "ASSEMBLEIA LEGISLATIVA DO",
+      "ESTADO DO AMAZONAS",
+      "Av. Mário Ypiranga Monteiro, 3950",
+      "Parque 10 de Novembro, Manaus, Amazonas",
+      "CEP 69.050-030"
+    ],
+    "body_sha256": "c87373b48d9624c1004909e5ce4a2a6f52af3180d9ebfa877c500c5ae203a629"
+  },
+  "CE": {
+    "number": "19136",
+    "date": "2024-12-20",
+    "heading": "LEI Nº19.136, de 20 de dezembro de 2024. (D.O.20.12.24)",
+    "pages": 3,
+    "page_start": 1,
+    "page_end": 1,
+    "last_line": "Art. 7.º Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 7,
+    "skip_lines": [],
+    "metadata_only_reason": "The act incorporates budget tables in Annexes I and II. The complete tables are available in the official PDF.",
+    "body_sha256": "a6245e90bd508f7d73dc0cda09c76ca54fb08d83880cc1f605de4f83ce60d5c5"
+  },
+  "GO": {
+    "number": "22941",
+    "date": "2024-08-23",
+    "heading": "LEI Nº 22.941, DE 23 DE AGOSTO DE 2024",
+    "pages": 2,
+    "page_start": 1,
+    "page_end": 1,
+    "last_line": "Art. 2º Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 2,
+    "skip_lines": [],
+    "body_sha256": "9cb472d2efd02e9fcfe319031f52e558134a037dd64efe83b107952131662ebb"
+  },
+  "PA": {
+    "number": "11797",
+    "date": "2026-11-24",
+    "heading": "LEI Nº 11.797, DE 24 DE NOVEMBRO DE 2026.",
+    "pages": 3,
+    "page_start": 1,
+    "page_end": 3,
+    "last_line": "Art. 8º Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 8,
+    "skip_lines": [],
+    "body_sha256": "6a2d27a4d37714925a8dbfb186f69fbf8ed53afc0f0d7f935d66ba9675dbede4"
+  },
+  "RS": {
+    "number": "15149",
+    "date": "2018-04-16",
+    "heading": "LEI Nº 15.149, DE 16 DE ABRIL DE 2018.",
+    "pages": 168,
+    "page_start": 5,
+    "page_end": 5,
+    "last_line": "Art. 2º Esta Lei entra em vigor na data de sua publicação, retroagindo seus efeitos a 1.º de janeiro de 2018.",
+    "article_count": 2,
+    "skip_lines": [],
+    "body_sha256": "467e3ffd48f78fc51901b7f9a1189daa07c81f5d77d990f74a48a3c0e92233f6"
+  }
+}
