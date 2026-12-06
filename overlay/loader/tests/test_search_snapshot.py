@@ -145,3 +145,16 @@ def test_partial_republication_is_only_an_identified_status_observation(tmp_path
         assert ask("o art. 52 da LGPD valia")["citations"] == []
     path.write_text(json.dumps(record) + "\n" + json.dumps(record | {"publication_gaps": []}))
     assert ask("o art. 52 da LGPD valia")["citations"] == []
+
+
+def test_numbered_state_law_lookup_honors_registered_kind_and_year(tmp_path, monkeypatch):
+    record = json.loads((OVERLAY / "fixtures/raw/fixture_stub/sample.json").read_text())["records"][0]
+    monkeypatch.setenv("LIBREJUSTICE_STATE_DIR", str(tmp_path / "state"))
+    ordinary = {**record, "doc_type": "lei_ordinaria", "year": 2024}
+    complementary = {**ordinary, "doc_type": "lei_complementar", "id": record["id"] + "-lc"}
+    (tmp_path / "state-laws.jsonl").write_text("\n".join(map(json.dumps, [ordinary, complementary])))
+    for label, expected in (("ordinária", ordinary), ("complementar", complementary)):
+        question = f"Qual a lei {label} nº 100/2024?"
+        assert answer(question, store_dir=tmp_path)["citations"] == [expected["id"]]
+        assert answer(question.replace("2024", "2025"), store_dir=tmp_path)["citations"] == []
+    assert answer("Qual a lei nº 100/2024?", store_dir=tmp_path)["citations"]

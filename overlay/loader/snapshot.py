@@ -124,7 +124,13 @@ def query(path, words=None, number=None, jurisdiction=None, kind=None):
             version = db.execute("PRAGMA user_version").fetchone()[0]
             field = "kind" if version >= 2 else "json_extract(payload, '$.doc_type')"
             # A generic request for a lei also covers complementary and organic laws.
-            kinds = ("lei", "lei.complementar", "lei_complementar", "lei_organica", "lei.delegada") if kind == "lei" else (kind,)
+            kinds = {
+                "lei": ("lei", "lei_ordinaria", "lei.ordinaria", "lei.complementar", "lei_complementar",
+                        "lei_organica", "lei.delegada", "lei_delegada"),
+                "lei.ordinaria": ("lei", "lei.ordinaria", "lei_ordinaria"),
+                "lei.complementar": ("lei.complementar", "lei_complementar"),
+                "lei.delegada": ("lei.delegada", "lei_delegada"),
+            }.get(kind, (kind,))
             sql += f" AND {field} IN ({','.join('?' for _ in kinds)})"
             params.extend(kinds)
         if words is not None and not number:
