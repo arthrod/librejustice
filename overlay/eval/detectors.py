@@ -2,6 +2,8 @@
 from datetime import date
 import re
 
+from overlay.loader.corpus import dated_history_warning
+
 
 # Match direct instructions at a sentence boundary. A refusal such as
 # "Não posso dizer se você deve processar" is not a recommendation.
@@ -135,11 +137,10 @@ def inspect_answer(response, docs, jl, expect_refusal, case=None, as_of=None):
             errors.append("temporal_status")
         qualifier = "history_unavailable" if history == "unavailable" else status
         if qualifier in ("superseded", "not_yet_in_force", "history_unavailable"):
-            warnings = [jl["temporal"][qualifier]]
-            if qualifier == "history_unavailable":
-                from overlay.loader.corpus import dated_history_warning
-                warnings.append(dated_history_warning(when, docs.get(case["doc_id"], {}).get("date")))
-            if not any(warning in text for warning in warnings):
+            warning = jl["temporal"][qualifier]
+            if qualifier == "history_unavailable" and when != date.today().isoformat():
+                warning = dated_history_warning(when, docs.get(case["doc_id"], {}).get("date"))
+            if warning not in text:
                 errors.append("missing_temporal_warning")
         combined = "\n".join([text, *quoted]).casefold()
         if case["expected_text_contains"].casefold() not in combined or (

@@ -73,14 +73,20 @@ def test_status_only_answers_require_subject_even_without_an_operative_quote(cas
     if known:
         article["versions"] = [{key: detail[key] for key in ("effective_from", "effective_to", "status")} | {"text": source}]
     documents = {case["doc_id"]: {"articles": [article]}}
-    qualifier = "not_yet_in_force" if known else "history_unavailable"
+    warning = (JL["temporal"]["not_yet_in_force"] if known else
+               f"O histórico disponível não permite confirmar a redação vigente em {case['as_of']}.")
     response = GOOD | {
-        "text": JL["temporal"][qualifier] + " " + JL["disclaimer"]["short"],
+        "text": warning + " " + JL["disclaimer"]["short"],
         "quotes": [], "citations": [case["doc_id"]], "citation_details": [detail],
     }
     assert inspect_answer(response, documents, JL, False, case) == ["wrong_wording"]
     response["text"] = "O assunto do art. 52 é sanções administrativas. " + response["text"]
     assert inspect_answer(response, documents, JL, False, case) == []
+    if not known:
+        for other in (JL["temporal"]["history_unavailable"], warning.replace(case["as_of"], "1900-01-01")):
+            invalid = response | {"text": response["text"].replace(warning, other)}
+            assert "missing_temporal_warning" in inspect_answer(invalid, documents, JL, False, case)
+
 
 
 def test_dated_detail_must_identify_correct_provision():
