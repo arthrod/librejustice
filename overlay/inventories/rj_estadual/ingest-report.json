@@ -1,7 +1,7 @@
 {
   "source_id": "rj_estadual",
   "status": "partial",
-  "generated_at": "2026-12-06T13:25:37Z",
+  "generated_at": "2026-12-06T13:27:00Z",
   "total": 5545,
   "valid": 5545,
   "invalid": 0,
@@ -37,10 +37,10 @@
         "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/99c5dfbca0b119d383257e68007a0959?OpenDocument"
       }
     ],
-    "records_sha256": "dc70f8a56b9fa690037548e685fe65edb9df742c773c95a80cd77ae7fc1bb660",
+    "records_sha256": "d1f724cf80b15ed8bd0e604b07f9c3e651cadd25dc8f1a1be07aebf69e84e297",
     "eligible_observed": 5545,
     "next_start": 5545
   },
-  "store_path": "/tmp/lj-rj-batch-932/partial/rj_estadual.jsonl",
+  "store_path": "/tmp/lj-rj-batch-933/partial/rj_estadual.jsonl",
   "inventory_scope": "Numbered ordinary laws on the frozen ALERJ catalogue pages and verified individual originals. Pagination is incomplete. Excludes the unnumbered, undated placeholder."
 }

@@ -286,7 +286,10 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 # Articles 11 and 39 of Law 58/1976 refer to a staffing table absent from the capture.
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
+INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
+
 INCOMPLETE_EDITION_REASONS = {
+    INVESTMENT_BUDGET_376: "missing_investment_budget_annexes",
     "e78b0ed9425ef3af27cd135cddfd5e4af1ddb64650487ea2a7506f0fd00e8b6a": "missing_penitentiary_pay_annex_i",
     "7a4c39ade501d67854dc02a7feb896672624c975e6ba8fd6160765554fb274b7": "article_2_absent_from_publisher_edition",
     # The financial code interleaves earlier provisions with amendments by
@@ -415,6 +418,11 @@ def parse(raw_input, manifest):
             article["text"] = article["text"].replace(" * " + note, "")
             article["editorial_notes"] = [note]
         doc["consolidated"] = True
+    if digest == INVESTMENT_BUDGET_376:
+        doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
+                   publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
+                                          "e a ficha técnica registra publicação em 21 de novembro. "
+                                          "Faltam os anexos de financiamento citados no art. 2º.")
     if digest == PAY_CEILING_374:
         fifth = doc["articles"][4]
         _, note = fifth["text"].rsplit("* - (", 1)
