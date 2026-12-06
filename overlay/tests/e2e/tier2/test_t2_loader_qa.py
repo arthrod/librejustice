@@ -362,7 +362,7 @@ def test_t2_f8_answer_rejects_invalid_as_of_jurisdiction_and_empty_question(
                 state_dir=isolated_state_dir,
             )
 
-    for bad_jurisdiction in ("br.rj.estadual", "fr", ""):
+    for bad_jurisdiction in ("br.zz.estadual", "fr", ""):
         with pytest.raises(ValueError):
             _call_answer(
                 loader,

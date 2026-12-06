@@ -20,12 +20,12 @@ INTERFACES_PATH = CONTRACTS_DIR / "interfaces.md"
 SENTINELS_PATH = FIXTURES_DIR / "sentinels.yaml"
 DATED_LOOKUPS_PATH = FIXTURES_DIR / "dated_lookups.yaml"
 
-VALID_JURISDICTIONS = [
-    "br.federal",
-    "br.sp.estadual",
-    "br.sp.municipal.sao_paulo",
-    "br.federal.cvm",
-]
+LEGACY_SOURCES = {
+    "federal": "br.federal",
+    "sp_estadual": "br.sp.estadual",
+    "sp_municipal": "br.sp.municipal.sao_paulo",
+    "cvm": "br.federal.cvm",
+}
 
 
 def _load_json(path: Path) -> dict:
@@ -94,9 +94,9 @@ def test_manifest_valid() -> None:
     manifest = _sample_valid_manifest()
     jsonschema.validate(instance=manifest, schema=schema)
 
-    # Preserve the original four jurisdictions.
-    for tag in VALID_JURISDICTIONS:
-        candidate = dict(manifest, jurisdiction=tag)
+    for source, tag in LEGACY_SOURCES.items():
+        candidate = yaml.safe_load((REPO_ROOT / f"overlay/manifests/{source}.yaml").read_bytes())
+        assert (candidate["source_id"], candidate["jurisdiction"]) == (source, tag)
         jsonschema.validate(instance=candidate, schema=schema)
 
 
@@ -113,7 +113,7 @@ def test_registered_jurisdictions(schema_path, collection, field):
     properties = _load_json(schema_path)["properties"]
     if collection:
         properties = properties[collection]["items"]["properties"]
-    assert set(properties[field]["enum"]) == states.union(VALID_JURISDICTIONS)
+    assert set(properties[field]["enum"]) == states.union(LEGACY_SOURCES.values())
 
 
 @pytest.mark.parametrize("uf", ["mg", "rj", "df", "ac"])
@@ -136,7 +136,7 @@ def test_registered_source_ingests_and_exports(uf, tmp_path, monkeypatch):
     assert json.loads(path.read_bytes())["jurisdiction"] == tag
     state = tmp_path / "native"
     assert export([path], state) == {f"{source}/full_text": 1}
-    output, = (state / "ingest/corpus").glob("*.json")
+    (output,) = (state / "ingest/corpus").glob("*.json")
     doc = json.loads(output.read_bytes())
     assert (doc["text_uid"], doc["source"], doc["jurisdiction"]) == (uid, source, "BR")
 
