@@ -229,11 +229,12 @@ def extract(body):
             r'<b><font face="Arial">(DE [^<]+)</font></b>',
             r'<b>LEI Nº \1\2</b>', section, count=1,
         )
-    if digest == HAZARD_PAY_581:
-        section = section.replace(
-            '20 DE OUTUBRO DE </font></b><b><font face="Arial">1982.',
-            '20 DE OUTUBRO DE 1982.', 1,
-        )
+    # Some publisher headings put the year in a second bold font run.
+    section = re.sub(
+        r'(<b><font face="Arial">LEI N[º°] [^<]+ DE )</font></b>'
+        rf'<b><font face="Arial">({re.escape(identity[2])}\.)</font></b>',
+        r"\1\2</font></b>", section, count=1,
+    )
     heading = next((tag for tag in re.finditer(r"<b>(.*?)</b>", section, re.I | re.S)
                     if re.match(r"^LEI\s+N\s*[º°]", plain(tag[1]), re.I)), None)
     title = plain(heading[1]) if heading else ""
