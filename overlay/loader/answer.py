@@ -349,7 +349,13 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
         if detail["status"] == "revoked":
             parts.append("Esta norma foi revogada." if doc["status"] == "revoked" else "Este dispositivo foi revogado.")
         if detail["history"] == "unavailable":
-            parts.append(MESSAGES["temporal"]["history_unavailable"])
+            if when == today:
+                parts.append(MESSAGES["temporal"]["history_unavailable"])
+            elif doc.get("date") and when < doc["date"]:
+                parts.append(f"A consulta de {when} é anterior à data do ato ({doc['date']}). "
+                             "O histórico disponível não comprova a aplicação desta regra nessa data.")
+            else:
+                parts.append(f"O histórico disponível não permite confirmar a redação vigente em {when}.")
     else:
         parts.append(
             "Não encontrei uma norma que responda à pergunta nas fontes disponíveis."
