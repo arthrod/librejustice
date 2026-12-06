@@ -9,7 +9,7 @@ from zipfile import ZipFile
 from overlay.ingest.parsers.federal.senate_inventory import BASE, listing
 
 
-def load(root: Path):
+def load(root: Path, *, acts_by_id=None):
     """Verify annual list bytes, membership and classifications against the receipt."""
     summary_bytes = (root / "summary.json").read_bytes()
     summary = json.loads(summary_bytes)
@@ -51,7 +51,10 @@ def load(root: Path):
             raw_total += raw_count
             observed[year] = {**checks, "sha256": digest}
             for uid, act in acts.items():
-                rows.append((f"federal_senate:{uid}", act["tier"], int(year) // 10 * 10, act["type"]))
+                key = f"federal_senate:{uid}"
+                if acts_by_id is not None:
+                    acts_by_id[key] = act
+                rows.append((key, act["tier"], int(year) // 10 * 10, act["type"]))
     if len(rows) != summary["distinct_acts"] or raw_total != summary["raw_rows"]:
         raise ValueError("Senate annual-list aggregate count mismatch")
     scope = {
