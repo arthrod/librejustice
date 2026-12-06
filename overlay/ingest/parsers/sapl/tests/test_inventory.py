@@ -15,7 +15,7 @@ class InventoryTests(unittest.TestCase):
         for n in (1, 2):
             self.pages[n] = dict(pagination=dict(page=n, total_entries=2, total_pages=2,
                                                  start_index=n, end_index=n),
-                                 results=[dict(id=n, tipo=4, ano=2000)])
+                                 results=[dict(id=n, tipo=4, ano=2000, __str__=f"Lei Ordinária nº {n}, de 2000")])
         self.manifest = dict(uf="ac", pages=2, count=2, first_url=page_url("ac", 1))
 
     def report(self):

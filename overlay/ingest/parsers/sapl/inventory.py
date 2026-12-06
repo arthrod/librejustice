@@ -81,7 +81,7 @@ def state_tier(row):
         "constituicao", "constituicao estadual", "constituicao do estado",
         "constituicao do estado do amazonas", "constituicao do estado de alagoas",
         "emenda constitucional", "emenda a constituicao", "emenda a constituicao estadual",
-        "lei", "lei ordinaria", "lei complementar",
+        "lei", "lei ordinaria", "lei complementar", "lei complementar consolidada",
     }:
         return "A"
     number = str(row.get("numero") or "").strip().replace(".", "")
@@ -94,7 +94,7 @@ def state_tier(row):
 
 def inspect(uf, root, *, freeze=None):
     errors, receipts, records = [], {}, {}
-    tiers = Counter(A=0, B=0, C=0) if uf in ("am", "al") else None
+    tiers = Counter(A=0, B=0, C=0) if uf in ("ac", "am", "al") else None
     total = pages = None
     last_page = last_end = 0
     files = sorted((int(m[1]), p) for p in root.glob("*.json*")
