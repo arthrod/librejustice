@@ -69,3 +69,22 @@ For an offline snapshot, run `python -m overlay.ingest.parsers.sapl.ac_progress 
 `results.jsonl` covers all 2,366 IDs. Each verified text includes source identity evidence and a URL-bound receipt. A captured scan or an unresolved attachment can still count as metadata only. The acquisition status distinguishes pending rows from retrieved files. The 11 rows without a frozen original link remain eligible for Q2. The previously reviewed Portaria 55/2006 is outside Tier A.
 
 For this generation the local launcher is `$gen/run.sh`. It uses the generation's private Python environment, starts one bounded worker, waits for its offline observer, and audits request spacing and order at exit. Start or restart it in a detached terminal with `tmux new-session -d -s librejustice-645 "$gen/run.sh"`. The worker's host lock also covers manual restarts. To audit while it runs, use `"$gen/venv/bin/python" -m overlay.ingest.parsers.sapl.ac_audit "$gen"`. Timestamped offline checkpoints and URL-bound receipts remain available after the terminal exits.
+
+### Acre candidate import from a local acquisition
+
+To run the normal importer against a captured generation, put the frozen Acre
+inventory and an `acquisition` directory together. The acquisition directory
+contains the queue, draw, receipts, responses and blobs produced by the
+acquisition tools. Symlinks can also bind a local candidate to these inputs.
+
+```sh
+uv run --with pyyaml --with jsonschema python -m overlay.ingest.core \
+  --source ac_estadual --raw-input /path/to/acre-inventory-with-acquisition \
+  --store-dir /path/to/candidate
+```
+
+The importer checks the queue and inventory binding and verifies original bytes
+against their response and receipt before classification. It replays the
+acquisition read-only. Partial captures enrich available acts as the download
+progresses. DOC and RTF replay currently uses macOS `textutil`, and PDF replay
+uses Poppler. Candidate generation does not change the source release gate.

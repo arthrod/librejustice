@@ -15,7 +15,7 @@ from .inventory import atomic, save
 BUCKETS = ("full_text", "metadata_only", "failed")
 
 
-def progress(root):
+def replay(root):
     queue, binding = draw()
     if (root / "queue.json").read_bytes() != queue or json.loads((root / "draw.json").read_bytes()) != binding:
         raise ValueError("generation differs from the official Acre freeze")
@@ -70,6 +70,11 @@ def progress(root):
         statuses[result["status"]] += 1
         counts[result["bucket"]] += 1
         acts.append(result)
+    return acts, binding, counts, statuses, kinds
+
+
+def progress(root):
+    acts, binding, counts, statuses, kinds = replay(root)
     lines = "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in acts).encode()
     atomic(root / "results.jsonl", lines)
     summary = dict(binding, buckets=dict(counts), acquisition=dict(statuses), source_kinds=dict(kinds),
