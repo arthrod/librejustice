@@ -124,7 +124,25 @@ pub fn HeroSearch() -> impl IntoView {
     let juris = use_reader_scope();
     let lang = crate::i18n::use_reader_lang();
     let query = RwSignal::new(String::new());
-    let scope = RwSignal::new(Scope::Decisions);
+    let choice = RwSignal::new(None::<(String, Scope)>);
+    let scope = Signal::derive(move || {
+        let code = juris.code();
+        choice.with(|choice| {
+            choice
+                .as_ref()
+                .filter(|(selected, target)| {
+                    selected == &code && (*target != Scope::Decisions || juris.shows_decisions())
+                })
+                .map(|(_, target)| *target)
+                .unwrap_or_else(|| {
+                    if juris.prioritizes_laws() {
+                        Scope::Textes
+                    } else {
+                        Scope::Decisions
+                    }
+                })
+        })
+    });
     // Autocomplétion : le mode suit le sélecteur de portée.
     let suggest = SuggestController::new(query, Signal::derive(move || scope.get().suggest_mode()));
 
@@ -193,7 +211,7 @@ pub fn HeroSearch() -> impl IntoView {
     }
     .into_any();
 
-    let scope_selector = view! { <ScopeDropdown scope=scope /> }.into_any();
+    let scope_selector = view! { <ScopeDropdown scope=scope choice=choice /> }.into_any();
 
     let form = view! {
         <form on:submit=on_submit class="flex flex-col gap-2.5">
@@ -267,7 +285,7 @@ pub fn HeroSearch() -> impl IntoView {
         <div class="flex flex-col gap-3" data-usage=UiAction::HomeExample.as_str()>
             {move || example_groups(ui, &juris.code())
                 .into_iter()
-                .filter(|group| !group.examples.is_empty())
+                .filter(|group| !group.examples.is_empty() && (group.scope != Scope::Decisions || juris.shows_decisions()))
                 .map(|group| {
                     let group_scope = group.scope;
                     let chips = group
@@ -281,7 +299,7 @@ pub fn HeroSearch() -> impl IntoView {
                                     <button
                                         type="button"
                                         on:click=move |_| {
-                                            scope.set(group_scope);
+                                            choice.set(Some((untrack(|| juris.code()), group_scope)));
                                             submit(ex.clone(), group_scope);
                                         }
                                         class="rounded-full border border-[var(--color-rule)] bg-[var(--color-parchment)] px-3 py-1 text-sm text-[var(--color-ink-muted)] transition-colors hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]"
@@ -321,7 +339,8 @@ pub fn HeroSearch() -> impl IntoView {
 /// vers le bas (mêmes bords, même fond, pas de bordure haute) et ne liste que
 /// les autres portées — la courante est déjà le libellé du bouton.
 #[component]
-fn ScopeDropdown(scope: RwSignal<Scope>) -> impl IntoView {
+fn ScopeDropdown(scope: Signal<Scope>, choice: RwSignal<Option<(String, Scope)>>) -> impl IntoView {
+    let juris = use_reader_scope();
     let ui = use_ui();
     let open = RwSignal::new(false);
     let container_ref = NodeRef::<leptos::html::Span>::new();
@@ -404,14 +423,14 @@ fn ScopeDropdown(scope: RwSignal<Scope>) -> impl IntoView {
                         let current = scope.get();
                         SCOPES
                             .iter()
-                            .filter(|s| **s != current)
+                            .filter(|s| **s != current && (**s != Scope::Decisions || juris.shows_decisions()))
                             .map(|s| {
                                 let target = *s;
                                 view! {
                                     <button
                                         type="button"
                                         on:click=move |_| {
-                                            scope.set(target);
+                                            choice.set(Some((untrack(|| juris.code()), target)));
                                             open.set(false);
                                         }
                                         class="block w-full whitespace-nowrap px-[13px] py-2.5 text-left text-sm text-[var(--color-ink)] transition-colors hover:bg-[var(--color-vellum)]"
