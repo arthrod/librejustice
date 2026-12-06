@@ -97,6 +97,8 @@ def _external(line, marks):
     """Close only references with an explicit external instrument or custodian."""
     patterns = (
         rf"^anex[oa]s?(?:\s+{NUMBER})?\s+(?:(?:da|do|ao)\s+(?:lei|decreto(?:-lei)?)\s+n[º°o.]|ao orçamento geral da união)",
+        r"^planta(?: [A-Z]{2}-[0-9]+(?:[.-][0-9]+)+-[A-Z]+ [0-9]+)? constante do processo "
+        r"(?:MME|PRONI) n[°º]\s*\d{5}\.\d{6}/\d{2}-\d{2}\b",
         # A period inside the publisher's drawing number is not a sentence break.
         r"^planta de situação n[°º]\s*[A-Z0-9]+(?:[./-][A-Z0-9]+)*"
         r"(?:\s*-\s*[A-ZÀ-Ÿ0-9/-]+)?(?: \(folhas [0-9/ a]+\))?,\s*"
