@@ -380,6 +380,14 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-10-06",
                    publisher_edition_note="O cabeçalho indica 6 de setembro de 1980. "
                                           "A assinatura indica 6 de outubro. Falta o Anexo I citado no art. 1º.")
+    if digest == "fd09e5e91a7fdc6b9881bd3f175fb2d8f1974225f367f58e3f762760e64b4c0c":
+        # The publisher strikes the original provision and prints its replacement
+        # and attribution on the following lines. Keep the facsimile text intact.
+        first = doc["articles"][0]
+        _, replacement = first["text"].split(" * Art. 1º - ", 1)
+        wording, attribution = replacement.rsplit(" * ", 1)
+        first.update(text="Art. 1º - " + wording, editorial_notes=[attribution])
+        doc["consolidated"] = True
     if digest == FUNARJ_291:
         doc["consolidated"] = True
         first = doc["articles"][0]

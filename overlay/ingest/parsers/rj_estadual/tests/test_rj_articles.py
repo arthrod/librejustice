@@ -683,3 +683,15 @@ def test_spaced_number_mark_preserves_lins_imperial_identity():
     designation, commencement = law["articles"]
     assert "ESCOLA DE SAMBA LINS IMPERIAL" in designation["text"]
     assert "data de sua publicação" in commencement["text"]
+
+
+def test_school_enrollment_priority_keeps_the_publishers_replacement():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = (doc for doc in docs if doc["number"] == "362")
+    first, second = law["articles"]
+    assert law["consolidated"] and "aos paraplégicos" in law["text"]
+    assert "aos paraplégicos" not in first["text"] and "às pessoas deficientes" in first["text"]
+    assert first["editorial_notes"] == ["Nova redação dada pela Lei nº 623/1982."]
+    assert second["number"] == "2" and "data de sua publicação" in second["text"]
