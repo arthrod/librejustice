@@ -1273,6 +1273,10 @@ def parse(raw_input, manifest):
         doc["publisher_edition_note"] = (
             "A ficha da ALERJ registra republicação em 12 de setembro de 1983."
         )
+    if digest == "ad58bc2b401151c307247ab38ab2dfa8f1ae7fa91d48f93ed2015895d671f47f":
+        doc["publisher_edition_note"] = (
+            "O art. 1º fixa 450 segundos-tenentes. As lotações impressas no art. 2º somam 449."
+        )
     label = doc["status"]
     doc["status"] = verified(label)
     if label:
