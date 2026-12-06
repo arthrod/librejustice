@@ -335,3 +335,16 @@ def test_law_245_retains_all_commissioned_posts_after_the_signature():
         "ANEXO SÍMBOLO | DENOMINAÇÃO | NÚMERO DE CARGOS "
         "DAS-9 | Chefe de Gabinete | 1 DAS-7 | Assessor | 1 DAS-6 | Assistente | 2"
     )
+
+
+def test_law_249_keeps_the_budget_table_and_its_condition_in_the_quoted_article():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "249"]
+    budget, commencement = law["articles"]
+    assert "PROJETO | APLICAÇÃO PROGRAMADA | ELEMENTO | FONTE | VALOR EM CR$" in budget["text"]
+    assert "população atingida pelas enchentes | 3132.00 | 13 | 4.209.000" in budget["text"]
+    assert "| 200.000.000 Parágrafo único" in budget["text"]
+    assert "ao efetivo recebimento dos recursos financeiros" in budget["text"]
+    assert commencement["number"] == "2" and "data de sua publicação" in commencement["text"]
