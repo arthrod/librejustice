@@ -41,6 +41,7 @@ TAX_APPEALS_547 = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739
 STAFFING_556 = "675ecde69bfff2c4bc259be8be8f3d56a9a5e519cc33f31209b5c0d6a49eb0ea"
 FIRE_BRIGADE_558 = "81417e11c8ebb280aa4fc6b9d530a4882f1e6c8b9e10b4fb219c5f6ef4dd6ddd"
 BUDGET_REVISIONS_559 = "03533aaba8b7cf05f8f0d7128966483dc49e8b2c1f59d455729e14dab47f2624"
+MUNICIPAL_SEATS_541 = "f7545fdeab863832632262c6ef54c347d08117da51c28c48ac63f98fbe59783b"
 AMENDMENT_SEQUENCES = {
     BUDGET_REVISIONS_559: [1, 103, 217, 2, 222, 3, 104, 4, 5],
     FIRE_BRIGADE_558: [1, 1, 2, 2],
@@ -292,6 +293,11 @@ def extract(body):
             '<b><font color="#0000FF" face="Arial">* </font></b><b><s><font face="Arial">Art. 4º',
             '<b><s><font face="Arial">Art. 4º', 1,
         )
+    if digest == MUNICIPAL_SEATS_541:
+        content = content.replace(
+            '<font color="#800080" face="Arial">* Art. 2º - ',
+            '<b>Art. 2º -</b><font color="#800080" face="Arial"> ', 1,
+        )
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -493,6 +499,13 @@ def extract(body):
             article["text"] = " ".join((article["text"][:note.start()] + article["text"][note.end():]).split())
             article["editorial_notes"] = [note[1]]
         articles[22]["text"] = re.sub(r"\*II - \.+", "II - (Revogado)", articles[22]["text"], count=1)
+    if digest == MUNICIPAL_SEATS_541:
+        second = articles[1]
+        note = "Artigo revogado pelo artigo 1º da Lei 561"
+        if note not in second["text"]:
+            raise ValueError("missing repeal attribution in ALERJ Law 541")
+        second.update(text="Art. 2º - (Revogado)",
+                      editorial_notes=[note + ", de 18 de agosto de 1982"])
     if digest == BUDGET_REVISIONS_559:
         fourth = articles[3]
         _, marker, note = fourth["text"].partition(" * (")
@@ -830,7 +843,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
