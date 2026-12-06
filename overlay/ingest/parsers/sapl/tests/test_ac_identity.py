@@ -1,0 +1,71 @@
+"""Offline evidence only. These tests never open an HTTP client."""
+from pathlib import Path
+import shutil
+import pytest
+
+from overlay.ingest.parsers.sapl.ac_identity import classify
+
+
+ROW = {"id": 17, "tipo": 3, "numero": "1234", "ano": 1999, "data": "1999-03-04"}
+LAW = [
+    "LEI N. 1.234, DE 4 DE MARCO DE 1999",
+    "O GOVERNADOR DO ESTADO DO ACRE faz saber que a Assembleia decreta e eu sanciono a seguinte Lei:",
+    "Art. 1o Fica instituido o programa estadual de trabalho.",
+    "Art. 2o Esta Lei entra em vigor na data de sua publicacao.",
+    "Rio Branco, 4 de marco de 1999.",
+    "Governador do Estado",
+]
+
+
+def assess(tmp_path, lines=LAW, **edits):
+    if not shutil.which("textutil"):
+        pytest.skip("macOS textutil needed to extract the synthetic RTF")
+    path = tmp_path / "captured-blob"
+    path.write_bytes(("{\\rtf1\\ansi " + "\\par\n".join(lines) + "}").encode())
+    return classify(ROW | edits, path)
+
+
+def test_identity_uses_document_heading_and_articles(tmp_path):
+    result = assess(tmp_path)
+    assert result["bucket"] == "full_text"
+    assert "Fica instituido" in result["text"]
+    assert result["evidence"]["date"] == ROW["data"]
+
+
+@pytest.mark.parametrize("edit", [{"tipo": 2}, {"ano": 2001}, {"numero": "123"}, {"data": "1999-03-14"}])
+def test_mismatched_source_never_promoted(tmp_path, edit):
+    result = assess(tmp_path, **edit)
+    assert result["bucket"] == "metadata_only"
+    assert result["text"] == ""
+    assert "identity" in result["reason"]
+
+
+@pytest.mark.parametrize("lines", [
+    ["ANEXO I"] + LAW,
+    LAW[:2],
+    LAW[:3],
+    LAW[:2] + ["Art. 1o Aprova o anexo desta Lei."] + LAW[3:],
+    LAW[:3] + [LAW[3].replace("2o", "3o")] + LAW[4:],
+    ["PROJETO DE LEI"] + LAW,
+    ["DIARIO OFICIAL"] + LAW,
+])
+def test_attachments_truncation_and_nonacts_remain_gaps(tmp_path, lines):
+    result = assess(tmp_path, lines)
+    assert result["bucket"] == "metadata_only"
+    assert result["text"] == ""
+
+
+def test_image_capture_is_not_transcribed(tmp_path):
+    path = tmp_path / "official.doc"
+    path.write_bytes(b"\xff\xd8\xff\xe0" + b"No guessed words")
+    result = classify(ROW, path)
+    assert (result["bucket"], result["kind"], result["text"]) == ("metadata_only", "image", "")
+
+
+def test_actual_scan_has_facsimile_without_assumed_identity():
+    path = Path(__file__).resolve().parents[4] / "fixtures/raw/sapl/ac/sample.pdf"
+    result = classify(ROW, path)
+    assert result["kind"] == "pdf"
+    assert result["sha256"] == "875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d"
+    assert result["bucket"] == "metadata_only"
+    assert result["reason"] == "scan_without_reviewed_transcription"
