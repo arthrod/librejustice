@@ -298,6 +298,9 @@ def extract(body):
                 "4eed7dfd2bc32b9daf3f5f14132f06ce8ef9efcf93b3e616db5ec102c4542166",
             }
         ) or digest in {CIVIL_PROMOTION_423, "995274d1a4953b697d8a4c492ac5a072ad54ae190fb876e3cddd2b1a0674b495"}
+        # Law 452 mixes straight opening and curled closing quotation marks.
+        reviewed_name = reviewed_name or (number in {"3", "4", "5"} and digest ==
+            "a5398aede225ff471ccb85cef4217d9b2f8829a22ee9cbaa9e813ad02de6abea")
         # Law 293 has an unmatched quote in its title and two closing quotes in article 1.
         if not (reviewed_sequence or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
             raise ValueError("quoted ALERJ article boundary requires review")
