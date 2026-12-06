@@ -12,7 +12,7 @@ FREEZE = Path(__file__).resolve().parents[3] / "inventories/sapl/ac"
 
 
 def draw(uf="ac"):
-    pages, population, tier_a = {"ac": (38, 3736, 2366), "al": (41, 4068, 3035)}[uf]
+    pages, population, tier_a = {"ac": (38, 3736, 2366), "al": (41, 4068, 3035), "ro": (126, 12506, 8098)}[uf]
     freeze = FREEZE.parent / uf
     report, rows = replay_inventory(uf, freeze)
     if report["errors"] or (report["captured_pages"], len(rows)) != (pages, population):
@@ -39,7 +39,7 @@ def draw(uf="ac"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--uf", choices=("ac", "al"), default="ac")
+    parser.add_argument("--uf", choices=("ac", "al", "ro"), default="ac")
     args = parser.parse_args()
     root = args.root
     queue, binding = draw(args.uf)
