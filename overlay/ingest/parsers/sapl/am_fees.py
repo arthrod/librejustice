@@ -1,4 +1,5 @@
 """Verified page references for the 2023 Amazonas court-fee publication."""
+import json
 from hashlib import sha256
 from pathlib import Path
 
@@ -19,13 +20,16 @@ def apply_fee_facsimile(doc):
         return
     if sha256((ROOT / PDF).read_bytes()).hexdigest() != DIGEST:
         raise ValueError("Amazonas fee schedule differs from the reviewed facsimile")
+    schedules = (ROOT / "overlay/inventories/sapl/am/6646-schedules.json").read_bytes()
+    if sha256(schedules).hexdigest() != "ac1f5979581f90283cd41d47a4f4285fa2c2b6cfe47515bf0f3dd8ddc2fe1629":
+        raise ValueError("unexpected Amazonas fee schedule transcription")
     doc.update(
         source_url=URL, fetched_at=FETCHED, commencement_date="2024-01-01",
         commencement_evidence={"article": "44", "page": 9, "source_url": URL + "#page=9",
                                "text": "Art. 44. Esta Lei entra em vigor no dia 1º de janeiro de 2024."},
         capture=dict(sha256=DIGEST, media_type="application/pdf", role="original_text", retrieved_at=FETCHED),
         metadata_only_reason="Fee table values have not been verified against every row and column.",
-        facsimile=dict(capture_path=str(PDF), source_url=URL, pages=15,
+        facsimile=dict(capture_path=str(PDF), source_url=URL, pages=15, schedule_pages=json.loads(schedules),
                        tables=[dict(label=label, first_page=start, last_page=end,
                                     source_url=f"{URL}#page={start}")
                                for label, start, end in (("I", 10, 11), ("II", 11, 11), ("III", 11, 12),
