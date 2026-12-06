@@ -267,22 +267,34 @@ def extract(body):
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
     # Compare independently against visible line starts. Reject unsupported hierarchy.
-    lines = [plain(part) for part in re.split(r"</ul\s*>|<(?:br|div)\b[^>]*>", content, flags=re.I)]
+    parts = re.split(r"(</ul\s*>|<(?:br|div)\b[^>]*>)", content, flags=re.I)
+    lines = []
     visible = []
+    quoted_offsets = set()
     previous_line = ""
     replacement_articles = []
-    for line in filter(None, lines):
+    offset = 0
+    for part, divider in zip(parts[::2], [*parts[1::2], ""], strict=True):
+        start = offset
+        offset += len(part) + len(divider)
+        line = plain(part)
+        lines.append(line)
+        if not line:
+            continue
         lead = re.match(r"^Art\.\s*(\d+)", line, re.I) or re.match(r"^At (\d+)\.º\s*[-–—]", line)
         if reviewed_sequence:
-            lead = re.match(r'^["“]?Art\.\s*(\d+)', line, re.I)
+            lead = re.match(r'^[“"]?Art\.\s*(\d+)', line, re.I)
             if lead:
                 visible.append(int(lead[1]))
             continue
         if lead:
-            # The amending text can quote an explicitly identified article of
-            # another law without enclosing it in quotation marks (Lei 14/1975).
-            target = re.search(r"\bart(?:\.|igo)\s*(\d+)(?: e seu parágrafo único)?\s+d[ao] (?:Decreto-lei|Lei)\b.*passa a (?:vigor(?:ar)? com|ter) a seguinte redação:\s*$",
-                               previous_line, re.I)
+            # A preceding amendment names the nested provision in another act.
+            target = re.search(
+                r"\bart(?:\.|igo)\s*(\d+)(?: e seu parágrafo único)?\s+d[ao] (?:Decreto-lei|Lei)\b"
+                r".*(?:passa a (?:vigor(?:ar)? com|ter) a seguinte redação|"
+                r"fica acrescido do seguinte inciso|parágrafo único com a seguinte redação):\s*$",
+                previous_line, re.I,
+            )
             paired = re.search(r"\bart\.\s*(\d+) e (\d+) do Decreto-lei\b.*passam a ter a seguinte redação:\s*$",
                                previous_line, re.I)
             if paired:
@@ -292,6 +304,17 @@ def extract(body):
                     raise ValueError("unexpected article in quoted ALERJ amendment")
             elif not target or lead[1] != target[1]:
                 visible.append(int(lead[1]))
+                previous_line = line
+                continue
+            for match, number in markers:
+                if not (start <= match.start() < start + len(part) and number == lead[1]):
+                    continue
+                if number == str(len(visible) + 1) and not any(
+                    later.start() >= start + len(part) and later_number == number
+                    for later, later_number in markers
+                ):
+                    raise ValueError("ambiguous ALERJ article boundaries")
+                quoted_offsets.add(match.start())
         previous_line = line
     if digest == "ee3a7c963e998787e374024ed821d2c9bf64ae232ad01993d8fa3133264bfe84":
         # The publisher also bolds the placeholder and last article inside the quotation.
@@ -333,6 +356,7 @@ def extract(body):
         if [int(number) for _, number in markers] != reviewed_sequence:
             raise ValueError("unexpected quoted articles in ALERJ Law 383")
         markers = [*markers[:2], markers[-1]]
+    markers = [(match, number) for match, number in markers if match.start() not in quoted_offsets]
     expected = list(range(1, len(markers) + 1))
     if replacement_articles:
         raise ValueError("incomplete quoted ALERJ amendment")
