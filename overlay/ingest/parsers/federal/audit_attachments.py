@@ -13,6 +13,7 @@ WORDS = re.compile(
     r"\b(anex[oa]s?|apêndices?|adendos?|tabelas?|quadros?|mapas?|figuras?|"
     r"fac[ -]?s[íi]miles?|plantas?|croquis|formulários?|gráficos?|organogramas?|"
     r"apens[oa]s?|parte integrante|desenhos?|planilhas?|leiautes?|layouts?|"
+    r"com (?:este|esta|ele|ela) baixam?|baixam? com (?:este|esta|ele|ela)|"
     r"acompanham? (?:este|esta|o presente|a presente|a mencionada|o mencionado)|"
     r"(?:a este|a esta) acompanha[m]?|fotografias?|diagramas?|ilustrações|ilustração|em anexo|em separado|"
     r"vide original|ver original|não reproduzid[oa]s?)\b", re.I,
@@ -188,7 +189,8 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
             instrument = re.search(r"\b(estatutos?|regulamento|protocolo|ata de retificação)\b", line, re.I)
             accompanies = re.search(r"acompanham? (?:este|esta|[oa] presente) |"
                                     r"(?:a este|a esta) acompanha|apens[oa] por cópia ao pre\xad?sente|"
-                                    r"\bem apens[oa]\b|\bprotocolo apenso\b",
+                                    r"\bem apens[oa]\b|\bprotocolo apenso\b|"
+                                    r"com (?:este|esta|ele|ela) baixam?|baixam? com (?:este|esta|ele|ela)",
                                     line, re.I)
             if instrument and accompanies and signature is not None and i < signature:
                 name = instrument[1].casefold()

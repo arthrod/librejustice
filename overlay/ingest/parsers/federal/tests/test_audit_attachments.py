@@ -87,3 +87,10 @@ class AttachmentAuditTest(TestCase):
         src = signed + "<p>Quarto Protocolo Adicional</p><p>Normas de importação.</p>"
         self.assertEqual(self.audit(src, "Quarto Protocolo Adicional Normas de importação.")["status"], "reviewed")
         self.assertNotEqual(self.audit(src, "Quarto Protocolo Adicional")["status"], "reviewed")
+
+    def test_regulation_issued_with_decree(self):
+        decree = ("<p>Art. 1º Fica aprovado o Regulamento que com este baixa.</p>"
+                  "<p>Brasília, 2 de maio de 1988; 100º da República.</p><p>Ministro</p>")
+        self.assertEqual(self.audit(decree)["status"], "defect")
+        complete = decree + "<p>REGULAMENTO</p><p>Art. 1º Regras gerais.</p>"
+        self.assertEqual(self.audit(complete, "REGULAMENTO Art. 1º Regras gerais.")["status"], "reviewed")
