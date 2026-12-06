@@ -58,7 +58,13 @@ the acts against the original independent census. The four source JSONL files ar
 `reports/gaps.jsonl` lists missing
 text or evidence. The `latest` symlink exposes the newest assembled store.
 Only a run passing all four audits and worker checks advances `complete`.
-Incomplete snapshots return exit status 1. Failed acquisition commands and
+The same command maintains `OUTPUT/serving/<source>.jsonl` for each source whose
+worker and source audit succeeded. Each link selects an immutable snapshot file.
+An incomplete or unreadable source keeps its previous link while other sources
+can advance. During migration an existing `complete` snapshot can seed the prior
+link. A source with no accepted generation has no serving file. If any source
+cannot be materialized, the run records the error in its snapshot audit and
+preserves the prior `latest` aggregate. Incomplete snapshots return exit status 1. Failed acquisition commands and
 per-source step receipts remain under `OUTPUT/workers` for retry.
 
 

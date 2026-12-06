@@ -372,7 +372,7 @@ def pointer(root, name, target):
     if path.exists() and not path.is_symlink():
         raise FileExistsError(f"Refusing to replace existing file {path}")
     tmp = root / f".{name}.{uuid4().hex}.tmp"
-    tmp.symlink_to(target.relative_to(root), target_is_directory=True)
+    tmp.symlink_to(os.path.relpath(target, root), target_is_directory=target.is_dir())
     os.replace(tmp, path)
 
 
@@ -385,23 +385,41 @@ def assemble(args, failures):
         (stage / "reports").mkdir(parents=True)
         audits = {}
         failures = dict(failures)
-        for source in SOURCES:
-            receipt = args.root / "workers" / source / "worker.json"
-            if receipt.is_file():
-                worker = json.loads(receipt.read_text())
-                if worker["state"] != "finished":
-                    failures.setdefault(source, worker)
-
+        assembled = True
         with (stage / "reports/gaps.jsonl").open("x", encoding="utf-8") as gaps:
             for source in SOURCES:
-                materialize_source(args, stage, source)
-                audits[source] = audit_source(source, stage, args.baseline, gaps)
+                try:
+                    receipt = args.root / "workers" / source / "worker.json"
+                    if receipt.is_file():
+                        worker = json.loads(receipt.read_text())
+                        if worker["state"] != "finished":
+                            failures.setdefault(source, worker)
+                    materialize_source(args, stage, source)
+                    audits[source] = audit_source(source, stage, args.baseline, gaps)
+                except (OSError, ValueError, KeyError, TypeError, sqlite3.Error,
+                        subprocess.CalledProcessError) as error:
+                    assembled = False
+                    failures[source] = str(error)
+                    audits[source] = dict(source=source, complete=False, error=str(error))
+                    (stage / f"{source}.jsonl").unlink(missing_ok=True)
         complete = not failures and all(a["complete"] for a in audits.values())
         result = dict(complete=complete, snapshot=name, worker_failures=failures, sources=audits)
         write_json(stage / "audit.json", result)
         destination = snapshots / name
         os.rename(stage, destination)
-        pointer(args.root, "latest", destination)
+        serving = args.root / "serving"
+        serving.mkdir(exist_ok=True)
+        for source, audit in audits.items():
+            filename = f"{source}.jsonl"
+            if audit["complete"] and source not in failures:
+                pointer(serving, filename, destination / filename)
+            elif not (serving / filename).is_symlink():
+                # Seed older deployments from their last accepted aggregate.
+                prior = args.root / "complete" / filename
+                if prior.is_file():
+                    pointer(serving, filename, prior.resolve(strict=True))
+        if assembled:
+            pointer(args.root, "latest", destination)
         if complete:
             pointer(args.root, "complete", destination)
         return result

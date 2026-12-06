@@ -107,7 +107,7 @@ def _discovered_documents(tar_path, manifest, skip_ids):
                 if canonical and canonical != record["id"]:
                     doc = official_sources.fetch_and_parse_urn(canonical, manifest)
                     alias_evidence = {"identity_lookup": lookup}
-            if doc["availability"] != "full_text" or not doc["articles"]:
+            if not doc["articles"]:
                 raise ValueError("No official article text in the selected publication")
         except (OSError, ValueError) as exc:
             return {**record, "text_acquisition_error": str(exc)}

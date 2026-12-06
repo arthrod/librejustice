@@ -46,3 +46,16 @@ def test_failed_hydration_keeps_discovery_record_and_error(inventory, monkeypatc
     assert inv.inventory_count == 1
     assert inv.documents[0]["availability"] == "metadata_only"
     assert "publisher temporarily unavailable" in inv.documents[0]["text_acquisition_error"]
+
+
+def test_partial_official_publication_keeps_articles_and_gap(inventory, monkeypatch):
+    path, manifest = inventory
+    partial = {"id": URN, "availability": "metadata_only", "articles": [{"number": "1", "text": "Art. 1º Texto."}],
+               "source_url": "https://legis.senado.leg.br/norma/1/publicacao/2",
+               "publication_gaps": [{"reason": "heading_without_content", "label": "ANEXO I"}]}
+    monkeypatch.setattr(parser.official_sources, "fetch_and_parse_urn", lambda *args: partial.copy())
+    doc = parser.parse_inventory(path, manifest).documents[0]
+    assert doc["articles"] == partial["articles"]
+    assert doc["publication_gaps"] == partial["publication_gaps"]
+    assert doc["availability"] == "metadata_only"
+    assert doc["discovery"]["id"] == URN

@@ -21,6 +21,7 @@ def digest(data):
 
 
 SEAL = "9c100ccc89a78f885e7a3509d583648c681106c08fba4a73038003492dc27424"
+SEAL_DIGESTS = {SEAL, "3b55666043cb13efec43565bf2815ca8e64de431f96564f09ae4d6ec65eb43f2"}
 ANNEX = re.compile(r"\b(?:anex[oa]s?|mapas?|tabelas?|quadros?|figuras?)\b", re.I)
 
 
@@ -71,6 +72,23 @@ def official(url):
     return parts.scheme == "https" and host.endswith((".gov.br", ".leg.br", ".jus.br", ".mp.br"))
 
 
+def text_gaps(text):
+    gaps = []
+    for match in sorted(set(re.findall(r"<<[^<>\n]{1,160}>>", text))):
+        gaps.append({"reason": "publisher_placeholder", "label": match})
+    last = text.rstrip().split("\n")[-1].strip()
+    if re.fullmatch(r"(?:ANEX[OA]S?|TABELAS?|MAPAS?|QUADROS?|FIGURAS?)(?:\s+[IVXLCDM\d]+)?[. :]*", last, re.I):
+        gaps.append({"reason": "heading_without_content", "label": last})
+    # An act may name its own annexes in an article yet stop at the signatures.
+    # Count a printed heading or body after signature as evidence to inspect.
+    split = re.split(r"(?im)^Brasília, [^\n]{1,150}(?:República|Republica)\.", text)
+    if len(split) > 1 and len([line for line in split[-1].splitlines() if line.strip()]) <= 4:
+        matches = re.findall(r"(?i)\b(?:anexo\s+[IVXLCDM]+\s+(?:a este|deste)\s+decreto|tabela anexa(?=, organizada))", text)
+        for label in sorted(set(matches)):
+            gaps.append({"reason": "referenced_annex_absent_after_signature", "label": label})
+    return gaps
+
+
 def inspect(doc, cache, archive, fetch):
     url = doc["source_url"]
     senate = re.fullmatch(r"https://legis\.senado\.leg\.br/norma/(\d+)/publicacao/(\d+)", url)
@@ -85,20 +103,9 @@ def inspect(doc, cache, archive, fetch):
     parser = References()
     parser.feed(html)
     parser.close()
-    assets, gaps = [], []
+    assets = []
     text = doc["text"].strip()
-    for match in sorted(set(re.findall(r"<<[^<>\n]{1,160}>>", text))):
-        gaps.append({"reason": "publisher_placeholder", "label": match})
-    last = text.splitlines()[-1].strip()
-    if re.fullmatch(r"(?:ANEX[OA]S?|TABELAS?|MAPAS?|QUADROS?|FIGURAS?)(?:\s+[IVXLCDM\d]+)?[. :]*", last, re.I):
-        gaps.append({"reason": "heading_without_content", "label": last})
-    # An act may name its own annexes in an article yet stop at the signatures.
-    # Count a printed heading or body after signature as evidence to inspect.
-    split = re.split(r"(?im)^Brasília, [^\n]{1,150}(?:República|Republica)\.", text)
-    if len(split) > 1 and len([line for line in split[-1].splitlines() if line.strip()]) <= 4:
-        matches = re.findall(r"(?i)\b(?:anexo\s+[IVXLCDM]+\s+(?:a este|deste)\s+decreto|tabela anexa(?=, organizada))", text)
-        for label in sorted(set(matches)):
-            gaps.append({"reason": "referenced_annex_absent_after_signature", "label": label})
+    gaps = text_gaps(text)
     for i, (role, ref) in enumerate(parser.assets, 1):
         link = urljoin(url, ref) if ref else ""
         item = {"role": role, "source_url": link if not ref.startswith("data:") else f"{url}#embedded-{i}"}
@@ -132,7 +139,7 @@ def inspect(doc, cache, archive, fetch):
                     with NamedTemporaryFile(dir=reference.parent, mode="w", delete=False) as handle:
                         json.dump(ref_data, handle)
                     Path(handle.name).replace(reference)
-            if digest(data) in {SEAL, "3b55666043cb13efec43565bf2815ca8e64de431f96564f09ae4d6ec65eb43f2"}:
+            if digest(data) in SEAL_DIGESTS:
                 continue
             item.update(blob(archive, data), media_type=media)
             reviewed = Path(__file__).with_name("reviewed")
@@ -266,6 +273,14 @@ def main():
                         article["source_page_spans"] = asset["page_spans"]
                     doc["articles"].append(article)
                     doc["text"] += "\n\n" + text
+            remaining = [gap for gap in doc.get("publication_gaps", [])
+                         if gap["reason"] in {"partial_republication", "no_official_articles", "incomplete_html"}]
+            remaining.extend(receipt["gaps"])
+            if remaining:
+                doc["publication_gaps"] = remaining
+                doc["availability"] = "metadata_only"
+            elif doc.pop("publication_gaps", None) and doc["articles"]:
+                doc["availability"] = "full_text"
             out.write(json.dumps(doc, ensure_ascii=False) + "\n")
             side.write(json.dumps(receipt, ensure_ascii=False) + "\n")
             inspected += 1

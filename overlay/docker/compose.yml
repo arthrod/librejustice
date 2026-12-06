@@ -7,6 +7,7 @@ x-build: &overlay-build
     UPSTREAM_IMAGE: jl-brazil-upstream:${JL_BUILD_COMMIT:?set JL_BUILD_COMMIT to the packaged revision}
 services:
   app:
+    profiles: !override [staging]
     command: ["/bin/sh", "-ec", "check-runtime && exec lj-server"]
     build: *overlay-build
     image: jl-brazil:${JL_BUILD_COMMIT}
@@ -24,6 +25,7 @@ services:
         bind:
           create_host_path: false
   cron:
+    profiles: !override [staging]
     environment:
       JL_OVERLAY_STORE_DIR: ${JL_CONTAINER_STORE:-/data/store}
     build: *overlay-build

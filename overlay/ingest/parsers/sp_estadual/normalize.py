@@ -305,6 +305,13 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
 
 def recover(db, root, doc, **options):
     result, state = recover_capture(db, root, doc, **options)
+    if state == "unclosed deletion obscures remaining ALESP text" and doc.get("availability") == "full_text":
+        pending = result.get("official_body_capture") or {}
+        previous = doc.get("capture") or {}
+        if (previous.get("role") in {"original_text", "consolidated_text"}
+                and re.fullmatch(r"[a-f0-9]{64}", previous.get("sha256", ""))
+                and pending.get("sha256") and pending["sha256"] != previous["sha256"]):
+            return {**doc, "pending_capture_review": {**pending, "reason": state}}, "previously_verified"
     if state != "verified" or doc.get("availability") != "full_text":
         return result, state
     prior = {str(a["number"]): a for a in doc.get("articles", [])

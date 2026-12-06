@@ -18,3 +18,5 @@
 !overlay/native/**
 **/__pycache__
 **/tests
+!overlay/release
+!overlay/release/*.py
