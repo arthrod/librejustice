@@ -329,7 +329,7 @@ def extract(body):
         if not (reviewed_sequence or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
             raise ValueError("quoted ALERJ article boundary requires review")
         fragment = content[match.start():end]
-        chapter = re.search(r'<div\b[^>]*>\s*<b>\s*(?:<font\b[^>]*>)?\s*(?:CAPÍTULO|TÍTULO|SEÇÃO|LIVRO)\b',
+        chapter = re.search(r'<div\b[^>]*>\s*(?:<br\b[^>]*>\s*)*<b>\s*(?:<font\b[^>]*>)?\s*(?:CAPÍTULO|TÍTULO|SEÇÃO|LIVRO)\b',
                             fragment, re.I)
         if chapter and not reviewed_sequence:
             fragment = fragment[:chapter.start()]

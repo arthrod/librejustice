@@ -870,3 +870,18 @@ def test_laws_385_and_395_preserve_enacted_article_boundaries():
     assert [a["number"] for a in articles] == ["1", "2"]
     assert "ACADEMIA BRASILEIRA DE LITERATURA" in articles[0]["text"]
     assert "Art. -1º" in body
+
+
+def test_law_466_keeps_centered_chapter_headings_outside_articles():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    path = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs/993c080b6907d8bbedee5abcf97d777676871d6420cbea481c8479bc011742bd.gz"
+    _, number, _, articles, _, body = extract(gzip.open(path).read())
+    assert number == "466"
+    assert [a["number"] for a in articles] == list(map(str, range(1, 19)))
+    for preceding, heading in ((7, "CAPÍTULO IV"), (14, "CAPÍTULO VII")):
+        assert heading in body
+        assert heading not in articles[preceding - 1]["text"]
+    assert "Do Licenciamento" in body
+    assert "Do Licenciamento" not in articles[6]["text"]
