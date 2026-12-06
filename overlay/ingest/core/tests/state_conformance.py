@@ -31,3 +31,21 @@ def check_snapshot(result: InventoryResult, *, full, metadata, failed, index_dig
             assert act["availability"] == "metadata_only" and not act["articles"]
             assert act["capture"]["role"] == "inventory" and act["capture"]["sha256"] == index_digest
     return indexed
+
+
+def check_publisher_capture(adapter, capture, *, digest, body_contains=(), article_contains=None,
+                            revoked=(), surviving=()):
+    """Replay publisher wording, annex boundaries and scoped repeal from frozen source bytes."""
+    assert capture.sha256 == digest
+    doc = adapter.parse(capture)
+    assert doc["id"] == capture.act["id"]
+    assert doc["availability"] == "full_text"
+    assert doc["capture"]["sha256"] == digest
+    assert all(text in doc["text"] for text in body_contains)
+    articles = {a["number"]: a for a in doc["articles"]}
+    for number, excerpt in (article_contains or {}).items():
+        assert excerpt in articles[number]["text"]
+    for number in revoked:
+        assert articles[number].get("status") == "revoked"
+    for number in surviving:
+        assert articles[number].get("status") != "revoked"

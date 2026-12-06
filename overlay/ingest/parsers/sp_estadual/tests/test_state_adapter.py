@@ -156,3 +156,40 @@ def test_ambiguous_legal_heading_requires_publisher_record_identity(monkeypatch)
         adapter.parse(capture(body))
     link = b'<a href="https://www.al.sp.gov.br/norma/2035">Ficha informativa</a>'
     assert adapter.parse(capture(body + link))["id"] == act["id"]
+
+
+def test_adapter_conformance_on_signed_annex_table_and_repeal():
+    import gzip
+    import json
+    from overlay.ingest.core.state_adapter import StateCapture
+    from overlay.ingest.core.tests.state_conformance import check_publisher_capture
+    from overlay.ingest.core.runner import IncompleteInventoryError
+    import pytest
+
+    adapter = sp_estadual.StateAdapter({}, selected_urls={})
+    receipts = {r["file"]: r for r in json.loads((RAW / "s2/captures.json").read_bytes())}
+    def captured(name, kind, number, date, publisher_id):
+        receipt = receipts[name]
+        info = {"id": f"urn:lex:br;sao.paulo:estadual:{kind}:{date};{number}",
+                "doc_type": kind, "date": date, "number": number, "id_norma": publisher_id,
+                "title": "", "text": "Ficha legislativa", "source_situation": "1",
+                "source_url": receipt["source_url"], "status": "in_force",
+                "capture": {"sha256": receipt["sha256"]}}
+        raw = gzip.decompress((RAW / "s2" / name).read_bytes())
+        return StateCapture(info, receipt["source_url"], raw, "2026-12-05T00:00:00Z")
+    decree = captured("decreto-65846.html.gz", "decreto", "65846", "2021-07-02", "198965")
+    check_publisher_capture(adapter, decree, digest=receipts["decreto-65846.html.gz"]["sha256"],
+                            article_contains={"ANEXO I": "PROCESSO", "ANEXO II": "PROCESSO"})
+    ato = captured("ato-115.html.gz", "ato.do.presidente", "115", "2024-11-13", "210214")
+    check_publisher_capture(adapter, ato, digest=receipts["ato-115.html.gz"]["sha256"],
+                            body_contains=("Vitão do Cachorrão", "REPUBLICANOS"))
+    damaged = captured("lc-1193.html.gz", "lei.complementar", "1193", "2013-01-02", "169111")
+    with pytest.raises(IncompleteInventoryError, match="unclosed deletion"):
+        adapter.parse(damaged)
+    info = dict(decree.act, id="urn:lex:br;sao.paulo:estadual:lei:1989-03-01;6374",
+                doc_type="lei", date="1989-03-01", number="6374", id_norma="25030",
+                source_url="https://www.al.sp.gov.br/norma/25030")
+    raw = (RAW / "eval-6374.html").read_bytes()
+    citation = StateCapture(info, "https://www.al.sp.gov.br/repositorio/legislacao/lei/1989/lei-6374-01.03.1989.html",
+                            raw, decree.fetched_at)
+    check_publisher_capture(adapter, citation, digest="5a55d47c42b8dff5368b47869e6ad7ba533e2a0b89a62e07c75e61063c37c2ea", revoked=("29",), surviving=("19", "2"))
