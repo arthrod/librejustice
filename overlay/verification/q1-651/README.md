@@ -15,9 +15,12 @@ Rio's pages contain 240 entries with 15 overlaps. The next publisher offset is 2
 
 ## Reproduce the run
 
-From the repository root in the overlay Python environment, use a new output directory.
+Run the historical comparison with the parser and captures from the cohort commit. Later imports can add full texts and correct dates for the same sampled identifiers. From the repository root in the overlay Python environment:
 
 ```sh
+checkout=$(mktemp -d)
+git archive 21ebd67056430567a5c527cb21f1bd520bed5ebe overlay | tar -x -C "$checkout"
+cd "$checkout" || exit 1
 out=$(mktemp -d)
 python -m overlay.ci.q1_publishers ac --output "$out/ac" \
     --observations overlay/verification/q1-651/observations \
