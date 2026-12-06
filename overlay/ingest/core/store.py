@@ -167,6 +167,12 @@ class JsonlStore:
         if self.source_id == "pr_estadual":
             migrated = self._migrate_alep_metadata(doc)
         existing = self._records.get(doc_id)
+        if (self.source_id == "rj_estadual" and existing
+                and doc.get("metadata_only_reason") == "missing_detailed_budget_annexes"
+                and doc.get("source_url") == existing.get("source_url")
+                and doc.get("capture", {}).get("sha256") == existing.get("capture", {}).get("sha256")
+                and doc.get("capture", {}).get("sha256")):
+            authoritative = True
         if (not authoritative and existing and existing.get("availability") == "full_text"
                 and doc.get("availability") == "metadata_only"):
             capture = doc.get("capture") or {}

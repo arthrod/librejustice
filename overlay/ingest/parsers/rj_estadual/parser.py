@@ -112,8 +112,18 @@ SIGNED_DATES = {
 }
 
 
+# The captured budget summaries end at the signatures, before the detailed annexes.
+INCOMPLETE_BUDGET_CAPTURES = {
+    "b1a5f92204455e4f5fd43535cf2d2962d3ff043848e06e3231fdf4c16e7fee85",
+    "7f45e34ecf88cbe98486d9981d6f2ffd7753454b5efecbc85c1c697b9b6add83",
+}
+
+
 def parse(raw_input, manifest):
     doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract)
+    if doc["capture"]["sha256"] in INCOMPLETE_BUDGET_CAPTURES:
+        doc.update(availability="metadata_only", text="", articles=[],
+                   metadata_only_reason="missing_detailed_budget_annexes")
     signed = SIGNED_DATES.get(doc["capture"]["sha256"])
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]

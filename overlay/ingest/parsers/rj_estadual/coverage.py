@@ -27,14 +27,16 @@ def reconcile(catalog, act_archive, manifest, pages):
         records[failure.id].update(bucket="failed", reason=failure.error, act_url=failure.source_url)
     for doc in acts.documents:
         key = urlsplit(doc["source_url"]).path.rsplit("/", 1)[-1].lower()
-        if key not in records or not doc["articles"]:
+        if key not in records or (doc["availability"] == "full_text" and not doc["articles"]):
             raise ValueError("act has no matching catalog record or verified articles")
         row = records[key]
         if row["number"] != doc["number"] or row["year"] != int(doc["date"][:4]):
             raise ValueError("catalog and act identities disagree")
         if row["status"] != doc["status"]:
             row.update(status="unknown", status_conflict=doc.get("status_evidence"))
-        row.update(bucket="full_text", article_count=len(doc["articles"]), act_sha256=doc["capture"]["sha256"])
+        if doc.get("metadata_only_reason"):
+            row["reason"] = doc["metadata_only_reason"]
+        row.update(bucket=doc["availability"], article_count=len(doc["articles"]), act_sha256=doc["capture"]["sha256"])
     return {
         "inventory_count": index["count"], "catalog_complete": index["complete"],
         "next_publisher_offset": index["next_start"],
