@@ -26,7 +26,7 @@ E1 has a legislature entry for all 26 states and the Federal District. The table
 | RN | Assembleia Legislativa do Rio Grande do Norte | unverified | Directory entry only |
 | RO | Assembleia Legislativa de Rondônia | unverified | Directory entry only |
 | RR | Assembleia Legislativa de Roraima | unverified | Directory entry only |
-| RS | Assembleia Legislativa do Rio Grande do Sul | blocked | No response within 20 s |
+| RS | Assembleia Legislativa do Rio Grande do Sul | sampled | Diário Oficial of 17 April 2018, Lei 15.149/2018, p. 5 |
 | SC | Assembleia Legislativa de Santa Catarina | unverified | Portal returned HTML |
 | SE | Assembleia Legislativa de Sergipe | unverified | Directory entry only |
 | SP | Assembleia Legislativa de São Paulo | sampled | Pinned LC 863/1999 |
