@@ -537,12 +537,14 @@ def _extract_senado_publication_date(doc_el: ET.Element | None) -> str | None:
     return None
 
 
-def _act_commencement(articles, publication_date):
+def _act_commencement(articles, publication_date, doc_type):
     """Read a standalone, unqualified act-wide clause from a numbered article."""
     if not publication_date:
         return None
     clauses = []
     for article in articles:
+        if re.search(r"\b(?:anexo|regulamento|apêndice)\b", article.get("title_path", ""), re.I):
+            continue
         text = article["text"]
         if re.search(r"\bentra(?:rá)? em vigor\b", text, re.I):
             clauses.append(" ".join(text.split()).lower())
@@ -555,6 +557,9 @@ def _act_commencement(articles, publication_date):
         clauses[0],
     )
     if not clause:
+        return None
+    is_decree = "este decreto" in clauses[0]
+    if (is_decree and doc_type != "decreto") or (not is_decree and doc_type not in {"lei", "lei.complementar"}):
         return None
     days = clause[1] or "0"
     offset = 180 if days == "cento e oitenta" else int(days)
@@ -970,7 +975,7 @@ def parse_senado_document(
             for pub in doc_el.findall(".//publicacao")
             if (pub.findtext("tipo") or "").strip() == "PUB"
         ), None)
-        if commencement := _act_commencement(articles, original_date):
+        if commencement := _act_commencement(articles, original_date, doc_type):
             doc["commencement_date"] = commencement
     return doc
 
