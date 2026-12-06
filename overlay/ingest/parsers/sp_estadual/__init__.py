@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from overlay.ingest.core.runner import IncompleteInventoryError
 from overlay.ingest.parsers.sp_estadual import alesp, parser
+from overlay.ingest.parsers.sp_estadual.adapter import StateAdapter
 from overlay.ingest.parsers.sp_estadual.alesp import resolve_article_at
 from overlay.ingest.parsers.sp_estadual.parser import (
     count_index,
@@ -12,6 +13,7 @@ from overlay.ingest.parsers.sp_estadual.parser import (
 
 __all__ = [
     "IncompleteInventoryError",
+    "StateAdapter",
     "alesp",
     "count_index",
     "count_inventory",
