@@ -278,6 +278,7 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    "7a4c39ade501d67854dc02a7feb896672624c975e6ba8fd6160765554fb274b7": "article_2_absent_from_publisher_edition",
     # The financial code interleaves earlier provisions with amendments by
     # Laws 3506/2000 and 6072/2011, including the inserted article 169-A.
     "41119049973375e38bb7eb6fa769282169859c8fafab4c3eabd90585e876fa5a": "financial_code_amendment_versions_require_review",
@@ -370,6 +371,10 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading",
                    publisher_edition_note="A fórmula de promulgação menciona 25 de setembro de 1980. "
                                           "O cabeçalho e a assinatura indicam 26 de setembro de 1980.")
+    if digest == "7a4c39ade501d67854dc02a7feb896672624c975e6ba8fd6160765554fb274b7":
+        doc.update(date_source="publisher_heading", printed_signature_date="1980-06-26",
+                   publisher_edition_note="O cabeçalho indica 26 de setembro de 1980. "
+                                          "A assinatura indica 26 de junho e o texto passa do art. 1º ao art. 3º.")
     if digest == FUNARJ_291:
         doc["consolidated"] = True
         first = doc["articles"][0]
