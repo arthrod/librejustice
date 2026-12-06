@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 316,
-    "metadata_only": 4626
+    "full_text": 317,
+    "metadata_only": 4625
   },
   "catalog_complete": false,
   "failed_records": [
@@ -19,13 +19,14 @@
     "amended_text_and_annex_tables_require_review": 1,
     "approved_development_plan_not_in_capture": 1,
     "article_8_absent_from_publisher_edition": 1,
+    "military_pay_versions_require_review": 1,
     "missing_career_positions_annex": 1,
     "missing_commissioned_post_allocation_annex": 1,
     "missing_detailed_budget_annexes": 4,
     "missing_investment_budget_annexes": 1,
     "missing_pay_tables_i_and_ii": 1,
     "missing_table_ii": 1,
-    "no_verified_original_in_import": 4610,
+    "no_verified_original_in_import": 4608,
     "pension_amendment_versions_require_review": 2,
     "police_gratuity_versions_require_review": 1,
     "tax_amendment_target_requires_review": 1
