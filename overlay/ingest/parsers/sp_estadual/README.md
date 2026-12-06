@@ -126,3 +126,5 @@ A document enters the full-text count once its body and every listed volume
 have verified text. New printed budget glyphs require a calibrated native RGB
 cell, its grid phase and independently read labels from the archived government
 scan. Unrecognized marks remain in the review draft with source coordinates.
+
+The offline Tier A recovery compares archived editions by publisher ID and writes a separate candidate. [Replay command, capture decisions and measured coverage](../../../inventories/sp_estadual/recovery-572.md)
