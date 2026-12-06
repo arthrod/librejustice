@@ -120,3 +120,10 @@ class AttachmentAuditTest(TestCase):
         self.assertEqual(self.audit(f"<p>{clause}.</p>")["references"][0]["kind"], "external_reference")
         for unresolved in (clause.replace("231/84", "a identificar"), clause + " e tabela deste decreto"):
             self.assertTrue(self.audit(f"<p>{unresolved}.</p>")["gaps"])
+
+    def test_military_staff_membership_requires_context_for_every_reference(self):
+        for phrase in ("um Oficial‑General do Quadro de Médicos do Corpo de Saúde da Marinha",
+                       "prevista para cada Corpo ou Quadro da respectiva Força"):
+            self.assertEqual(self.audit(f"<p>{phrase}.</p>")["references"][0]["kind"], "staff_membership")
+            self.assertTrue(self.audit(f"<p>{phrase}, conforme tabela anexa.</p>")["gaps"])
+        self.assertTrue(self.audit("<p>Ver Quadro de Médicos do Corpo de Saúde da Marinha.</p>")["gaps"])
