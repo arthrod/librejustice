@@ -885,3 +885,22 @@ def test_law_466_keeps_centered_chapter_headings_outside_articles():
         assert heading not in articles[preceding - 1]["text"]
     assert "Do Licenciamento" in body
     assert "Do Licenciamento" not in articles[6]["text"]
+
+
+def test_law_390_indexes_only_consolidated_provisions_with_attribution():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    digest = "40bc94dbc3b61082a8574de9f81298a28007436472272eb3e0903c10e9e07ba2"
+    _, number, _, articles, _, body = extract(gzip.open(archive / (digest + ".gz")).read())
+    assert number == "390"
+    assert [a["number"] for a in articles] == ["1", "2", "2-A", "3"]
+    first, second, inserted, _ = articles
+    assert "Fica instituído o Dia do Ex-Combatente" not in body
+    assert "Dia dos Eméritos Combatentes" in first["text"]
+    assert first["editorial_notes"] == ["Redação dada pela Lei 10398/2024"]
+    assert "Durante a semana" not in second["text"]
+    assert "Durante a semana" in inserted["text"]
+    assert "Monumento aos Mortos da Segunda Guerra Mundial" in inserted["text"]
+    assert inserted["editorial_notes"] == ["Art. 2ª-A incluído pela Lei 10398/2024"]

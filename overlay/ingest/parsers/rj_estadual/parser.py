@@ -28,6 +28,7 @@ CENTERED_DATELINES = {
     ASSEMBLY_PROMULGATION_400: "Rio de Janeiro 6 de janeiro de 1981",
     "8fbf7f2badbc4455087a94b48d3dfcfd49e843d9b511d4b601b36081ca01306f": "Rio de Janeiro , 20 de outubro de 1981",
 }
+VETERANS_DAY_390 = "40bc94dbc3b61082a8574de9f81298a28007436472272eb3e0903c10e9e07ba2"
 POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
 AMENDMENT_SEQUENCES = {
     # Law 385 quotes three regular-weight provisions from two decree-laws.
@@ -189,6 +190,25 @@ def extract(body):
         current_section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
         return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(
             re.split(r"</b>", current_section, maxsplit=1, flags=re.I)[-1])
+    if hashlib.sha256(body).hexdigest() == VETERANS_DAY_390:
+        current = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
+        operative = legal_text(re.sub(r"<s>.*?</s>", "", article_section[0], flags=re.I | re.S))
+        provisions = re.search(
+            r"(Art\. 1º .+?)\s*\((Redação dada pela Lei 10398/2024)\) "
+            r"(Art\. 2º - .+?) \*(Art\. 2ª-A\. .+?) \* "
+            r"\((Art\. 2ª-A incluído pela Lei 10398/2024)\) (Art\. 3º - .+)$",
+            operative,
+        )
+        if not provisions:
+            raise ValueError("unexpected consolidated provisions in ALERJ Law 390")
+        first, first_note, second, inserted, inserted_note, final = provisions.groups()
+        articles = [start_article(number, wording, []) for number, wording in (
+            ("1", first), ("2", second), ("2-A", inserted), ("3", final),
+        )]
+        articles[0]["editorial_notes"] = [first_note]
+        articles[2]["editorial_notes"] = [inserted_note]
+        return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(
+            re.split(r"</b>", current, maxsplit=1, flags=re.I)[-1])
     content = article_section[0]
     # Some originals print the ordinal in the same regular-weight font as its text.
     # In these editions bold marks the amending law's own articles.
@@ -610,7 +630,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1981-01-06",
                    publisher_edition_note="O cabeçalho e a fórmula de promulgação identificam a lei "
                                           "como de 5 de janeiro de 1981. A assinatura é de 6 de janeiro.")
-    if digest == POLICE_MEDALS_455:
+    if digest in {VETERANS_DAY_390, POLICE_MEDALS_455}:
         doc["consolidated"] = True
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
