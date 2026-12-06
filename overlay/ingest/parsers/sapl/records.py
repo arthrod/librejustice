@@ -95,12 +95,13 @@ def _apply_reviewed_acre_budget(doc, row):
     if len(parts) != 4:
         raise ValueError("Acre budget law provision boundaries differ from the review")
     articles = [start_article(str(i), part.strip(), []) for i, part in enumerate(parts[1:], 1)]
-    if uid == 1196:
-        annexes = re.split(r"(?m)^[\f \t]*(?=ANEXO I{1,2}[ \t]*$)", text)
-        if len(annexes) != 3:
-            raise ValueError("Acre law 214 requires both budget annexes")
-        for label, body in zip(("I", "II"), annexes[1:], strict=True):
-            articles.append(start_article(f"anexo-{label}", body.strip(), []))
+    labels = ("I", "II") if uid == 1196 else ("ÚNICO",)
+    annexes = re.split(r"(?m)^[\f \t]*(?=ANEXO (?:I{1,2}|ÚNICO)[ \t]*$)", text)[1:]
+    for label, body in zip(labels, annexes, strict=True):
+        if body.splitlines()[0].strip() != f"ANEXO {label}":
+            raise ValueError("Acre budget annex differs from its reviewed heading")
+        key = "unico" if label == "ÚNICO" else label
+        articles.append(start_article(f"anexo-{key}", body.strip(), []))
     doc.pop("metadata_only_reason")
     doc.update(text=text, articles=articles, availability="full_text", date_source="original_text",
                source_url=receipt["url"], fetched_at=receipt["fetched_at"],

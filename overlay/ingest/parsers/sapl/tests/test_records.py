@@ -112,3 +112,19 @@ def test_acre_law_214_exports_both_budget_annexes():
     assert [p["num"] for p in passages] == ["1", "2", "3", "anexo-I", "anexo-II"]
     for p, heading in zip(passages[-2:], ["CRÉDITOS SUPLEMENTARES", "ANULAÇÕES"], strict=True):
         assert heading in p["versions"][0]["texte"]
+
+
+def test_acre_law_502_exports_the_whole_single_annex():
+    from overlay.loader.corpus import corpus_document
+    root = ROOT / "overlay/inventories/sapl/ac"
+    for page in root.glob("[0-9]*.json.gz"):
+        raw = gzip.decompress(page.read_bytes())
+        row = next((r for r in json.loads(raw)["results"] if r["id"] == 1513), None)
+        if row:
+            break
+    doc = normalize("ac", row, hashlib.sha256(raw).hexdigest())
+    passages = corpus_document(doc)["articles"]
+    assert [p["num"] for p in passages] == ["1", "2", "3", "anexo-unico"]
+    source = Path(records.__file__).with_name("ac_reviewed") / "1513.txt"
+    annex = source.read_text().split("ANEXO ÚNICO", 1)[1]
+    assert passages[-1]["versions"][0]["texte"] == ("ANEXO ÚNICO" + annex).strip()
