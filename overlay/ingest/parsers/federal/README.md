@@ -108,3 +108,35 @@ A fresh collection uses a new directory. Supply `--previous /data/senate/run-1` 
 Nine annual list responses from the December 2026 survey are archived in [the Senate sample](../../../inventories/federal/senate/summary.json). They contain 15,123 publisher rows for 15,076 distinct Senate IDs. The years are 1891, 1920, 1946, 1970, 1990, 2005, 2015, 2020 and 2025. Each ZIP member contains the original response bytes. The summary includes hashes, request URLs, the publisher's version string and per-year duplicate IDs. These are annual list counts. Complete detail retrieval and enumeration of the other years remain open.
 
 Use `--annual-sample` to reuse these historical annual lists during a freeze. Other missing captures, including each act’s detail, still require either the matching local receipt or identified network collection. Omit the flag to collect new lists.
+
+### F2 sampled inventory cross-check (#487)
+
+Run `python -m overlay.ingest.parsers.federal.legin_crosscheck` offline. The
+Câmara archive preserves the complete first (and only) result page of each
+selected federal year/type query, with URLs and hashes in
+`overlay/inventories/federal/camara/sources.json`. The comparison reads the
+separate frozen Senate annual responses. The common identity is act type,
+signature date and number including any letter suffix (e.g. Lei 14-A/1891).
+Repeated identities count once. The discrepancy rate is the count of IDs found
+on just one side divided by the count found on either side, per year and type.
+Above 1%, the two directional ID lists are open questions until investigated.
+
+| Year | Selected type | Matched / distinct union |
+|---|---|---|
+| 1891 | Numbered ordinary law | 8/8 |
+| 1920 | Numbered ordinary law | 4/4 |
+| 1946 | Numbered ordinary law | 12/12 |
+| 1970 | Complementary law | 5/5 |
+| 1988 | Complementary law | Unmeasured (2 Câmara IDs) |
+| 1990 | Complementary law | 2/2 |
+| 2005 | Complementary law | 3/3 |
+| 2015 | Complementary law | 5/5 |
+| 2020 | Complementary law | 5/5 |
+| 2025 | Complementary law | 13/13 |
+
+These single-type strata keep acquisition to one result page per year.
+The nine comparisons cover 57 distinct IDs. All nine rates are 0%.
+All-type annual reconciliation and the tenth paired year remain open. The
+1988 Senate annual response is missing from the freeze. The prior Senate robots
+403 precludes fetching it in this run. A secondary archive or two individually
+located laws cannot establish the missing annual enumeration.

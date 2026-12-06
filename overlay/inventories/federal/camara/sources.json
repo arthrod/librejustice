@@ -1,0 +1,55 @@
+{
+  "captured_utc": "2026-12-06",
+  "years": {
+    "1891": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Ordin%C3%A1ria&ano=1891",
+      "sha256": "ac5a493b49c4b48177e421639312a755fc8a7359e172e9b1b7ce44e3a10f5264",
+      "senate_type": "LEI-n"
+    },
+    "1920": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Ordin%C3%A1ria&ano=1920",
+      "sha256": "9e457f624411fc704f6f8af1047a8ac5bca0c2062000d98f496b6a22196c63d4",
+      "senate_type": "LEI-n"
+    },
+    "1946": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Ordin%C3%A1ria&ano=1946",
+      "sha256": "50505a2a74dd44224d48a2972f2bf12244e7b86b9f295a01de7b48ba661f1bc9",
+      "senate_type": "LEI-n"
+    },
+    "1970": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Complementar&ano=1970",
+      "sha256": "a5ea540f0ba1da5dfa425a0b6cb7e5d301f767d89175bfb3437b1df1e9e74bc0",
+      "senate_type": "LCP"
+    },
+    "1988": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Complementar&ano=1988",
+      "sha256": "1eabb70cd9f82dab4ba094263f4091671e57a6026e06ba5f2b8eb54d9231ef23",
+      "senate_type": "LCP"
+    },
+    "1990": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Complementar&ano=1990",
+      "sha256": "b9a0bde73a9ecfdc153c470886ebc6e179e28ba9f68f7558fda20fd234296a24",
+      "senate_type": "LCP"
+    },
+    "2005": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Complementar&ano=2005",
+      "sha256": "404d62d00f40f151c3f1b1fb4c4bf5008eda7215678cb686f3f5f8f64fa5c5f4",
+      "senate_type": "LCP"
+    },
+    "2015": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Complementar&ano=2015",
+      "sha256": "f754a7abe380a2fd83b0fb2b33312320ea8c4af9d4d244eb519813f552ea864c",
+      "senate_type": "LCP"
+    },
+    "2020": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Complementar&ano=2020",
+      "sha256": "09731d4c3130a59debd33f4e22c5a13ebf8bb24d5b53f438eba980b4871c8f04",
+      "senate_type": "LCP"
+    },
+    "2025": {
+      "url": "https://www.camara.leg.br/legislacao/busca?abrangencia=Legisla%C3%A7%C3%A3o+Federal&tipo=Lei+Complementar&ano=2025",
+      "sha256": "3108be04d2299bfdf6dd329c8514057b5e34722c7e6597b11cdd5218322b4265",
+      "senate_type": "LCP"
+    }
+  }
+}
