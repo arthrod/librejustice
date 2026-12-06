@@ -2661,7 +2661,7 @@ captures:
     fetched_at: "2026-12-06T08:12:55.346043+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/transcriptions.json
-    sha256: 492257e5d41912e3ab670886d589c907da80b4fcdd689c109f144067f506ec46
+    sha256: ab046c89f46884778fa09b9d7b920bb02c7c83823f8a76e4328026683a24820d
     role: generated_record
     media_type: application/json
     url: fixture://overlay/fixtures/raw/sapl/am/transcriptions.json
@@ -2994,3 +2994,10 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/a5ee2af91138ce14032565ae0070f849.json
+
+  - path: overlay/fixtures/raw/sapl/am/12096.pdf
+    sha256: 15d4a596dcc1b0e55d56e101d5872f5c8fa8889aa8f1bd3007d90e6478b5c196
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2022/12096/6022.pdf
+    fetched_at: "2026-12-06T08:23:56.256215+00:00"
