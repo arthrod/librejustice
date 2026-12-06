@@ -1213,6 +1213,13 @@ def parse(raw_input, manifest):
         if digest == "333161758997bbd2b57e5fc0d8e5388cd165ebb3e168941bfa344f0bfd4857d6":
             opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas")
             doc.update(publication_clause([{"text": opening}], publication))
+        if digest in {
+            "aae598a5d431834e730deb2aa80bc1ee9252402f521b70301ff0e8541b91dd16",
+            "5d556da2cef0d6d85ab626383b37fadbae128f007236ef0abb14bd047eca53b5",
+        }:
+            # The commencement formula precedes distinct repeal and regulatory provisions.
+            opening = doc["articles"][-1]["text"].split(", revogad", 1)[0]
+            doc.update(publication_clause([{"text": opening}], publication))
         if digest == PROSECUTOR_FINANCE_624:
             # Article 7 follows the fixed commencement date with a separate repeal.
             opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas as disposições em contrário")
