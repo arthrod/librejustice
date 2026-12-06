@@ -430,6 +430,11 @@ def test_budget_for_1980_uses_signed_date_and_discloses_missing_annexes():
     docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
     law, = [doc for doc in docs if doc["number"] == "277"]
     assert law["date"] == "1979-11-26" and law["id"].endswith("1979-11-26;277")
+    investment, = [doc for doc in docs if doc["number"] == "278"]
+    assert investment["date"] == "1979-11-26"
+    assert investment["availability"] == "metadata_only"
+    assert investment["metadata_only_reason"] == "missing_investment_budget_annexes"
+    assert investment["status"] == "revoked"
     assert law["catalogue_date"] == "1979-12-26"
     assert law["date_source"] == "signed_original"
     assert law["availability"] == "metadata_only"
