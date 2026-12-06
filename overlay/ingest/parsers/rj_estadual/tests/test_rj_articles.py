@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 9745
-    assert report["inventory_count"] == 9744
+    assert report["inventory"]["catalogue_records"] == 9759
+    assert report["inventory_count"] == 9758
     for number, date, publication, count in [
         ("661", "1983-05-23", "1983-05-24", 3),
         ("662", "1983-06-15", "1983-06-16", 2),
@@ -196,6 +196,11 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert "art. 456" in law678["text"]
     assert law678["publication_date"] == law678["commencement_date"] == "1983-10-26"
     assert law678["status"] == "in_force"
+    law679, = [doc for doc in docs if doc["number"] == "679" and doc.get("date") == "1983-11-07"]
+    assert [article["number"] for article in law679["articles"]] == ["1", "2"]
+    assert law679["printed_signature_date"] == "1983-11-08"
+    assert law679["publication_date"] == law679["commencement_date"] == "1983-11-09"
+    assert law679["status"] == "in_force"
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
