@@ -146,3 +146,20 @@ def test_amazonas_transcriptions_require_matching_publisher_identity():
                        dict(texto_integral=doc["source_url"] + ".old")]:
             changed = normalize("am", dict(row, **change), digest)
             assert changed["availability"] == "metadata_only" and changed["articles"] == []
+
+
+def test_metadata_reason_preserves_what_the_publisher_reported_about_the_original():
+    row, digest = captured("ro", 4105)
+    row.pop("texto_integral", None)
+    for fields, status, reason in [
+        ({}, "field_absent", "The publisher record omits the original text field."),
+        ({"texto_integral": None}, "no_link", "The publisher catalogue lists no original text link."),
+        ({"texto_integral": 14}, "invalid_value", "The publisher original text field is not a link."),
+        ({"texto_integral": "https://example.test/a.pdf"}, "link_supplied",
+         "The linked original has no verified text in this import."),
+    ]:
+        entry = {**row, **fields}
+        assert records.original_link_status(entry) == status
+        doc = normalize("ro", entry, digest)
+        assert doc["metadata_only_reason"] == reason
+        assert doc["capture"]["sha256"] == digest and doc["articles"] == []

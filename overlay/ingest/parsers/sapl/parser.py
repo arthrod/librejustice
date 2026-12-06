@@ -1,9 +1,11 @@
 """Normalize a local SAPL inventory through the shared ingestion runner."""
+from collections import Counter
 from pathlib import Path
 
 from overlay.ingest.core.runner import InventoryResult
 from overlay.verification.ro_publication import verified_publication
-from .records import survey_document, is_bill, normalize_record
+from .inventory import state_tier
+from .records import survey_document, is_bill, normalize_record, original_link_status
 from .replay import replay_inventory
 
 
@@ -15,6 +17,7 @@ def parse_snapshot(raw_input, manifest, *, include_acquisition=True):
     evidence, captured = replay_inventory(uf, Path(raw_input))
     excluded = []
     eligible = []
+    link_counts = {tier: Counter() for tier in ("A", "B", "C")}
     for entry in captured:
         if is_bill(entry.row):
             # An incompatible title on a reviewed law is an identity conflict.
@@ -25,6 +28,8 @@ def parse_snapshot(raw_input, manifest, *, include_acquisition=True):
                              "reason": "bill"})
         else:
             eligible.append(entry)
+            link_counts[state_tier(entry.row)][original_link_status(entry.row)] += 1
+    evidence["original_links_by_tier"] = {tier: dict(counts) for tier, counts in link_counts.items()}
     evidence["excluded"] = excluded
     evidence["eligible_observed"] = len(eligible)
     documents = (normalize_record(uf, entry.row, entry.page, entry.page_sha256, manifest,
