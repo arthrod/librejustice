@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8905
-    assert report["inventory_count"] == 8904
+    assert report["inventory"]["catalogue_records"] == 8919
+    assert report["inventory_count"] == 8918
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -1451,3 +1451,24 @@ def test_tax_staff_law_keeps_published_wording_and_marks_article_one_revoked():
     assert articles[0]["text"] == "Art. 1º - (Revogado)"
     assert articles[0]["editorial_notes"] == ["Revogado pela Lei 2565/96"]
     assert "será computado o tempo de exercício" in rendition
+
+
+def test_fire_service_fund_preserves_consolidated_and_historical_wording():
+    import gzip
+
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    path = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    raw = gzip.decompress(
+        (path / "ffaa2333755e0ec099d89083129d4b66eacafb3b3236657c779719c13ed311ba.gz").read_bytes()
+    )
+    _, number, date, articles, status, rendition = extract(raw)
+    assert (number, date, status) == ("622", "1982-12-02", "Em Vigor")
+    assert [article["number"] for article in articles] == list("12345678")
+    assert "Fica instituído" in articles[0]["text"]
+    assert "IV - pagamento" in articles[0]["text"]
+    assert len(articles[1]["editorial_notes"]) == 3
+    assert articles[1]["editorial_notes"][-1] == "Parágrafo incluído pela pela Lei 10167/023"
+    assert "somente poderá ser aplicado" in articles[5]["text"]
+    assert "mercado aberto de capitais" in articles[5]["text"]
+    assert "Nova redação dada pelo art. 5º da Lei 3347/99" in rendition
