@@ -127,8 +127,9 @@ def replay(root):
 
 def verified_publication(record, root=ROOT):
     """Replay the reviewed gazette for the matching publisher row, rejecting collisions."""
+    original_link = record.get("texto_integral")
     if (record.get("id") != SPECIMEN_ID and record.get("link_detail_backend") != "/norma/12085"
-            and "/12085/" not in (record.get("texto_integral") or "")
+            and not (isinstance(original_link, str) and "/12085/" in original_link)
             and (str(record.get("numero")), record.get("ano"), record.get("tipo")) != ("1233", 2024, 2)):
         return None
     proof, fetched_at = _replay(root, record)
