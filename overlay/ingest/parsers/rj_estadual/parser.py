@@ -45,7 +45,9 @@ IPALERJ_BENEFITS_491 = "bb030874fac9adfcecca32d257079e13645cf892858067f1ebb43708
 MUNICIPAL_SEATS_541 = "f7545fdeab863832632262c6ef54c347d08117da51c28c48ac63f98fbe59783b"
 ADMIN_APPEALS_598 = "6538588683f63d4dd19b7503e0bca84032e79203195bd21e782877c765230acf"
 JUDICIARY_REORGANIZATION_606 = "f53f3648959030a0a02a8c5d70d08af9d69d81d20bcfb24c87748aedc6edc095"
+DEVELOPMENT_PROGRAM_609 = "c55ee0bb3588fd5fad2fbbb0b5ae2fc9ea6ef8394cf1571a408536541d8b7875"
 AMENDMENT_SEQUENCES = {
+    DEVELOPMENT_PROGRAM_609: [1, 6, 1, 2, 2, 3],
     JUDICIARY_REORGANIZATION_606: [1, 2, 17, 18, 31, 32, 33, 34, 3, 4, 5],
     ADMIN_APPEALS_598: [1, 2, 3, 4, 5, 8, 15, 16, 17, 2, 3],
     # Law 585 quotes three articles of the judicial code in regular weight.
@@ -451,6 +453,11 @@ def extract(body):
         if [int(number) for _, number in markers] != reviewed_sequence:
             raise ValueError("unexpected quoted ALERJ articles inside article 1")
         markers = [markers[0], markers[-1]]
+    if digest == DEVELOPMENT_PROGRAM_609:
+        # Article 1 bolds the three amended decree-law article labels.
+        if [int(number) for _, number in markers] != reviewed_sequence:
+            raise ValueError("unexpected quoted development programme articles")
+        markers = [markers[0], *markers[-2:]]
     if digest == TAX_APPEALS_547:
         # The first article quotes nine amended Tax Code articles in bold.
         if [int(number) for _, number in markers] != reviewed_sequence:
