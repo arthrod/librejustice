@@ -9,5 +9,17 @@
     "missing_text": "Article 1 announces replacement wording for Article 2 § 2 of Law 508/1981. The ALERJ edition gives the Article 2 caput, then a dot leader, with no separate § 2 wording.",
     "recovery_source": "Diário Oficial do Estado do Rio de Janeiro, edição de 31 de maio de 1982 (data da ficha técnica da ALERJ).",
     "archive_contact_url": "https://portal.ioerj.com.br/atendimento/"
+  },
+  {
+    "publisher_id": "00cde0f6cc9d225c0325658c00767221",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/00cde0f6cc9d225c0325658c00767221?OpenDocument",
+    "sha256": "53651a7debb8bebf7f3817a341e76f50050aaedb35033a5c9696124ec8e39bc4",
+    "reason": "ALERJ text heading and catalog number disagree"
+  },
+  {
+    "publisher_id": "8519a484211cff5603256b3c005b8900",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/8519a484211cff5603256b3c005b8900?OpenDocument",
+    "sha256": "5aec2997a0805673d3f592353cfbd8016e3e28ed22395ef6bfc0fe9306741a73",
+    "reason": "ALERJ text heading and catalog number disagree"
   }
 ]
