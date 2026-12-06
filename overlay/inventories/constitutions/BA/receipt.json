@@ -32,5 +32,7 @@
       "through_line": 4843
     }
   },
-  "publisher_listing": "https://www.al.ba.gov.br/atividade-legislativa/legislacao/constituicao-estadual"
+  "publisher_listing": "https://www.al.ba.gov.br/atividade-legislativa/legislacao/constituicao-estadual",
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
 }

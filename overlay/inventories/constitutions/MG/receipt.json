@@ -31,5 +31,7 @@
       "from_line": 4037,
       "through_line": 4738
     }
-  }
+  },
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
 }

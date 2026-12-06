@@ -7,8 +7,10 @@
   "retrieved_at": "2026-12-06T05:23:04.427084+00:00",
   "edition": "September 2026 compilation through EC 101",
   "amendment_date": "2026-05-20",
-  "coverage": "All 274 PDF pages extracted. Main arts. 1–196, with 52 missing from the line-start heading scan. Transitional arts. 1–61 represented. Appendices and subdivisions unverified.",
+  "coverage": "All 274 PDF pages extracted. Permanent articles 1–196 and transitional articles 1–61 have every integer heading. Main article 52 follows a stray font token in the extraction. Appendices and subdivisions unverified.",
   "derivation": "pdftotext -layout, UTF-8 including PDF page breaks",
   "artifact": "edition.txt.gz",
-  "artifact_sha256": "fbe211e46749c73f694b0eb3b6b33f12bab867493d66c7cf2430fdb9c3a6c3a0"
+  "artifact_sha256": "fbe211e46749c73f694b0eb3b6b33f12bab867493d66c7cf2430fdb9c3a6c3a0",
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
 }

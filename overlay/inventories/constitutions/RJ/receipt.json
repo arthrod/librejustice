@@ -17,7 +17,7 @@
   "promulgated": "1989-10-05",
   "amendment_cutoff": null,
   "amendment_date": null,
-  "coverage": "The first page identifies the Assembleia Legislativa and the 1989 constitution. ADCT articles 63 and 64 carry EC 27 annotations. Historical notes include court rulings and earlier wording. The PDF creation date identifies the file version only. All integer article headings occur in sequence within each section. This verifies numbering only; suffixed articles, illustrations and clause-level integrity have not been exhaustively compared.",
+  "coverage": "The first page identifies the Assembleia Legislativa and the 1989 constitution. ADCT articles 62 and 63 carry EC 27 annotations. Historical notes include court rulings and earlier wording. The PDF creation date identifies the file version only. All integer article headings occur in sequence within each section. This verifies numbering only; suffixed articles, illustrations and clause-level integrity have not been exhaustively compared.",
   "article_sections": {
     "main": {
       "first": 1,
@@ -41,5 +41,7 @@
     "bytes": 1605,
     "sha256": "7cc063a3353ec87fab91c3b09839013efbd3ff6edbc084c3d5762690b98cb600",
     "result": "HTML network restriction notice; no PDF. Stopped."
-  }
+  },
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
 }

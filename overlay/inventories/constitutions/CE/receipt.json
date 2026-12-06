@@ -6,21 +6,28 @@
   "source_sha256": "f0e84e410d6a07bf076497ba55c56b9d0685ccc3e6eb6e7029fda0598c3740aa",
   "source_bytes": 28369678,
   "fetched_at": "2026-12-06T05:20:42Z",
-  "artifact": "edition-witnesses.txt",
-  "artifact_sha256": "4284c35851c62edadf732575ffe6ccc067aec8f7f4bfecd280cfcf05dec33934",
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "e79cc9b9447f8a1293a2a5b81183831d42b3f2d5801dfa99cd3fd61e5e4f445c",
   "edition": "Fortaleza 2026, EC 136/2026, published 2026-05-12",
   "amendment_date": "2026-05-12",
-  "coverage": "Selected Poppler page text from a 200-page PDF. Witnesses include main arts. 1 and 336, ADCT arts. 1 and 50, and all four annex headings. The two-column extraction includes earlier wording. Interior continuity and current wording are unverified.",
-  "pdf_pages_retained": [
-    3,
-    5,
-    26,
-    140,
-    142,
-    152,
-    155,
-    169,
-    177,
-    193
-  ]
+  "coverage": "All 200 PDF pages extracted, including historical wording and four annexes. Separate reading-order witnesses locate main arts. 1 and 336, ADCT arts. 1 and 50, and the annex headings. The two-column layout and editorial annotations limit article-level replay. Interior continuity and current wording are unverified.",
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file",
+  "derivation": "Poppler pdftotext -layout, UTF-8 with page breaks.",
+  "witnesses": {
+    "artifact": "edition-witnesses.txt",
+    "artifact_sha256": "4284c35851c62edadf732575ffe6ccc067aec8f7f4bfecd280cfcf05dec33934",
+    "pages": [
+      3,
+      5,
+      26,
+      140,
+      142,
+      152,
+      155,
+      169,
+      177,
+      193
+    ]
+  }
 }

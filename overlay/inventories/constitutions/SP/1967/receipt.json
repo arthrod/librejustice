@@ -20,5 +20,7 @@
   "status_evidence": "Frozen ALESP normas.xml, idNorma 201948, situacao 5. Code 5 is classified as revoked by the ALESP adapter.",
   "inventory_source_url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/normas.xml",
   "inventory_sha256": "629718343b6ae7f13d4ae520b0798dde776b553e2f5186f9d08d9fbead61dedd",
-  "inventory_record_xml": "<norma><data>1967-05-13</data><ementa>Constituição do Estado de São Paulo</ementa><idNorma>201948</idNorma><idsTemas><idsTemas>1007</idsTemas></idsTemas><cadDO>Poder Executivo</cadDO><dataDO>1967-05-17</dataDO><numero>0</numero><complemento/><pagDO>41</pagDO><idTipo>59</idTipo><promulg>L</promulg><situacao>5</situacao><idPropositura/><propositura/><indexadores><indexador>Constituição do Estado de São Paulo</indexador></indexadores><urlFicha>https://www.al.sp.gov.br/norma/201948</urlFicha></norma>"
+  "inventory_record_xml": "<norma><data>1967-05-13</data><ementa>Constituição do Estado de São Paulo</ementa><idNorma>201948</idNorma><idsTemas><idsTemas>1007</idsTemas></idsTemas><cadDO>Poder Executivo</cadDO><dataDO>1967-05-17</dataDO><numero>0</numero><complemento/><pagDO>41</pagDO><idTipo>59</idTipo><promulg>L</promulg><situacao>5</situacao><idPropositura/><propositura/><indexadores><indexador>Constituição do Estado de São Paulo</indexador></indexadores><urlFicha>https://www.al.sp.gov.br/norma/201948</urlFicha></norma>",
+  "representation": "publisher_html",
+  "retained_scope": "whole_file"
 }

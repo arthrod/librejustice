@@ -17,5 +17,7 @@
   "response_date": "2026-12-06T05:20:48+00:00",
   "derivation": "Poppler pdftotext -layout, no OCR correction. Form feeds delimit source PDF pages.",
   "artifact": "edition.txt.gz",
-  "artifact_sha256": "d9f17884419b58ccf821e13b08d4b78732a92277ad93eb887816f0b80100d9b5"
+  "artifact_sha256": "d9f17884419b58ccf821e13b08d4b78732a92277ad93eb887816f0b80100d9b5",
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
 }

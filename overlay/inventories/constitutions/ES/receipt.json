@@ -10,5 +10,7 @@
   "coverage": "All 135 PDF pages extracted. Permanent and transitional text and appended EC 110 verified. Layout extraction interleaves two columns; article continuity and annex completeness unverified.",
   "derivation": "pdftotext -layout, UTF-8 including PDF page breaks",
   "artifact": "edition.txt.gz",
-  "artifact_sha256": "b85c0defd9f6e13760f79835c295c49dc1d6012db848cca52f854a807be2d85f"
+  "artifact_sha256": "b85c0defd9f6e13760f79835c295c49dc1d6012db848cca52f854a807be2d85f",
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
 }

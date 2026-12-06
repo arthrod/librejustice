@@ -2,7 +2,6 @@
   "uf": "DF",
   "publisher": "Casa Civil do Distrito Federal, Governo do Distrito Federal (DFLegis)",
   "edition": "DFLegis compilation of the Lei Orgânica of 8 June 1993, observed with Emenda à Lei Orgânica 135 of 11 November 2026 incorporated into art. 66",
-  "edition_date": "2026-11-11",
   "promulgated_on": "1993-06-08",
   "amendment": "Emenda à Lei Orgânica 135",
   "coverage": "All integer article headings 1–366 in the principal text and 1–60 in the Ato das Disposições Transitórias are represented. Both earlier and amended wording appear in the compilation. Plain text loses visual status indicators. The compressed HTML preserves original markup. The latest amendment identified in the captured text establishes a lower bound on updates; current legal effect and a definitive amendment ceiling remain unverified.",
@@ -25,5 +24,9 @@
   },
   "derivation": "UTF-8 HTMLParser nonempty handle_data nodes, stripped and newline joined, bounded by the Casa Civil header and the Brasília signature date before the feedback widget.",
   "artifact": "edition.txt.gz",
-  "artifact_sha256": "f1b8a9709384fcfc7a82dc67e9859c435f23e86347efd31e4cbdd19f7ba70c02"
+  "artifact_sha256": "f1b8a9709384fcfc7a82dc67e9859c435f23e86347efd31e4cbdd19f7ba70c02",
+  "representation": "html_text",
+  "retained_scope": "organic_law_body",
+  "observed_amendment_date": "2026-11-11",
+  "amendment_cutoff": null
 }
