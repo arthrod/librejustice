@@ -6,6 +6,7 @@ from overlay.ingest.parsers.sp_estadual import publisher
 
 def test_published_edition_and_receipt_refer_to_one_frozen_inventory(tmp_path, monkeypatch):
     monkeypatch.delenv("JL_ALESP_DATABASE", raising=False)
+    monkeypatch.setattr(publisher.result_cache, "reader_version", lambda: "fixture-reader")
     archive = tmp_path / "sources"
     archive.mkdir()
     with sqlite3.connect(archive / "acquisition.sqlite") as db:
@@ -17,6 +18,7 @@ def test_published_edition_and_receipt_refer_to_one_frozen_inventory(tmp_path, m
     publisher.watch(archive, inventory, output, work, 60, True)
     published = (output / "current").resolve()
     receipt = json.loads((published / "coverage.json").read_text())
+    assert receipt["reader_version"] == "fixture-reader"
     assert receipt["inventory"] == 1 and receipt["counts"] == {"pending":1}
     assert receipt["output_sha256"] == publisher.digest(published / "sp_estadual.jsonl")
     assert not (work / "pending.sqlite").exists()
