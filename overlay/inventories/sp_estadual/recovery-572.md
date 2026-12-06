@@ -38,3 +38,16 @@ uv run --offline --with jsonschema --with pyyaml --with pillow --with pypdf \
 ```
 
 `report.json` records both reconciliations, changed fields, per-edition claims and losses, source digests, and the SHA-256 of every promoted line. `capture-audit.jsonl` records the outcome for each distinct receipt and identifies the contributing editions by zero-based index into the report. `replaced-baseline-rows.jsonl` contains the ten prior rows in original order. The audit compares baseline and candidate line by line and independently recounts both files. All 181,350 other lines, including every pre-existing full text, must match byte for byte.
+
+## São Paulo Q2 follow-up for ALESP ID 37111
+
+The [reviewed inline images](q2-37111-evidence.json) restore the two clauses and seven installments inside article 1 of Law 3,571/1956. The replay checks both the reviewed HTML and the earlier archived HTML for matching operative text and image order. The output retains the frozen catalogue's dates and status, and records the separate dates printed by the publisher. Release review remains pending.
+
+```sh
+data="$HOME/_data/librejustice"
+uv run --offline --with jsonschema --with pyyaml python -m overlay.ci.q2_sp_inline \
+  "$data/unified-updates/snapshots/20261204T140218Z-db99040b0b9f/sp_estadual.jsonl" \
+  "$data/sp_estadual" "$data/verification/q2-sp-37111-replay"
+```
+
+The output contains the candidate JSONL, the original row and an audit of the frozen denominator and the single replacement.
