@@ -15,6 +15,7 @@ JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea
 
 PAY_CEILING_374 = "e028b4a4277c1646b36707b24cc92c9fb91d0192fdbb33066895756e025fafa2"
 POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
+CRAFT_WEEK_403 = "573e1691f86ad68cfe863915d1f2a4ba02bafcbfc8fee89daccd3bc32695279c"
 TAX_FEES_383 = "0bb666936f4812db6952d15feaa4fdd90b5f2a69d6a5fa70cae7b8091deaa82e"
 AMENDMENT_SEQUENCES = {
     TAX_FEES_383: [1, 2, 112, 113, 114, 118, 123, 124, 125, 129, 130, 133, 134, 136, 3],
@@ -167,6 +168,11 @@ def extract(body):
     }:
         # The publisher prints a stray hyphen before the first article number.
         content = content.replace("Art. -1", "Art. 1", 1)
+    if digest == CRAFT_WEEK_403:
+        # Asterisks identify the replacement; strikethrough marks the former edition.
+        content = re.sub(r"<s>.*?</s>", "", content, flags=re.I | re.S)
+        content = re.sub(r'(face="Arial">)\* *(Art\. \dº </font></b>)', r"\1\2", content)
+        content = content.split("* Ementa - Nova redação", 1)[0]
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -445,6 +451,11 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-03-26",
                    publisher_edition_note="O cabeçalho indica 26 de dezembro de 1980. "
                                           "A assinatura indica 26 de março de 1980.")
+    if digest == CRAFT_WEEK_403:
+        doc["consolidated"] = True
+        for article in doc["articles"]:
+            article["text"] = article["text"].removesuffix(" (NR)")
+            article["editorial_notes"] = ["Nova redação dada pela Lei nº 5463/2009."]
     if digest == INVESTMENT_BUDGET_376:
         doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
                    publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
