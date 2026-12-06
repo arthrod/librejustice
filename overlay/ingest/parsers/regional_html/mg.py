@@ -30,6 +30,29 @@ def table_rows(table):
     return "".join(rendered)
 
 
+
+def final_commencement(text, published):
+    """Distinguish the act's commencement from provision-specific fiscal effects."""
+    final = folded(text)
+    opening = r"art\. \d+[º°]? [-–] esta lei entra em vigor "
+    fixed = re.fullmatch(opening + r"em (\d{1,2})[º°]? de ([a-z]+) de (\d{4})\.", final)
+    if fixed:
+        try:
+            effective = date(int(fixed[3]), MONTHS.index(fixed[2]) + 1, int(fixed[1])).isoformat()
+        except ValueError:
+            return None
+        return effective if effective >= published else None
+
+    lead, *effects = final.split("\n")
+    phased_opening = re.fullmatch(opening + r"na data de sua publicacao, produzindo efeitos:", lead)
+    if phased_opening and effects and all(re.fullmatch(
+        r"[ivxlcdm]+ [-–] a partir do primeiro dia do (?:primeiro |segundo |terceiro )?"
+        r"mes subsequente ao de sua publicacao, relativamente a(?:o art\. \d+[º°]?|os demais dispositivos)[;.]",
+        line,
+    ) for line in effects):
+        return published
+    return None
+
 def extract(content: bytes) -> dict:
     try:
         html = content.decode("utf-8-sig")
@@ -83,6 +106,8 @@ def extract(content: bytes) -> dict:
         folded(articles[-1]["text"]),
     ):
         dates["commencement_date"] = published
+    if "commencement_date" not in dates and (effective := final_commencement(articles[-1]["text"], published)):
+        dates["commencement_date"] = effective
     return {
         **dates,
         "number": number.replace(".", ""), "date": enacted, "publication_date": published,

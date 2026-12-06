@@ -33,7 +33,15 @@ def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     assert rows["23894"]["articles"][0]["text"] == "Art. 1º - VETADO"
     assert "433,95 | 136,48 | 570,43" in rows["24632"]["text"]
     assert "ANEXO (a que se refere o art. 8º" in rows["25367"]["text"]
-    assert "relativamente ao art. 5º" in rows["25378"]["articles"][-1]["text"]
+    phased = rows["25378"]
+    effect_lines = phased["articles"][-1]["text"].splitlines()[1:]
+    for line, timing, scope in zip(effect_lines, ("terceiro mês", "do mês", "segundo mês"),
+                                   ("art. 2º", "art. 5º", "demais dispositivos"), strict=True):
+        assert timing in line and scope in line
+    assert phased["commencement_date"] == phased["publication_date"] == "2025-07-24"
+    assert "retroactive_effects_from" not in phased and "effects_from" not in phased
+    assert rows["25367"]["commencement_date"] == "2025-08-01"
+    assert rows["25367"]["publication_date"] == "2025-07-22"
     assert "nota XII" in rows["23705"]["articles"][2]["text"]
     assert "Art. 33" in rows["24612"]["text"]
     telecom = rows["25525"]
@@ -85,3 +93,19 @@ def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     annual = Path(__file__).resolve().parents[4] / "fixtures/raw/mg_estadual/sef_2024_tax_laws.html.gz"
     code, report = run_ingest(source_id="mg_estadual", store_dir=tmp_path, raw_input=annual)
     assert (code, report["duplicate"]) == (0, 9) and store.read_bytes() == before
+
+
+def test_sef_commencement_declines_invalid_and_qualified_dates():
+    from overlay.ingest.parsers.regional_html.mg import final_commencement
+
+    published = "2025-07-24"
+    opening = "Art. 18 – Esta lei entra em vigor "
+    assert final_commencement(opening + "em 23 de julho de 2025.", published) is None
+    assert final_commencement(opening + "em 31 de setembro de 2025.", published) is None
+    assert final_commencement(opening + "em 1º de agosto de 2025, salvo o art. 2º.", published) is None
+    assert final_commencement(
+        opening + "na data de sua publicação, produzindo efeitos:\n"
+        "I – a partir do primeiro dia do mês subsequente ao de sua publicação, relativamente ao art. 5º;\n"
+        "II – ressalvado o art. 2º, que entra em vigor em data posterior.",
+        published,
+    ) is None
