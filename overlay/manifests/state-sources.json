@@ -482,6 +482,21 @@
         "1975": 14,
         "unknown": 1
       }
+    },
+    "verified_ingest": {
+      "scope": "First sixteen ascending ALERJ ordinary-law catalog pages. The standard ingest also includes a separately captured 2024 act outside this catalog slice.",
+      "catalog_report": "overlay/inventories/rj_estadual/coverage.json",
+      "ingest_report": "overlay/inventories/rj_estadual/ingest-report.json",
+      "partial_inventory_count": 225,
+      "failed": 1,
+      "full_text": 14,
+      "metadata_only": 210,
+      "status_counts": {
+        "in_force": 197,
+        "revoked": 27,
+        "unknown": 1
+      },
+      "independent_casa_civil_snapshot": "overlay/fixtures/raw/rj_estadual/casa_civil_register.audit.json"
     }
   },
   {

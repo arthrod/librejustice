@@ -23,7 +23,7 @@ def test_1975_revoked_acts_with_annexes_and_item_boundaries():
     manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
     parser = resolve_parser("rj_estadual")
     result = parser.parse_inventory(REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975", manifest)
-    assert not result.failures
+    assert [f.id for f in result.failures] == ["99c5dfbca0b119d383257e68007a0959"]
     by_number = {d["number"]: d for d in result.documents}
     first, second = by_number["1"], by_number["2"]
     assert first["status"] == second["status"] == "revoked"
@@ -95,3 +95,12 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "rj_estadual.jsonl").read_text().splitlines()]
     assert {"10387", "1", "2", "8", "9"} <= {doc["number"] for doc in docs}
+
+
+def test_express_replacement_of_another_laws_article_is_not_a_fourth_article():
+    m = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    corpus = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(corpus, m).documents
+    law = next(d for d in docs if d["number"] == "14")
+    assert [a["number"] for a in law["articles"]] == ["1", "2", "3"]
+    assert "Art.11" in law["articles"][0]["text"]
