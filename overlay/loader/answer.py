@@ -73,7 +73,7 @@ def subject_words(opening):
 
 
 def requested_kind(text):
-    match = re.search(r"\b(emenda constitucional|lei organica|lei complementar|decreto[- ]lei|"
+    match = re.search(r"\b(emenda constitucional|lei organica|lei complementar|lei ordinaria|lei delegada|decreto[- ]lei|"
                       r"decreto legislativo|constituicao|resolucao|instrucao|deliberacao|decreto|lei)\b", text)
     if not match:
         return None
@@ -84,7 +84,7 @@ ARTICLE_REFERENCE = re.compile(
     r"\b(?:arts?\.?|artigos?)\s*(\d+(?:-[a-z]+)?)o?\b(?:,\s*(?:inciso\s+)?([ivxlcdm]+)\b)?"
 )
 LAW_REFERENCE = re.compile(
-    r"\b(?:lei(?:[ -]complementar| municipal| estadual| federal)?|decreto(?:-lei)?|"
+    r"\b(?:lei(?:[ -](?:complementar|ordinaria|delegada)| municipal| estadual| federal)?|decreto(?:-lei)?|"
     r"resolucao(?: cvm)?|instrucao(?: cvm)?)\s+(?:n(?:o|umero)?[.°]?\s*)?([0-9]+(?:\.[0-9]+)*)"
     r"(?:\s*/\s*(\d{4})\b)?"
 )
@@ -192,6 +192,8 @@ def retrieve(question, jurisdiction, store_dir, *, current_query=True):
         store_dir, words=words, number=wanted_number, jurisdiction=jurisdiction, kind=kind
     ):
         if jurisdiction and doc["jurisdiction"] != jurisdiction:
+            continue
+        if law_reference and law_reference[2] and str(doc.get("year") or (doc.get("date") or "")[:4]) != law_reference[2]:
             continue
         title_matches = query & concepts(tokens(doc["title"]))
         type_matches = query & concepts(tokens(doc.get("doc_type", "")))
