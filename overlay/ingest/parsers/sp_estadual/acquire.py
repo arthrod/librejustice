@@ -151,7 +151,7 @@ def source_urls(record):
 
 def linked_ficha(raw):
     match = re.search(rb"""<a\b[^>]*href=["']([^"']+)["'][^>]*>\s*Ficha\s+informativa\s*</a>""",
-                      raw[:128_000], re.I)
+                      raw, re.I)
     if not match:
         return None
     link = match[1].decode("ascii", "ignore")
