@@ -1173,3 +1173,20 @@ def test_staffing_law_544_keeps_paragraph_boundary_and_staffing_schedules():
     assert "o) Telefonista" in articles[6]["text"]
     assert "13 - Músico" in articles[7]["text"]
     assert "z) Vulcanizador" in articles[8]["text"]
+
+
+def test_law_547_keeps_amended_tax_code_provisions_inside_article_1():
+    import gzip
+    import re
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    digest = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70"
+    with gzip.open(archive / f"{digest}.gz", "rb") as capture:
+        _, number, date, articles, _, _ = extract(capture.read())
+
+    assert (number, date) == ("547", "1982-06-11")
+    assert [article["number"] for article in articles] == ["1", "2", "3", "4"]
+    assert re.findall(r"Art\. (\d+)", articles[0]["text"]) == [
+        "1", "255", "256", "260", "263", "265", "266", "267", "268", "271",
+    ]

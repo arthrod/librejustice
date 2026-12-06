@@ -11,12 +11,6 @@
     "archive_contact_url": "https://portal.ioerj.com.br/atendimento/"
   },
   {
-    "publisher_id": "09f459b3e1ea1de90325658300739a03",
-    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/09f459b3e1ea1de90325658300739a03?OpenDocument",
-    "sha256": "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70",
-    "reason": "ambiguous ALERJ article boundaries"
-  },
-  {
     "publisher_id": "b64630358693745e032565830074278e",
     "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/b64630358693745e032565830074278e?OpenDocument",
     "sha256": "cfbb64f96b6dc8d144ced5af608fc3b2c8e2e10d358669fe202964dea3ee9d27",
