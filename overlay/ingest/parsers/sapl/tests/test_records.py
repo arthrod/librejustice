@@ -131,3 +131,18 @@ def test_acre_law_502_exports_the_whole_single_annex():
     source = Path(records.__file__).with_name("ac_reviewed") / "1513.txt"
     annex = source.read_text().split("ANEXO ÚNICO", 1)[1]
     assert passages[-1]["versions"][0]["texte"] == ("ANEXO ÚNICO" + annex).strip()
+
+
+def test_amazonas_transcriptions_require_matching_publisher_identity():
+    for uid, page in [(6631, 91), (6815, 88)]:
+        raw = gzip.decompress((ROOT / f"overlay/inventories/sapl/am/{page}.json.gz").read_bytes())
+        row = next(r for r in json.loads(raw)["results"] if r["id"] == uid)
+        digest = hashlib.sha256(raw).hexdigest()
+        doc = normalize("am", row, digest)
+        assert doc["id"] == f"urn:jl:am_estadual:sapl:{uid}"
+        assert [a["number"] for a in doc["articles"]] == ["1", "2"]
+        assert normalize("am", dict(row, texto_integral=doc["source_url"]), digest)["text"] == doc["text"]
+        for change in [dict(ano=2020), dict(tipo=7), dict(numero="0"), dict(data="2001-01-01"),
+                       dict(texto_integral=doc["source_url"] + ".old")]:
+            changed = normalize("am", dict(row, **change), digest)
+            assert changed["availability"] == "metadata_only" and changed["articles"] == []
