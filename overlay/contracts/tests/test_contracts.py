@@ -94,10 +94,51 @@ def test_manifest_valid() -> None:
     manifest = _sample_valid_manifest()
     jsonschema.validate(instance=manifest, schema=schema)
 
-    # All 4 jurisdiction enum values must be accepted
+    # Preserve the original four jurisdictions.
     for tag in VALID_JURISDICTIONS:
         candidate = dict(manifest, jurisdiction=tag)
         jsonschema.validate(instance=candidate, schema=schema)
+
+
+@pytest.mark.parametrize(("schema_path", "collection", "field"), [
+    (MANIFEST_SCHEMA_PATH, None, "jurisdiction"),
+    (DOCUMENT_SCHEMA_PATH, None, "jurisdiction"),
+    (SENTINELS_SCHEMA_PATH, "sentinels", "jurisdiction"),
+    (DATED_LOOKUPS_SCHEMA_PATH, "cases", "expected_jurisdiction"),
+])
+def test_registered_jurisdictions(schema_path, collection, field):
+    registry = json.loads((REPO_ROOT / "overlay/manifests/state-sources.json").read_bytes())
+    states = {f"br.{unit['uf'].lower()}.estadual" for unit in registry}
+    assert len(states) == 27
+    properties = _load_json(schema_path)["properties"]
+    if collection:
+        properties = properties[collection]["items"]["properties"]
+    assert set(properties[field]["enum"]) == states.union(VALID_JURISDICTIONS)
+
+
+@pytest.mark.parametrize("uf", ["mg", "rj", "df", "ac"])
+def test_registered_source_ingests_and_exports(uf, tmp_path, monkeypatch):
+    from overlay.ingest.core import runner
+    from overlay.native.export import export
+
+    source = f"{uf}_estadual"
+    tag = f"br.{uf}.estadual"
+    uid = f"urn:jl:{source}:lei:1990-09-11;8078"
+    record = dict(_sample_valid_document(), source_id=source, jurisdiction=tag, id=uid)
+    manifest = dict(_sample_valid_manifest(), source_id=source, jurisdiction=tag,
+                    parser="fixture_stub", core_set=[uid])
+    (tmp_path / f"{source}.yaml").write_text(yaml.safe_dump(manifest))
+    monkeypatch.setattr(runner, "MANIFESTS_DIR", tmp_path)
+    store = tmp_path / "store"
+    code, report = runner.run_ingest(source_id=source, raw_input=[record], store_dir=store)
+    assert code == 0, report["errors"]
+    path = store / f"{source}.jsonl"
+    assert json.loads(path.read_bytes())["jurisdiction"] == tag
+    state = tmp_path / "native"
+    assert export([path], state) == {f"{source}/full_text": 1}
+    output, = (state / "ingest/corpus").glob("*.json")
+    doc = json.loads(output.read_bytes())
+    assert (doc["text_uid"], doc["source"], doc["jurisdiction"]) == (uid, source, "BR")
 
 
 def test_manifest_invalid_rejected() -> None:
@@ -105,7 +146,7 @@ def test_manifest_invalid_rejected() -> None:
     base = _sample_valid_manifest()
 
     # Unknown jurisdiction
-    bad_jurisdiction = dict(base, jurisdiction="br.rj.estadual")
+    bad_jurisdiction = dict(base, jurisdiction="br.zz.estadual")
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(instance=bad_jurisdiction, schema=schema)
 
