@@ -48,3 +48,5 @@ The publisher access review and raw policy captures are under `access/` in the e
 ## Replay of the eleven differing texts
 
 The isolated São Paulo recovery candidate (SHA-256 `da1e66be2b696a89cdac269d36a0610b47ecdfd488aed614b3f550666d21f1a1`) retained the discrepancy on all eleven acts. For each publisher ID, direct replay through the ingestion normalizer at f55df8f9 using the digest-verified prior HTML produced the independently observed fresh text hash. The [row-level receipts](redline-replay.json) retain both hashes and the prior capture digest. This targeted replay establishes the extraction correction on those captures. The original 1,200-act audit and its 293 gaps remain recorded above.
+
+The isolated 181,360-record candidate replaces the eleven diagnosed rows and preserves every other row byte for byte. Its SHA-256 is `e48e03dc394e2d86e804ceb7e081b6068cc579b249cb37477f71aa6c76d0fc47`. The [full-cohort audit of the regenerated candidate](regenerated-audit.json) compares the same 1,200 publisher IDs against the archived responses. All 907 comparable texts matched. The remaining 293 selections still lack a pair, so all three tier gates remain open.
