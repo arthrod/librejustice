@@ -1,38 +1,78 @@
-"""Read the law embedded in SEF/MG's Word HTML export."""
+"""Read signed Minas Gerais laws from SEF's Word HTML, including annex text."""
+from datetime import date, datetime
+from html import escape
+import re
 
-from overlay.ingest.parsers.commencement import publication_clause
-from overlay.ingest.parsers.statutory_articles import (
-    ALESP,
-    append_paragraph,
-    start_article,
-)
-
+from overlay.ingest.parsers.commencement import MONTHS, folded, publication_clause
+from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, start_article
+from overlay.ingest.parsers.state_act_capture import plain
 from .blocks import read_blocks
+
+HEADING = re.compile(r"(LEI Nº (\d{2}\.\d{3}), DE (\d{1,2} DE [A-ZÇ]+ DE \d{4})) \(MG de (\d{2}/\d{2}/\d{4})\)")
+
+
+def table_rows(table):
+    """Keep fees in their printed column, including empty cells and spanning headings."""
+    rendered = []
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table[0], re.I | re.S):
+        cells = []
+        for attrs, value in re.findall(r"<td\b([^>]*)>(.*?)</td>", row, re.I | re.S):
+            if re.search(r"\browspan=", attrs, re.I):
+                raise ValueError("unexpected row-spanning SEF table")
+            span = re.search(r"""\bcolspan=["']?(\d+)""", attrs, re.I)
+            cells.append(plain(value))
+            cells.extend([""] * (int(span[1]) - 1 if span else 0))
+        if not cells:
+            raise ValueError("empty SEF fee-table row")
+        rendered.append("<p>" + escape(" | ".join(cells)) + "</p>")
+    return "".join(rendered)
 
 
 def extract(content: bytes) -> dict:
-    blocks = read_blocks(content.decode("cp1252"), "class", "WordSection1")
-    lines = [b.text for b in blocks]
-    title = "LEI Nº 25.087, DE 23 DE DEZEMBRO DE 2024"
-    if lines[0] != title + " (MG de 24/12/2024)" or lines[-1] != "ROMEU ZEMA NETO":
+    html = re.sub(r"<table\b[^>]*>.*?</table>", table_rows, content.decode("cp1252"), flags=re.I | re.S)
+    lines = [b.text for b in read_blocks(html, "class", "WordSection1")]
+    heading = HEADING.fullmatch(lines[0])
+    if not heading or lines.count("ROMEU ZEMA NETO") != 1:
         raise ValueError("missing MG law heading, gazette date or signature")
-    if not lines[-2].startswith("Belo Horizonte, aos 23 de dezembro de 2024;"):
+    title, number, written_date, published = heading.groups()
+    signature = lines.index("ROMEU ZEMA NETO")
+    if not lines[signature - 1].lower().startswith(f"belo horizonte, aos {written_date.lower()};"):
         raise ValueError("MG signature date disagrees with heading")
+    if signature + 1 < len(lines) and not lines[signature + 1].startswith("ANEXO"):
+        raise ValueError("unexpected text after MG signature")
+    day, month, year = folded(written_date).split(" de ")
+    enacted = date(int(year), MONTHS.index(month) + 1, int(day)).isoformat()
+    published = datetime.strptime(published, "%d/%m/%Y").date().isoformat()
     articles = []
-    for line in lines[1:-2]:
-        number = ALESP.match_article_start(line)
-        if number:
-            articles.append(start_article(number, line, []))
+    title_path = []
+    for line in lines[1:signature - 1]:
+        if line.startswith(("CAPÍTULO ", "SEÇÃO ")):
+            title_path = [(0, "heading", line)]
+            continue
+        if title_path and line.isupper() and not line.startswith("Art."):
+            title_path.append((1, "heading", line))
+            continue
+        article = ALESP.match_article_start(line)
+        # SEF prints amended provisions inside the enacting article, sometimes
+        # with unmatched quotes. Only the next numbered enactment opens a unit.
+        if article == str(len(articles) + 1):
+            articles.append(start_article(article, line, title_path))
         elif articles:
             append_paragraph(articles[-1], line)
-    if [a["number"] for a in articles] != ["1", "2"]:
-        raise ValueError("incomplete MG articles")
+    if not articles:
+        raise ValueError("no numbered MG enactment")
+    dates = publication_clause(articles, published)
+    # In these enactments, effects in a subsequent fiscal year qualify the
+    # effects, while the act expressly commences on publication.
+    if re.fullmatch(
+        r"art\. \d+[º°]? [-–] esta lei entra em vigor na data de sua publicacao, "
+        r"produzindo efeitos (?:a partir do exercicio de \d{4}|"
+        r"no exercicio financeiro subsequente ao de sua publicacao)\.",
+        folded(articles[-1]["text"]),
+    ):
+        dates["commencement_date"] = published
     return {
-        **publication_clause(articles, "2024-12-24"),
-        "number": "25087",
-        "date": "2024-12-23",
-        "publication_date": "2024-12-24",
-        "title": title,
-        "text": "\n".join(lines),
-        "articles": articles,
+        **dates,
+        "number": number.replace(".", ""), "date": enacted, "publication_date": published,
+        "title": title, "text": "\n".join(lines), "articles": articles,
     }

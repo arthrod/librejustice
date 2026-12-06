@@ -15,7 +15,8 @@ def test_pinned_replay_and_failed_replacement(uf, tmp_path):
     (sample,) = (row["sample"] for row in survey if row["uf"] == uf.upper())
     source = f"{uf}_estadual"
     capture = REPO_ROOT / sample["path"]
-    code, report = run_ingest(source_id=source, store_dir=tmp_path)
+    code, report = run_ingest(source_id=source, store_dir=tmp_path,
+                              raw_input=capture if uf == "mg" else None)
     assert code == 0, report["errors"]
     assert (
         report["inventory_count"],
