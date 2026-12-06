@@ -29,3 +29,10 @@ def test_invalid_publisher_response_never_becomes_a_resume_checkpoint(tmp_path):
         observe(tmp_path, "one", "https://example.test/", None, json.loads,
                 lambda *args: b"<html>access check</html>")
     assert not (tmp_path / "receipts/one.json").exists()
+
+
+def test_offline_nested_archive_lookup_produces_no_files(tmp_path):
+    data = tmp_path / "absent"
+    with pytest.raises(FileNotFoundError):
+        observe(data, "one", "https://example.test/", None, json.loads)
+    assert not data.exists()

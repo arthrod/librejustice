@@ -17,27 +17,33 @@ def observe(root, key, url, fields, parse, client=None):
     root = Path(root)
     receipts = root / "receipts"
     blobs = root / "blobs"
+    receipt = receipts / (key + ".json")
+
+    def replay():
+        stored = json.loads(receipt.read_bytes())
+        if (stored["url"], stored["form"]) != (url, fields):
+            raise ValueError(f"cached request differs for {key}")
+        digest = stored["sha256"]
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError(f"invalid capture digest for {key}")
+        try:
+            content = gzip.decompress((blobs / (digest + ".gz")).read_bytes())
+        except (OSError, EOFError, zlib.error) as exc:
+            raise ValueError(f"damaged capture for {key}") from exc
+        if sha256(content).hexdigest() != digest:
+            raise ValueError(f"capture digest mismatch for {key}")
+        return parse(content)
+
+    if client is None:
+        if not receipt.is_file():
+            raise FileNotFoundError(f"no verified receipt for {key}")
+        return replay()
     receipts.mkdir(parents=True, exist_ok=True)
     blobs.mkdir(exist_ok=True)
-    receipt = receipts / (key + ".json")
     with (root / ".capture.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if receipt.is_file():
-            stored = json.loads(receipt.read_bytes())
-            if (stored["url"], stored["form"]) != (url, fields):
-                raise ValueError(f"cached request differs for {key}")
-            digest = stored["sha256"]
-            if not re.fullmatch(r"[0-9a-f]{64}", digest):
-                raise ValueError(f"invalid capture digest for {key}")
-            try:
-                content = gzip.decompress((blobs / (digest + ".gz")).read_bytes())
-            except (OSError, EOFError, zlib.error) as exc:
-                raise ValueError(f"damaged capture for {key}") from exc
-            if sha256(content).hexdigest() != digest:
-                raise ValueError(f"capture digest mismatch for {key}")
-            return parse(content)
-        if client is None:
-            raise FileNotFoundError(f"no verified receipt for {key}")
+            return replay()
         content = client(url, fields)
         result = parse(content)
         digest = sha256(content).hexdigest()
