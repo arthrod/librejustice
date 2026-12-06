@@ -27,6 +27,7 @@ def test_deferred_pdf_job_resumes_and_publishes_to_the_original_evidence_cache(t
 
 
 def test_cached_job_restores_completion_signal_after_crash(tmp_path, monkeypatch):
+    monkeypatch.setattr(result_cache, "reader_version", lambda: "fixture")
     monkeypatch.setenv("JL_ALESP_PDF_QUEUE", str(tmp_path / "jobs"))
     cache = tmp_path / "cache" / "a.json.gz"
     result_cache.store(cache, {"text": "Verified"}, "verified")
