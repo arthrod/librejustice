@@ -389,3 +389,13 @@ def test_law_256_retains_the_amended_edition_for_table_review():
     assert law["availability"] == "metadata_only" and law["articles"] == []
     assert law["metadata_only_reason"] == "amended_text_and_annex_tables_require_review"
     assert law["capture"]["role"] == "act_record"
+
+
+def test_law_263_preserves_conflicting_printed_headcounts():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "263"]
+    first = law["articles"][0]["text"]
+    assert "27 (vinte e cinco)" in first and "136 (cento e trinta e seis)" in first
+    assert "O total impresso é 136" in law["publisher_edition_note"]
