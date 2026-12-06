@@ -91,7 +91,14 @@ class StateAdapter:
             amending_acts=amendments,
         )
         legal_id = alesp._build_urn(doc_type=act["doc_type"], date_str=act["date"], number=act["number"])
-        if doc["id"] != legal_id or (selected and not doc["articles"]):
+        if not doc["articles"] and act.get("id_norma"):
+            from .normalize import normalize
+            try:
+                doc = normalize(act, capture.content, capture.url, capture.sha256, capture.fetched_at)
+            except ValueError:
+                if selected or doc["id"] != legal_id:
+                    raise
+        if doc["id"] not in {legal_id, act["id"]} or (selected and doc["availability"] != "full_text"):
             raise ValueError(f"Official text does not identify or contain articles for {act['id']}")
         record_id = act.get("id_norma")
         if act["id"] != legal_id and record_id:
