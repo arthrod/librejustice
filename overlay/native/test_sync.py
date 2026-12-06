@@ -18,6 +18,18 @@ from pathlib import Path
     "requires disposable migrated PostgreSQL",
 )
 class IncrementalImport(unittest.TestCase):
+    def test_refuse_in_place_changes_to_reviewed_generation(self):
+        import psycopg
+        from overlay.native.sync import synchronize
+        with psycopg.connect(os.environ["LIBREJUSTICE_DB_URL"], autocommit=True) as db:
+            db.execute("CREATE TABLE jl_reviewed_generation(singleton boolean PRIMARY KEY)")
+            try:
+                with self.assertRaisesRegex(ValueError, "reviewed generation"):
+                    synchronize(db, Path("/missing"), Path("/missing"),
+                                lambda *a, **kw: self.fail("unexpected migration"), setup=True)
+            finally:
+                db.execute("DROP TABLE jl_reviewed_generation")
+
     def test_preserve_observations_and_retry_native_precompute(self):
         import psycopg
 
@@ -90,6 +102,13 @@ class IncrementalImport(unittest.TestCase):
                 note = db.execute("SELECT nota FROM legal_article WHERE text_uid=%s AND num_key='body'",
                                   (original["id"],)).fetchone()[0]
                 self.assertIn("As tabelas foram transcritas por OCR", note)
+            with psycopg.connect(url) as db:
+                db.execute("UPDATE jl_native_handoff SET render_version=1 WHERE singleton")
+                db.execute("UPDATE legal_article SET nota=NULL WHERE text_uid=%s", (original["id"],))
+            sync()
+            with psycopg.connect(url) as db:
+                self.assertIn("OCR", db.execute("SELECT nota FROM legal_article WHERE text_uid=%s",
+                                                (original["id"],)).fetchone()[0])
             sync(lambda *args, **kwargs: self.fail("render migration repeated"))
             # An older replay or a metadata downgrade must preserve the observed revision.
             handoff.write_text(
