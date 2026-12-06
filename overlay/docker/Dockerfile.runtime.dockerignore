@@ -29,3 +29,7 @@
 !overlay/inventories/sp_estadual
 !overlay/inventories/sp_estadual/summary.json
 !overlay/inventories/sp_estadual/normas.xml.gz
+!packages
+!packages/lj-norm
+!packages/lj-norm/data
+!packages/lj-norm/data/legal_aliases.json
