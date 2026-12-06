@@ -1,0 +1,14 @@
+from hashlib import sha256
+import json
+
+from overlay.ingest.parsers.sapl.ac_queue import FREEZE, draw
+
+
+def test_preacquisition_draw_reproduces_archived_ids_and_queue():
+    queue, binding = draw()
+    assert binding == json.loads((FREEZE / "q2-draw.json").read_bytes())
+    ids = [entry["row"]["id"] for entry in json.loads(queue)]
+    assert len(set(ids)) == len(ids) == 2366
+    assert ids[:20] == binding["ids"]
+    assert sha256(queue).hexdigest() == binding["queue_sha256"]
+    assert 2508 not in ids  # The previously transcribed Portaria is Tier C.
