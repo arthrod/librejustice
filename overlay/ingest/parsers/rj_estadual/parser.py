@@ -18,7 +18,15 @@ POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c
 CRAFT_WEEK_403 = "573e1691f86ad68cfe863915d1f2a4ba02bafcbfc8fee89daccd3bc32695279c"
 TAX_FEES_383 = "0bb666936f4812db6952d15feaa4fdd90b5f2a69d6a5fa70cae7b8091deaa82e"
 ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0243b13ef"
+FIRST_INSTANCE_420 = "4f2d741c621484be3bfda0abdf9bab23c1d2bd6fa36a9bea77888edd1f320fee"
+DEVELOPMENT_COUNCIL_421 = "33b7f1c9a4a8638c735264a637d56ef83b93135f0489f73d1f9b26dc062d667c"
 AMENDMENT_SEQUENCES = {
+    FIRST_INSTANCE_420: [
+        1, 68, 70, 71, 72, 73, 74, 75, 78, 80, 82, 86, 94, 95, 100, 103, 104,
+        108, 109, 111, 112, 113, *range(116, 122), *range(123, 128), *range(130, 138),
+        *range(140, 147), 148, 149, 151, *range(2, 16),
+    ],
+    DEVELOPMENT_COUNCIL_421: [1, 2, 2],
     ICM_PRODUCTIVITY_415: [1, 1, 2, 3],
     TAX_FEES_383: [1, 2, 112, 113, 114, 118, 123, 124, 125, 129, 130, 133, 134, 136, 3],
     # Law 378 quotes article 3 of each of two council decree-laws.
@@ -245,6 +253,11 @@ def extract(body):
         if [int(number) for _, number in markers] != reviewed_sequence:
             raise ValueError("unexpected quoted articles in ALERJ Law 415")
         del markers[1]
+    if digest == FIRST_INSTANCE_420:
+        # These editions bold the quoted provisions inside article 1.
+        if [int(number) for _, number in markers] != reviewed_sequence:
+            raise ValueError("unexpected quoted ALERJ provisions")
+        markers = [markers[0], *markers[-14:]]
     if digest == TAX_FEES_383:
         # Article 2 quotes twelve Tax Code provisions in bold.
         if [int(number) for _, number in markers] != reviewed_sequence:
