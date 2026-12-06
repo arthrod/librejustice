@@ -34,6 +34,7 @@ CENTERED_DATELINES = {
 }
 VETERANS_DAY_390 = "40bc94dbc3b61082a8574de9f81298a28007436472272eb3e0903c10e9e07ba2"
 POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
+FORENSIC_STAFFING_550 = "cfbb64f96b6dc8d144ced5af608fc3b2c8e2e10d358669fe202964dea3ee9d27"
 TAX_APPEALS_547 = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70"
 AMENDMENT_SEQUENCES = {
     TAX_APPEALS_547: [1, 255, 256, 260, 263, 265, 266, 267, 268, 271, 2, 3, 4],
@@ -263,6 +264,12 @@ def extract(body):
         content = content.split("* Ementa - Nova redação", 1)[0]
     if digest == CIVIL_PROMOTION_423:
         content = content.replace('<b><font color="#0000FF" face="Arial">* </font></b><b><s>', '<b><s>', 1)
+    if digest == FORENSIC_STAFFING_550:
+        content = content.replace(
+            '<b><font color="#0000FF" face="Arial">Art. 1º - Fica incluída',
+            '<b>Art. 1º -</b><b><font color="#0000FF" face="Arial"> Fica incluída',
+            1,
+        )
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -464,6 +471,19 @@ def extract(body):
             article["text"] = " ".join((article["text"][:note.start()] + article["text"][note.end():]).split())
             article["editorial_notes"] = [note[1]]
         articles[22]["text"] = re.sub(r"\*II - \.+", "II - (Revogado)", articles[22]["text"], count=1)
+    if digest == FORENSIC_STAFFING_550:
+        first = articles[0]
+        wording, marker, note = first["text"].partition(" *(")
+        closing, annex_i, annexes = articles[-1]["text"].partition(" ANEXO I ")
+        staffing, annex_ii, duties = annexes.partition(" ANEXO II ")
+        if not all((marker, note, annex_i, staffing, annex_ii, duties)):
+            raise ValueError("missing attribution or annex in ALERJ Law 550")
+        first.update(text=wording, editorial_notes=[note])
+        articles[-1]["text"] = closing
+        articles.extend([
+            start_article("anexo-i", "ANEXO I " + staffing, []),
+            start_article("anexo-ii", "ANEXO II " + duties, []),
+        ])
     if digest == "5846bb50ec9d53a8492aabb159dbb22618566df1efda8e9d583bc044c749e849":
         # The only schedule follows both the signature and the printed ANEXO heading.
         _, heading, schedule = article_section[1].partition('>ANEXO</font>')
