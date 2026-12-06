@@ -8251,3 +8251,51 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/d3775c61a5bf7d350325657d006a16b3.json
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-six/138143.html.gz
+    sha256: 77908b428d50b197dc65925db5d26c7ec0c40094b8aca040739f35bf65e60c0f
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1869/lei-13-15.06.1869.html
+    fetched_at: "2026-12-04T01:40:30.119197+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-six/29414.html.gz
+    sha256: 32cb859a69fcfce6902b856eaed2b103a67cb467fe9a18c64e3d764fe35bebae
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1951/lei-1278-13.11.1951.html
+    fetched_at: "2026-12-04T01:31:55.771594+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-six/64075.html.gz
+    sha256: de452f23a7e3e1b0ac91b9818102071c5c0bb2aba052edae4c166b8e3812be84
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1937/lei-3119-06.11.1937.html
+    fetched_at: "2026-12-04T01:35:50.883347+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-six/64417.html.gz
+    sha256: 36159133c48aa77815aa4575471646ed4bf692fe6a2cf409aca0f50a9a7e14bc
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1895/lei-326-13.07.1895.html
+    fetched_at: "2026-12-04T01:38:56.279753+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-six/64521.html.gz
+    sha256: 22645d0e0c7416d370f23cbc7f8f5e09841e6ca5064774b0fdcb4d0573444eb0
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1896/lei-430-01.08.1896.html
+    fetched_at: "2026-12-04T01:38:51.271115+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-six/66097.html.gz
+    sha256: 0adc938ae68862ae9015bac0c1a431188bee6e1d1409c91fcf3086d5b2a7c005
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1921/lei-1857-30.12.1921.html
+    fetched_at: "2026-12-04T01:37:34.416287+00:00"

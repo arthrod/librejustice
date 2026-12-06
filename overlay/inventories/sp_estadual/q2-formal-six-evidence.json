@@ -1,0 +1,127 @@
+[
+  {
+    "id_norma": "138143",
+    "date": "1869-06-15",
+    "number": "13",
+    "publication_date": "1869-06-15",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-formal-six/138143.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1869/lei-13-15.06.1869.html",
+      "sha256": "458f333d9d6586ac4f8aa423ab3d0381206fdd1945a93cebd8a93e4f5182ba1d",
+      "retrieved_at": "2026-12-04T01:40:30.119197+00:00"
+    },
+    "heading": "LEI N. 13",
+    "closure_prefix": "Mando, portanto,",
+    "signature": "Dada no Palacio do Governo de S. Paulo, aos 15 dias do mez de Junho de 1869.",
+    "publication": "Publicada na secretaria do governo de S. Paulo, aos 15 dias do mez de Junho de 1869. João Carlos da Silva Telles.",
+    "articles": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "id_norma": "29414",
+    "date": "1951-11-13",
+    "number": "1278",
+    "publication_date": "1951-11-14",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-formal-six/29414.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1951/lei-1278-13.11.1951.html",
+      "sha256": "db28601f771f75e4954b8db9476fb566cdd7a8884a19aca8345616e70a622360",
+      "retrieved_at": "2026-12-04T01:31:55.771594+00:00"
+    },
+    "heading": "LEI N. 1.278, DE 13 DE, NOVEMBRO DE 1951",
+    "closure_prefix": "Palácio do Govêrno",
+    "signature": "Palácio do Govêrno do Estado de São Paulo, aos 13 de novembro de 1951",
+    "publication": "Públicado na Diretoria Geral da Secretaria de Estado dos Negócios do Govêrno, aos 13 de novembro de 1951.",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id_norma": "64075",
+    "date": "1937-11-06",
+    "number": "3119",
+    "publication_date": "1937-11-07",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-formal-six/64075.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1937/lei-3119-06.11.1937.html",
+      "sha256": "aafc18c67814cbff4715868c2e12a25ff20cdde01d3134391e33437bba748319",
+      "retrieved_at": "2026-12-04T01:35:50.883347+00:00"
+    },
+    "heading": "",
+    "body_heading": "LEI N. 3.119, DE 6 DE NOVEMBRO DE 1937",
+    "closure_prefix": "Palacio do Governo",
+    "signature": "Palacio do Governo do Estado de São Paulo, aos 6 novembro de 1937.",
+    "publication": "Publicada na Secretaria da Justiça e Negocios ao interior, aos 6 de novembro de 1937.",
+    "articles": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "id_norma": "64417",
+    "date": "1895-07-13",
+    "number": "326",
+    "publication_date": "1895-07-17",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-formal-six/64417.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1895/lei-326-13.07.1895.html",
+      "sha256": "55f35a5adfd5088c8c4be2e96737195ba0750eff23f1051172a5d1969c84050f",
+      "retrieved_at": "2026-12-04T01:38:56.279753+00:00"
+    },
+    "heading": "LEI N. 326, DE 13 DE JULHO DE 1895",
+    "closure_prefix": "O secretario de Estado",
+    "signature": "Palacio do Governo do Estado de S. Paulo, 13 de Julho de 1895.",
+    "publication": "Publicada na Secretaria da Justiça, aos 13 de Julho de 1895. - O diretor geral, Joaquim Roberto de Azevedo Marques Filho.",
+    "articles": [
+      "único"
+    ]
+  },
+  {
+    "id_norma": "64521",
+    "date": "1896-08-01",
+    "number": "430",
+    "publication_date": "1896-08-05",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-formal-six/64521.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1896/lei-430-01.08.1896.html",
+      "sha256": "0aecea29778aef7697b442e7092f1aeb9c2f9a945edfa136a9ecc7e087ec5775",
+      "retrieved_at": "2026-12-04T01:38:51.271115+00:00"
+    },
+    "heading": "LEI N. 430, DE 1.º DE AG0ST0 DE 1896",
+    "closure_prefix": "O Secretario de Estado",
+    "signature": "Palacio do Governo do Estado de S. Paulo, 1.º de Agosto de 1896.",
+    "publication": "Publicada na Secretaria de Estado dos Negocios do Interior, em 1.º de Agosto de 1896.-O director geral, Alvaro de Toledo.",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id_norma": "66097",
+    "date": "1921-12-30",
+    "number": "1857",
+    "publication_date": "1922-01-07",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-formal-six/66097.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1921/lei-1857-30.12.1921.html",
+      "sha256": "1bd4a093d89e7dcb6ccade4f09549aaf2bfe50b8a53a1ec04f4dde1b0add83d3",
+      "retrieved_at": "2026-12-04T01:37:34.416287+00:00"
+    },
+    "heading": "LEI N. 1857 - DE 30 DE DEZEMBRO DE 1921",
+    "closure_prefix": "O Secretario de Estado",
+    "signature": "Palacio do Governo do Estado de S. Paulo, aos 30 de Dezembro de 1921.",
+    "publication": "Publicada na Secretaria de Estado dos Negocios do Interior, em 6 de Janeiro de 1922.",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ]
+  }
+]
