@@ -17,6 +17,8 @@ import time
 from urllib.error import HTTPError
 from urllib.parse import quote, urljoin, urlsplit
 
+from overlay.ingest.core.state_adapter import STATE_USER_AGENT
+
 API = "https://baleg-api-prd.al.sp.gov.br"
 MAX_BYTES = 128 * 1024 * 1024
 TRANSIENT_ERROR = re.compile(r"timed out|temporar|connection|remote end|HTTP Error (?:429|5\d\d)|reset|incomplete|empty (?:or oversized )?source response", re.I)
@@ -44,7 +46,7 @@ def http_get(url, redirects=4):
     if addr.query:
         path += "?" + quote(addr.query, safe="=&/%:+;,@-._~")
     try:
-        conn.request("GET", path, headers={"User-Agent": "LibreJustice/1.0 (public legislation archive)",
+        conn.request("GET", path, headers={"User-Agent": STATE_USER_AGENT,
                                             "Accept-Encoding": "gzip"})
         response = conn.getresponse()
         if response.status in (301, 302, 303, 307, 308) and redirects:

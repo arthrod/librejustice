@@ -17,7 +17,9 @@ import unicodedata
 from urllib.parse import urlsplit
 
 from .acquire import database_path, linked_ficha
+from overlay.ingest.core.runner import IncompleteInventoryError
 from .alesp import parse_act_html
+from .strike import StrikeMarkup
 from . import result_cache
 from .assembly_titles import unique_registrations, registered_caption
 
@@ -105,6 +107,7 @@ class ActBody(HTMLParser):
     """Read the official act from its heading, excluding page chrome and metadata."""
     def __init__(self):
         super().__init__()
+        self.strikes = StrikeMarkup()
         self.inside_body = False
         self.first_visible = True
         self.caption_fragments = []
@@ -126,6 +129,9 @@ class ActBody(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        self.strikes.start(tag, attr)
+        if self.strikes.struck:
+            return
         if tag == "pre":
             self.preformatted = True
         if tag == "body":
@@ -154,6 +160,10 @@ class ActBody(HTMLParser):
                 self.unlinked_text.append("\n")
 
     def handle_endtag(self, tag):
+        deleted = self.strikes.struck
+        self.strikes.end(tag)
+        if deleted:
+            return
         if tag == "pre":
             self.preformatted = False
         if tag == "p" and self.caption_fragments and not self.started:
@@ -183,6 +193,10 @@ class ActBody(HTMLParser):
             self.complete = True
 
     def handle_data(self, data):
+        if self.skip == "style":
+            self.strikes.stylesheet(data)
+        if self.strikes.struck:
+            return
         if not self.preformatted:
             data = re.sub(r"[ \t\r\n\f]+", " ", data)
         if self.inside_body and not self.started and not self.skip and data.strip():
@@ -280,14 +294,24 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
     residue = fold(text).replace(fold(base["text"]), "").strip()
     if len(residue.split()) < 8:
         raise ValueError("no_independent_act_body")
-    return {**base, "extraction_method": method, "source_url": url, "fetched_at": fetched, "title": title, "text": text,
+    result = {**base, "extraction_method": method, "source_url": url, "fetched_at": fetched, "title": title, "text": text,
             "articles": articles, "availability": "full_text", "consolidated": consolidated,
             "capture": {"sha256": digest, "media_type": media, "retrieved_at": fetched,
                         "role": "consolidated_text" if consolidated else "original_text"}}
+    if media == "text/html":
+        result["alesp_markup_revision"] = 1
+    return result
 
 
 def recover(db, root, doc, **options):
     result, state = recover_capture(db, root, doc, **options)
+    if state == "unclosed deletion obscures remaining ALESP text" and doc.get("availability") == "full_text":
+        pending = result.get("official_body_capture") or {}
+        previous = doc.get("capture") or {}
+        if (previous.get("role") in {"original_text", "consolidated_text"}
+                and re.fullmatch(r"[a-f0-9]{64}", previous.get("sha256", ""))
+                and pending.get("sha256") and pending["sha256"] != previous["sha256"]):
+            return {**doc, "pending_capture_review": {**pending, "reason": state}}, "previously_verified"
     if state != "verified" or doc.get("availability") != "full_text":
         return result, state
     prior = {str(a["number"]): a for a in doc.get("articles", [])
@@ -299,7 +323,8 @@ def recover(db, root, doc, **options):
         old = prior.get(str(article["number"]))
         if old:
             same_text = " ".join(article["text"].split()) == " ".join(old["text"].split())
-            versions = [v for v in old["versions"] if same_text or v.get("effective_to")]
+            versions = [v for v in old["versions"] if v.get("effective_to") or
+                        (same_text and article.get("status") != "revoked")]
             if versions:
                 article = {**article, "history": "verified", "versions": versions}
         enriched_articles.append(article)
@@ -316,7 +341,9 @@ def recover_capture(db, root, doc, *, has_assets, has_gazette=False, unique_subj
                     and capture.get("role") in ("original_text", "consolidated_text")
                     and doc.get("source_url") and doc.get("text", "").strip()
                     and any(isinstance(a, dict) and a.get("text", "").strip() for a in articles))
-        if evidence and (not row or row[0] != "captured" or row[2] == capture["sha256"]):
+        unchanged = row and row[0] == "captured" and row[2] == capture.get("sha256")
+        replay_markup = capture.get("media_type") == "text/html" and not doc.get("alesp_markup_revision")
+        if evidence and (not row or row[0] != "captured" or (unchanged and not replay_markup)):
             return doc, "previously_verified"
         # Rebuild from the official catalogue summary before parsing updated bytes.
         listing = json.loads(row[4] or "{}") if row else {}
@@ -394,7 +421,7 @@ def recover_capture(db, root, doc, *, has_assets, has_gazette=False, unique_subj
         if expected_volumes and not supplement:
             raise ValueError("linked_content_requires_extraction")
         result = normalize(doc, raw, url, digest, stamp, attachment_text=supplement, catalog_number=catalog_number, catalog_subject=catalog_subject, registered=registered)
-    except (ValueError, subprocess.TimeoutExpired) as exc:
+    except (ValueError, IncompleteInventoryError, subprocess.TimeoutExpired) as exc:
         proof = {"url": url, "sha256": digest, "retrieved_at": stamp,
                  "file": f"blobs/{digest[:2]}/{digest}.gz",
                  "media_type": "application/pdf" if raw.startswith(b"%PDF-") else "text/html"}

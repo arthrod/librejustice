@@ -1,6 +1,10 @@
+import gzip
 import hashlib
 import json
 import sqlite3
+import signal
+import subprocess
+import sys
 import zlib
 
 import pytest
@@ -65,6 +69,14 @@ def test_facsimile_needs_matching_publisher_bytes(tmp_path):
 
 
 def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path, monkeypatch):
+    from overlay.ci import full_content
+
+    frozen = tmp_path / "frozen"
+    frozen.mkdir()
+    xml = b"<normas><norma><idNorma>12</idNorma><idTipo>9</idTipo><data>2000-01-01</data><numero>1</numero></norma></normas>"
+    (frozen / "normas.xml.gz").write_bytes(gzip.compress(xml))
+    (frozen / "summary.json").write_text(json.dumps({"inventory_count": 1, "sha256": hashlib.sha256(xml).hexdigest()}))
+    monkeypatch.setattr(full_content, "STATE_INVENTORY", frozen)
     manifests = tmp_path / "manifests"
     manifests.mkdir()
     monkeypatch.setattr(update, "MANIFESTS", manifests)
@@ -76,6 +88,8 @@ def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path,
         (manifests / f"{source}.yaml").write_text("core_set: []\n")
         doc = dict(id=f"urn:{source}", source_id=source, availability="full_text", text="Art. 1º",
                    source_url="https://example.org/law", capture={"role": "original_text", "sha256": "a" * 64})
+        if source == "sp_estadual":
+            doc.update(id_norma="12", id="urn:lex:br;sao.paulo:estadual:lei:2000-01-01;1")
         report = dict(source_id=source, status="ok", inventory_count=1)
         for directory in (census, accepted):
             (directory / f"{source}.jsonl").write_text(json.dumps(doc) + "\n")
@@ -91,6 +105,25 @@ def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path,
             "--city", str(tmp_path / "city"), "--state", str(tmp_path / "state")]
     assert update.main(args) == 0
     original = (root / "complete").resolve()
+    # Kill the real publisher after it creates the new link, before the rename.
+    child = """
+import os, signal, sys
+from pathlib import Path
+from overlay.ci import full_content
+from overlay.ingest import update
+full_content.STATE_INVENTORY = Path(sys.argv[1])
+update.MANIFESTS = Path(sys.argv[2])
+replace = os.replace
+def stop_at_switch(src, dst):
+    if dst.parent.name == 'serving' and dst.name == 'federal.jsonl':
+        os.kill(os.getpid(), signal.SIGKILL)
+    replace(src, dst)
+os.replace = stop_at_switch
+sys.exit(update.main(sys.argv[3:]))
+"""
+    killed = subprocess.run([sys.executable, "-c", child, str(frozen), str(manifests), *args])
+    assert killed.returncode == -signal.SIGKILL
+    assert (root / "serving/federal.jsonl").resolve(strict=True) == original / "federal.jsonl"
     municipal = accepted / "sp_municipal.jsonl"
     doc = json.loads(municipal.read_text())
     doc.update(availability="metadata_only", text="summary")
@@ -98,6 +131,13 @@ def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path,
     assert update.main(args) == 1
     assert (root / "complete").resolve() == original
     latest = (root / "latest").resolve()
+    serving = root / "serving"
+    assert (serving / "sp_municipal.jsonl").resolve(strict=True) == original / "sp_municipal.jsonl"
+    assert (serving / "federal.jsonl").resolve(strict=True) == latest / "federal.jsonl"
+    municipal.write_text("{malformed")
+    assert update.main(args) == 1
+    assert (serving / "sp_municipal.jsonl").resolve(strict=True) == original / "sp_municipal.jsonl"
+    assert (serving / "cvm.jsonl").resolve(strict=True).parent != latest
     assert latest != original
     assert {p.stem for p in latest.glob("*.jsonl")} == set(update.SOURCES)
     assert (latest / "reports/gaps.jsonl").is_file()

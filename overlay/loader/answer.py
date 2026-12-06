@@ -6,7 +6,7 @@ import unicodedata
 from datetime import date
 
 from overlay.ingest.core.store import now_iso_utc
-from .corpus import CONFIG, OVERLAY, SCHEMA, articles, documents, observed_topic
+from .corpus import CONFIG, OVERLAY, SCHEMA, articles, documents, observed_topic, transcription_note
 
 MESSAGES = json.loads((OVERLAY / "locales/pt-BR/jl.json").read_text())["jl"]
 STOP = set(
@@ -203,6 +203,8 @@ def evidence(doc, article, when, historical):
         ):
             for key in ("effective_from", "effective_to", "status"):
                 detail[key] = version.get(key)
+            if detail["status"] == "unknown":
+                detail["history"] = "unavailable"
             return detail, version["text"] if detail["status"] in {
                 "in_force",
                 "superseded",
@@ -265,14 +267,18 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
         result["citation_details"].append(detail)
         parts.append(f"{doc['title']}, art. {article['number']}.")
         if quote:
-            result["quotes"].append({"doc_id": doc["id"], "quote": quote})
+            quotation = {"doc_id": doc["id"], "quote": quote}
             parts.append(quote)
+            if note := transcription_note(doc, article):
+                quotation["transcription_note"] = note
+                parts.append(note)
+            result["quotes"].append(quotation)
         elif topic := observed_topic(article):
             parts.append(f"A cópia consultada menciona {topic}.")
         if detail["status"] in MESSAGES["temporal"]:
             parts.append(MESSAGES["temporal"][detail["status"]])
         if detail["status"] == "revoked":
-            parts.append("Esta norma foi revogada.")
+            parts.append("Esta norma foi revogada." if doc["status"] == "revoked" else "Este dispositivo foi revogado.")
         if detail["history"] == "unavailable":
             parts.append(MESSAGES["temporal"]["history_unavailable"])
     else:

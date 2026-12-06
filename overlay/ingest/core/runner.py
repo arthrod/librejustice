@@ -13,7 +13,7 @@ from typing import Any
 import jsonschema
 import yaml
 
-from overlay.ingest.core.store import JsonlStore, now_iso_utc, resolve_store_dir
+from overlay.ingest.core.store import JsonlStore, content_digest, now_iso_utc, resolve_store_dir
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CONTRACTS_DIR = REPO_ROOT / "overlay" / "contracts"
@@ -46,6 +46,7 @@ class FailedRecord:
     id: str | None = None
     error: str = ""
     source_url: str | None = None
+    fatal: bool = False
 
 
 @dataclass
@@ -229,6 +230,7 @@ def _normalize_failure(item: Any) -> dict[str, Any]:
             "id": item.id,
             "error": item.error,
             "source_url": item.source_url,
+            **({"fatal": True} if item.fatal else {}),
         }
     if isinstance(item, dict):
         return {
@@ -241,6 +243,17 @@ def _normalize_failure(item: Any) -> dict[str, Any]:
         "error": str(item),
         "source_url": None,
     }
+
+
+def _checkpoint_identity(kind: str, item: Any) -> bytes:
+    if isinstance(item, FailedRecord):
+        kind = f"{kind}:failed_record"
+        item = _normalize_failure(item)
+    if isinstance(item, dict):
+        fingerprint = content_digest(item)
+    else:
+        fingerprint = json.dumps(item, sort_keys=True, default=str)
+    return json.dumps([kind, type(item).__name__, fingerprint]).encode("utf-8") + b"\n"
 
 
 def _resolve_inventory_count(
@@ -421,6 +434,8 @@ def run_ingest(
     committed_docs: list[dict[str, Any]] = []
     pending_docs: list[dict[str, Any]] = []
     failure_start = error_start = 0
+    prefix_digest = hashlib.sha256()
+    expected_prefix = None
     skip_count = 0
     batch_num = 0
 
@@ -467,6 +482,7 @@ def run_ingest(
                 failure_start = len(failed_records)
                 error_start = len(report["errors"])
             skip_count = int(checkpoint.get("committed_count", 0))
+            expected_prefix = checkpoint.get("prefix_digest")
             batch_num = int(checkpoint.get("batch_num", 0))
             del checkpoint
 
@@ -507,6 +523,9 @@ def run_ingest(
             try:
                 kind, item = next(stream_iter)
             except StopIteration:
+                if stream_idx + 1 < skip_count:
+                    parse_error = "Inventory ended before the saved checkpoint prefix. Restart without --resume."
+                    report["errors"].append(parse_error)
                 break
             except Exception as exc:  # noqa: BLE001 — boundary around external parser plugins
                 parse_error = f"Parser '{manifest['parser']}' failed for source '{src_id}': {exc}"
@@ -514,7 +533,13 @@ def run_ingest(
                 break
 
             stream_idx += 1
+            if batch_size is not None or stream_idx < skip_count:
+                prefix_digest.update(_checkpoint_identity(kind, item))
             if stream_idx < skip_count:
+                if stream_idx + 1 == skip_count and prefix_digest.hexdigest() != expected_prefix:
+                    parse_error = "Cannot verify saved checkpoint prefix against inventory. Restart without --resume."
+                    report["errors"].append(parse_error)
+                    break
                 continue
 
             if isinstance(item, dict) and "text_acquisition_error" in item:
@@ -574,6 +599,7 @@ def run_ingest(
                     "manifest_digest": manifest_digest,
                     "batch_num": batch_num,
                     "committed_count": processed_count,
+                    "prefix_digest": prefix_digest.hexdigest(),
                     "counts": {
                         "valid": valid,
                         "invalid": invalid,
@@ -614,7 +640,7 @@ def run_ingest(
             parse_error = f"Parser '{manifest['parser']}' failed for source '{src_id}': {exc}"
             report["errors"].append(parse_error)
 
-    exit_code = 0
+    exit_code = int(any(record.get("fatal") for record in failed_records))
     if parse_error is not None:
         exit_code = 1
     elif total == 0:

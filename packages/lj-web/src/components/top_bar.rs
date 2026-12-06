@@ -402,7 +402,9 @@ fn BurgerMenu() -> impl IntoView {
             >
                 <div class="py-1">
                         <DropdownItem href=scope.href("/")>{ui.home}</DropdownItem>
-                        <DropdownItem href=scope.href("/decision-search")>{ui.decisions}</DropdownItem>
+                        <Show when=move || scope.shows_decisions()>
+                            <DropdownItem href=scope.href("/decision-search")>{ui.decisions}</DropdownItem>
+                        </Show>
                         <DropdownItem href=scope.href("/norm-search")>{ui.texts}</DropdownItem>
                         <DropdownItem href=lang.path("/entity-search")>{ui.directory}</DropdownItem>
                         <DropdownItem href=scope.href("/journal-search")>{ui.notices}</DropdownItem>

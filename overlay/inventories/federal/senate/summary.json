@@ -1,0 +1,295 @@
+{
+  "coverage": "annual_list_sample",
+  "distinct_acts": 15076,
+  "raw_rows": 15123,
+  "source": "Senado Federal",
+  "years": {
+    "1891": {
+      "by_tier": {
+        "A": 9,
+        "B": 934,
+        "C": 20
+      },
+      "by_type": {
+        "CON-nv": 1,
+        "DEC-n": 934,
+        "DEC-sn": 1,
+        "DPL-n": 19,
+        "LEI-n": 8
+      },
+      "count": 963,
+      "duplicate_rows_by_id": {},
+      "publisher_version": "05/12/2026 03:48:13",
+      "raw_rows": 963,
+      "sha256": "cf5d77e60c96b716a0ef1d69cb04285a1a0aa780794491d4b84394f67fc86969",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1891"
+    },
+    "1920": {
+      "by_tier": {
+        "A": 4,
+        "B": 628,
+        "C": 248
+      },
+      "by_type": {
+        "DEC-n": 628,
+        "DPL-n": 248,
+        "LEI-n": 4
+      },
+      "count": 880,
+      "duplicate_rows_by_id": {},
+      "publisher_version": "05/12/2026 03:48:16",
+      "raw_rows": 880,
+      "sha256": "1ea144fa3f5500d733baa93974caccd8e367c66166c0e9801324b3e89eb7bb63",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1920"
+    },
+    "1946": {
+      "by_tier": {
+        "A": 1400,
+        "B": 2079,
+        "C": 18
+      },
+      "by_type": {
+        "CON-nv": 1,
+        "DEC-n": 2079,
+        "DEL": 1385,
+        "DLG": 1,
+        "LCT": 2,
+        "LEI-n": 12,
+        "RCD": 13,
+        "RSF": 4
+      },
+      "count": 3497,
+      "duplicate_rows_by_id": {},
+      "publisher_version": "05/12/2026 03:48:20",
+      "raw_rows": 3497,
+      "sha256": "4ed87d9b6a74a283d0f0e6c2424cd850a95072f52c1d145d11c7db56df3f18ec",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1946"
+    },
+    "1970": {
+      "by_tier": {
+        "A": 156,
+        "B": 1980,
+        "C": 219
+      },
+      "by_type": {
+        "ACP": 17,
+        "AILEI": 1,
+        "DEC-n": 1980,
+        "DEL": 74,
+        "DLG": 77,
+        "LCP": 5,
+        "LEI-n": 77,
+        "RCD": 28,
+        "RCN": 1,
+        "RISF": 1,
+        "RSF": 94
+      },
+      "count": 2355,
+      "duplicate_rows_by_id": {
+        "17743575": 1
+      },
+      "publisher_version": "05/12/2026 03:48:25",
+      "raw_rows": 2356,
+      "sha256": "9a2d5125139fe99023b92f37d6d8c19b68e18ffce2932d15b8d41187d22b5773",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1970"
+    },
+    "1990": {
+      "by_tier": {
+        "A": 331,
+        "B": 1189,
+        "C": 187
+      },
+      "by_type": {
+        "ADC-n": 5,
+        "DEC-n": 1189,
+        "DLG": 69,
+        "EXA": 19,
+        "LCP": 2,
+        "LEI-n": 166,
+        "MPV-ss": 163,
+        "RCD": 3,
+        "RCN": 3,
+        "RSF": 88
+      },
+      "count": 1707,
+      "duplicate_rows_by_id": {},
+      "publisher_version": "05/12/2026 03:48:29",
+      "raw_rows": 1707,
+      "sha256": "279e80b7acc3c312b65c701de5695f0bce29f5ddc8ea7ab0c4864d0c6164c580",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=1990"
+    },
+    "2005": {
+      "by_tier": {
+        "A": 224,
+        "B": 328,
+        "C": 1620
+      },
+      "by_type": {
+        "ACD": 3,
+        "ACV-sn": 1,
+        "ADC-n": 1,
+        "ADI": 1,
+        "ADT": 1,
+        "AILEI": 11,
+        "AMC-sn": 1,
+        "APN-n": 44,
+        "ASF-n": 3,
+        "DEC-n": 328,
+        "DEC-sn": 328,
+        "DLG": 1131,
+        "DLN": 23,
+        "EMC-n": 3,
+        "LCP": 3,
+        "LEI-n": 176,
+        "MPV-ss": 42,
+        "RCN": 1,
+        "RSF": 71
+      },
+      "count": 2172,
+      "duplicate_rows_by_id": {
+        "26359498": 1,
+        "31240094": 1,
+        "31913088": 1,
+        "35094016": 1,
+        "35110190": 1,
+        "35514904": 1,
+        "35528459": 1,
+        "35665294": 1,
+        "36657524": 1,
+        "37193659": 1,
+        "43477388": 1
+      },
+      "publisher_version": "05/12/2026 03:48:34",
+      "raw_rows": 2183,
+      "sha256": "d7f7ea4889987d57b87737cb8667e523819105a226dcbaf6bfd341bef104ad62",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=2005"
+    },
+    "2015": {
+      "by_tier": {
+        "A": 217,
+        "B": 245,
+        "C": 566
+      },
+      "by_type": {
+        "ADI": 5,
+        "AILEI": 26,
+        "AMC-n": 1,
+        "APN-n": 48,
+        "DEC-n": 245,
+        "DEC-sn": 168,
+        "DLG": 294,
+        "EMC-n": 6,
+        "LCP": 5,
+        "LEI-n": 163,
+        "MPV-ss": 43,
+        "MSVP": 1,
+        "RCN": 3,
+        "RSF": 20
+      },
+      "count": 1028,
+      "duplicate_rows_by_id": {
+        "17717580": 1,
+        "17734613": 1,
+        "17742205": 1,
+        "17742337": 1,
+        "17742671": 1,
+        "17743093": 1,
+        "26318710": 1,
+        "26544354": 1,
+        "26910584": 1,
+        "27453428": 1,
+        "30745722": 1,
+        "30816295": 1,
+        "31057669": 1,
+        "31058422": 1,
+        "31215289": 1,
+        "32531495": 1,
+        "33264185": 1,
+        "33300812": 1,
+        "33336532": 1,
+        "36507320": 1,
+        "36932320": 1,
+        "37885098": 1,
+        "40430356": 1,
+        "40937789": 1,
+        "43491031": 1,
+        "43766262": 1
+      },
+      "publisher_version": "05/12/2026 03:48:38",
+      "raw_rows": 1054,
+      "sha256": "e89643c0d955c65fc80419e3c55a59973cbd4d70cabcae6f339ff6285b675fc6",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=2015"
+    },
+    "2020": {
+      "by_tier": {
+        "A": 259,
+        "B": 398,
+        "C": 527
+      },
+      "by_type": {
+        "ACS": 2,
+        "ADCon": 6,
+        "ADI": 132,
+        "ADO": 1,
+        "ADPF": 14,
+        "AILEI": 6,
+        "APN-n": 155,
+        "DEC-n": 398,
+        "DLG": 136,
+        "EMC-n": 3,
+        "EXA": 1,
+        "LCP": 5,
+        "LEI-n": 143,
+        "MPV-ss": 108,
+        "MSVP": 49,
+        "RSF": 25
+      },
+      "count": 1184,
+      "duplicate_rows_by_id": {
+        "35141238": 1,
+        "35694455": 1,
+        "37498831": 1,
+        "38654622": 1,
+        "41416307": 1,
+        "43376820": 1
+      },
+      "publisher_version": "05/12/2026 03:48:02",
+      "raw_rows": 1190,
+      "sha256": "0d9c778b06963cbbeb8c60a5fa1524d3890479e936bd2c9500365bd334ffcad3",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=2020"
+    },
+    "2025": {
+      "by_tier": {
+        "A": 301,
+        "B": 463,
+        "C": 526
+      },
+      "by_type": {
+        "ADI": 35,
+        "ADO": 4,
+        "ADPF": 2,
+        "AILEI": 3,
+        "APN-n": 82,
+        "DEC-n": 463,
+        "DLG": 310,
+        "EMC-n": 3,
+        "LCP": 13,
+        "LEI-n": 239,
+        "MPV-ss": 46,
+        "MSVP": 42,
+        "RCN": 3,
+        "RSF": 45
+      },
+      "count": 1290,
+      "duplicate_rows_by_id": {
+        "41452925": 1,
+        "42877217": 1,
+        "43459959": 1
+      },
+      "publisher_version": "05/12/2026 03:48:42",
+      "raw_rows": 1293,
+      "sha256": "638845e71a57ffa191f38af00bfa318d4906b4e889f824c2098a8cf18001870b",
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?ano=2025"
+    }
+  }
+}
