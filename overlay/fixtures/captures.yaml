@@ -558,7 +558,7 @@ captures:
     fetched_at: "2026-12-06T04:52:56.490495+00:00"
 
   - path: overlay/fixtures/raw/rj_estadual/1975/index.json
-    sha256: 45eda251d697bb490ebbc2067d96faf328dce21b57984c82171ef396a34de24c
+    sha256: 9d87426a8ed993db237a37ec81cfa3e58c154d22f7d530d8db94b84c6a271e32
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/index.json
@@ -6585,3 +6585,17 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/72536186b64ab40403256586007f7044.json
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/blobs/0a23ac36bed59158b13ce6c8e8ad74df8e180edc81c960681d7d0d8361c23412.gz
+    sha256: c6ff8e389408fe0c78225424848e838d76399ec245ecbf7f3a687d691db63374
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/c76c034e0b565b4103256586007ff128?OpenDocument
+    fetched_at: "2026-12-06T14:09:26.778036+00:00"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/receipts/c76c034e0b565b4103256586007ff128.json
+    sha256: b0d4b2f888803bcb975c59973c690dfce343a4983347bb2bcb59338766ec01b9
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/c76c034e0b565b4103256586007ff128.json

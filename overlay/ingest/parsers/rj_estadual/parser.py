@@ -465,6 +465,10 @@ def parse(raw_input, manifest):
                    publisher_edition_note="O catálogo indica 15 de janeiro de 1981. O cabeçalho e a fórmula "
                                           "de promulgação indicam 15 de janeiro de 1980. A assinatura indica "
                                           "19 de janeiro de 1981 e a ficha técnica registra publicação em 26 de janeiro de 1981.")
+    if digest == "0a23ac36bed59158b13ce6c8e8ad74df8e180edc81c960681d7d0d8361c23412":
+        doc.update(date_source="publisher_heading", printed_signature_date="1981-04-03",
+                   publisher_edition_note="O cabeçalho indica 2 de abril de 1981. "
+                                          "O fecho datado junto à assinatura indica 3 de abril de 1981.")
     if digest == INVESTMENT_BUDGET_376:
         doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
                    publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
