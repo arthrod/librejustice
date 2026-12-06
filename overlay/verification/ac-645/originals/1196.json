@@ -1,0 +1,14 @@
+{
+  "receipt": {
+    "bytes": 16896,
+    "content_type": "application/msword",
+    "fetched_at": "2026-12-06T05:36:18.594249+00:00",
+    "finished": 1796535378.594249,
+    "http_status": 200,
+    "id": 1196,
+    "sha256": "b33a35ff5ace8965bbaddd2bb52fefd84771d5054e1cf4d3d8789e06b3ab6a29",
+    "started": 1796535377.3262231,
+    "status": "captured",
+    "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1968/1196/1196_texto_integral.doc"
+  }
+}

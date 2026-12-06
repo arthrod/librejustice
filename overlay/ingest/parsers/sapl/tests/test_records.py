@@ -97,3 +97,18 @@ def test_amazonas_keeps_the_reviewed_survey_identity():
     doc = records.normalize_record("am", row, 1, "a" * 64, manifest)
     assert doc["id"] in manifest["core_set"] and len(doc["articles"]) == 8
     assert doc["publisher_record"] == row
+
+
+def test_acre_law_214_exports_both_budget_annexes():
+    from overlay.loader.corpus import corpus_document
+    root = ROOT / "overlay/inventories/sapl/ac"
+    for page in root.glob("[0-9]*.json.gz"):
+        raw = gzip.decompress(page.read_bytes())
+        row = next((r for r in json.loads(raw)["results"] if r["id"] == 1196), None)
+        if row:
+            break
+    doc = normalize("ac", row, hashlib.sha256(raw).hexdigest())
+    passages = corpus_document(doc)["articles"]
+    assert [p["num"] for p in passages] == ["1", "2", "3", "anexo-I", "anexo-II"]
+    for p, heading in zip(passages[-2:], ["CRÉDITOS SUPLEMENTARES", "ANULAÇÕES"], strict=True):
+        assert heading in p["versions"][0]["texte"]
