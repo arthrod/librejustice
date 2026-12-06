@@ -524,6 +524,11 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1981-06-29",
                    publisher_edition_note="O cabeçalho indica 26 de junho de 1981. "
                                           "O fecho datado junto à assinatura indica 29 de junho de 1981.")
+    if digest == "c884c219d6e018c050257cf35db9de50c376210a598b24585bdd8331d1e099cb":
+        doc["publisher_edition_note"] = (
+            "A ementa identifica a Associação dos Antigos Alunos da Escola de Comunicação da UFRJ. "
+            "O art. 1º traz a denominação Associação da Universidade Federal do Rio de Janeiro."
+        )
     if digest == INVESTMENT_BUDGET_376:
         doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
                    publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
