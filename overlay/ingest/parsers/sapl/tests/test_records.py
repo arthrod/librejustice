@@ -1,0 +1,89 @@
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+from overlay.ingest.parsers.sapl import records
+from overlay.ingest.parsers.sapl.inventory import page_url
+
+
+ROOT = Path(__file__).resolve().parents[5]
+
+
+def captured(uf, identity):
+    raw = gzip.decompress((ROOT / f"overlay/inventories/sapl/{uf}/1.json.gz").read_bytes())
+    row = next(row for row in json.loads(raw)["results"] if row["id"] == identity)
+    return row, hashlib.sha256(raw).hexdigest()
+
+
+def normalize(uf, row, digest):
+    manifest = dict(source_id=f"{uf}_estadual", jurisdiction=f"br.{uf}.estadual",
+                    schema_version="1.1.0", licence_note="unverified")
+    return records.normalize_record(uf, row, 1, digest, manifest)
+
+
+class RecordTests(unittest.TestCase):
+    def test_acre_scan_and_inventory_are_independently_traceable(self):
+        row, digest = captured("ac", 2508)
+        doc = normalize("ac", row, digest)
+        self.assertEqual(doc["id"], "urn:jl:ac_estadual:sapl:2508")
+        self.assertEqual(doc["availability"], "full_text")
+        self.assertIn("11/04/2006 a 10/05/2006", doc["text"])
+        self.assertIn("Complementar n. 39, de 29 de dezembro de 1993", doc["text"])
+        self.assertIn("Solônidas Nascimento Maia", doc["text"])
+        self.assertEqual(doc["articles"], [])
+        self.assertEqual(doc["date"], "2006-04-20")
+        self.assertEqual(doc["date_source"], "original_text")
+        self.assertIsNone(doc["publisher_record"]["data"])
+        self.assertEqual(doc["status"], "unknown")
+        self.assertEqual(doc["capture"]["sha256"], "875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d")
+        self.assertEqual(doc["inventory_page"], dict(number=1, url=page_url("ac", 1), sha256=digest))
+
+    def test_ro_record_preserves_fields_and_missing_date(self):
+        row, digest = captured("ro", 4105)
+        row.update(metadata={"anexos": [{"url": "/arquivo/anexo.pdf"}]})
+        doc = normalize("ro", row, digest)
+        self.assertEqual(doc["id"], "urn:jl:ro_estadual:sapl:4105")
+        self.assertEqual(doc["publisher_record"], row)
+        self.assertEqual(doc["availability"], "metadata_only")
+        self.assertEqual((doc["text"], doc["articles"], doc["status"]), ("", [], "unknown"))
+        self.assertIsNone(doc["date"])
+        self.assertEqual(doc["publication_date"], "1993-09-16")
+        self.assertEqual(doc["capture"]["sha256"], digest)
+        self.assertEqual(doc["fetched_at"], "unrecorded")
+
+    def test_reject_mismatched_publisher_record_and_pdf(self):
+        row, digest = captured("ac", 2508)
+        with self.assertRaises(ValueError):
+            normalize("ac", dict(row, link_detail_backend="/norma/999"), digest)
+        changed = normalize("ac", dict(row, texto_integral="https://example.test/other.pdf"), digest)
+        self.assertEqual((changed["availability"], changed["text"]), ("metadata_only", ""))
+        self.assertEqual(changed["capture"]["sha256"], digest)
+        corrected = normalize("ac", dict(row, ano=200), digest)
+        self.assertEqual((corrected["id"], corrected["year"]), ("urn:jl:ac_estadual:sapl:2508", 200))
+        self.assertIsNone(corrected["date"])
+        with patch.object(records, "ACRE_PDF", Path(__file__)), self.assertRaises(ValueError):
+            normalize("ac", row, digest)
+
+    def test_acre_2096_preserves_malformed_publisher_year(self):
+        # Acre bulk page 18 reports ano=200 alongside a March 2004 act date.
+        row = {"id": 2096, "tipo": 8, "ano": 200, "numero": "20", "data": "2004-03-02",
+               "__str__": "Resolução nº 20, de 02 de março de 2004", "link_detail_backend": "/norma/2096"}
+        doc = normalize("ac", row, "a" * 64)
+        self.assertEqual((doc["id"], doc["year"], doc["date"]),
+                         ("urn:jl:ac_estadual:sapl:2096", 200, "2004-03-02"))
+
+    def test_missing_publisher_number_remains_explicit_failure(self):
+        row, digest = captured("ro", 4105)
+        for number in (None, "", "  "):
+            with self.subTest(number=number), self.assertRaisesRegex(ValueError, "number"):
+                normalize("ro", dict(row, numero=number), digest)
+
+    def test_bill_is_ineligible(self):
+        row, digest = captured("ro", 4105)
+        bill = dict(row, __str__="Projeto de Lei nº 99, de 1993")
+        self.assertTrue(records.is_bill(bill))
+        with self.assertRaises(ValueError):
+            normalize("ro", bill, digest)

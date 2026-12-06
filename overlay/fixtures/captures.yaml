@@ -362,6 +362,14 @@ captures:
     fetched_at: '2026-12-06T04:34:10.839187+00:00'
     content_encoding: gzip
 
+  - path: overlay/fixtures/raw/mg_estadual/sef_chronological_index.html.gz
+    sha256: 0b42665a9bfea0346b0f67f3232c260a2ea8e87ff1544382b2395d2bb7b85ab8
+    media_type: text/html
+    role: inventory
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html
+    fetched_at: '2026-12-06T05:07:58Z'
+    content_encoding: gzip
+
   - path: overlay/fixtures/raw/ms_estadual/lei-6278-2024.html
     sha256: 1c1d9a7c97d4528ee7a72db1e8363f07c4b956e1890cab392a5fe81bf0ce90ba
     media_type: text/html
@@ -550,7 +558,7 @@ captures:
     fetched_at: "2026-12-06T04:52:56.490495+00:00"
 
   - path: overlay/fixtures/raw/rj_estadual/1975/index.json
-    sha256: ec0d540de4efff6588833e06b5a5dff210269ceb5c22bf68a7ce58ae880dada5
+    sha256: 3021299ab06e4a4d119f80be6b27b5581d3abde29604447043a36a1145d7c767
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/index.json
@@ -667,3 +675,60 @@ captures:
     media_type: "application/json"
     role: "generated_record"
     url: "fixture://overlay/fixtures/raw/mt_estadual/do-28693-extra.pdf.receipt.json"
+
+  - path: "overlay/fixtures/raw/ro_estadual_e1/doe-100-2024-06-04.pdf"
+    sha256: "6996421fd482835246d3b080851c876ef380570816eba490b1f4a5fb032aa104"
+    media_type: "application/pdf"
+    role: "original_text"
+    url: "https://diof.ro.gov.br/data/uploads/2024/06/DOE-04.06.2024.pdf"
+    fetched_at: "2026-12-06T05:09:40Z"
+
+  - path: "overlay/fixtures/raw/ro_estadual_e1/sapl-page-24.json"
+    sha256: "d5c2e74893ea22cb202412fd49ce50f0315fd5a75044e33ae324751db2247483"
+    media_type: "application/json"
+    role: "inventory"
+    url: "https://sapl.al.ro.leg.br/api/norma/normajuridica/?page_size=500&page=24&ordering=id"
+    fetch_time_unrecorded: true
+
+  - path: "overlay/fixtures/raw/ro_estadual_e1/diof-robots.txt"
+    sha256: "174385a2bc4f761c383a5d5855cfd81135aca7bfd062d608177bbfd48e5611bf"
+    media_type: "text/plain"
+    role: "access_response"
+    url: "https://diof.ro.gov.br/robots.txt"
+    fetched_at: "2026-12-06T05:09:32Z"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/blobs/5559fdefa00f78f1d7f0607a63b9c82c6ad411d239b6d10ee750f1d3d86c221c.gz
+    sha256: e4bfc202b58b46b403c492ad20d2cc70e8d2b16ef913dc473e9b4323bf3f6ef2
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/5f4eedfad9bd2ba0032565ae0065600f?OpenDocument
+    fetched_at: "2026-12-06T05:08:41.021483+00:00"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/blobs/b6ee2730b8288790128a349a8eea3ff9414c89628a254a514cd3b69e32be82d3.gz
+    sha256: c15951beb6b77ec404fb918d4579cea1e618b4620573e7ef1075f41819948367
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/e32994cf4e2a9585032565ae0063d2f3?OpenDocument
+    fetched_at: "2026-12-06T05:07:25.491791+00:00"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/receipts/5f4eedfad9bd2ba0032565ae0065600f.json
+    sha256: 8bc17b6c20ec5bed3ddbdebd67135aa7fa0debd0cd8adc1709f1e8b10ff70095
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/5f4eedfad9bd2ba0032565ae0065600f.json
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/receipts/e32994cf4e2a9585032565ae0063d2f3.json
+    sha256: 409276acd6932f0f8563e81cc491fc9a4377b3f6f6fe882917a0f9b9ef2bb820
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/e32994cf4e2a9585032565ae0063d2f3.json
+
+  - path: overlay/fixtures/raw/sp_estadual/s3/lei-2083A.html.gz
+    sha256: f9e8d533ef0f01724b894c3299274c7d507a4087e24f6a7f2818758604ee1197
+    role: original_text
+    media_type: text/html
+    content_encoding: gzip
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1925/lei-2083A-12.12.1925.html
+    fetch_time_unrecorded: true

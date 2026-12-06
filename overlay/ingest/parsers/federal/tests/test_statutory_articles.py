@@ -39,3 +39,74 @@ def test_source_heading_hierarchy(grammar, expected):
     for title in ["PREÂMBULO", "PARTE GERAL", "LIVRO I", "CAPÍTULO I", "CAPÍTULO II"]:
         grammar.push_heading(headings, title, classify_heading(title))
     assert start_article("2", "Art. 2º Texto.", headings)["title_path"] == expected
+
+
+@pytest.mark.parametrize(("paragraph", "expected"), [
+    ("Art. 1 ° O decreto.", "1"),
+    ("Art. 1 ° - Fica aprovado.", "1"),
+    ("Art. - 1° E declarado.", "1"),
+    ("Art. 18 . Compete ao Conselho.", "18"),
+    ("Art. 16 .Os Ministros.", "16"),
+    ("Art. 8º revogam-se as disposições em contrário.", "8"),
+    ("Art. 4º 0 compromisso será firmado.", "4"),
+    ("Art. 2° 0s Efetivos serão fixados.", "2"),
+    ("ARTIGO XIII", "XIII"),
+    ("ARTIGOXI", "XI"),
+    ("Artigo 2: --------------------", "2"),
+    ("Artigo 1 --------------------", "1"),
+])
+def test_published_article_markers_preserve_source_spelling(paragraph, expected):
+    from overlay.ingest.parsers.federal.official_sources import extract_articles_from_html
+
+    _, articles = extract_articles_from_html(f"<p>{paragraph}</p><p>Corpo da norma.</p>")
+    assert [(a["number"], a["text"]) for a in articles] == [(expected, paragraph + "\nCorpo da norma.")]
+
+
+@pytest.mark.parametrize("line", [
+    "ARTIGO XIII da convenção", "ARTIGO CIVIL", "Art. 18 .25 inválido",
+    "Art. 2 ° da lei", "Art. 2° 01234", "Art. 2° o presidente da sessão",
+])
+def test_prose_references_do_not_create_statutory_articles(line):
+    from overlay.ingest.parsers.federal.official_sources import extract_articles_from_html
+
+    _, articles = extract_articles_from_html(f"<p>{line}</p>")
+    assert articles == []
+
+
+def test_skipped_treaty_article_is_a_gap_even_with_an_unnumbered_heading_and_body():
+    from overlay.ingest.parsers.federal import official_sources as sources
+
+    html = "<p>Art. 1° Aprova o tratado.</p><p>ARTIGO III</p><p>ARTIGO</p><p>Texto</p><p>ARTIGO V</p>"
+    text, articles = sources.extract_articles_from_html(html)
+    assert {"reason": "incomplete_roman_article_sequence", "before": "III", "after": "V"} in (
+        sources._publication_gaps(html, text, articles)
+    )
+
+
+def test_roman_sequence_can_restart_in_another_instrument():
+    from overlay.ingest.parsers.federal import official_sources as sources
+
+    html = "<p>Art. 1° Aprova o tratado.</p><p>ARTIGO I</p><p>ARTIGO II</p><p>ARTIGO I</p>"
+    text, articles = sources.extract_articles_from_html(html)
+    assert not sources._publication_gaps(html, text, articles)
+
+
+@pytest.mark.parametrize(("after", "has_gap"), [("39", True), ("38", False)])
+def test_missing_numeric_heading_requires_an_unnumbered_marker_within_a_skip(after, has_gap):
+    from overlay.ingest.parsers.federal import official_sources as sources
+
+    html = f"<p>Art. 37. Disposição.</p><p>Art. As praças serão distribuídas.</p><p>Art. {after}. Vigência.</p>"
+    text, articles = sources.extract_articles_from_html(html)
+    assert [a["number"] for a in articles] == ["37", after]
+    assert "Art. As praças" in text
+    assert bool(sources._publication_gaps(html, text, articles)) == has_gap
+
+
+@pytest.mark.parametrize(("end", "expected"), [
+    (" .", "1988-05-02"), (" . com exceção do artigo anterior.", None),
+])
+def test_commencement_accepts_print_spacing_without_ignoring_qualifications(end, expected):
+    from overlay.ingest.parsers.federal.official_sources import _act_commencement
+
+    articles = [{"text": "Art. 2º Esta Lei entra em vigor na data de sua publicação" + end}]
+    assert _act_commencement(articles, "1988-05-02", "lei") == expected

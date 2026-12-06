@@ -6,6 +6,7 @@ import json
 import re
 import sys
 from collections.abc import Callable, Iterable
+from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -338,7 +339,7 @@ def _validate_document(
         return f"Invalid ID grammar (strict fullmatch failed): {doc.get('id')!r}"
 
     date_val = doc.get("date")
-    if not isinstance(date_val, str) or not _DATE_RE.fullmatch(date_val):
+    if date_val is not None and not _DATE_RE.fullmatch(date_val):
         return f"Invalid date format (expected YYYY-MM-DD): {date_val!r}"
 
     return None
@@ -416,11 +417,46 @@ def run_ingest(
         report["errors"].append(str(exc))
         return 1, report
 
+    resolved_store_dir = resolve_store_dir(store_dir)
+    snapshot_fn = getattr(parser_mod, "parse_snapshot", None)
+    snapshot = None
+    with ExitStack() as resources:
+        if callable(snapshot_fn):
+            import fcntl
+
+            import fcntl
+
+            resolved_store_dir.mkdir(parents=True, exist_ok=True)
+            lock = resources.enter_context((resolved_store_dir / f".{src_id}.lock").open("a"))
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                snapshot, evidence = snapshot_fn(resolved_raw, manifest)
+                if not isinstance(snapshot, InventoryResult) or evidence["status"] not in {"complete", "partial"}:
+                    raise IngestError("Expected a reconciled snapshot with explicit inventory status")
+            except Exception as exc:  # parser boundary; preserve the previous publication
+                report["errors"].append(f"Could not verify inventory for {src_id}: {exc}")
+                return 1, report
+            report["inventory"] = evidence
+            if evidence["status"] == "partial":
+                resolved_store_dir /= "partial"
+            report["store_path"] = str(resolved_store_dir / f"{src_id}.jsonl")
+
+        return _ingest_records(manifest, parser_mod, resolved_raw, resolved_store_dir, report,
+                               lexml_re, synthetic_re, snapshot, resume, batch_size, on_batch_commit)
+
+
+def _ingest_records(manifest, parser_mod, resolved_raw, resolved_store_dir, report,
+                    lexml_re, synthetic_re, snapshot, resume, batch_size, on_batch_commit):
+    src_id = manifest["source_id"]
+    threshold = manifest["invalid_ratio_threshold"]
+    core_set = manifest["core_set"]
     doc_schema = _load_json(DOCUMENT_SCHEMA_PATH)
     validator = jsonschema.Draft202012Validator(doc_schema)
-    resolved_store_dir = resolve_store_dir(store_dir)
     store = JsonlStore(src_id, store_dir=resolved_store_dir)
-    manifest_digest = _manifest_digest(manifest)
+    manifest_digest = _manifest_digest(manifest if snapshot is None else {
+        "manifest": manifest, "inventory": report["inventory"],
+    })
+    snapshot_ids = set() if snapshot is not None else None
 
     valid = 0
     invalid = 0
@@ -444,7 +480,8 @@ def run_ingest(
             checkpoint = store.load_checkpoint()
         except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
             report["errors"].append(f"Failed to load checkpoint for source '{src_id}': {exc}")
-            store.save_report(report)
+            if snapshot is None:
+                store.save_report(report)
             return 1, report
 
         if checkpoint is not None:
@@ -455,32 +492,36 @@ def run_ingest(
                 report["errors"].append(
                     f"Checkpoint mismatch for source '{src_id}': manifest does not match saved checkpoint"
                 )
-                store.save_report(report)
+                if snapshot is None:
+                    store.save_report(report)
                 return 1, report
 
-            committed_docs = list(checkpoint.get("committed_docs", []))
-            for cdoc in committed_docs:
-                store.upsert(cdoc)
+            # Authoritative captures reconstruct the prefix from publisher evidence.
+            # Checkpoint documents and counters are never sources for publication.
+            if snapshot is None:
+                committed_docs = list(checkpoint.get("committed_docs", []))
+                for cdoc in committed_docs:
+                    store.upsert(cdoc)
 
-            # The first incremental commit also carries the legacy snapshot forward.
-            if not store.has_checkpoint_batches:
-                pending_docs.extend(committed_docs)
-            if on_batch_commit is None:
-                committed_docs.clear()
-            counts = checkpoint.get("counts", {})
-            valid = int(counts.get("valid", 0))
-            invalid = int(counts.get("invalid", 0))
-            new_count = int(counts.get("new", 0))
-            duplicate_count = int(counts.get("duplicate", 0))
-            updated_count = int(counts.get("updated", 0))
-            full_text = int(counts.get("full_text", 0))
-            metadata_only = int(counts.get("metadata_only", 0))
-            failed = int(counts.get("failed", 0))
-            failed_records = list(checkpoint.get("failed_records", []))
-            report["errors"].extend(str(e) for e in checkpoint.get("errors", []))
-            if store.has_checkpoint_batches:
-                failure_start = len(failed_records)
-                error_start = len(report["errors"])
+                # The first incremental commit also carries the legacy snapshot forward.
+                if not store.has_checkpoint_batches:
+                    pending_docs.extend(committed_docs)
+                if on_batch_commit is None:
+                    committed_docs.clear()
+                counts = checkpoint.get("counts", {})
+                valid = int(counts.get("valid", 0))
+                invalid = int(counts.get("invalid", 0))
+                new_count = int(counts.get("new", 0))
+                duplicate_count = int(counts.get("duplicate", 0))
+                updated_count = int(counts.get("updated", 0))
+                full_text = int(counts.get("full_text", 0))
+                metadata_only = int(counts.get("metadata_only", 0))
+                failed = int(counts.get("failed", 0))
+                failed_records = list(checkpoint.get("failed_records", []))
+                report["errors"].extend(str(e) for e in checkpoint.get("errors", []))
+                if store.has_checkpoint_batches:
+                    failure_start = len(failed_records)
+                    error_start = len(report["errors"])
             skip_count = int(checkpoint.get("committed_count", 0))
             expected_prefix = checkpoint.get("prefix_digest")
             batch_num = int(checkpoint.get("batch_num", 0))
@@ -493,8 +534,8 @@ def run_ingest(
 
     try:
         parse_inv_fn = getattr(parser_mod, "parse_inventory", None)
-        if callable(parse_inv_fn):
-            inv_res = parse_inv_fn(resolved_raw, manifest)
+        if snapshot is not None or callable(parse_inv_fn):
+            inv_res = snapshot if snapshot is not None else parse_inv_fn(resolved_raw, manifest)
             if isinstance(inv_res, InventoryResult):
                 index_count = inv_res.index_count
                 explicit_inv_count = inv_res.inventory_count
@@ -540,7 +581,8 @@ def run_ingest(
                     parse_error = "Cannot verify saved checkpoint prefix against inventory. Restart without --resume."
                     report["errors"].append(parse_error)
                     break
-                continue
+                if snapshot is None:
+                    continue
 
             if isinstance(item, dict) and "text_acquisition_error" in item:
                 parse_error = f"Hydration failed for {item.get('id')!r}: {item['text_acquisition_error']}"
@@ -575,7 +617,9 @@ def run_ingest(
                         metadata_only += 1
                     else:
                         full_text += 1
-                    outcome = store.upsert(stored_doc)
+                    outcome = store.upsert(stored_doc, authoritative=snapshot is not None)
+                    if snapshot_ids is not None:
+                        snapshot_ids.add(stored_doc["id"])
                     if outcome == "new":
                         new_count += 1
                     elif outcome == "duplicate":
@@ -583,11 +627,15 @@ def run_ingest(
                     elif outcome == "updated":
                         updated_count += 1
                     if batch_size is not None:
-                        pending_docs.append(stored_doc)
+                        if stream_idx >= skip_count:
+                            pending_docs.append(stored_doc)
                         if on_batch_commit is not None:
                             committed_docs.append(stored_doc)
 
             processed_count = stream_idx + 1
+            if snapshot is not None and processed_count == skip_count:
+                failure_start = len(failed_records)
+                error_start = len(report["errors"])
             if (
                 batch_size is not None
                 and (processed_count - skip_count) > 0
@@ -643,7 +691,7 @@ def run_ingest(
     exit_code = int(any(record.get("fatal") for record in failed_records))
     if parse_error is not None:
         exit_code = 1
-    elif total == 0:
+    elif total == 0 and not (snapshot is not None and explicit_inv_count == 0):
         report["errors"].append(f"No documents emitted for source '{src_id}'")
         exit_code = 1
     if parse_error is None and bucket_sum != inventory_count:
@@ -659,10 +707,19 @@ def run_ingest(
         )
         exit_code = 1
 
+    if snapshot is not None and invalid:
+        report["errors"].append("Snapshot contains invalid records")
+        exit_code = 1
+    if snapshot_ids is not None and len(snapshot_ids) != valid:
+        report["errors"].append("Snapshot normalized IDs are not unique")
+        exit_code = 1
     if exit_code == 0:
-        if store.dirty or (valid > 0 and not store.path.exists()):
-            store.save()
-        store.clear_checkpoint()
+        if snapshot_ids is not None:
+            store.retain_ids(snapshot_ids)
+        if snapshot is None:
+            if store.dirty or (valid > 0 and not store.path.exists()):
+                store.save()
+            store.clear_checkpoint()
     else:
         store.load()
 
@@ -708,5 +765,11 @@ def run_ingest(
     )
 
     report["status"] = "ok" if exit_code == 0 else "error"
-    store.save_report(report)
+    if snapshot is not None and exit_code == 0 and report["inventory"]["status"] == "partial":
+        report["status"] = "partial"
+    if snapshot is None:
+        store.save_report(report)
+    elif exit_code == 0:
+        store.publish_snapshot(report)
+        store.clear_checkpoint()
     return exit_code, report

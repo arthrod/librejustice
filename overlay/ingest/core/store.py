@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import tempfile
 import uuid
 from datetime import UTC, datetime
@@ -114,7 +115,7 @@ class JsonlStore:
                 return True
         return False
 
-    def upsert(self, doc: dict[str, Any]) -> str:
+    def upsert(self, doc: dict[str, Any], *, authoritative: bool = False) -> str:
         """Insert or update a validated normalized document.
 
         Returns one of: 'new', 'duplicate', or 'updated'.
@@ -124,7 +125,7 @@ class JsonlStore:
             doc_id, doc.get("id_norma")
         )
         existing = self._records.get(doc_id)
-        if (existing and existing.get("availability") == "full_text"
+        if (not authoritative and existing and existing.get("availability") == "full_text"
                 and doc.get("availability") == "metadata_only"):
             capture = doc.get("capture") or {}
             evidence = doc.get("status_evidence") or {}
@@ -175,6 +176,12 @@ class JsonlStore:
         self._dirty = True
         return "updated"
 
+    def retain_ids(self, ids: set[str]) -> None:
+        """Remove records absent from an authoritative snapshot."""
+        for identifier in self._records.keys() - ids:
+            del self._records[identifier], self._digests[identifier]
+            self._dirty = True
+
     def records(self) -> list[dict[str, Any]]:
         return list(self._records.values())
 
@@ -206,6 +213,61 @@ class JsonlStore:
         payload = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
         self._atomic_write(report_path, payload)
         return report_path
+
+    def publish_snapshot(self, report: dict[str, Any]) -> None:
+        """Switch both reader paths to a staged generation under the source writer lock."""
+        generations = self.store_dir / ".snapshots" / self.source_id
+        generations.mkdir(parents=True, exist_ok=True)
+        current = generations / "current"
+        receipt = self.reports_dir / f"{self.source_id}.json"
+        self.reports_dir.mkdir(parents=True, exist_ok=True)
+
+        def link(target, path):
+            relative = os.path.relpath(target, path.parent)
+            if path.is_symlink() and os.readlink(path) == relative:
+                return
+            temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
+            temporary.symlink_to(relative)
+            os.replace(temporary, path)
+
+        with tempfile.TemporaryDirectory(dir=generations) as work:
+            stage = Path(work)
+            staged = JsonlStore(self.source_id, stage)
+            if self.dirty or not self.path.exists():
+                staged._records = self._records
+                staged.save()
+            else:
+                os.link(self.path.resolve(), staged.path)
+            staged.save_report(report)
+            generation = generations / ("generation-" + uuid.uuid4().hex)
+            os.replace(stage, generation)
+
+        paths = (self.path, receipt)
+        def managed(path):
+            target = current / path.relative_to(self.store_dir)
+            return path.is_symlink() and os.readlink(path) == os.path.relpath(target, path.parent)
+
+        if any(path.exists() and not managed(path) for path in paths):
+            # Keep both legacy public paths readable during their conversion to links.
+            seed = generations / ("generation-" + uuid.uuid4().hex)
+            seed.mkdir()
+            for path in paths:
+                if path.exists():
+                    dest = seed / path.relative_to(self.store_dir)
+                    dest.parent.mkdir(exist_ok=True)
+                    os.link(path.resolve(), dest)
+            link(seed, current)
+
+        for path in paths:
+            link(current / path.relative_to(self.store_dir), path)
+        previous = current.resolve() if current.is_symlink() else None
+        link(generation, current)
+        # A reader can pin current.resolve() across a refresh. Keep its immediate
+        # predecessor, and remove obsolete generations under this source's lock.
+        for entry in generations.iterdir():
+            if (re.fullmatch(r"generation-[0-9a-f]{32}", entry.name)
+                    and entry.resolve() not in {generation.resolve(), previous}):
+                shutil.rmtree(entry)
 
     def load_checkpoint(self) -> dict[str, Any] | None:
         if not self.checkpoint_path.exists():

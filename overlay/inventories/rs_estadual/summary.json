@@ -1,0 +1,67 @@
+{
+  "statewide_act_count": null,
+  "catalogue": {
+    "scope": "Dados RS public catalogue dataset listings",
+    "unique_datasets": 416,
+    "sorted_slug_and_title_sha256": "15a7c2d987796cab68df9667f7bbc28d79daa83015e7d2c3eeb3c3cf48a853ca"
+  },
+  "archive": {
+    "scope": "Arquivo Histórico do RS, Fundo Documental Legislação, section 3.1.2",
+    "unique_shelf_ids": 266,
+    "year_and_shelf_id_sha256": "734ac8c0ca849c0016444b62f4c748afcf7fbd257561c2cefe60ba5548e8777e"
+  },
+  "gazette": {
+    "edition": "DOE RS 72, 2018-04-17",
+    "scope": "Atos do Governador / Leis and Decretos",
+    "acts": [
+      {
+        "id": "urn:jl:rs_estadual:lei:2018-04-16;15149",
+        "page": 5
+      },
+      {
+        "id": "urn:jl:rs_estadual:lei:2018-04-16;15150",
+        "page": 5
+      },
+      {
+        "id": "urn:jl:rs_estadual:lei:2018-04-16;15151",
+        "page": 6
+      },
+      {
+        "id": "urn:jl:rs_estadual:lei:2018-04-16;15152",
+        "page": 7
+      },
+      {
+        "id": "urn:jl:rs_estadual:decreto:2018-04-16;54019",
+        "page": 8
+      },
+      {
+        "id": "urn:jl:rs_estadual:decreto:2018-04-16;54020",
+        "page": 11
+      },
+      {
+        "id": "urn:jl:rs_estadual:decreto:2018-04-16;54021",
+        "page": 11
+      },
+      {
+        "id": "urn:jl:rs_estadual:decreto:2018-04-16;54022",
+        "page": 19
+      },
+      {
+        "id": "urn:jl:rs_estadual:decreto:2018-04-16;54023",
+        "page": 19
+      },
+      {
+        "id": "urn:jl:rs_estadual:decreto:2018-04-16;54024",
+        "page": 19
+      },
+      {
+        "id": "urn:jl:rs_estadual:decreto:2018-04-16;54025",
+        "page": 20
+      },
+      {
+        "id": "urn:jl:rs_estadual:decreto:2018-04-16;54026",
+        "page": 20
+      }
+    ]
+  }
+}

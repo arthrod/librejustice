@@ -10,6 +10,7 @@ import re
 import unicodedata
 import zlib
 from tempfile import NamedTemporaryFile
+from urllib.parse import parse_qs, urlsplit
 
 
 
@@ -43,7 +44,24 @@ def integer(value):
     return value
 
 
-def parse_page(raw, number):
+def validate_links(links, uf, page, pages):
+    for key, expected in (("previous", page - 1 if page > 1 else None),
+                          ("next", page + 1 if page < pages else None)):
+        link = links[key]
+        if link is None and expected is None:
+            continue
+        if not isinstance(link, str) or expected is None:
+            raise ValueError("unexpected pagination link")
+        url = urlsplit(link)
+        target = urlsplit(page_url(uf, expected))
+        query = parse_qs(url.query, keep_blank_values=True)
+        query.setdefault("page", ["1"])  # SAPL omits page=1 on the previous link.
+        if (url.scheme not in ("http", "https") or url.netloc != target.netloc
+                or url.path != target.path or query != parse_qs(target.query) or url.fragment):
+            raise ValueError("unexpected pagination link")
+
+
+def parse_page(raw, number, *, uf=None, require_origin=False):
     document = json.loads(raw)
     pg = document["pagination"]
     page, total, pages, start, end = (integer(pg[k]) for k in
@@ -57,6 +75,10 @@ def parse_page(raw, number):
                           ("previous_page", page - 1 if page > 1 else None)):
         if key in pg and pg[key] != expected:
             raise ValueError(f"inconsistent {key}")
+    if require_origin and (pages == 1 or not pg.get("links")):
+        raise ValueError("partial page lacks evidence of publisher origin")
+    if uf is not None and "links" in pg:
+        validate_links(pg["links"], uf, page, pages)
     identities = set()
     for row in rows:
         key = integer(row["id"])
@@ -92,7 +114,7 @@ def state_tier(row):
     return "C"
 
 
-def inspect(uf, root, *, freeze=None):
+def inspect(uf, root, *, freeze=None, on_page=None, verify_origin=False):
     errors, receipts, records = [], {}, {}
     tiers = Counter(A=0, B=0, C=0) if uf in ("ac", "am", "al") else None
     total = pages = None
@@ -132,7 +154,9 @@ def inspect(uf, root, *, freeze=None):
             digest = sha256(raw).hexdigest()
             if (stored_hashes is not None or path.suffix == ".gz") and (stored_hashes or {}).get(str(n)) != digest:
                 raise ValueError("capture hash mismatch")
-            t, p, start, end, rows = parse_page(raw, n)
+            t, p, start, end, rows = parse_page(
+                raw, n, uf=uf if verify_origin else None, require_origin=verify_origin and not manifest
+            )
             if total is None:
                 total, pages = t, p
             if (t, p) != (total, pages):
@@ -146,6 +170,8 @@ def inspect(uf, root, *, freeze=None):
                 tiers.update([state_tier(row) for row in rows])
             for row in rows:
                 records[row["id"]] = row
+            if on_page is not None:
+                on_page(n, digest, rows)
             receipts[str(n)] = digest
             last_page, last_end = n, end
             if freeze:

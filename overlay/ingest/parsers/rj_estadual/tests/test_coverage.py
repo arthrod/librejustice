@@ -1,0 +1,14 @@
+import yaml
+from overlay.ingest.core.runner import REPO_ROOT
+from overlay.ingest.parsers.rj_estadual.coverage import reconcile
+
+
+def test_complete_bucket_accounting_for_partial_publisher_snapshot():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    result = reconcile(REPO_ROOT / "overlay/inventories/rj_estadual/ordinary-index",
+                       REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975", manifest, pages=16)
+    assert result["inventory_count"] == sum(result["buckets"].values()) == 225
+    assert result["buckets"]["full_text"] >= 4 and result["buckets"]["failed"] >= 1
+    assert result["next_publisher_offset"] == 225
+    assert result["records"]["99c5dfbca0b119d383257e68007a0959"]["bucket"] == "failed"
+    assert result["records"]["f63f8ef885b7ba54032565ca0080435c"]["bucket"] == "full_text"
