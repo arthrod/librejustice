@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import tempfile
 import xml.etree.ElementTree as ET
+from zipfile import ZipFile
 
 from .senate_transport import SenateClient
 
@@ -235,6 +236,27 @@ def _freeze(directory, start, end, fetch, previous):
     return manifest
 
 
+def with_annual_sample(fetch):
+    """Reuse the nine published annual list captures during historical replay."""
+    sample = Path(__file__).resolve().parents[3] / "inventories/federal/senate"
+    report = json.loads((sample / "summary.json").read_bytes())
+    urls = {info["url"]: (year, info["sha256"]) for year, info in report["years"].items()}
+
+    def read(url):
+        if url in urls:
+            year, digest = urls[url]
+            with ZipFile(sample / "annual-lists.zip") as archive:
+                raw = archive.read(f"{year}.json")
+            if sha256(raw).hexdigest() != digest:
+                raise ValueError(f"annual sample hash mismatch for {year}")
+            return raw
+        if fetch is None:
+            raise FileNotFoundError(f"missing capture for {url}")
+        return fetch(url)
+
+    return read
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -242,8 +264,12 @@ def main():
     parser.add_argument("--end", type=int, default=date.today().year)
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--contact", help="contact email for identified online collection; omit for offline replay")
+    parser.add_argument("--annual-sample", action="store_true",
+                        help="reuse the December 2026 sample lists for historical replay")
     args = parser.parse_args()
     fetch = SenateClient(args.contact) if args.contact else None
+    if args.annual_sample:
+        fetch = with_annual_sample(fetch)
     result = freeze(args.directory, args.start, args.end, fetch=fetch, previous=args.previous)
     for year, info in result["years"].items():
         print(year, info["count"], info["by_tier"])
