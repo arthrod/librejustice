@@ -30,6 +30,7 @@ def test_identity_uses_document_heading_and_articles(tmp_path):
     assert result["bucket"] == "full_text"
     assert "Fica instituido" in result["text"]
     assert result["evidence"]["date"] == ROW["data"]
+    assert result["evidence"]["article_lines"] == [2, 3, 4]
 
 
 @pytest.mark.parametrize("edit", [{"tipo": 2}, {"ano": 2001}, {"numero": "123"}, {"data": "1999-03-14"}])
@@ -204,3 +205,13 @@ def test_reviewed_scanned_packet_cannot_become_facsimile_of_enacted_law():
     result.update(status="captured",receipt={"url": row["texto_integral"].replace("http:", "https:"),
                                              "id": row["id"], "sha256": digest})
     assert "url" not in identity.fallback(row, result)["original"]
+
+
+@pytest.mark.parametrize("dateline", ["Rio  Branco, 4 de março de 1999.",
+                                      "Rio Branco, em 4 de março de 1999."])
+def test_operative_article_stops_before_dateline(dateline):
+    from overlay.ingest.parsers.sapl.ac_identity import _assess_text
+
+    reason, evidence = _assess_text(ROW, "\n".join([*LAW[:4], dateline, LAW[-1]]))
+    assert reason == "verified_original_text"
+    assert evidence["article_lines"] == [2, 3, 4]
