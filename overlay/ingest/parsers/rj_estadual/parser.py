@@ -139,6 +139,7 @@ def noise_law_articles(content):
 
 
 LAND_DISCRIMINATION_508 = "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3db968527230"
+PENSION_REVIEW_579 = "48da9c5bb2ce7c641906523dea526388c08ad39c87de9e1865030b2f599bc6fa"
 MILITARY_STAFFING_544 = "ff9d94cc6384d9089f95b091786b8048e5386e48f4cd21b2be5360d62506df98"
 GAZETTE_CORRECTION = re.compile(r"\* (Retificação(?: com acréscimo)? feita no D\.O\. - P\.I, de \d{2}/\d{2}/\d{4}\.)")
 
@@ -329,7 +330,7 @@ def extract(body):
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
     # Compare independently against visible line starts. Reject unsupported hierarchy.
-    paragraph_tags = "br|div|p" if digest in {LAND_DISCRIMINATION_508, MILITARY_STAFFING_544} else "br|div"
+    paragraph_tags = "br|div|p" if digest in {LAND_DISCRIMINATION_508, MILITARY_STAFFING_544, PENSION_REVIEW_579} else "br|div"
     parts = re.split(rf"(</ul\s*>|<(?:{paragraph_tags})\b[^>]*>)", content, flags=re.I)
     lines = []
     visible = []
