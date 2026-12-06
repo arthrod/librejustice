@@ -72,7 +72,9 @@ def exercise(image, pg_image, root, *, repository=ROOT):
             "caddy:2.11.4-alpine", "caddy", "run", "--resume", "--config", "/etc/caddy/Caddyfile")
         address = "http://127.0.0.1:8300"
         def search(term):
-            url = address + "/internal/search-textes?" + urlencode({"query": term})
+            # Exact unique fixture spellings identify bytes in the routed generation.
+            # activate() separately exercises the default hybrid query over this network.
+            url = address + "/internal/search-textes?" + urlencode({"query": term, "mode": "lexical"})
             return bool(json.loads(cli("docker", "exec", edge, "wget", "-SO-", url))["hits"])
 
         def start(label, terms, approvals, *, wait=True):
@@ -111,6 +113,8 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         def activate(name):
             health = json.loads(cli("docker", "exec", edge, "wget", "-qO-", f"http://{name}:8300/internal/health"))
             assert health["status"] == "ok" and health["version"] == commit
+            from overlay.release.search_ready import probe
+            probe(["docker", "exec", edge], name)
             cli("docker", "exec", "-i", edge, "caddy", "reload", "--config", "-", "--adapter", "caddyfile",
                 input=f":8300 {{\n reverse_proxy {name}:8300\n}}\n")
 
@@ -126,6 +130,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         name, result, compose, env = start("pending", dict(old, mg_estadual="orquidea"), {"ba_estadual"})
         assert result.returncode and "source review pending" in cli(*compose, "logs", "reader", env=env)
         assert search("girassol") and not search("orquidea")
+        cli(*compose, "stop", "database", env=env)
         name, result, compose, env = start("interrupted", old, old, wait=False)
         assert result.returncode == 0, result.stderr
         # Interrupt after a partial native commit and confirm the old reader is still serving.
@@ -144,6 +149,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         else:
             raise AssertionError("native loader never observed before termination")
         assert search("girassol") and search("madressilva")
+        cli(*compose, "stop", "database", env=env)
         name, result, compose, env = start("second", dict(old, ba_estadual="manjericao"), old)
         if result.returncode:
             raise RuntimeError(result.stderr + cli(*compose, "logs", "reader", env=env))
@@ -158,7 +164,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
     finally:
         for compose, env in reversed(generations):
             subprocess.run([*compose, "down", "-v"], env=env, capture_output=True)
-        subprocess.run([*model, "down", "-v"], capture_output=True)
+        subprocess.run([*model, "--profile", "embed", "down", "-v"], capture_output=True)
         subprocess.run(["docker", "rm", "-f", edge], capture_output=True)
         subprocess.run(["docker", "network", "rm", edge], capture_output=True)
 
