@@ -277,3 +277,18 @@ def test_named_annex_cites_its_exported_identifier_and_exact_text(tmp_path):
         assert reply["quotes"][0]["quote"] == original["text"]
         assert reply["text"].splitlines()[0].endswith(f", {label}.")
     assert answer("Qual o Anexo IV da Lei 100?", store_dir=tmp_path)["citations"] == []
+
+
+def test_article_explicitly_in_annex_requires_that_annex(tmp_path):
+    primary = {"number": "3", "text": "Art. 3º Cadastro da frota de navios."}
+    annexes = [
+        {"number": "3", "text": "Art. 3º Cadastro da frota de navios.", "title_path": "Anexo I > Cadastro"},
+        {"number": "3", "text": "Art. 3º Aplica-se a regra geral.", "title_path": "ANEXO II > Cadastro"},
+    ]
+    seed(tmp_path, articles=[primary, *annexes], text="\n".join(a["text"] for a in [primary, *annexes]))
+    question = "O que diz o art. 3 do Anexo II da Lei 100 sobre cadastro da frota de navios?"
+    reply = answer(question, store_dir=tmp_path)
+    assert reply["text"].splitlines()[0].endswith("art. 3 do ANEXO II.")
+    assert reply["quotes"][0]["quote"] == annexes[1]["text"]
+    assert reply["citation_details"][0]["title_path"] == annexes[1]["title_path"]
+    assert answer(question.replace("Anexo II", "Anexo III"), store_dir=tmp_path)["citations"] == []

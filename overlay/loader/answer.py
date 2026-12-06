@@ -180,6 +180,11 @@ def retrieve(question, jurisdiction, store_dir, *, current_query=True):
         if article_num[2]:
             article += ", " + article_num[2].upper()
         return partial_observation(text, article, store_dir, jurisdiction)
+    attachment_scope = None
+    if article_num:
+        following = re.match(r"\s+(?:do|da|no|na)\s+", text[article_num.end():])
+        if following:
+            attachment_scope = ATTACHMENT_REFERENCE.match(text, article_num.end() + following.end())
     attachment = ATTACHMENT_REFERENCE.search(text) if not article_num else None
     attachment_number = "-".join(attachment.groups()) if attachment else None
     law_reference = LAW_REFERENCE.search(text)
@@ -232,6 +237,11 @@ def retrieve(question, jurisdiction, store_dir, *, current_query=True):
         for article in articles(doc):
             if attachment_number and fold(article["number"]) != attachment_number:
                 continue
+            if attachment_scope:
+                path = fold(article.get("title_path", ""))
+                headings = (ATTACHMENT_REFERENCE.match(part.strip()) for part in path.split(">"))
+                if not any(h and h.groups() == attachment_scope.groups() for h in headings):
+                    continue
             if article_num:
                 target = article_num[1]
                 if article_num[2]:
@@ -270,7 +280,8 @@ def evidence(doc, article, when, historical):
     )
     if "article_key" in article:
         detail["article_key"] = article["article_key"]
-        detail["title_path"] = article.get("title_path", "")
+    if article.get("title_path"):
+        detail["title_path"] = article["title_path"]
     for version in article.get("versions", []):
         if (
             (version.get("effective_from") or "")
@@ -347,6 +358,12 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
             kind, ordinal = attachment.groups()
             display = {"unico": "único", "unica": "única"}.get(ordinal, ordinal.upper())
             label = f"{kind.title()} {display}"
+        elif title_path := article.get("title_path"):
+            for heading in title_path.split(">"):
+                if scope := ATTACHMENT_REFERENCE.match(fold(heading.strip())):
+                    preposition = "do" if scope[1] == "anexo" else "da"
+                    label += f" {preposition} {heading.strip()[:scope.end()]}"
+                    break
         parts.append(f"{doc['title']}, {label}.")
         if quote:
             quotation = {"doc_id": doc["id"], "quote": quote}
