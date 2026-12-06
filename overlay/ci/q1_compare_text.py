@@ -1,4 +1,5 @@
 """Compare independently fetched ALESP bytes with a frozen act, offline."""
+from collections import Counter
 import hashlib
 import re
 import subprocess
@@ -6,7 +7,7 @@ import unicodedata
 from urllib.parse import urljoin, urlsplit
 
 from overlay.ingest.core.runner import IncompleteInventoryError
-from overlay.ingest.parsers.sp_estadual.alesp import _extract_title_meta, _TITLE_ACT_RE
+from overlay.ingest.parsers.sp_estadual.alesp import _AlespHTMLParser, _extract_title_meta, _TITLE_ACT_RE
 from overlay.ingest.parsers.sp_estadual.normalize import ActBody, decode_html, normalize, subject_key
 from overlay.ingest.parsers.sp_estadual.strike import StrikeMarkup
 
@@ -64,15 +65,35 @@ def compilation_link(html, url):
     return None
 
 
-def repeal_notice_only(text, ementa):
-    lines = {subject_key(line) for line in text.splitlines()} - {"", subject_key(ementa)}
+def repeal_notice_only(text, ementa, html):
+    lines = Counter(subject_key(line) for line in text.splitlines())
     notice = re.compile(r"^(?:norma )?revogad[oa]\b")
-    return any(notice.match(line) for line in lines) and all(
+    if not any(notice.match(line) for line in lines):
+        return False
+    for heading in ("", subject_key(ementa)):
+        lines.pop(heading, None)
+    remainder = {line: count for line, count in lines.items() if not (
         notice.match(line) or line.startswith(("ultima atualizacao ", "atualizado ate ", "atualizada ate ",
-                                                "projeto de lei n ", "projeto de lei no ",
-                                                "projeto de resolucao n ", "projeto de resolucao no "))
-        for line in lines
+                                               "projeto de lei n ", "projeto de lei no ",
+                                               "projeto de resolucao n ", "projeto de resolucao no ")))}
+    if not remainder:
+        return True
+    # ALESP's judicial annotations occupy whole italicized, dash-led blocks.
+    # Exclude each observed instance once; another occurrence in operative
+    # prose must still block a notice-only classification.
+    court_annotation = re.compile(
+        r"^(?:lei|norma|resolucao|decreto) (?:declarad[oa] inconstitucional pelo "
+        r"(?:supremo tribunal federal|tribunal de justica)|com execucao suspensa "
+        r"por inconstitucionalidade pela resolucao do senado federal)\b"
     )
+    if not all(court_annotation.match(line) for line in remainder):
+        return False
+    parser = _AlespHTMLParser()
+    parser.feed(html)
+    parser.close()
+    notes = Counter(subject_key(block.operative_text) for block in parser.finish()
+                    if block.is_editorial and block.operative_text.startswith(("-", "–", "—")))
+    return all(notes[line] >= count for line, count in remainder.items())
 
 
 def historical_provisions(text):
@@ -98,7 +119,7 @@ def edition_views(parsed, raw, url, ementa, frozen_role, has_baseline):
     if raw.startswith(b"%PDF-"):
         return {"fresh_text": text, "comparison_view": "publisher_pdf"}
     html = decode_html(raw)
-    notice_only = repeal_notice_only(text, ementa)
+    notice_only = repeal_notice_only(text, ementa, html)
     documentary = None
     if re.search(r"<(?:s|strike|del)\b|line-through", html, re.I):
         documentary = documentary_text(html)
@@ -120,6 +141,34 @@ def edition_views(parsed, raw, url, ementa, frozen_role, has_baseline):
     return dict(fresh_text=text, comparison_view="unstruck_publisher_text",
                 alternate_text=documentary, alternate_view="including_publisher_deletions",
                 alternate_normalized_sha256=text_hash(documentary), compilation_url=companion)
+
+
+def extract_publisher_act(identity, body, url, digest, signed_number, catalogue):
+    try:
+        return normalize(
+            identity, body, url, digest, None, defer_pdf_ocr=False, catalog_number=signed_number,
+            catalog_subject=subject_key(identity["text"]) if catalogue.get("unique_subject") else None,
+            registered=catalogue.get("unique_registration", False),
+        )
+    except ValueError as exc:
+        # At this point normalize has validated the caption, identity and
+        # attachment scope. Older HTML uses div/br for the whole signed decree,
+        # and "Artigo único" has no numeric marker for its article extractor.
+        if str(exc) != "nonarticle_body_unverified" or identity["doc_type"] != "decreto.legislativo":
+            raise
+        parser = ActBody()
+        parser.feed(decode_html(body))
+        parser.close()
+        lines = [" ".join(line.split()) for line in "".join(parser.body).splitlines() if line.strip()]
+        if not (lines and "mesa da assembleia legislativa do estado de sao paulo" in subject_key(lines[0])
+                and "promulga o seguinte decreto legislativo" in subject_key(lines[0])
+                and any(re.match(r"^artigo [uú]nico\s*[-–—]", line, re.I)
+                        and len(line.split()) >= 8 and subject_key(line) != subject_key(identity["text"])
+                        for line in lines)
+                and any(re.match(r"^a\)\s+.+[,–-]\s*presidente\b", line, re.I) for line in lines)):
+            raise
+        return dict(text="\n".join(lines), title=" ".join("".join(parser.heading).split()),
+                    extraction_method="html_signed_single_article", capture={"role": "unclassified_text"})
 
 
 def compare_body(frozen, body, *, url, content_type, catalogue=None):
@@ -162,11 +211,7 @@ def compare_body(frozen, body, *, url, content_type, catalogue=None):
         catalogue_number = (catalogue.get("number") or "").replace(".", "")
         if signed_number != "0" and signed_number == catalogue_number and re.fullmatch("[A-Za-z]+", complement):
             signed_number += "-" + complement
-        parsed = normalize(
-            identity, body, url, raw_sha, None, defer_pdf_ocr=False, catalog_number=signed_number,
-            catalog_subject=subject_key(identity["text"]) if catalogue.get("unique_subject") else None,
-            registered=catalogue.get("unique_registration", False),
-        )
+        parsed = extract_publisher_act(identity, body, url, raw_sha, signed_number, catalogue)
         if not body.startswith(b"%PDF-") and signed_number != doc["number"]:
             # Some signed headings omit "de" before the month or the year.
             # normalize already required the same ficha or a complete signed caption.
