@@ -1,0 +1,22 @@
+{
+  "urn:jl:mg_estadual:lei:2021-07-30;23858": {
+    "source_url": "https://www.almg.gov.br/legislacao-mineira/LEI/23858/2021",
+    "observed_on": "2026-12-06",
+    "reference_field": "Vigência",
+    "reference_text": "Esta lei entra em vigor em 29/10/2021.",
+    "commencement_date": "2021-10-29",
+    "publication_date": "2021-07-31",
+    "article": "3",
+    "sef_sha256": "9db5f3cc85d3abc0fc9ad77bf918f667cf763e475d45e4c21892e4ff8d05637f"
+  },
+  "urn:jl:mg_estadual:lei:2025-10-09;25525": {
+    "source_url": "https://www.almg.gov.br/legislacao-mineira/LEI/25525/2025",
+    "observed_on": "2026-12-06",
+    "reference_field": "Vigência",
+    "reference_text": "Esta lei entra em vigor em 7/1/2026.",
+    "commencement_date": "2026-01-07",
+    "publication_date": "2025-10-10",
+    "article": "10",
+    "sef_sha256": "1e555a54c5559094c0faea08c8691acfe4eb78568078932bde0cc6a7419dc9ea"
+  }
+}

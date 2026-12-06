@@ -1,8 +1,10 @@
 """Offline import of the verified SEF annual directory and registered originals."""
 import csv
+from datetime import date, datetime
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin
@@ -34,6 +36,32 @@ class AnnualLinks(HTMLParser):
         href = dict(attrs).get("href", "")
         if tag == "a" and "/leis/2024/l" in href:
             self.links.add(href)
+
+
+def apply_assembly_commencement(document, observed):
+    if not observed:
+        return
+    if (document["capture"]["sha256"] != observed["sef_sha256"]
+            or document.get("publication_date") != observed["publication_date"]):
+        raise ValueError("ALMG commencement observation is bound to a different SEF edition")
+    expected_url = f"https://www.almg.gov.br/legislacao-mineira/LEI/{document['number']}/{document['date'][:4]}"
+    notice = re.fullmatch(r"Esta lei entra em vigor em (\d{1,2}/\d{1,2}/\d{4})\.", observed["reference_text"])
+    if observed["source_url"] != expected_url or observed["reference_field"] != "Vigência" or not notice:
+        raise ValueError("ALMG commencement observation differs from the act identity or notice format")
+    clauses = [article for article in document["articles"] if article["number"] == observed["article"]]
+    published = date.fromisoformat(observed["publication_date"])
+    commenced = date.fromisoformat(observed["commencement_date"])
+    if (len(clauses) != 1 or commenced <= published
+            or commenced != datetime.strptime(notice[1], "%d/%m/%Y").date()
+            or document.get("commencement_date") not in (None, observed["commencement_date"])):
+        raise ValueError("ALMG commencement observation conflicts with the SEF act")
+    document.update(commencement_date=commenced.isoformat(), commencement_evidence={
+        "method": "reviewed_publisher_notice", "source_url": observed["source_url"],
+        "observed_on": observed["observed_on"],
+        "reference_field": observed["reference_field"], "reference_text": observed["reference_text"],
+        "article": observed["article"], "text": clauses[0]["text"],
+        "sef_sha256": observed["sef_sha256"],
+    })
 
 
 def parse_inventory(raw_input, manifest):
@@ -95,6 +123,7 @@ def parse_inventory(raw_input, manifest):
         if not selected:
             return RegionalHtmlAdapter(raw_input, manifest).inventory()
         annual = selected
+    observations = json.loads((REPO_ROOT / "overlay/inventories/mg_estadual/almg-commencement.json").read_bytes())
     documents, failures = [], []
     for row in annual:
         url = urljoin(directory["url"], row["first_href"])
@@ -110,7 +139,9 @@ def parse_inventory(raw_input, manifest):
             act = {**receipt, "id": uid, "law_date": row["date"], "title": f"Lei {row['number']}",
                    "sha256": hashlib.sha256(raw).hexdigest()}
             adapter = RegionalHtmlAdapter(raw, manifest, indexed_act=act)
-            documents.append(adapter.parse(adapter.fetch(act)))
+            document = adapter.parse(adapter.fetch(act))
+            apply_assembly_commencement(document, observations.get(uid))
+            documents.append(document)
         except (OSError, EOFError, KeyError, ValueError) as exc:
             failures.append(FailedRecord(uid, str(exc), url, fatal=True))
     return InventoryResult(len(annual), documents, failures, index_count=None if single else len(annual))
