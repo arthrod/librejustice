@@ -108,5 +108,31 @@
       "text_sha256": "bb00ba47b365cb10275512359b3b66eeff098a5918df3a7df02db5495174ea83",
       "render_sha256": "451cd6e1f2c7f6e51e7703d0c9946367d2e91c139d4ed62e10962b58fe178542"
     }
+  },
+  "3a1cffbdabf4008a1a905d07633542ef3e90380d826ea5cec0a09c6051885c5e": {
+    "inventory": {
+      "id": 3529,
+      "numero": "187",
+      "ano": 2008,
+      "tipo": 2,
+      "data": "2008-07-14",
+      "texto_integral": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3529/3529_texto_integral.pdf"
+    },
+    "review": {
+      "method": "visual inspection of all five scan pages",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "identity_status": "mismatched_source_identity",
+      "heading": "AUTÓGRAFO — PROJETO DE LEI COMPLEMENTAR N. 6/2008; LEI COMPLEMENTAR N. 187, DE 18 DE julho DE 2008",
+      "sanction_date": "2008-07-18",
+      "legislative_session_date": "2008-07-14",
+      "article_count": 15,
+      "note": "The cover and governor sanction box carry the handwritten date 18 July 2008. The 14 July date in the frozen act record identifies the legislative session on the last page. The publisher also records 18 July as the publication date. These distinct date roles are preserved."
+    }
   }
 }
