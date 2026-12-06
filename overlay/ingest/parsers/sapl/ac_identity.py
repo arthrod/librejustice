@@ -82,6 +82,7 @@ def classify(row: dict, path: Path) -> dict:
     raw = path.read_bytes()
     result = {"bucket": "metadata_only", "kind": "unknown", "sha256": sha256(raw).hexdigest(),
               "text": "", "evidence": {}, "reason": "unsupported_original_format"}
+    gap = None
     try:
         if raw.startswith(b"%PDF-"):
             result["kind"] = "pdf"
@@ -93,19 +94,26 @@ def classify(row: dict, path: Path) -> dict:
                 result["reason"] = "scan_without_reviewed_transcription"
                 return result
             if any(not page.strip() for page in pages):
-                result["reason"] = "untranscribed_pdf_page"
-                return result
+                gap = "untranscribed_pdf_page"
             # A mixed scan may have only a header or page number in its text layer.
             images = _run(["pdfimages", "-list", str(path)])
             if any(re.match(r"\s*\d+\s+\d+\s+", line) for line in images.splitlines()):
-                result["reason"] = "pdf_images_require_review"
-                return result
+                gap = gap or "pdf_images_require_review"
+            if not re.match(r"^0 embedded files\s*$", _run(["pdfdetach", "-list", str(path)])):
+                gap = "pdf_embedded_attachment"
         elif raw.startswith((b"{\\rtf", bytes.fromhex("d0cf11e0a1b11ae1"))):
             kind = "rtf" if raw.startswith(b"{\\rtf") else "doc"
             result["kind"] = kind
             if kind == "rtf" and re.search(rb"\\(?:pict|object|trowd)\b", raw):
-                result["reason"] = "embedded_attachment_or_table"
-                return result
+                gap = "embedded_attachment_or_table"
+            if kind == "doc":
+                # textutil drops table layout and can omit embedded Word objects.
+                html = _run(["textutil", "-noload", "-nostore", "-format", kind, "-convert", "html",
+                             "-encoding", "UTF-8", "-stdout", str(path)])
+                if (re.search(r"<(?:img|object|table|embed|svg)\b", html, re.I)
+                        or any(item in raw for item in (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff",
+                                                   "Ole10Native".encode("utf-16le")))):
+                    gap = "embedded_attachment_or_table"
             text = _run(["textutil", "-noload", "-nostore", "-format", kind, "-convert", "txt",
                          "-encoding", "UTF-8", "-stdout", str(path)])
         else:
@@ -118,7 +126,9 @@ def classify(row: dict, path: Path) -> dict:
         result["reason"] = f"extraction_unavailable:{type(exc).__name__}"
         return result
     reason, evidence = _assess_text(row, text)
-    result.update(reason=reason, evidence=evidence)
-    if reason == "verified_original_text":
+    result.update(reason=gap or reason, evidence=evidence)
+    if gap:
+        evidence["text_assessment"] = reason
+    elif reason == "verified_original_text":
         result.update(bucket="full_text", text=text.strip())
     return result

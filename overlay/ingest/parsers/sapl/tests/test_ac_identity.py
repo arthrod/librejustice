@@ -80,3 +80,29 @@ def test_municipal_law_with_matching_number_and_date(tmp_path):
 def test_mention_of_capital_in_incomplete_article_is_not_a_closing(tmp_path):
     result = assess(tmp_path, LAW[:2] + ["Art. 1o O Estado cria em Rio Branco uma escola."])
     assert result["bucket"] == "metadata_only"
+
+
+def test_pdf_with_image_retains_verified_heading_before_falling_back(tmp_path, monkeypatch):
+    import overlay.ingest.parsers.sapl.ac_identity as identity
+    path = tmp_path / "blob"
+    path.write_bytes(b"%PDF-mocked-fixture")
+    answers = {"pdftotext": "\n".join(LAW) + "\f", "pdfimages": "  1  0  image  100 100\n",
+               "pdfdetach": "0 embedded files\n"}
+    monkeypatch.setattr(identity, "_run", lambda command: answers[command[0]])
+    result = identity.classify(ROW, path)
+    assert result["bucket"] == "metadata_only"
+    assert result["text"] == ""
+    assert result["reason"] == "pdf_images_require_review"
+    assert result["evidence"]["number"] == 1234
+
+
+def test_pdf_embedded_attachment_is_not_lost(tmp_path, monkeypatch):
+    import overlay.ingest.parsers.sapl.ac_identity as identity
+    path = tmp_path / "blob"
+    path.write_bytes(b"%PDF-mocked-fixture")
+    answers = {"pdftotext": "\n".join(LAW) + "\f", "pdfimages": "",
+               "pdfdetach": "1 embedded files\n1: anexo.xls\n"}
+    monkeypatch.setattr(identity, "_run", lambda command: answers[command[0]])
+    result = identity.classify(ROW, path)
+    assert result["reason"] == "pdf_embedded_attachment"
+    assert result["text"] == ""
