@@ -49,6 +49,7 @@ ADMIN_APPEALS_598 = "6538588683f63d4dd19b7503e0bca84032e79203195bd21e782877c7652
 JUDICIARY_REORGANIZATION_606 = "f53f3648959030a0a02a8c5d70d08af9d69d81d20bcfb24c87748aedc6edc095"
 DEVELOPMENT_PROGRAM_609 = "c55ee0bb3588fd5fad2fbbb0b5ae2fc9ea6ef8394cf1571a408536541d8b7875"
 ACCESSIBILITY_623 = "10f3189ecb55b656d22364a5463b4551ca3f48bf077a1a426eb3bc820e463614"
+ASSEMBLY_STAFF_711 = "2f15b39c767f34fac33fa9215aa05eeb208a2c48a33ba2aba98e59c5d8147ed9"
 PENSION_REVIEW_708 = "ba6b286b9eb23fcee95cb0d3bd3abe8a4a965c31569e2b57694db69f071479ab"
 AMENDMENT_SEQUENCES = {
     PENSION_REVIEW_708: [1, 17, 2, 3, 4, 5, 19, 6],
@@ -367,6 +368,8 @@ def extract(body):
         content = content.replace(
             'face="Arial">* Art. 1º -', 'face="Arial">Art. 1º -', 1,
         )
+    if digest == ASSEMBLY_STAFF_711:
+        content = content.replace('face="Arial">*Art. 1º -', 'face="Arial">Art. 1º -', 1)
     if digest == POLICE_FUND_600:
         content = re.sub(r"<s>.*?</s>", "", content, flags=re.I | re.S)
         content = content.replace(
@@ -660,11 +663,11 @@ def extract(body):
             if index == 1:
                 wording = wording.replace(" - §1º", " §1º").replace(" * §", " §")
             article.update(text=wording, editorial_notes=notes)
-    if digest == TAX_STAFF_619:
+    if digest in {TAX_STAFF_619, ASSEMBLY_STAFF_711}:
         first = articles[0]
         note = "Revogado pela Lei 2565/96"
         if not first["text"].endswith(f"*( {note} )"):
-            raise ValueError("missing repeal attribution in ALERJ Law 619")
+            raise ValueError("missing first-article repeal attribution in ALERJ source")
         first.update(text="Art. 1º - (Revogado)", editorial_notes=[note])
     if digest == POLICE_FUND_600:
         annotation = re.compile(r" \(([^()]*Lei 10167/2023)\)")
@@ -1061,7 +1064,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639, OLDER_PERSON_DAY_682, PENSION_REVIEW_708}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639, OLDER_PERSON_DAY_682, PENSION_REVIEW_708, ASSEMBLY_STAFF_711}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
@@ -1277,7 +1280,7 @@ def parse(raw_input, manifest):
         if digest == CIVIL_SERVICE_PAY_657:
             clause = doc["articles"][-1]["text"].partition(", independentemente de qualquer apostila")[0]
             doc.update(publication_clause([{"text": clause.replace("a partir de", "a contar de", 1)}], publication))
-        if digest == PAYROLL_LEVELING_680:
+        if digest in {PAYROLL_LEVELING_680, ASSEMBLY_STAFF_711}:
             opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas")
             doc.update(publication_clause([{"text": opening}], publication))
         if digest == "333161758997bbd2b57e5fc0d8e5388cd165ebb3e168941bfa344f0bfd4857d6":
