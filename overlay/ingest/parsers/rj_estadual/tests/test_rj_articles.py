@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8023
-    assert report["inventory_count"] == 8022
+    assert report["inventory"]["catalogue_records"] == 8037
+    assert report["inventory_count"] == 8036
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -137,6 +137,11 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     schedule = law556["articles"][-1]["text"]
     assert "Assistente II | 08" in schedule and "Chefe de Setor | 03" in schedule
     assert "TOTAL | 54" in schedule
+    brigade, = [d for d in docs if d["number"] == "558" and d["date"] == "1982-08-11"]
+    assert [article["number"] for article in brigade["articles"]] == ["1", "2"]
+    amendment = brigade["articles"][0]["text"]
+    assert all(part in amendment for part in ("39111", "9230", "MÚSICOS", "COMUNICAÇÕES"))
+    assert "39111" in brigade["publisher_edition_note"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
