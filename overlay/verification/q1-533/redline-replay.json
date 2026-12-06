@@ -1,0 +1,90 @@
+[
+  {
+    "id_norma": "47051",
+    "prior_capture": "c492986e3dd3a090a326fd270c5e093b5078f2255f80573c4061ff03e12e7ba3",
+    "normalized_result": "6dc38bf99a8d9509a5ca510ab163927430e2c100fa41ac3c1bf70e633735700d",
+    "expected": "6dc38bf99a8d9509a5ca510ab163927430e2c100fa41ac3c1bf70e633735700d",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "9948",
+    "prior_capture": "74edea4fa33395809b5d9c3c2ffffc6fe6f39f2da6e2d0911ffbc5d9e8d7d612",
+    "normalized_result": "c715c756fb06192a4f45e7bbde3f674867ee393c72f5c8abc9e3e4b1147262af",
+    "expected": "c715c756fb06192a4f45e7bbde3f674867ee393c72f5c8abc9e3e4b1147262af",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "5830",
+    "prior_capture": "b31a664352161da13ff8604f03021d467bb14a8aa353c74e8c84143ed76419ef",
+    "normalized_result": "74a6a403141f0711bd138dcdffdd53de02488264a16a936c58b696f7574cd623",
+    "expected": "74a6a403141f0711bd138dcdffdd53de02488264a16a936c58b696f7574cd623",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "2977",
+    "prior_capture": "b5ff4d236809559620868138e47bb2644942a4691bd9dde966aacfb70968e2d2",
+    "normalized_result": "cdafdb662b056d3172fea8275c8c8192fdf773d17c0a67a2f2518eab9b81f620",
+    "expected": "cdafdb662b056d3172fea8275c8c8192fdf773d17c0a67a2f2518eab9b81f620",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "51009",
+    "prior_capture": "61decbeceef915b39e5a92b296263682ef2850cc31077ae6d272682b81f7cd23",
+    "normalized_result": "11e82ec6f7f8cf8001a290eaf1db3438153dd428e2a9fa1a4105302b28bb9e9a",
+    "expected": "11e82ec6f7f8cf8001a290eaf1db3438153dd428e2a9fa1a4105302b28bb9e9a",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "194100",
+    "prior_capture": "149025696c24acee917a16af194f5f3cf7925a60f6af24aeb69d641ab5bca3a6",
+    "normalized_result": "64910122745ecf813f13bcbbb18e9c44d9f3992b5afc1651ba52de188e55392b",
+    "expected": "64910122745ecf813f13bcbbb18e9c44d9f3992b5afc1651ba52de188e55392b",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "201948",
+    "prior_capture": "42f1bf2a23ed01463c2947a7986734364c15f0e9b9f43a1cb7cff5f133d121e1",
+    "normalized_result": "5c2bb205576e3dbb391009ec48834af6f6b600f0a98d51c6ecbd2b884e637b57",
+    "expected": "5c2bb205576e3dbb391009ec48834af6f6b600f0a98d51c6ecbd2b884e637b57",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "155101",
+    "prior_capture": "24a8b5556550e316426e504f6955b35723ba7eabc8c79f2eb03381b45f85e254",
+    "normalized_result": "3769e5d6e305a86e6ae887a7f21ab22010521359372d8e927ce3543e737efe86",
+    "expected": "3769e5d6e305a86e6ae887a7f21ab22010521359372d8e927ce3543e737efe86",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "29748",
+    "prior_capture": "fdace91a6bf6ac95956d28e0f262708f965d279825032bd4a76796ea9aebce8c",
+    "normalized_result": "e174ef6b07b3148979bead84eca1d51e426bb212eda84dde9df5ae1fa3b4b668",
+    "expected": "e174ef6b07b3148979bead84eca1d51e426bb212eda84dde9df5ae1fa3b4b668",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "25875",
+    "prior_capture": "b2ef77329b756496f2d7f39127056a2652572890bfad75f21b39959f98427b3a",
+    "normalized_result": "e032fd8eb008789035520e0fa09153f4f268dd1c78c3d76dbc0fc545d353e63d",
+    "expected": "e032fd8eb008789035520e0fa09153f4f268dd1c78c3d76dbc0fc545d353e63d",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  },
+  {
+    "id_norma": "172580",
+    "prior_capture": "18c1a9023ecd993b4a850186a5f1bd116a545695081d692eef7327e67091053c",
+    "normalized_result": "7305d351ad6fa0373ce43ca1a2beabb903bd267adb37a082187b8c7d0d667d44",
+    "expected": "7305d351ad6fa0373ce43ca1a2beabb903bd267adb37a082187b8c7d0d667d44",
+    "current_candidate_matches": false,
+    "replay_matches": true
+  }
+]
