@@ -15,6 +15,8 @@ JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea
 
 POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
 AMENDMENT_SEQUENCES = {
+    # Law 323 reproduces two provisions of the military police statute inside article 1.
+    "8c3a218fd7d414dba8c5a6db2817bf4ba4d4e8d998f11b753f9c877717c670f0": [1, 91, 92, 2],
     POLICE_STAFFING_312: [1, 9, 2],
     # Law 284 quotes articles 3 and 5 of each of two separate decree-laws.
     "8cb640335c0bdef3617e33dc7645641ada8885f41d79fe0f0a17772197d9b58f": [1, 3, 5, 2, 3, 5, 3, 4],
@@ -215,9 +217,12 @@ def extract(body):
             raise ValueError("unrecognized ALERJ article label")
         end = markers[i + 1][0].start() if i + 1 < len(markers) else len(content)
         previous = plain(content[:match.start()])
-        # Law 141 opens a quotation in the commemorative name and never closes it.
+        # Laws 141 and 322 leave an opening quotation mark in a proper name.
         reviewed_name = (
-            digest == "6a72d3c8e4c084b5807a4081a02c7a6458360eb28b4f103dc1bc35304d852434" and number == "2"
+            number == "2" and digest in {
+                "6a72d3c8e4c084b5807a4081a02c7a6458360eb28b4f103dc1bc35304d852434",
+                "4eed7dfd2bc32b9daf3f5f14132f06ce8ef9efcf93b3e616db5ec102c4542166",
+            }
         ) or digest == "995274d1a4953b697d8a4c492ac5a072ad54ae190fb876e3cddd2b1a0674b495"
         # Law 293 has an unmatched quote in its title and two closing quotes in article 1.
         if not (reviewed_sequence or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
