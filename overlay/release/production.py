@@ -74,11 +74,14 @@ def stage(store, evidence, prior, commit, target):
 
 
 def load_generation(db, state, run):
+    # Serialize against packaged cron while reserving this database for immutable publication.
+    db.execute("SELECT pg_advisory_lock(hashtextextended('overlay.native.sync',0))")
     # Reject reused databases, including partially imported generations.
     if db.execute("SELECT count(*) FROM pg_class WHERE relnamespace IN "
                   "(SELECT oid FROM pg_namespace WHERE nspname !~ '^pg_' "
                   "AND nspname <> 'information_schema') AND relkind IN ('r','p','v','m','f')").fetchone()[0]:
         raise ValueError("production requires an empty database")
+    db.execute("CREATE TABLE jl_reviewed_generation(singleton boolean PRIMARY KEY CHECK(singleton))")
     run(["lj-ingest", "migrate"], check=True)
     db.execute("INSERT INTO facet_value(uid,facet,label,sort) VALUES('geo:BR','geo','Brasil',0) "
                "ON CONFLICT(uid) DO NOTHING")

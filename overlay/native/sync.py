@@ -13,6 +13,8 @@ import psycopg
 from overlay.native.export import VALIDATOR, native_document
 from overlay.native.verify import version_hashes
 
+RENDER_VERSION = 2
+
 SETUP = """
 INSERT INTO facet_value(uid,facet,label,sort) VALUES('geo:BR','geo','Brasil',0)
 ON CONFLICT(uid) DO NOTHING;
@@ -91,8 +93,12 @@ def verify_pending(db, corpus):
         raise ValueError(f"native rows do not match exported content for {mismatch[0]}")
 
 
-def synchronize(db, store, state, run=subprocess.run):
+def synchronize(db, store, state, run=subprocess.run, *, setup=False):
     db.execute("SELECT pg_advisory_lock(hashtextextended('overlay.native.sync',0))")
+    if db.execute("SELECT to_regclass('public.jl_reviewed_generation')").fetchone()[0]:
+        raise ValueError("Cannot synchronize a reviewed generation in place")
+    if setup:
+        run(["lj-ingest", "migrate"], check=True)
     db.execute(SETUP)
     # Pin one published generation for the duration of this import.
     store = store.resolve(strict=True)
@@ -114,14 +120,11 @@ def synchronize(db, store, state, run=subprocess.run):
         LEFT JOIN jl_native_applied a USING(uid)
         LEFT JOIN legal_text t ON t.text_uid=latest.uid
         WHERE a.digest IS DISTINCT FROM latest.digest OR t.text_uid IS NULL""")
-    if previous and previous[1] == 0:
-        # Re-export the existing observations affected by the gazette table note.
+    if previous and previous[1] < RENDER_VERSION:
+        # Original-language provenance and reader status changed for every source.
         db.execute("""INSERT INTO pending
             SELECT a.uid,a.digest FROM jl_native_applied a
-            JOIN jl_native_observation o USING(uid,digest)
             WHERE NOT EXISTS (SELECT 1 FROM pending p WHERE p.uid=a.uid)
-              AND (o.payload #>> '{transcription,table_quality}' = 'machine_transcription_unreviewed'
-                   OR o.payload->'articles' @> '[{"table_transcription_quality":"machine_transcription_unreviewed"}]'::jsonb)
         """)
     count = db.execute("SELECT count(*) FROM pending").fetchone()[0]
     if count:
@@ -148,9 +151,9 @@ def synchronize(db, store, state, run=subprocess.run):
         db.execute("""INSERT INTO jl_native_applied SELECT * FROM pending ON CONFLICT(uid)
                       DO UPDATE SET digest=EXCLUDED.digest""")
         db.execute(
-            """INSERT INTO jl_native_handoff(singleton,digest,render_version) VALUES(true,%s,1) ON CONFLICT(singleton)
+            """INSERT INTO jl_native_handoff(singleton,digest,render_version) VALUES(true,%s,%s) ON CONFLICT(singleton)
                       DO UPDATE SET digest=EXCLUDED.digest,render_version=EXCLUDED.render_version""",
-            (handoff,),
+            (handoff, RENDER_VERSION),
         )
     print(f"Native handoff applied {count} documents", flush=True)
 
@@ -163,13 +166,12 @@ def main():
         help="run native migrations before synchronizing",
     )
     args = parser.parse_args()
-    if args.setup:
-        subprocess.run(["lj-ingest", "migrate"], check=True)
     with psycopg.connect(os.environ["LIBREJUSTICE_DB_URL"], autocommit=True) as db:
         synchronize(
             db,
             Path(os.environ.get("JL_OVERLAY_STORE_DIR", "/data/store")),
             Path(os.environ.get("LIBREJUSTICE_STATE_DIR", "/var/lib/librejustice")),
+            setup=args.setup,
         )
 
 
