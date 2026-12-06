@@ -471,3 +471,21 @@ def test_council_replacements_and_publisher_amendment_notes():
         assert "Art. 3º" in article["text"] and "Art. 5º" in article["text"]
     assert pensions["availability"] == "metadata_only"
     assert pensions["metadata_only_reason"] == "pension_amendment_versions_require_review"
+
+
+def test_funarj_consolidation_preserves_the_museum_property_exception():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "291"]
+    assert law["consolidated"] and law["availability"] == "full_text"
+    assert [a["number"] for a in law["articles"]] == list(map(str, range(1, 11)))
+    first = law["articles"][0]
+    assert "Fundação de Artes do Estado do Rio de Janeiro" in first["text"]
+    assert "Centro de Arte e Criatividade Infanto-Juvenil" not in first["text"]
+    assert first["editorial_notes"] == [
+        "Alteração feita pelo artigo 3º da Lei 310/80",
+        "Nova redação dada pelo art. 1º da Lei 310/80",
+    ]
+    third = law["articles"][2]["text"]
+    assert "Fica excluído da transferência" in third and "Parágrafo Único" in third
