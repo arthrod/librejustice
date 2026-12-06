@@ -1,0 +1,70 @@
+{
+  "by_availability": {
+    "full_text": {
+      "different_edition": 2,
+      "incomplete_attachment": 13,
+      "index_overcount": 5,
+      "matched": 235,
+      "missing_original": 13,
+      "unreviewable": 69
+    },
+    "metadata_only": {
+      "incomplete_attachment": 48,
+      "unreviewable": 15
+    }
+  },
+  "corrected": {
+    "by_availability": {
+      "full_text": {
+        "different_edition": 2,
+        "matched": 239,
+        "missing_original": 13,
+        "unreviewable": 70
+      },
+      "metadata_only": {
+        "incomplete_attachment": 61,
+        "unreviewable": 15
+      }
+    },
+    "date_range": [
+      "1966-10-25",
+      "2018-08-14"
+    ],
+    "input_sha256": {
+      "editions.jsonl": "de2e5ff34f6a9fc40bac20faf487d68aad68516bb94457f452141d86dfdff995",
+      "federal.jsonl": "cbf1cefa1622cfa1ced1403c25db87d0dcb456087b7e333cc2c463c8f2033c2f",
+      "ledger.jsonl": "03cd520009ba2ed387a6e0606af53b1b2396592ad45c8f6fbd6a9e5993f424b1"
+    },
+    "population": 790,
+    "sample": 400,
+    "types": {
+      "constituicao": 1,
+      "decreto": 365,
+      "decreto.legislativo": 3,
+      "decreto.lei": 18,
+      "lei": 13
+    },
+    "zero_false_full_established": false
+  },
+  "date_range": [
+    "1966-10-25",
+    "2018-08-14"
+  ],
+  "input_sha256": {
+    "editions.jsonl": "872e4323a886848c551bf8d8f4c89bf1a71f99a81ff268f8a3627098e53745dd",
+    "federal.jsonl": "081aa54b3f6d4ba4e63ef6f74430fe285ce314401f6e3774f34757dce0aa7bee",
+    "ledger.jsonl": "22df14b13654cf6bfa7563f737584748ee03a5aa19f85512aec8fbb9042007e4"
+  },
+  "population": 790,
+  "rows_sha256": "09d09876faed21e15f534f2eee61bd7d8e5ad057faa17e542a5287e3ec2f7cc9",
+  "sample": 400,
+  "sample_sha256": "34fa48b141231a9b1d0c6800b181b473f64b784821aa390a6bf0935288c4999b",
+  "types": {
+    "constituicao": 1,
+    "decreto": 365,
+    "decreto.legislativo": 3,
+    "decreto.lei": 18,
+    "lei": 13
+  },
+  "zero_false_full_established": false
+}
