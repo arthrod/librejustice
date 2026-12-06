@@ -50,7 +50,17 @@
         "amount": "25.200.000,00"
       }
     ],
-    "transcription_status": "visually_verified"
+    "transcription_status": "visually_verified",
+    "heading": "LEI N. 5.041, DE 19 DE DEZEMBRO DE 1958",
+    "signature": "Palácio do Govêrno do Estado de São Paulo, aos 19 de dezembro de 1958.",
+    "publication": "Publicada na Diretoria Geral da Secretaria de Estado dos Negócios do Govêrno, aos 19 de dezembro de 1958.",
+    "closure_prefix": "Palácio do Govêrno do Estado de São Paulo, aos 19 de dezembro de 1958.",
+    "insertion_anchor": "suplementar as seguintes verbas do orçamento vigente:",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ]
   },
   {
     "id_norma": "40202",
@@ -125,7 +135,21 @@
       }
     ],
     "transcription_status": "visually_verified",
-    "separate_correction": "A retificação no HTML altera a grafia do nome da Ordem Dominicana no item VI."
+    "separate_correction": "A retificação no HTML altera a grafia do nome da Ordem Dominicana no item VI.",
+    "heading": "LEI N. 5.406, DE 24 DE AGÔSTO DE 1959",
+    "signature": "Palácio do Govêrno do Estado de São Paulo, aos 24 de agôsto de 1959.",
+    "publication": "Publicada na Diretoria Geral da Secretaria de Estado dos Negócios do Govêrno, aos 24 de agôsto de 1959.",
+    "closure_prefix": "Palácio do Govêrno do Estado de São Paulo, aos 24 de agôsto de 1959.",
+    "insertion_anchor": "São concedidos os seguintes auxílios:",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ]
   },
   {
     "id_norma": "43455",
@@ -311,7 +335,20 @@
       }
     ],
     "transcription_status": "visually_verified",
-    "separate_correction": "A retificação no HTML inclui Prefeitura Municipal, para: na identificação do primeiro auxílio de Barueri."
+    "separate_correction": "A retificação no HTML inclui Prefeitura Municipal, para: na identificação do primeiro auxílio de Barueri.",
+    "heading": "LEI Nº 7.899, DE 28 DE MAIO DE 1963",
+    "signature": "Palácio do Govêrno do Estado de São Paulo, aos 28 de maio de 1963.",
+    "publication": "Publicada na Diretoria Geral da Secretaria de Estado dos Negócios do Govêrno, aos 29 de maio de 1963.",
+    "closure_prefix": "Palácio do Govêrno do Estado de São Paulo, aos 28 de maio de 1963.",
+    "insertion_anchor": "são concedidos os seguintes auxílios:",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
   },
   {
     "id_norma": "65084",
@@ -392,6 +429,22 @@
         "amount": "1:200$000"
       }
     ],
-    "transcription_status": "visually_verified"
+    "transcription_status": "visually_verified",
+    "heading": "LEI N. 974, DE 20 DE DEZEMBR0 DE 1905",
+    "signature": "Palacio do Governo do Estado de São Paulo, em 20 de Dezembro de mil novecentos e cinco.",
+    "publication": "Publicada na Directoria do Interior da Secretaria de Estado dos Negocios do Interior e da Justiça, em 20 de Dezembro de 1905. Carlos Reis, director interino.",
+    "closure_prefix": "Tabella dos vencimentos do pessoal da Secretaria dos Negocios da Justiça",
+    "insertion_anchor": "Tabella dos vencimentos do pessoal da Secretaria dos Negocios da Justiça",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "numbered_list_articles": [
+      "2",
+      "3"
+    ]
   }
 ]

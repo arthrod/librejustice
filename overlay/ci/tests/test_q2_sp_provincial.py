@@ -50,3 +50,28 @@ def test_formal_sample_texts_preserve_source_quirks_and_operative_boundaries():
     assert results["64417"][1][0]["number"] == "único"
     assert "§ 2.º" in results["64521"][1][1]["text"]
     assert "6 de Janeiro de 1922" in results["66097"][0]
+
+
+def test_reviewed_tables_keep_original_order_and_separate_printed_corrections():
+    import json
+
+    root = Path(__file__).resolve().parents[3]
+    evidence = json.loads((root / "overlay/inventories/sp_estadual/q2-formal-inline-evidence.json").read_bytes())
+    results = {
+        e["id_norma"]: extract(gzip.decompress((root / e["capture"]["path"]).read_bytes()), e)
+        for e in evidence
+    }
+    original, articles = results["39707"]
+    assert articles[0]["text"].index("25.200.000,00") < articles[0]["text"].index("Parágrafo único")
+    assert original.count("Cr$ 25.200.000,00") == 1
+    original, articles = results["40202"]
+    assert "Amigos de Interlagos" in articles[3]["text"]
+    assert "Utriusque Lombardise" in articles[3]["text"]
+    assert "Utriusque Lombardiae" in original[original.index("Retificação"):]
+    original, articles = results["43455"]
+    assert articles[3]["text"].index("André Luiz") < articles[3]["text"].index("Circolo Italiano")
+    assert "Prefeitura Municipal, para:" in original[original.index("Retificação"):]
+    original, articles = results["65084"]
+    assert articles[-1]["number"] == "anexo" and "9:600$600" in articles[-1]["text"]
+    assert "9:600$600" in original
+    assert "tres amanuenses" in articles[2]["text"]
