@@ -57,3 +57,11 @@ class AttachmentAuditTest(TestCase):
     def test_repeated_inline_cell_requires_second_occurrence(self):
         src = "<p>ANEXO I</p><table><tr><td>Linha</td><td>100</td><td>100</td></tr></table>"
         self.assertEqual(self.audit(src, "ANEXO I Linha 100")["status"], "defect")
+
+    def test_one_numbered_annex_does_not_discharge_other_terms(self):
+        for other in ["o anexo técnico", "os anexos complementares", "a tabela"]:
+            with self.subTest(other=other):
+                sentence = f"O Anexo I e {other} integram esta Lei."
+                source = f"<p>{sentence}</p><p>ANEXO I</p><p>Limite 40.</p>"
+                result = self.audit(source, f"{sentence} ANEXO I Limite 40.")
+                self.assertEqual(result["status"], "unreviewable")

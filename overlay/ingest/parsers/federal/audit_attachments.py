@@ -182,14 +182,15 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
                                     "missing": missing})
         else:
             entry["kind"] = "prose"
-            ids = [n.casefold() for m in ANNEX_IDS.finditer(line)
+            numbered = list(ANNEX_IDS.finditer(line))
+            ids = [n.casefold() for m in numbered
                    for n in re.findall(rf"\b{NUMBER}\b", m[1], re.I)]
             if _external(line, marks):
                 entry["kind"] = "external_reference"
                 continue
             explicit_own = any(re.match(r"\s+(?:deste|desta|do presente|da presente)\s+"
                                         r"(?:decreto|lei|protocolo|regulamento)\b",
-                                        line[m.end():], re.I) for m in ANNEX_IDS.finditer(line))
+                                        line[m.end():], re.I) for m in numbered)
             if (explicit_own and ids and not headings and signature_end and not supplemented
                     and not reader.media and not re.search(r"<table\b", source, re.I)):
                 defects.append({"line": i + 1, "reason": "act requires numbered annexes but ends at signatures",
@@ -199,7 +200,7 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
             # an inline heading. Ranges and other attachment terms need review.
             if (not ids or any(("anexo", n) not in headings.values() for n in ids)
                     or re.search(rf"\b{NUMBER}\s+a\s+{NUMBER}\b", line, re.I)
-                    or any(not m[0].casefold().startswith("anex") for m in marks)):
+                    or {m.start() for m in marks} != {m.start() for m in numbered}):
                 gaps.append({"line": i + 1, "reason": "unresolved prose reference"})
     original = hashlib.sha256(html).hexdigest()
     for tag, target, label in reader.media:
