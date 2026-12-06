@@ -20,7 +20,7 @@ class ReplayTests(unittest.TestCase):
             pagination=dict(page=n, total_entries=2, total_pages=2, start_index=n, end_index=n,
                             links=dict(next=inventory.page_url(uf, 2) if n == 1 else None,
                                        previous=inventory.page_url(uf, 1) if n == 2 else None)),
-            results=[dict(id=10 + n, ano=2020, tipo=1)],
+            results=[dict(id=10 + n, ano=2020, tipo=1, __str__=f"Lei Ordinária nº {n}, de 2020")],
         )).encode()
         (self.root / f"{n}.json").write_bytes(raw)
         return raw
