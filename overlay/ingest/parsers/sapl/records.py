@@ -127,6 +127,15 @@ def survey_document(manifest, raw_input=None):
     return parse_inventory(raw_input or path, survey).documents[0]
 
 
+def original_link_status(row):
+    if "texto_integral" not in row:
+        return "field_absent"
+    link = row["texto_integral"]
+    if link is None or isinstance(link, str) and not link.strip():
+        return "no_link"
+    return "link_supplied" if isinstance(link, str) else "invalid_value"
+
+
 def normalize_record(uf, row, page, page_sha256, manifest, *, include_acquisition=True):
     if (uf not in ("ac", "al", "am", "ro") or manifest["source_id"] != f"{uf}_estadual"
             or manifest["jurisdiction"] != f"br.{uf}.estadual"):
@@ -152,7 +161,12 @@ def normalize_record(uf, row, page, page_sha256, manifest, *, include_acquisitio
         "number": str(number), "year": year, "date": act_date,
         "date_source": "publisher_record" if act_date else "unavailable",
         "title": title, "text": "", "articles": [], "availability": "metadata_only",
-        "metadata_only_reason": "No verified original text bytes for this publisher record.",
+        "metadata_only_reason": {
+            "no_link": "The publisher catalogue lists no original text link.",
+            "field_absent": "The publisher record omits the original text field.",
+            "invalid_value": "The publisher original text field is not a link.",
+            "link_supplied": "The linked original has no verified text in this import.",
+        }[original_link_status(row)],
         "consolidated": False, "status": "unknown", "licence": manifest["licence_note"],
         "source_url": record_url, "record_url": record_url, "fetched_at": "unrecorded",
         "schema_version": manifest["schema_version"], "publisher_record": row,
