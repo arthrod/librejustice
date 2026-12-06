@@ -1,6 +1,9 @@
 """Reconcile four official source snapshots before treating them as full-text corpora."""
 
 import argparse
+import gzip
+import hashlib
+import xml.etree.ElementTree as ET
 from collections import Counter
 import json
 from pathlib import Path
@@ -31,9 +34,32 @@ def content_gap(doc):
     return None
 
 
-def audit_source(source, store, baseline, gaps):
+STATE_INVENTORY = Path(__file__).resolve().parents[1] / "inventories/sp_estadual"
+
+
+def alesp_inventory_ids(directory):
+    summary = json.loads((directory / "summary.json").read_text())
+    with gzip.open(directory / "normas.xml.gz", "rb") as capture:
+        if hashlib.file_digest(capture, "sha256").hexdigest() != summary["sha256"]:
+            raise ValueError("ALESP inventory digest mismatch")
+        capture.seek(0)
+        identifiers = set()
+        for _, row in ET.iterparse(capture):
+            if row.tag == "norma":
+                identifier = (row.findtext("idNorma") or "").strip()
+                if not identifier or identifier in identifiers:
+                    raise ValueError("Missing or duplicate ALESP inventory identifier")
+                identifiers.add(identifier)
+                row.clear()
+    if not identifiers or len(identifiers) != summary["inventory_count"]:
+        raise ValueError("ALESP inventory count mismatch")
+    return identifiers
+
+
+def audit_source(source, store, baseline, gaps, *, state_inventory=STATE_INVENTORY):
     expected = {d["id"] for d in records(baseline, source)}
     seen = set()
+    publisher_ids = alesp_inventory_ids(state_inventory) if source == "sp_estadual" else set()
     aliases = {}
     publications = {}
     problems = Counter()
@@ -55,6 +81,13 @@ def audit_source(source, store, baseline, gaps):
             gap("duplicate_store_id", identifier)
             continue
         seen.add(identifier)
+        if source == "sp_estadual":
+            publisher_id = str(doc.get("id_norma", ""))
+            if publisher_id in publisher_ids:
+                publisher_ids.remove(publisher_id)
+            else:
+                gap("unknown_or_duplicate_publisher_id", identifier)
+
         if source in {"federal", "cvm"}:
             publications[identifier] = (doc.get("capture") or {}).get("sha256")
         discovery = doc.get("discovery", {})
@@ -85,6 +118,8 @@ def audit_source(source, store, baseline, gaps):
                 if re.search(r"\b(?:planta|mapa|desenho|quadro|tabela)s?\s+(?:anex[ao]s?|em anexo)\b",
                              doc["text"], re.I):
                     gap("annex_reference_requires_verification", identifier, doc.get("source_url"))
+    for publisher_id in sorted(publisher_ids):
+        gap("missing_publisher_id", publisher_id)
     for identifier in sorted(aliases.keys() & seen):
         gap("duplicate_discovery_id", identifier)
     for identifier in sorted(expected - seen - aliases.keys()):
