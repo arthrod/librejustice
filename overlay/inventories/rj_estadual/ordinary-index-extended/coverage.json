@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 303,
-    "metadata_only": 4457
+    "full_text": 304,
+    "metadata_only": 4540
   },
   "catalog_complete": false,
   "failed_records": [
@@ -14,7 +14,7 @@
       "year": null
     }
   ],
-  "inventory_count": 4761,
+  "inventory_count": 4845,
   "metadata_only_reasons": {
     "amended_text_and_annex_tables_require_review": 1,
     "article_8_absent_from_publisher_edition": 1,
@@ -24,13 +24,13 @@
     "missing_investment_budget_annexes": 1,
     "missing_pay_tables_i_and_ii": 1,
     "missing_table_ii": 1,
-    "no_verified_original_in_import": 4444,
+    "no_verified_original_in_import": 4527,
     "pension_amendment_versions_require_review": 2
   },
-  "next_publisher_offset": 4761,
+  "next_publisher_offset": 4845,
   "statuses": {
-    "in_force": 4099,
-    "revoked": 535,
-    "unknown": 127
+    "in_force": 4175,
+    "revoked": 541,
+    "unknown": 129
   }
 }

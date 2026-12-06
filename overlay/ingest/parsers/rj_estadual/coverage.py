@@ -9,7 +9,7 @@ import yaml
 
 from overlay.ingest.core.runner import REPO_ROOT
 from overlay.ingest.parsers.rj_estadual.pagination import enumerate_pages
-from overlay.ingest.parsers.rj_estadual.parser import parse_inventory
+from overlay.ingest.parsers.rj_estadual.parser import parse, parse_inventory
 
 
 def reconcile(catalog, act_archive, manifest, pages):
@@ -34,7 +34,18 @@ def reconcile(catalog, act_archive, manifest, pages):
         if failure.id not in records:
             raise ValueError("captured act is outside the frozen catalog")
         records[failure.id].update(bucket="failed", reason=failure.error, act_url=failure.source_url)
-    for doc in acts.documents:
+    documents = list(acts.documents)
+    captured_ids = {urlsplit(doc["source_url"]).path.rsplit("/", 1)[-1].lower() for doc in documents}
+    for receipt in [query["capture"], *query.get("additional_captures", [])]:
+        key = urlsplit(receipt["url"]).path.rsplit("/", 1)[-1].lower()
+        if key not in records:
+            continue
+        if key in captured_ids:
+            raise ValueError("duplicate ALERJ publisher act ID")
+        captured_ids.add(key)
+        per_act = {**manifest, "index_count_query": {"capture": receipt}}
+        documents.extend(parse(Path(act_archive).parent / receipt["filename"], per_act))
+    for doc in documents:
         key = urlsplit(doc["source_url"]).path.rsplit("/", 1)[-1].lower()
         if key not in records and key in known:
             if (known[key]["number"], known[key]["year"]) != (doc["number"], int(doc["date"][:4])):

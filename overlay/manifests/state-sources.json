@@ -980,20 +980,20 @@
       "scope_pt": "Primeira página de leis ordinárias da ALERJ em ordem crescente de número"
     },
     "verified_ingest": {
-      "scope": "First 340 ascending ALERJ ordinary-law catalogue pages. The normal import also includes separately captured acts from 2006 and 2024.",
+      "scope": "First 346 ascending ALERJ ordinary-law catalogue pages. The catalogue includes the verified 2006 original. The normal import also includes a 2024 law beyond these pages.",
       "catalog_report": "overlay/inventories/rj_estadual/ordinary-index-extended/coverage.json",
       "ingest_report": "overlay/inventories/rj_estadual/ingest-report.json",
-      "partial_inventory_count": 4761,
+      "partial_inventory_count": 4845,
       "failed": 1,
-      "full_text": 303,
-      "metadata_only": 4457,
+      "full_text": 304,
+      "metadata_only": 4540,
       "status_counts": {
-        "in_force": 4099,
-        "revoked": 535,
-        "unknown": 127
+        "in_force": 4175,
+        "revoked": 541,
+        "unknown": 129
       },
       "independent_casa_civil_snapshot": "overlay/fixtures/raw/rj_estadual/casa_civil_register.audit.json",
-      "scope_pt": "Primeiras 340 páginas do catálogo de leis ordinárias da ALERJ."
+      "scope_pt": "Primeiras 346 páginas do catálogo de leis ordinárias da ALERJ, incluindo o original de 2006. A importação também inclui uma lei de 2024 fora dessas páginas."
     },
     "filtered_result": {
       "scope_pt": "Identificadores distintos nas primeiras 16 páginas de leis ordinárias da ALERJ, em ordem crescente",
