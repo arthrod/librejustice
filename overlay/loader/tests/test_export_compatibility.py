@@ -261,3 +261,19 @@ def test_automatic_budget_grid_discloses_ocr_in_the_annex(tmp_path):
     ])
     assert "OCR" in transcription_note(record, {"number": "anexos"})
     assert transcription_note(record, {"number": "1"}) is None
+
+
+def test_named_annex_cites_its_exported_identifier_and_exact_text(tmp_path):
+    annexes = [
+        {"number": "anexo-II", "text": "ANEXO II\nQuadro de despesas."},
+        {"number": "anexo-unico", "text": "ANEXO ÚNICO\nQuadro de receitas."},
+    ]
+    seed(tmp_path, articles=annexes, text="\n".join(row["text"] for row in annexes))
+    [file] = export_corpus(tmp_path, tmp_path / "state")
+    exported = json.loads(file.read_text())["articles"]
+    for label, original, entry in zip(("Anexo II", "Anexo único"), annexes, exported, strict=True):
+        reply = answer(f"Qual o {label} da Lei 100?", store_dir=tmp_path)
+        assert reply["citation_details"][0]["article"] == entry["num"] == original["number"]
+        assert reply["quotes"][0]["quote"] == original["text"]
+        assert reply["text"].splitlines()[0].endswith(f", {label}.")
+    assert answer("Qual o Anexo IV da Lei 100?", store_dir=tmp_path)["citations"] == []
