@@ -12,7 +12,9 @@ from urllib.parse import urljoin, urlsplit
 WORDS = re.compile(
     r"\b(anex[oa]s?|apêndices?|adendos?|tabelas?|quadros?|mapas?|figuras?|"
     r"fac[ -]?s[íi]miles?|plantas?|croquis|formulários?|gráficos?|organogramas?|"
-    r"fotografias?|diagramas?|ilustrações|ilustração|em anexo|em separado|"
+    r"apens[oa]s?|parte integrante|desenhos?|planilhas?|leiautes?|layouts?|"
+    r"acompanham? (?:este|esta|o presente|a presente|a mencionada|o mencionado)|"
+    r"(?:a este|a esta) acompanha[m]?|fotografias?|diagramas?|ilustrações|ilustração|em anexo|em separado|"
     r"vide original|ver original|não reproduzid[oa]s?)\b", re.I,
 )
 NUMBER = r"(?:[IVXLCDM]+|\d+|[ÚU]NICO)"
@@ -138,7 +140,8 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
     supplemented = any(a.get("source_sha256") for a in candidate["articles"])
     signature = next((i for i, v in enumerate(reader.lines) if re.match(r"Brasília[, -]", v, re.I)
                       and "república" in v.casefold()), None)
-    signature_end = signature is not None and len(reader.lines) - signature <= 6
+    signature_end = (signature is not None and len(reader.lines) - signature <= 6 and
+                     all(re.fullmatch(r"[\wÀ-ÿ. ’'-]{2,78}", v) for v in reader.lines[signature + 1:]))
     headings = {}
     for i, line in enumerate(reader.lines):
         match = HEADING.fullmatch(line)
@@ -182,6 +185,35 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
                                     "missing": missing})
         else:
             entry["kind"] = "prose"
+            instrument = re.search(r"\b(estatutos?|regulamento|protocolo|ata de retificação)\b", line, re.I)
+            accompanies = re.search(r"acompanham? (?:este|esta|[oa] presente) |"
+                                    r"(?:a este|a esta) acompanha|apens[oa] por cópia ao pre\xad?sente|"
+                                    r"\bem apens[oa]\b|\bprotocolo apenso\b",
+                                    line, re.I)
+            if instrument and accompanies and signature is not None and i < signature:
+                name = instrument[1].casefold()
+                printed = next((j for j in range(signature + 1, len(reader.lines))
+                                if (name in reader.lines[j].casefold() and
+                                    (reader.lines[j].startswith(name.upper()) or
+                                     (len(reader.lines[j]) <= 150 and
+                                      not re.match(r"(?:Art\.|Artigo)\s", reader.lines[j], re.I))))), None)
+                if printed is None and signature_end and not supplemented and not reader.media:
+                    defects.append({"line": i + 1, "reason": "accompanying instrument absent after signature",
+                                    "missing": name})
+                    continue
+                if printed is not None:
+                    entry["printed_line"] = printed + 1
+                    position = body_text.find(_norm(reader.lines[printed]))
+                    if position >= 0 and len(reader.lines) > printed + 1:
+                        missing = _missing_lines(reader.lines[printed:], body_text, position)
+                        if missing:
+                            gaps.append({"line": printed + 1, "reason": "accompanying text requires reconciliation",
+                                         "unmatched_lines": missing})
+                            continue
+                        # Other terms on this line still need their own evidence.
+                        if len(marks) == 1:
+                            entry["kind"] = "printed_accompanying_instrument"
+                            continue
             numbered = list(ANNEX_IDS.finditer(line))
             ids = [n.casefold() for m in numbered
                    for n in re.findall(rf"\b{NUMBER}\b", m[1], re.I)]

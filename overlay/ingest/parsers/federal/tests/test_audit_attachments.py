@@ -65,3 +65,25 @@ class AttachmentAuditTest(TestCase):
                 source = f"<p>{sentence}</p><p>ANEXO I</p><p>Limite 40.</p>"
                 result = self.audit(source, f"{sentence} ANEXO I Limite 40.")
                 self.assertEqual(result["status"], "unreviewable")
+
+    def test_accompanying_instrument_requires_printed_material(self):
+        opening = ("<p>Art. 1º Seus estatutos, que acompanham este Decreto, terão validade.</p>"
+                   "<p>Brasília, 2 de maio de 1988; 100º da República.</p><p>Ministro</p>")
+        self.assertEqual(self.audit(opening)["status"], "defect")
+        complete = opening + "<p>ESTATUTOS DA ASSOCIAÇÃO</p><p>Art. 1º A associação terá sede no Brasil.</p>"
+        result = self.audit(complete, "ESTATUTOS DA ASSOCIAÇÃO Art. 1º A associação terá sede no Brasil.")
+        self.assertEqual(result["status"], "reviewed")
+
+    def test_alternative_reference_words_are_recorded(self):
+        for label in ["desenho", "planilha", "leiaute", "documento em apenso", "parte integrante"]:
+            with self.subTest(label=label):
+                result = self.audit(f"<p>O {label} contém a especificação.</p>")
+                self.assertEqual(result["status"], "unreviewable")
+
+    def test_protocol_named_in_decree_and_retained_after_signatures(self):
+        body = "<p>Art. 1º O Protocolo apenso por cópia ao presente decreto vigorará.</p>"
+        signed = body + "<p>Brasília, 2 de maio de 1988; 100º da República.</p><p>Ministro</p>"
+        self.assertEqual(self.audit(signed)["status"], "defect")
+        src = signed + "<p>Quarto Protocolo Adicional</p><p>Normas de importação.</p>"
+        self.assertEqual(self.audit(src, "Quarto Protocolo Adicional Normas de importação.")["status"], "reviewed")
+        self.assertNotEqual(self.audit(src, "Quarto Protocolo Adicional")["status"], "reviewed")
