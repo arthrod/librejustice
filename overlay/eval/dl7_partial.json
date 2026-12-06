@@ -16,7 +16,7 @@
   ],
   "consolidated": false,
   "availability": "metadata_only",
-  "status": "in_force",
+  "status": "unknown",
   "licence": "BSD-3-Clause (danalec/legalize-br metadata) / Public Domain (Brazilian federal legislation, Lei 9.610/1998 Art. 8o IV)",
   "source_url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-republicacao-156213-pl.html",
   "fetched_at": "2026-12-02T23:50:29Z",
