@@ -721,3 +721,14 @@ def test_tax_code_quotations_remain_inside_the_amending_articles():
     assert "Art. 192 -" in first["text"] and "§ 4º" in first["text"]
     assert "Art. 257 -" in second["text"] and "Parágrafo único" in second["text"]
     assert "entrará em vigor" in third["text"]
+
+
+def test_state_pay_ceiling_preserves_the_assembly_repeal_notice():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law = next(doc for doc in docs if doc["number"] == "374")
+    assert law["consolidated"]
+    assert [article["number"] for article in law["articles"]] == [str(n) for n in range(1, 10)]
+    assert law["articles"][4]["text"] == "Art. 5º - Artigo e parágrafos revogados pelo artigo 4º da Lei 619/82"
+    assert law["articles"][3]["text"].endswith("art. 1º.")
