@@ -454,3 +454,20 @@ def test_annexes_of_referenced_acts_and_missing_table_of_law_289():
     assert amendment["metadata_only_reason"] == "missing_table_ii"
     assert [article["number"] for article in fees["articles"]] == ["1", "2"]
     assert "§ 2º" in fees["articles"][0]["text"]
+
+
+def test_council_replacements_and_publisher_amendment_notes():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    by_number = {doc["number"]: doc for doc in docs}
+    contest, councils, pensions = (by_number[n] for n in ("283", "284", "285"))
+    assert contest["consolidated"] and len(contest["articles"]) == 6
+    first = contest["articles"][0]
+    assert "Parágrafo único" in first["text"] and "Lei 413/81" not in first["text"]
+    assert "Lei 413/81" in first["editorial_notes"][0]
+    assert [a["number"] for a in councils["articles"]] == ["1", "2", "3", "4"]
+    for article in councils["articles"][:2]:
+        assert "Art. 3º" in article["text"] and "Art. 5º" in article["text"]
+    assert pensions["availability"] == "metadata_only"
+    assert pensions["metadata_only_reason"] == "pension_amendment_versions_require_review"
