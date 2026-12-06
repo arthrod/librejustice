@@ -1,0 +1,14 @@
+source_id: ap_estadual
+url: https://elegis.al.ap.leg.br/portal/legislacao/290
+inventory_scope: One verified official HTML law from the frozen state survey.
+format: html
+parser: regional_html
+jurisdiction: br.ap.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms were unverified in the frozen survey.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:ap_estadual:lei:1993-05-03;66
+index_count_query: Frozen verified sample
+schema_version: "1.1.0"

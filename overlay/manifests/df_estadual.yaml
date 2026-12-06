@@ -1,0 +1,14 @@
+source_id: df_estadual
+url: https://www.sinj.df.gov.br/sinj/Norma/43755320e8774e288dbdc2b93e55cffd/Lei_7586_2024.html
+inventory_scope: One verified official HTML law from the frozen state survey.
+format: html
+parser: regional_html
+jurisdiction: br.df.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms were unverified in the frozen survey.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:df_estadual:lei:2024-11-28;7586
+index_count_query: Frozen verified sample
+schema_version: "1.1.0"
