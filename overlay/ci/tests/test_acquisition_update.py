@@ -2,6 +2,9 @@ import gzip
 import hashlib
 import json
 import sqlite3
+import signal
+import subprocess
+import sys
 import zlib
 
 import pytest
@@ -102,6 +105,25 @@ def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path,
             "--city", str(tmp_path / "city"), "--state", str(tmp_path / "state")]
     assert update.main(args) == 0
     original = (root / "complete").resolve()
+    # Kill the real publisher after it creates the new link, before the rename.
+    child = """
+import os, signal, sys
+from pathlib import Path
+from overlay.ci import full_content
+from overlay.ingest import update
+full_content.STATE_INVENTORY = Path(sys.argv[1])
+update.MANIFESTS = Path(sys.argv[2])
+replace = os.replace
+def stop_at_switch(src, dst):
+    if dst.parent.name == 'serving' and dst.name == 'federal.jsonl':
+        os.kill(os.getpid(), signal.SIGKILL)
+    replace(src, dst)
+os.replace = stop_at_switch
+sys.exit(update.main(sys.argv[3:]))
+"""
+    killed = subprocess.run([sys.executable, "-c", child, str(frozen), str(manifests), *args])
+    assert killed.returncode == -signal.SIGKILL
+    assert (root / "serving/federal.jsonl").resolve(strict=True) == original / "federal.jsonl"
     municipal = accepted / "sp_municipal.jsonl"
     doc = json.loads(municipal.read_text())
     doc.update(availability="metadata_only", text="summary")
@@ -109,6 +131,13 @@ def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path,
     assert update.main(args) == 1
     assert (root / "complete").resolve() == original
     latest = (root / "latest").resolve()
+    serving = root / "serving"
+    assert (serving / "sp_municipal.jsonl").resolve(strict=True) == original / "sp_municipal.jsonl"
+    assert (serving / "federal.jsonl").resolve(strict=True) == latest / "federal.jsonl"
+    municipal.write_text("{malformed")
+    assert update.main(args) == 1
+    assert (serving / "sp_municipal.jsonl").resolve(strict=True) == original / "sp_municipal.jsonl"
+    assert (serving / "cvm.jsonl").resolve(strict=True).parent != latest
     assert latest != original
     assert {p.stem for p in latest.glob("*.jsonl")} == set(update.SOURCES)
     assert (latest / "reports/gaps.jsonl").is_file()
