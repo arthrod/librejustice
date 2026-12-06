@@ -278,6 +278,9 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 346, article 3: the Table II fire-services item ends in a colon
+    # followed only by dots. Its scope requires comparison with the gazette.
+    "40dd834ae112213fa43fac7c134899631a2b0931babf94898bb81b94350bdc1a": "amended_fire_services_table_requires_review",
     # Law 279 interleaves decades of replacements for military pay provisions.
     "d96f99fbf2bcac07f934a21251fd4757aba140bfd4a8ff6c1da6c7fc8048b5ee": "military_pay_versions_require_review",
     # Article 1 of Law 276 approves programs, projects and activities for
