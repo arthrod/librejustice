@@ -159,7 +159,7 @@ def extract(body):
             continue
         if not re.match(r"^Art\.\s*\d", label, re.I):
             continue
-        article = re.fullmatch(r"Art\.\s*([\d.]+(?:-[A-Z]+)?)[º°ª]?\s*[-–—]?", label, re.I)
+        article = re.fullmatch(r"Art\.\s*([\d.]+(?:-[A-Z]+)?)(?:[º°ª]\.?)?\s*[-–—]?", label, re.I)
         if not article:
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
