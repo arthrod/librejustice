@@ -848,3 +848,25 @@ def test_laws_400_and_464_preserve_articles_and_centered_datelines():
         assert signer in body and dateline in body
         if number == "400":
             assert "promulga a lei nº 400, de 5 de janeiro de 1981" in body
+
+
+def test_laws_385_and_395_preserve_enacted_article_boundaries():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    law385 = "c56e80f4cdd1ec8052b2663f41b831b9de58e64d96c97e068aa9692aa96599fc"
+    law395 = "e6134cb3fb407fdac83a7c46eed7cbe0240cd3e856e2a80392ee4dd274a2bc56"
+    _, number, _, articles, _, _ = extract(gzip.open(archive / (law385 + ".gz")).read())
+    assert number == "385"
+    assert [a["number"] for a in articles] == ["1", "2", "3"]
+    assert "Art. 6º" in articles[0]["text"]
+    assert "Recursos destinados ao PRODI" in articles[0]["text"]
+    assert "240211623461103" in articles[1]["text"]
+    assert "1º de janeiro de 1981" in articles[2]["text"]
+
+    _, number, _, articles, _, body = extract(gzip.open(archive / (law395 + ".gz")).read())
+    assert number == "395"
+    assert [a["number"] for a in articles] == ["1", "2"]
+    assert "ACADEMIA BRASILEIRA DE LITERATURA" in articles[0]["text"]
+    assert "Art. -1º" in body

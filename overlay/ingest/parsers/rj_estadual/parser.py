@@ -30,6 +30,8 @@ CENTERED_DATELINES = {
 }
 POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
 AMENDMENT_SEQUENCES = {
+    # Law 385 quotes three regular-weight provisions from two decree-laws.
+    "c56e80f4cdd1ec8052b2663f41b831b9de58e64d96c97e068aa9692aa96599fc": [1, 6, 1, 2, 2, 3],
     BAND_OFFICERS_457: [1, 6, 15, 18, 2],
     # Laws 386 and 454 print the quoted provisions in regular weight.
     "dd3f769d6840bc2ea70061251d37314ecefe3126cdbc3b8beba78ec5445995e0": [1, 65, 2],
@@ -199,6 +201,7 @@ def extract(body):
         "e0363e3b367ed6b3cb280c0063c3f9ade8aa8ae991c4081dfbf40522b834e70b",
         "417ce0f970c02b071af7528d9b4c95a6a50c76ff2d9b6326519c1e462293842f",
         "a499a944df2fd021b8fb12362262c3056899d0a042b162e7e705f6a711c6df7e",
+        "e6134cb3fb407fdac83a7c46eed7cbe0240cd3e856e2a80392ee4dd274a2bc56",
     }:
         # The publisher prints a stray hyphen before the first article number.
         content = content.replace("Art. -1", "Art. 1", 1)
