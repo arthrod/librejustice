@@ -438,6 +438,10 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # The 1982 budget includes a summary, but ends before the detailed schedules.
+    "afe63c331f9f55be1746dffedd15eb4790f9d8ddd3a3b96a8a20171c1b7eaac6": "missing_detailed_budget_annexes",
+    # The three-year investment law ends at its signature, without integral annexes.
+    "4c77f5b190062ea0b0cbee6ca085935018b607146022b3b057b71aa563d784d9": "missing_investment_budget_annexes",
     # The staffing act ends after the signature and omits Annexes I–II and Tables I–II.
     "828d6eab2a77e70ef360c46c7980b127129a3c48584c22ad21608d773c192c10": "missing_legislative_staffing_schedules",
     "2d226eac20dcb2af427cb75b580fcdf10478c061322cfcde8b934317882ca172": "military_police_statute_consolidation_requires_review",
@@ -660,6 +664,10 @@ def parse(raw_input, manifest):
         wording, note = first["text"].split("*(Parágrafo acrescentado pelo ")
         first.update(text=wording.rstrip(), editorial_notes=["Parágrafo acrescentado pelo " + note.rstrip(")")])
         doc["consolidated"] = True
+    if digest == "63f006797082d3de0a42d6d0b5ce0c1487b649b5e195271ef7d80bcc6a32f151":
+        doc.update(date_source="publisher_heading", printed_signature_date="1981-11-06",
+                   publisher_edition_note="O cabeçalho e o cadastro indicam 3 de novembro de 1981. "
+                                          "O fecho indica 6 de novembro, e a ficha técnica registra publicação em 9 de novembro.")
     if digest == MILITARY_AGE_LIMITS_467:
         doc.update(date_source="publisher_heading", printed_signature_date="1981-10-21",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 23 de outubro de 1981. "
