@@ -15,7 +15,7 @@ PUBLICATION = re.compile(
     r"(?:esta|este|[ao] presente)\s+(?:lei(?: complementar)?|decreto(?:-lei)?|resolucao)\s+"
     r"entra(?:ra)? em vigor (?:na data (?:de sua|da) publicacao"
     r"|(?:em|a partir de) (?P<day>\d{1,2})(?:\.?[º°o])? de (?P<month>[a-z]+) de (?P<year>\d{4}))"
-    r"(?:,?\s+retroagindo (?:os )?seus efeitos a\s+"
+    r"(?:,?\s+(?:retroagindo (?:os )?seus efeitos a|produzindo efeitos financeiros a contar de)\s+"
     r"(?P<effect_day>\d{1,2})(?:\.?[º°o])? de (?P<effect_month>[a-z]+) de (?P<effect_year>\d{4}))?"
     r"(?:, revogadas as disposicoes em contrario)?\.?"
 )
