@@ -33,7 +33,7 @@ pub fn read() -> CoverageFuture {
             }
         }
         let mut command = tokio::process::Command::new("python3");
-        command.args(["-m", "overlay.ci.state_tier_coverage", "--html"]);
+        command.args(["-m", "overlay.ci.state_tier_coverage", "--sp-html"]);
         if before.is_some() {
             // Pin the inode even if the publisher swaps the path and rolls it back.
             let file = File::open(&path).ok()?;
