@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8177
-    assert report["inventory_count"] == 8176
+    assert report["inventory"]["catalogue_records"] == 8191
+    assert report["inventory_count"] == 8190
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -150,6 +150,12 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert "Art. 104" in revisions["articles"][2]["text"]
     assert revisions["articles"][3]["text"] == "Art. 4º - (Revogado)"
     assert revisions["articles"][3]["editorial_notes"] == ["Revogação expressa pelo artigo 29 da Lei 1103/86"]
+    seats, = [d for d in docs if d["number"] == "541" and d["date"] == "1982-04-22"]
+    assert seats["consolidated"] and seats["status"] == "in_force"
+    assert [article["number"] for article in seats["articles"]] == ["1", "2", "3"]
+    assert seats["articles"][1]["text"] == "Art. 2º - (Revogado)"
+    assert "Lei 561" in seats["articles"][1]["editorial_notes"][0]
+    assert "Fica mantido o atual número de Vereadores" in seats["text"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
