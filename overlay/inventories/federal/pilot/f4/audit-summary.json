@@ -4,9 +4,9 @@
       "different_edition": 2,
       "incomplete_attachment": 13,
       "index_overcount": 5,
-      "matched": 246,
+      "matched": 247,
       "missing_original": 13,
-      "unreviewable": 58
+      "unreviewable": 57
     },
     "metadata_only": {
       "incomplete_attachment": 48,
@@ -17,9 +17,9 @@
     "by_availability": {
       "full_text": {
         "different_edition": 2,
-        "matched": 250,
+        "matched": 251,
         "missing_original": 13,
-        "unreviewable": 59
+        "unreviewable": 58
       },
       "metadata_only": {
         "incomplete_attachment": 61,
@@ -56,7 +56,7 @@
     "ledger.jsonl": "22df14b13654cf6bfa7563f737584748ee03a5aa19f85512aec8fbb9042007e4"
   },
   "population": 790,
-  "rows_sha256": "7ba6d76b9b5bc5e2085f6befbfc05dc06ecf7cefb5a54ad6da85adaa49284879",
+  "rows_sha256": "2fbf5f328f5e7a9d9312ebede36eef947f1b1bb19b77f7bcc0e4dd3d640f5098",
   "sample": 400,
   "sample_sha256": "34fa48b141231a9b1d0c6800b181b473f64b784821aa390a6bf0935288c4999b",
   "types": {
