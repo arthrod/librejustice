@@ -17,3 +17,16 @@ def test_complete_bucket_accounting_for_partial_publisher_snapshot():
     assert failure["source_url"].endswith(f'{failure["publisher_id"]}?OpenDocument')
     assert failure["number"] == "0" and failure["year"] is None
     assert failure["reason"] == "missing ALERJ document identity"
+
+
+def test_extended_catalogue_matches_reader_and_its_archived_report():
+    import json
+    archive = REPO_ROOT / "overlay/inventories/rj_estadual/ordinary-index-extended"
+    registry = json.loads((REPO_ROOT / "overlay/manifests/state-sources.json").read_bytes())
+    reader = next(unit["verified_ingest"] for unit in registry if unit["uf"] == "RJ")
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    report = reconcile(archive, REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975", manifest, 126)
+    report.pop("records")
+    assert report == json.loads((REPO_ROOT / reader["catalog_report"]).read_bytes())
+    assert reader["partial_inventory_count"] == report["inventory_count"]
+    assert all(reader[k] == v for k, v in report["buckets"].items())
