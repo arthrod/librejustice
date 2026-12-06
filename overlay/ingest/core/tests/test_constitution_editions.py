@@ -61,3 +61,38 @@ class ConstitutionEditionTest(unittest.TestCase):
         self.assertEqual(record["doc_type"], "lei_organica")
         self.assertEqual(record["observed_amendment_date"], "2026-11-11")
         self.assertIsNone(record["amendment_cutoff"])
+
+    def test_article_boundaries_preserve_the_end_of_each_bahia_edition(self):
+        from overlay.ingest.constitution_articles import edition_articles
+
+        for directory in ("BA", "BA/ec12"):
+            with self.subTest(directory=directory):
+                record = replay(INVENTORY / directory / "receipt.json")
+                articles = edition_articles(record)
+                last = articles[-1]
+                self.assertEqual((last["section"], last["number"]), ("transitional", "66"))
+                self.assertIn("Estado.", last["text"])
+                self.assertNotIn("Salvador", last["text"])
+                self.assertEqual(edition_articles({**record, "retained_scope": "selected_pages"}), [])
+
+    def test_historical_wording_stays_under_its_own_number(self):
+        from overlay.ingest.constitution_articles import edition_articles
+
+        articles = edition_articles(replay(INVENTORY / "MG/receipt.json"))
+        by_number = {row["number"]: row["text"] for row in articles if row["section"] == "transitional"}
+        for number in ("25", "26", "27"):
+            self.assertIn("Artigos 25, 26 e 27 - Declarada a inconstitucionalidade", by_number[number])
+            self.assertIn("Redação anterior:", by_number[number])
+        self.assertIn("Ficam restabelecidos os cargos", by_number["26"])
+        self.assertNotIn("Ficam restabelecidos os cargos", by_number["27"])
+
+    def test_organizational_headings_do_not_bleed_into_previous_article(self):
+        from overlay.ingest.constitution_articles import edition_articles
+
+        for uf, number, ending in (("BA", "3", "reconhecido por lei."), ("DF", "5", "III - iniciativa popular.")):
+            with self.subTest(uf=uf):
+                record = replay(INVENTORY / uf / "receipt.json")
+                article = next(row for row in edition_articles(record) if row["number"] == number)
+                self.assertNotIn("TÍTULO II", article["text"])
+                self.assertTrue(article["text"].endswith(ending))
+                self.assertIn("TÍTULO II", record["text"])

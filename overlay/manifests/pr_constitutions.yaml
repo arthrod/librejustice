@@ -1,0 +1,16 @@
+source_id: pr_constitutions
+url: fixture://overlay/inventories/constitutions/PR
+inventory_scope: Retained constitutional edition observations in PR. The publisher's total inventory is unknown.
+format: edition_receipts
+parser: constitutional_editions
+jurisdiction: br.pr.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms for the edition remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:pr_constitutions:constituicao_estadual:1989-10-05;40e5f84e8b4bfd17e27d1eae5e522da0183930950de101945b8a3c18dea0d329
+index_count_query:
+  receipts:
+    receipt.json: d38b8149da8259c955f892f5af848f5c31b85d2c9b00a40064300c41ffa5c9a4
+schema_version: "1.1.0"

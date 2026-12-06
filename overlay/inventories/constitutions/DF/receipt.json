@@ -28,5 +28,20 @@
   "representation": "html_text",
   "retained_scope": "organic_law_body",
   "observed_amendment_date": "2026-11-11",
-  "amendment_cutoff": null
+  "amendment_cutoff": null,
+  "article_sections": {
+    "main": {
+      "first": 1,
+      "last": 366,
+      "from_line": 11,
+      "through_line": 3583
+    },
+    "transitional": {
+      "first": 1,
+      "last": 60,
+      "from_line": 3585,
+      "through_line": 3816
+    }
+  },
+  "observed_amendment": 135
 }
