@@ -114,3 +114,13 @@ def test_1978_promulgation_dates_and_cited_decree_article():
         assert [a["number"] for a in docs[number]["articles"]] == ["1", "2"]
         assert "CLAUDIO MOACYR" not in docs[number]["articles"][1]["text"]
     assert "Art. 12 - O capital social" in docs["184"]["articles"][0]["text"]
+
+
+def test_regular_weight_ordinals_and_quoted_replacement_articles():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = {d["number"]: d for d in resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents}
+    for number, expected in [("37", ["1", "2"]), ("213", ["1", "2", "3", "4", "5"]), ("214", ["1", "2"])]:
+        assert [article["number"] for article in docs[number]["articles"]] == expected
+    wording = docs["214"]["articles"][0]["text"]
+    assert "Art. 14" in wording and "Art. 15" in wording
