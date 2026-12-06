@@ -1,5 +1,6 @@
 """What the mapping onto `/api` has to hold: one route per tool, four doors on `get_norm`, and the tool arguments sent under their own names."""
 
+import io
 import json
 from pathlib import Path
 
@@ -142,3 +143,33 @@ def test_brazilian_reader_date_reaches_public_article(override, expected):
     path = "/norm/br/lei-n-13-709/52"
     args = {"url": path + "?date=2021-07-31#artigo", "as_of": override}
     assert lj_mcp.get_norm(args) == ("/api" + path, [("as_of", expected)], None)
+
+
+@pytest.mark.parametrize(
+    "tool, args, method, target, body",
+    [
+        ("search_norms", {"query": "proteção"}, "POST", "/api/search-textes", {"query": "proteção"}),
+        (
+            "get_norm",
+            {"url": "/norm/br/lei-n-13-709/52?date=2021-07-31#artigo"},
+            "GET",
+            "/api/norm/br/lei-n-13-709/52?as_of=2021-07-31",
+            None,
+        ),
+    ],
+)
+def test_tools_call_builds_the_expected_http_request(monkeypatch, tool, args, method, target, body):
+    base = "https://example.invalid"
+
+    def receive(request, timeout):
+        assert request.get_method() == method
+        assert request.full_url == base + target
+        assert (json.loads(request.data) if request.data is not None else None) == body
+        return io.BytesIO(b'{"ok":true}')
+
+    monkeypatch.setattr(lj_mcp.OPENER, "open", receive)
+    result = lj_mcp.dispatch(
+        {"method": "tools/call", "params": {"name": tool, "arguments": args}},
+        {"api_key": "test", "base_url": base},
+    )
+    assert result["structuredContent"] == {"ok": True}
