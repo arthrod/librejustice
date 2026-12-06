@@ -322,3 +322,15 @@ def test_law_238_keeps_the_budget_caput_and_surviving_paragraphs():
     assert "O reforço das dotações" in text and "Parágrafos revogados pela Lei 271/79" in text
     assert "§ 1º" not in text and "§ 4º" not in text
     assert "§ 5º" in text and "§ 6º" in text
+
+
+def test_law_245_retains_all_commissioned_posts_after_the_signature():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "245"]
+    assert [article["number"] for article in law["articles"]] == ["1", "2", "3"]
+    assert law["text"].endswith(
+        "ANEXO SÍMBOLO | DENOMINAÇÃO | NÚMERO DE CARGOS "
+        "DAS-9 | Chefe de Gabinete | 1 DAS-7 | Assessor | 1 DAS-6 | Assistente | 2"
+    )
