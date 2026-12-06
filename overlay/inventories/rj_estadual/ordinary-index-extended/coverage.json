@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 652,
-    "metadata_only": 9567
+    "full_text": 653,
+    "metadata_only": 9566
   },
   "catalog_complete": false,
   "failed_records": [
@@ -41,7 +41,7 @@
     "missing_staffing_annexes_i_to_iii": 1,
     "missing_table_ii": 1,
     "missing_vertical_pay_scale_annex": 1,
-    "no_verified_original_in_import": 9524,
+    "no_verified_original_in_import": 9523,
     "pension_amendment_versions_require_review": 2,
     "police_gratuity_versions_require_review": 1,
     "tax_amendment_target_requires_review": 1,
