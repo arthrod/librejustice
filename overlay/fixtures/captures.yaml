@@ -667,3 +667,24 @@ captures:
     media_type: "application/json"
     role: "generated_record"
     url: "fixture://overlay/fixtures/raw/mt_estadual/do-28693-extra.pdf.receipt.json"
+
+  - path: "overlay/fixtures/raw/ro_estadual_e1/doe-100-2024-06-04.pdf"
+    sha256: "6996421fd482835246d3b080851c876ef380570816eba490b1f4a5fb032aa104"
+    media_type: "application/pdf"
+    role: "original_text"
+    url: "https://diof.ro.gov.br/data/uploads/2024/06/DOE-04.06.2024.pdf"
+    fetched_at: "2026-12-06T05:09:40Z"
+
+  - path: "overlay/fixtures/raw/ro_estadual_e1/sapl-page-24.json"
+    sha256: "d5c2e74893ea22cb202412fd49ce50f0315fd5a75044e33ae324751db2247483"
+    media_type: "application/json"
+    role: "inventory"
+    url: "https://sapl.al.ro.leg.br/api/norma/normajuridica/?page_size=500&page=24&ordering=id"
+    fetch_time_unrecorded: true
+
+  - path: "overlay/fixtures/raw/ro_estadual_e1/diof-robots.txt"
+    sha256: "174385a2bc4f761c383a5d5855cfd81135aca7bfd062d608177bbfd48e5611bf"
+    media_type: "text/plain"
+    role: "access_response"
+    url: "https://diof.ro.gov.br/robots.txt"
+    fetched_at: "2026-12-06T05:09:32Z"

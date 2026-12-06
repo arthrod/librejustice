@@ -1,0 +1,37 @@
+{
+  "sapl_id": 12085,
+  "law_number": "1233",
+  "law_date": "2024-06-04",
+  "publication_date": "2024-06-04",
+  "gazette_issue": 100,
+  "gazette_page": 1,
+  "protocol": "0049364449",
+  "act_text": "LEI COMPLEMENTAR N° 1.233, DE4 DE JUNHO DE 2024.\nDisciplina a eficácia da Lei Complementar Estadual n° 1.218, de 18\nde janeiro de 2024, e dá outras providências.\nO GOVERNADOR DO ESTADO DE RONDÔNIA:\nFaço saber que a Assembleia Legislativa decreta e eu sanciono a seguinte Lei Complementar:\nArt. 1°Fica autorizada a aplicação da norma prevista no artigo 33 da Lei Complementar n° 1.218, de 18 de janeiro de\n2024, a partir da vigência das Leis Federais n° 13.093, de 12 de janeiro de 2015, e n° 13.095, de 12 de janeiro de 2015,\nnos termos de regulamento do Presidente do Tribunal de Contas do Estado de Rondônia.\nParágrafo único. A implementação do previsto no caput observará a disponibilidade orçamentária e financeira do\nTribunal de Contas do Estado de Rondônia e as regras inerentes à responsabilidade fiscal.\nArt. 2°As eventuais despesas resultantes da implementação desta Lei Complementar correrão à conta das dotações\norçamentárias consignadas ao Tribunal de Contas do Estado de Rondônia.\nArt. 3°Esta Lei Complementar entra em vigor na data de sua publicação.\nPalácio do Governo do Estado de Rondônia, em 4 de junho de 2024, 136° da República.\nMARCOS JOSÉ ROCHA DOS SANTOS\nGovernador\nProtocolo 0049364449",
+  "articles": [
+    {
+      "number": 1,
+      "text": "Fica autorizada a aplicação da norma prevista no artigo 33 da Lei Complementar n° 1.218, de 18 de janeiro de 2024, a partir da vigência das Leis Federais n° 13.093, de 12 de janeiro de 2015, e n° 13.095, de 12 de janeiro de 2015, nos termos de regulamento do Presidente do Tribunal de Contas do Estado de Rondônia. Parágrafo único. A implementação do previsto no caput observará a disponibilidade orçamentária e financeira do Tribunal de Contas do Estado de Rondônia e as regras inerentes à responsabilidade fiscal."
+    },
+    {
+      "number": 2,
+      "text": "As eventuais despesas resultantes da implementação desta Lei Complementar correrão à conta das dotações orçamentárias consignadas ao Tribunal de Contas do Estado de Rondônia."
+    },
+    {
+      "number": 3,
+      "text": "Esta Lei Complementar entra em vigor na data de sua publicação."
+    }
+  ],
+  "annexes": [],
+  "sources": {
+    "gazette": {
+      "url": "https://diof.ro.gov.br/data/uploads/2024/06/DOE-04.06.2024.pdf",
+      "path": "overlay/fixtures/raw/ro_estadual_e1/doe-100-2024-06-04.pdf",
+      "sha256": "6996421fd482835246d3b080851c876ef380570816eba490b1f4a5fb032aa104"
+    },
+    "sapl_page": {
+      "url": "https://sapl.al.ro.leg.br/api/norma/normajuridica/?page_size=500&page=24&ordering=id",
+      "path": "overlay/fixtures/raw/ro_estadual_e1/sapl-page-24.json",
+      "sha256": "d5c2e74893ea22cb202412fd49ce50f0315fd5a75044e33ae324751db2247483"
+    }
+  }
+}

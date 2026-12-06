@@ -853,7 +853,7 @@
     "uf": "RO",
     "publisher": "Assembleia Legislativa de Rondônia",
     "legislature_host": "www.al.ro.leg.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://sapl.al.ro.leg.br/api/norma/normajuridica/",
@@ -861,17 +861,52 @@
         "bytes": 8490,
         "sha256": "cd58d205a2c0d070314c149ea30cbb125939adb1cb9404b1ad9ff815f454101b",
         "path": "overlay/inventories/sapl/ro/probe.json.gz"
+      },
+      {
+        "url": "https://diof.ro.gov.br/robots.txt",
+        "http_status": 200,
+        "bytes": 188,
+        "observed_at": "2026-12-06T05:09:32Z",
+        "path": "overlay/fixtures/raw/ro_estadual_e1/diof-robots.txt",
+        "sha256": "174385a2bc4f761c383a5d5855cfd81135aca7bfd062d608177bbfd48e5611bf"
+      },
+      {
+        "url": "https://diof.ro.gov.br/data/uploads/2024/06/DOE-04.06.2024.pdf",
+        "http_status": 200,
+        "bytes": 3451357,
+        "observed_at": "2026-12-06T05:09:40Z"
       }
     ],
     "enumeration": "https://sapl.al.ro.leg.br/api/norma/normajuridica/?page_size=500&page=1&ordering=id",
-    "text_format": null,
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": 12506,
     "count_source": "overlay/inventories/sapl/ro/report.json",
-    "sample": null,
-    "publication": "pending"
+    "sample": {
+      "path": "overlay/fixtures/raw/ro_estadual_e1/doe-100-2024-06-04.pdf",
+      "sha256": "6996421fd482835246d3b080851c876ef380570816eba490b1f4a5fb032aa104",
+      "url": "https://diof.ro.gov.br/data/uploads/2024/06/DOE-04.06.2024.pdf",
+      "fetched_at": "2026-12-06T05:09:40Z",
+      "id": 12085,
+      "title": "Lei Complementar nº 1.233, de 04 de junho de 2024",
+      "record_url": "https://sapl.al.ro.leg.br/norma/12085",
+      "original_text_url": "http://sapl.al.ro.leg.br/media/sapl/public/normajuridica/2024/12085/sei_0049364449_lei_complementar_n__1.233.pdf",
+      "law_date": "2024-06-04",
+      "published_on": "2024-06-04"
+    },
+    "publication": "verified",
+    "publication_proof": "overlay/verification/ro_publication.json",
+    "sapl_page": {
+      "path": "overlay/fixtures/raw/ro_estadual_e1/sapl-page-24.json",
+      "sha256": "d5c2e74893ea22cb202412fd49ce50f0315fd5a75044e33ae324751db2247483",
+      "url": "https://sapl.al.ro.leg.br/api/norma/normajuridica/?page_size=500&page=24&ordering=id",
+      "fetch_time_unrecorded": true
+    },
+    "inventory_scope": "Assembly SAPL norms of multiple types. The count is the total reported by its paginated API.",
+    "legislation_publisher": "Diário Oficial do Estado de Rondônia",
+    "scope": "Complete DOE edition 100 of 4 June 2024. Page 1 publishes Lei Complementar 1.233/2024."
   },
   {
     "uf": "RR",
