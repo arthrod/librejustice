@@ -249,6 +249,35 @@ def test_t2_f1_verify_captures_detects_sha_unlisted_traversal_and_xml_drift(
     assert any("does not match record_count" in e for e in errs_xml)
 
 
+def test_capture_guard_rejects_conflicting_provenance(repo_root: Path, tmp_path: Path) -> None:
+    from overlay.contracts.tests.check_captures import verify_captures
+
+    fixtures = tmp_path / "overlay/fixtures"
+    shutil.copytree(repo_root / "overlay/fixtures", fixtures)
+    manifest = fixtures / "captures.yaml"
+    data = yaml.safe_load(manifest.read_text())
+    entries = {entry["path"]: entry for entry in data["captures"]}
+
+    log = entries["overlay/fixtures/raw/rr_estadual_e1/access.json"]
+    assert log["role"] == "generated_record"
+    log["url"] = "https://sapl.al.rr.leg.br/robots.txt"
+    receipt = entries["overlay/fixtures/raw/sp_estadual/s2/captures.json"]
+    assert receipt["role"] == "generated_record"
+    receipt["fetched_at"] = "2026-12-03T23:15:49Z"
+    acre = entries["overlay/fixtures/raw/sapl/ac/sample.pdf"]
+    assert acre.pop("fetch_time_unrecorded") is True
+    redirect = entries["overlay/fixtures/raw/mt_estadual/challenge-redirect.html"]
+    redirect["fetched_at"] = redirect["observed_on"]
+    manifest.write_text(yaml.safe_dump(data))
+
+    errors = verify_captures(tmp_path)
+    for entry, message in (
+        (log, "generated record"), (receipt, "generated record"),
+        (acre, "missing non-empty 'fetched_at'"), (redirect, "conflicts with fetched_at"),
+    ):
+        assert any(entry["path"] in error and message in error for error in errors)
+
+
 def test_t2_f1_sentinels_min_items_and_urn_fullmatch_boundaries() -> None:
     validator = jsonschema.Draft202012Validator(load_schema("sentinels.schema.json"))
     sentinels = load_sentinels()

@@ -109,7 +109,7 @@ Based on the S1 upstream audit (`docs/overlay/upstream-audit.md`):
   - Upstream `as_of` / `/{code}/{num}/{date}` routes (`packages/lj-api/src/routes.rs`) remain available for direct dated article retrieval.
 
 ### 4.4 Offline Captures & Dated Lookups (`1.1.0`)
-- `overlay/fixtures/captures.yaml` records `sha256`, `media_type`, `role`, `url`, and `fetched_at` (plus `record_count` for `alesp_normas_excerpt.xml`) for every file under `overlay/fixtures/raw/`, verified offline by `overlay/contracts/tests/check_captures.py`.
+- `overlay/fixtures/captures.yaml` records `sha256`, `media_type`, `role`, `url`, and the recorded `fetched_at` (plus `record_count` for `alesp_normas_excerpt.xml`) for every file under `overlay/fixtures/raw/`, verified offline by `overlay/contracts/tests/check_captures.py`. For a publisher capture whose retrieval time was not recorded, use `fetch_time_unrecorded: true` and omit `fetched_at`. A `generated_record` uses its own `fixture://` URL and omits `fetched_at`. The `access_response` role identifies a saved publisher response to a blocked request. Hashes cover the stored bytes, including gzip encoding where present.
 - `overlay/fixtures/dated_lookups.yaml` conforms to `overlay/contracts/dated-lookups.schema.json` and defines ground-truth cases `DL-1`..`DL-7` reviewed directly against real captures (`reviewed: true`).
 
 ### 4.5 Makefile Runner Environment

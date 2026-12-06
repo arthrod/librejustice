@@ -16,7 +16,10 @@ RAW_DIR = REPO_ROOT / "overlay" / "fixtures" / "raw"
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 ALLOWED_ROLES = frozenset(
-    {"inventory", "act_record", "original_text", "consolidated_text", "amending_act"}
+    {
+        "inventory", "act_record", "original_text", "consolidated_text",
+        "amending_act", "access_response", "generated_record",
+    }
 )
 
 REQUIRED_AMENDMENT1_CAPTURES = (
@@ -64,7 +67,7 @@ def verify_captures(repo_root: Path = REPO_ROOT) -> list[str]:
         if not isinstance(sha, str) or not SHA256_RE.fullmatch(sha):
             errors.append(f"{rel_path}: invalid or missing lowercase sha256 hex")
 
-        for field in ("media_type", "url", "fetched_at"):
+        for field in ("media_type", "url"):
             val = entry.get(field)
             if not isinstance(val, str) or not val.strip():
                 errors.append(f"{rel_path}: missing non-empty '{field}'")
@@ -72,6 +75,15 @@ def verify_captures(repo_root: Path = REPO_ROOT) -> list[str]:
         role = entry.get("role")
         if role not in ALLOWED_ROLES:
             errors.append(f"{rel_path}: invalid role {role!r} (expected one of {sorted(ALLOWED_ROLES)})")
+
+        if role == "generated_record":
+            if entry.get("url") != f"fixture://{rel_path}" or "fetched_at" in entry:
+                errors.append(f"{rel_path}: generated record needs its local fixture URL and no fetched_at")
+        elif entry.get("fetch_time_unrecorded") is True:
+            if "fetched_at" in entry:
+                errors.append(f"{rel_path}: unrecorded fetch time conflicts with fetched_at")
+        elif not isinstance(entry.get("fetched_at"), str) or not entry["fetched_at"].strip():
+            errors.append(f"{rel_path}: missing non-empty 'fetched_at'")
 
         abs_path = (repo_root / rel_path).resolve()
         try:
