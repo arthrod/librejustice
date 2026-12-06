@@ -259,6 +259,11 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1979-07-26",
                    publisher_edition_note="O catálogo e o cabeçalho da Lei 254 indicam 26 de junho de 1979. "
                                           "A promulgação e a assinatura indicam 26 de julho de 1979.")
+    if digest == "7996b4b55557a5f19f1942004f7e5000c0c49f5aab2f6678cbe784ab96b4a818":
+        doc["publisher_edition_note"] = (
+            "No art. 1º, a edição da ALERJ registra 27 (vinte e cinco) cargos de datilógrafo. "
+            "Os quantitativos em algarismos são 31, 27 e 19. O total impresso é 136."
+        )
     signed = SIGNED_DATES.get(doc["capture"]["sha256"])
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
