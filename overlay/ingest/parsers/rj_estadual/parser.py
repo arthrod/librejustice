@@ -3,6 +3,7 @@ import hashlib
 import re
 from datetime import datetime
 
+from overlay.ingest.parsers.commencement import publication_clause
 from overlay.ingest.parsers.state_act_capture import parse_capture, plain
 from overlay.ingest.parsers.rj_estadual.tables import legal_text
 from overlay.ingest.parsers.rj_estadual.status import evidence, verified
@@ -780,6 +781,8 @@ def parse(raw_input, manifest):
         doc["date"] = signed
     if publication and publication >= doc["date"]:
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
+        if not doc["consolidated"]:
+            doc.update(publication_clause(doc["articles"], publication))
     label = doc["status"]
     doc["status"] = verified(label)
     if label:
