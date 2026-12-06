@@ -158,6 +158,7 @@ PUBLIC_SERVICE_RETURN_595 = "f897ac99d819638f3897d984126b97dd0dcc879a7cb19023933
 DRIVER_PAY_593 = "530fd33fd401351a45c784b6ccb7bbb6031a8923977170ecc4faf42a73b88fcb"
 JUSTICE_FINANCE_625 = "5f4add4ca79ec14c8a6a635569d6f559d90421b5a84b1cfe045c313c1f633260"
 PROSECUTOR_FINANCE_624 = "3ff98f5ebe22cca3249866e3bd6e2c06ae63f07419830ca006c5fac26ddaeb19"
+ABOLITION_OBSERVANCE_697 = "32247ef5610f3854f8b231d91ddeed9e1ccc4e77f24f083f185bf0913354250c"
 SCIENCE_PROGRAM_696 = "2938c940705b7c94927eb715058e6211e1a50049c63aec6303169ad882225d47"
 MEIER_LODGE_639 = "ab87684ffacdf1f2c7253dee41452e70e66c279cb3e0f68cbdc87cd95226815c"
 FIRE_SERVICE_FUND_622 = "ffaa2333755e0ec099d89083129d4b66eacafb3b3236657c779719c13ed311ba"
@@ -1209,7 +1210,7 @@ def parse(raw_input, manifest):
                 "e o cadastro indica 2 de dezembro de 1983."
             ),
         )
-    if digest == SCIENCE_PROGRAM_696:
+    if digest in {SCIENCE_PROGRAM_696, ABOLITION_OBSERVANCE_697}:
         doc.update(
             date_source="publisher_heading",
             printed_signature_date="1983-12-14",
@@ -1227,6 +1228,9 @@ def parse(raw_input, manifest):
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
         if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639, OLDER_PERSON_DAY_682}:
             doc.update(publication_clause(doc["articles"], publication))
+        if digest == ABOLITION_OBSERVANCE_697:
+            opening = doc["articles"][-1]["text"].split(" revogadas", 1)[0]
+            doc.update(publication_clause([{"text": opening}], publication))
         if digest == CIVIL_SERVICE_PAY_657:
             clause = doc["articles"][-1]["text"].partition(", independentemente de qualquer apostila")[0]
             doc.update(publication_clause([{"text": clause.replace("a partir de", "a contar de", 1)}], publication))
