@@ -2661,7 +2661,28 @@ captures:
     fetched_at: "2026-12-06T08:12:55.346043+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/transcriptions.json
-    sha256: 411f4b70836da1a38e91f093d5f6b7a892025448dc8808e8d021f20f3d5792b0
+    sha256: 37a338aa5a0fef4abb7ead2a1afa89df001207015bb806defe28ca1eeb163f43
     role: generated_record
     media_type: application/json
     url: fixture://overlay/fixtures/raw/sapl/am/transcriptions.json
+
+  - path: overlay/fixtures/raw/sapl/am/6712.pdf
+    sha256: bd303e5a314ac43023b6a07b853e873bb9769ab1ad89470cbb2a6057bf2b96b7
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/1993/6712/6712_texto_integral.pdf
+    fetched_at: "2026-12-06T08:18:54.778490+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/15147.pdf
+    sha256: 1c56e36e031c4ea561df9278308e4564df92ee30ebb8c453e0a0827aec67d098
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15147/8520.pdf
+    fetched_at: "2026-12-06T08:15:55.760402+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/13056.pdf
+    sha256: 32b79d2894126323eba84dd2dc60688697ba3c9462d0f40ab76c3aa902f6cce7
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2024/13056/6757.pdf
+    fetched_at: "2026-12-06T08:20:55.709458+00:00"
