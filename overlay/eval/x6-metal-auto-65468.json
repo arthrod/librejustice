@@ -1,0 +1,1959 @@
+{
+  "mode": "auto",
+  "catalogue_md5_before": "16e157e6c40e326e858241f515e83336",
+  "catalogue_md5_after": "16e157e6c40e326e858241f515e83336",
+  "catalogue": {
+    "sp_municipal": 55773,
+    "cvm": 1788,
+    "sp_estadual": 7117,
+    "federal": 790
+  },
+  "results": [
+    {
+      "unit": "BR",
+      "source": "federal",
+      "tier": "A",
+      "kind": "original",
+      "query": "Posso devolver um produto comprado pela internet segundo o Código de Defesa do Consumidor?",
+      "uid": "urn:lex:br:federal:lei:1990-09-11;8078",
+      "expected_slug": "lei-n-8-078-de-11-09-1990",
+      "hits": [
+        [
+          "BR",
+          "lei-n-8-078-de-11-09-1990"
+        ],
+        [
+          "BR",
+          "lei-n-8-078-de-11-09-1990"
+        ],
+        [
+          "BR",
+          "decreto-n-67-203"
+        ],
+        [
+          "BR",
+          "lei-n-6-374"
+        ],
+        [
+          "BR",
+          "lei-n-17-832"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "39",
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 12381.625,
+      "rank": 1,
+      "outcome": "hit"
+    },
+    {
+      "unit": "BR",
+      "source": "federal",
+      "tier": "A",
+      "kind": "paraphrase",
+      "query": "Comprei pela internet e me arrependi. Onde leio sobre desistir da compra?",
+      "uid": "urn:lex:br:federal:lei:1990-09-11;8078",
+      "expected_slug": "lei-n-8-078-de-11-09-1990",
+      "hits": [
+        [
+          "BR",
+          "instrucao-cvm-400-revogada"
+        ],
+        [
+          "BR",
+          "lei-n-10-406-de-10-01-2002"
+        ],
+        [
+          "BR",
+          "instrucao-cvm-380-revogada"
+        ],
+        [
+          "BR",
+          "lei-n-8-078-de-11-09-1990"
+        ],
+        [
+          "BR",
+          "instrucao-cvm-376-revogada"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "49",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 4981.233,
+      "rank": 4,
+      "outcome": "hit"
+    },
+    {
+      "unit": "SP",
+      "source": "sp_estadual",
+      "tier": "A",
+      "kind": "original",
+      "query": "Qual é a lei paulista sobre o processo administrativo estadual?",
+      "uid": "urn:lex:br;sao.paulo:estadual:lei:1998-12-30;10177",
+      "expected_slug": "lei-n-10-177",
+      "hits": [
+        [
+          "BR",
+          "decreto-n-69-588"
+        ],
+        [
+          "BR",
+          "lei-n-10-177"
+        ],
+        [
+          "BR",
+          "decreto-n-70-061"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-70-061"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "3"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 8012.64,
+      "rank": 2,
+      "outcome": "hit"
+    },
+    {
+      "unit": "SP",
+      "source": "sp_estadual",
+      "tier": "A",
+      "kind": "paraphrase",
+      "query": "Que regras o governo paulista segue ao decidir um processo administrativo?",
+      "uid": "urn:lex:br;sao.paulo:estadual:lei:1998-12-30;10177",
+      "expected_slug": "lei-n-10-177",
+      "hits": [
+        [
+          "BR",
+          "decreto-n-69-588"
+        ],
+        [
+          "BR",
+          "decreto-n-70-061"
+        ],
+        [
+          "BR",
+          "lei-n-10-177"
+        ],
+        [
+          "BR",
+          "decreto-n-66-417"
+        ],
+        [
+          "BR",
+          "decreto-n-67-608"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 4101.827,
+      "rank": 3,
+      "outcome": "hit"
+    },
+    {
+      "unit": "São Paulo (capital)",
+      "source": "sp_municipal",
+      "tier": "outside_plan",
+      "kind": "original",
+      "query": "Qual lei municipal reúne o Plano Diretor Estratégico de São Paulo?",
+      "uid": "urn:jl:sp_municipal:lei:2014-07-31;16050",
+      "expected_slug": "lei-n-16-050-de-31-de-julho-de-2014",
+      "hits": [
+        [
+          "BR",
+          "lei-n-0-de-4-de-abril-de-1990"
+        ],
+        [
+          "BR",
+          "decreto-n-70-683"
+        ],
+        [
+          "BR",
+          "decreto-n-56-268-de-22-de-julho-de-2015"
+        ],
+        [
+          "BR",
+          "lei-n-0-de-4-de-abril-de-1990"
+        ],
+        [
+          "BR",
+          "ato-da-mesa-n-10-2025"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "182-iv",
+        "anexos"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 2092.688,
+      "rank": null,
+      "outcome": "miss"
+    },
+    {
+      "unit": "São Paulo (capital)",
+      "source": "sp_municipal",
+      "tier": "outside_plan",
+      "kind": "paraphrase",
+      "query": "Qual norma orienta o crescimento urbano da capital paulista?",
+      "uid": "urn:jl:sp_municipal:lei:2014-07-31;16050",
+      "expected_slug": "lei-n-16-050-de-31-de-julho-de-2014",
+      "hits": [
+        [
+          "BR",
+          "decreto-n-69-089"
+        ],
+        [
+          "BR",
+          "decreto-n-70-683"
+        ],
+        [
+          "BR",
+          "resolucao-cvm-218"
+        ],
+        [
+          "BR",
+          "decreto-n-69-760"
+        ],
+        [
+          "BR",
+          "resolucao-cvm-218"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "15",
+        "2"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 5444.8,
+      "rank": null,
+      "outcome": "miss"
+    },
+    {
+      "unit": "BR",
+      "source": "cvm",
+      "tier": "C",
+      "kind": "original",
+      "query": "Qual resolução da CVM reúne as regras dos fundos de investimento?",
+      "uid": "urn:jl:cvm:resolucao:2022-12-23;175",
+      "expected_slug": "resolucao-cvm-175",
+      "hits": [
+        [
+          "BR",
+          "resolucao-cvm-175"
+        ],
+        [
+          "BR",
+          "instrucao-cvm-391-revogada"
+        ],
+        [
+          "BR",
+          "instrucao-cvm-555-revogada"
+        ],
+        [
+          "BR",
+          "resolucao-cvm-184"
+        ],
+        [
+          "BR",
+          "resolucao-cvm-82"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 3693.309,
+      "rank": 1,
+      "outcome": "hit"
+    },
+    {
+      "unit": "BR",
+      "source": "cvm",
+      "tier": "C",
+      "kind": "paraphrase",
+      "query": "Onde leio as regras para constituir e administrar fundos de investimento?",
+      "uid": "urn:jl:cvm:resolucao:2022-12-23;175",
+      "expected_slug": "resolucao-cvm-175",
+      "hits": [
+        [
+          "BR",
+          "resolucao-cvm-175"
+        ],
+        [
+          "BR",
+          "instrucao-cvm-409-revogada"
+        ],
+        [
+          "BR",
+          "instrucao-cvm-391-revogada"
+        ],
+        [
+          "BR",
+          "instrucao-cvm-205-revogada"
+        ],
+        [
+          "BR",
+          "resolucao-cvm-184"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 2723.687,
+      "rank": 1,
+      "outcome": "hit"
+    },
+    {
+      "unit": "SP",
+      "source": "sp_estadual",
+      "tier": "B",
+      "kind": "reference",
+      "query": "Onde encontro o Decreto paulista 926 de 1901?",
+      "uid": "urn:lex:br;sao.paulo:estadual:decreto:1901-07-23;926",
+      "expected_slug": "decreto-n-926",
+      "hits": [
+        [
+          "BR",
+          "lei-n-9-270-de-5-de-junho-de-1981"
+        ],
+        [
+          "BR",
+          "decreto-lei-prefeito-pref-n-126-de-29-de-outubro-de-1941"
+        ],
+        [
+          "BR",
+          "decreto-n-3-270-de-29-de-setembro-de-1956"
+        ],
+        [
+          "BR",
+          "decreto-lei-prefeito-pref-n-66-de-23-de-dezembro-de-1940"
+        ],
+        [
+          "BR",
+          "decreto-n-3-270-de-29-de-setembro-de-1956"
+        ]
+      ],
+      "article_keys": [
+        "1",
+        "2",
+        "1",
+        "2",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1335.538,
+      "rank": null,
+      "outcome": "miss"
+    },
+    {
+      "unit": "BR",
+      "source": "federal",
+      "tier": "A",
+      "kind": "absent",
+      "query": "Onde encontro o texto da Lei Federal 15.321/2025?",
+      "uid": "urn:lex:br:federal:lei:2025-12-31;15321",
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "lei-n-9-270-de-5-de-junho-de-1981"
+        ],
+        [
+          "BR",
+          "decreto-lei-n-5-452-de-01-05-1943"
+        ],
+        [
+          "BR",
+          "decreto-n-14-085-de-3-de-dezembro-de-1976"
+        ],
+        [
+          "BR",
+          "decreto-legislativo-n-2-515"
+        ],
+        [
+          "BR",
+          "lei-n-9-270-de-5-de-junho-de-1981"
+        ]
+      ],
+      "article_keys": [
+        "1",
+        "392-d",
+        "jl-source-body",
+        "2",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1769.137,
+      "rank": null,
+      "outcome": "false_positive"
+    },
+    {
+      "unit": "BR",
+      "source": "federal",
+      "tier": "B",
+      "kind": "absent",
+      "query": "Onde encontro o texto do Decreto Federal 12.809/2025?",
+      "uid": "urn:lex:br:federal:decreto:2025-12-31;12809",
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "decreto-n-14-085-de-3-de-dezembro-de-1976"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "lei-n-9-270-de-5-de-junho-de-1981"
+        ],
+        [
+          "BR",
+          "decreto-n-95-850-de-21-03-1988"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "287",
+        "1",
+        "2",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1339.276,
+      "rank": null,
+      "outcome": "false_positive"
+    },
+    {
+      "unit": "AC",
+      "source": "www.al.ac.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de AC?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "jl-section-5dc08aed9177d2f0-52",
+        "jl-section-5dc08aed9177d2f0-6",
+        "74"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1555.805,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "AL",
+      "source": "www.al.al.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de AL?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-source-body",
+        "294"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1290.232,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "AM",
+      "source": "www.aleam.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de AM?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-section-5dc08aed9177d2f0-52",
+        "jl-section-5dc08aed9177d2f0-6",
+        "74",
+        "145"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1385.257,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "AP",
+      "source": "al.ap.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de AP?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-3-951"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-section-5dc08aed9177d2f0-52",
+        "47",
+        "jl-source-body",
+        "294"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1634.045,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "BA",
+      "source": "www.al.ba.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de BA?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "145",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1420.007,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "CE",
+      "source": "www.al.ce.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de CE?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "297",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-section-5dc08aed9177d2f0-6"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1329.586,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "DF",
+      "source": "www.cl.df.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Lei Orgânica do Distrito Federal?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "lei-n-9-270-de-5-de-junho-de-1981"
+        ],
+        [
+          "BR",
+          "lei-n-0-de-4-de-abril-de-1990"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ],
+        [
+          "BR",
+          "decreto-n-67-608"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "1",
+        "13-xii",
+        "jl-source-body",
+        "4"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1908.244,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "ES",
+      "source": "www.al.es.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de ES?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "297",
+        "jl-section-5dc08aed9177d2f0-52",
+        "jl-section-5dc08aed9177d2f0-15",
+        "145"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1462.991,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "GO",
+      "source": "portal.al.go.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de GO?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "74",
+        "jl-section-5dc08aed9177d2f0-52",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1483.908,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "MA",
+      "source": "www.al.ma.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de MA?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "297",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "145"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1351.468,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "MG",
+      "source": "www.almg.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de MG?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "74",
+        "jl-section-5dc08aed9177d2f0-52",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1362.074,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "MS",
+      "source": "www.al.ms.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de MS?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "297",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1342.715,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "MT",
+      "source": "www.al.mt.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de MT?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1310.583,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "PA",
+      "source": "alepa.pa.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de PA?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "297",
+        "jl-source-body",
+        "1"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1440.872,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "PB",
+      "source": "www.al.pb.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de PB?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "74",
+        "jl-section-5dc08aed9177d2f0-52",
+        "145"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1405.433,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "PE",
+      "source": "www.alepe.pe.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de PE?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "297",
+        "90",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1442.989,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "PI",
+      "source": "www.al.pi.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de PI?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "145",
+        "jl-section-5dc08aed9177d2f0-6"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1402.733,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "PR",
+      "source": "www.assembleia.pr.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de PR?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1342.861,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "RJ",
+      "source": "www.alerj.rj.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de RJ?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-source-body",
+        "62"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 2005.904,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "RN",
+      "source": "www.al.rn.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de RN?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-section-5dc08aed9177d2f0-52",
+        "jl-section-5dc08aed9177d2f0-6",
+        "145",
+        "74"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1385.987,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "RO",
+      "source": "www.al.ro.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de RO?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "222",
+        "jl-source-body",
+        "294"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1397.437,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "RR",
+      "source": "al.rr.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de RR?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-source-body",
+        "62"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1289.771,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "RS",
+      "source": "www.al.rs.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de RS?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "297",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1599.119,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "SC",
+      "source": "www.alesc.sc.gov.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de SC?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "297",
+        "74",
+        "jl-section-5dc08aed9177d2f0-52",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1386.758,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "SE",
+      "source": "al.se.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de SE?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "lei-n-9-270-de-5-de-junho-de-1981"
+        ]
+      ],
+      "article_keys": [
+        "297",
+        "jl-section-5dc08aed9177d2f0-15",
+        "jl-source-body",
+        "294",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1178.623,
+      "rank": null,
+      "outcome": "missing_unit"
+    },
+    {
+      "unit": "TO",
+      "source": "www.al.to.leg.br",
+      "tier": "A",
+      "kind": "state",
+      "query": "Onde encontro a Constituição estadual de TO?",
+      "uid": null,
+      "expected_slug": null,
+      "hits": [
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "constituicao-estadual"
+        ],
+        [
+          "BR",
+          "decreto-n-68-313"
+        ]
+      ],
+      "article_keys": [
+        "jl-source-body",
+        "90",
+        "jl-section-5dc08aed9177d2f0-52",
+        "74",
+        "jl-source-body"
+      ],
+      "query_mode": "hybrid",
+      "error": null,
+      "elapsed_ms": 1244.081,
+      "rank": null,
+      "outcome": "missing_unit"
+    }
+  ],
+  "breakdown": [
+    {
+      "unit": "BR",
+      "source": "federal",
+      "tier": "A",
+      "outcomes": {
+        "hit": 2,
+        "false_positive": 1
+      },
+      "reader": {
+        "nonempty": 3
+      }
+    },
+    {
+      "unit": "SP",
+      "source": "sp_estadual",
+      "tier": "A",
+      "outcomes": {
+        "hit": 2
+      },
+      "reader": {
+        "nonempty": 2
+      }
+    },
+    {
+      "unit": "São Paulo (capital)",
+      "source": "sp_municipal",
+      "tier": "outside_plan",
+      "outcomes": {
+        "miss": 2
+      },
+      "reader": {
+        "nonempty": 2
+      }
+    },
+    {
+      "unit": "BR",
+      "source": "cvm",
+      "tier": "C",
+      "outcomes": {
+        "hit": 2
+      },
+      "reader": {
+        "nonempty": 2
+      }
+    },
+    {
+      "unit": "SP",
+      "source": "sp_estadual",
+      "tier": "B",
+      "outcomes": {
+        "miss": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "BR",
+      "source": "federal",
+      "tier": "B",
+      "outcomes": {
+        "false_positive": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "AC",
+      "source": "www.al.ac.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "AL",
+      "source": "www.al.al.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "AM",
+      "source": "www.aleam.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "AP",
+      "source": "al.ap.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "BA",
+      "source": "www.al.ba.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "CE",
+      "source": "www.al.ce.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "DF",
+      "source": "www.cl.df.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "ES",
+      "source": "www.al.es.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "GO",
+      "source": "portal.al.go.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "MA",
+      "source": "www.al.ma.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "MG",
+      "source": "www.almg.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "MS",
+      "source": "www.al.ms.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "MT",
+      "source": "www.al.mt.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "PA",
+      "source": "alepa.pa.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "PB",
+      "source": "www.al.pb.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "PE",
+      "source": "www.alepe.pe.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "PI",
+      "source": "www.al.pi.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "PR",
+      "source": "www.assembleia.pr.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "RJ",
+      "source": "www.alerj.rj.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "RN",
+      "source": "www.al.rn.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "RO",
+      "source": "www.al.ro.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "RR",
+      "source": "al.rr.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "RS",
+      "source": "www.al.rs.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "SC",
+      "source": "www.alesc.sc.gov.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "SE",
+      "source": "al.se.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    },
+    {
+      "unit": "TO",
+      "source": "www.al.to.leg.br",
+      "tier": "A",
+      "outcomes": {
+        "missing_unit": 1
+      },
+      "reader": {
+        "nonempty": 1
+      }
+    }
+  ]
+}
