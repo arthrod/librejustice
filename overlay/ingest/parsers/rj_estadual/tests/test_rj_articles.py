@@ -250,6 +250,8 @@ def test_amending_laws_keep_replacement_articles_inside_the_parent_provisions():
         "144": [(3,), (3,), ()],
         "149": [(204, 216, 230), (209,), (216, 217), (), ()],
         "150": [(20,), ()],
+        "155": [(1, 2, 3), ()],
+        "163": [(76,), (), ()],
         "153": [(5,), (5,), (), ()],
     }.items():
         doc = by_number[number]
