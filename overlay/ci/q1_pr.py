@@ -26,7 +26,7 @@ def read_freeze(root: Path, ledger_sha256=None):
                 or any(form.get(k) != "1100" for k in ("codOrgaoUnidade", "codOrgaoUnidadeSelecionado"))
                 or form.get("isPaginado") != "false"):
             raise ValueError("unexpected Paraná publisher request or catalogue scope")
-    archive = root / Path(manifest["url"]).name
+    archive = root / Path(query["casa_civil_archive"]).name
     records, conflicts = read_annual_catalog(archive, ledger)
     return ledger, digest, records, conflicts
 

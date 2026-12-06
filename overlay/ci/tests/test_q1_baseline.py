@@ -13,10 +13,11 @@ OVERLAY = Path(__file__).resolve().parents[2]
 
 class HistoricalBaselineTests(unittest.TestCase):
     def test_state_replay_keeps_verified_text_and_historical_metadata_apart(self):
+        rj_report = json.loads((OVERLAY / "inventories/rj_estadual/coverage.json").read_bytes())
         cases = [
             ("ac", "inventories/sapl/ac", "urn:jl:ac_estadual:sapl:2508", 3735, 1),
             ("pr", "fixtures/raw/pr_estadual", "pr_estadual:331114", 17723, 1),
-            ("rj", "inventories/rj_estadual/ordinary-index", None, 225, 14),
+            ("rj", "inventories/rj_estadual/ordinary-index", None, 225, rj_report["buckets"]["full_text"]),
         ]
         for source, relative, key, expected, full in cases:
             with self.subTest(source=source):
