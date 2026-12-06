@@ -67,7 +67,7 @@ def test_lexical_probe_uses_complete_hyphenated_native_token():
     assert lexical_probe("1\nDECRETO-LEI Nº 2.414") == "DECRETO-LEI"
 
 
-def test_cdc_original_is_discoverable_without_backdating_the_consolidation():
+def test_cdc_original_is_discoverable_without_backdating_the_consolidation(tmp_path):
     import yaml
     from overlay.ingest.parsers.federal import parse
     from overlay.native.export import native_document
@@ -84,3 +84,9 @@ def test_cdc_original_is_discoverable_without_backdating_the_consolidation():
     assert "1991-03-11" in archive["nota"] and "vigência" in archive["nota"]
     current = next(a for a in articles if a["num"] == "49")
     assert not any(v.get("date_debut", "") <= "2020-01-01" for v in current.get("versions", []))
+    import sqlite3
+    from overlay.native.verify import check_inputs
+    path = write(tmp_path / "cdc.jsonl", [record])
+    export([path], tmp_path / "state")
+    with sqlite3.connect(":memory:") as db:
+        check_inputs(db, tmp_path / "state", [path])

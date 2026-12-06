@@ -228,6 +228,7 @@ def test_native_original_language_provenance_follows_publisher(tmp_path):
     for source, url in (
         ("federal", "https://legis.senado.leg.br/norma/549954"),
         ("sp_estadual", "https://www.al.sp.gov.br/norma/6374"),
+        ("sp_municipal", "https://www.imprensaoficial.com.br/PortalIO/DO/GatewayPDF.aspx"),
     ):
         doc = dict(record, source_id=source, source_url=url)
         assert corpus_document(doc)["translation"] == "officiel"
@@ -251,3 +252,12 @@ def test_federal_repeal_evidence_reaches_native_reader():
     assert "https://legis.senado.leg.br/dadosabertos/legislacao/570701" in article["nota"]
     assert "13836914" in article["nota"]
     assert "Início de vigência" not in article["nota"]
+
+
+def test_automatic_budget_grid_discloses_ocr_in_the_annex(tmp_path):
+    from overlay.loader.corpus import transcription_note
+    record = seed(tmp_path, extraction_method="html", attachment_captures=[
+        {"status": "transcribed", "extraction_method": "publisher_budget_grid"}
+    ])
+    assert "OCR" in transcription_note(record, {"number": "anexos"})
+    assert transcription_note(record, {"number": "1"}) is None
