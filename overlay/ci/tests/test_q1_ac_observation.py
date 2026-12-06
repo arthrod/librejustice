@@ -96,3 +96,16 @@ def test_snapshot_exports_only_selected_completed_observations(tmp_path):
     with pytest.raises(FileExistsError):
         snapshot(collector, out, [KEY], START, END)
     assert snapshot(collector, tmp_path / "empty", [], START, END) == 0
+
+
+@pytest.mark.parametrize("field,value", [("finished", float("nan")), ("content_type", "text/html")])
+def test_rejects_invalid_doc_transport_receipts(tmp_path, field, value):
+    archive = tmp_path / "copy"
+    shutil.copytree(ARCHIVE, archive)
+    path = archive / "ac/1513.json"
+    item = json.loads(path.read_bytes())
+    for part in ("receipt", "response"):
+        item[part][field] = value
+    path.write_text(json.dumps(item))
+    with pytest.raises(ValueError):
+        verify_ac(KEY, baseline(), archive, START, END)

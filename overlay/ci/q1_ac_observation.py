@@ -8,6 +8,7 @@ count them. The collector's request trace attests to a separate network request.
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -34,6 +35,7 @@ def _verify(uid, item, body, reviews, since, until):
     expected = {k: v for k, v in receipt.items() if k not in {"id", "status"}}
     if (response != expected or response["url"] != url or response["http_status"] != 200
             or response["sha256"] != digest or response["bytes"] != len(body)
+            or response["content_type"] != "application/msword" or not isfinite(response["finished"])
             or request["url"] != url or request["http_status"] != 200
             or request["started"] != response["started"]):
         raise ValueError("Acre request, response, original bytes and capture disagree")

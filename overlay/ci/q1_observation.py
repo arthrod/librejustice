@@ -199,6 +199,11 @@ def verify(source, qualified_id, doc, archive: Path, since: datetime, until: dat
     if prefix != prefixes[source] or not re.fullmatch(r"[a-f0-9]{32}" if source == "rj" else r"[0-9]+", uid):
         raise ValueError("invalid qualified publisher ID")
     receipt = archive / source / (uid + ".har")
+    if source == "ac" and (archive / source / f"{uid}.json").is_file():
+        if receipt.exists():
+            raise ValueError("multiple independent observations for this act in one archive")
+        from overlay.ci.q1_ac_observation import verify_ac
+        return verify_ac(qualified_id, doc, archive, since, until)
     if not receipt.exists():
         return None
     try:
