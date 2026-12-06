@@ -789,3 +789,22 @@ def test_laws_386_and_454_keep_quoted_provisions_inside_article_one():
         assert [article["number"] for article in articles] == ["1", "2"]
         assert quotation in articles[0]["text"]
         assert "CHAGAS FREITAS" not in articles[1]["text"]
+
+
+def test_457_preserves_quoted_provisions_and_458_requires_schedules():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    amendment = "74e0fe648d1d5df1d9f630b41d606b14eeef535b11a6564ed3c865505e9395b9"
+    missing_schedules = "828d6eab2a77e70ef360c46c7980b127129a3c48584c22ad21608d773c192c10"
+    _, number, _, articles, _, _ = extract(gzip.open(archive / (amendment + ".gz")).read())
+    assert number == "457"
+    assert [article["number"] for article in articles] == ["1", "2"]
+    for excerpt in ("Regente da Banda de Música", "O ingresso no QOE", "O preenchimento das vagas"):
+        assert excerpt in articles[0]["text"]
+
+    _, number, _, articles, _, body = extract(gzip.open(archive / (missing_schedules + ".gz")).read())
+    assert number == "458"
+    assert articles == []
+    assert body == ""
