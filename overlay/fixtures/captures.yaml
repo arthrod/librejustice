@@ -3148,3 +3148,16 @@ captures:
     role: original_text
     url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/1995/12/7753
     fetched_at: "2026-12-06T08:52:45+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/2207-legisla.html
+    sha256: 853659ae8a15d617992d8a9a214bfed86d47803c235e3494e62d1519b3813508
+    media_type: text/html
+    role: original_text
+    url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/1958/10/12906
+    fetched_at: "2026-12-06T08:55:50.862401+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/legisla.json
+    sha256: 53cdf77b8648c130107bbb8e84e828e2cd1f4be7b68f2e2efde2061670693c5f
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/sapl/am/legisla.json
