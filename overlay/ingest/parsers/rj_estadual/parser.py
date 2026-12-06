@@ -675,7 +675,9 @@ BUDGET_1980_CAPTURE = "fe87b291852f1e9203dc9f006d2ec2444f71bcd2f1c8868f9ef0c0283
 
 OPTICAL_RETAIL_652 = "207bc767192dc90208257e9ea8ac1223181f83454a54f1c93b4a085708be250c"
 RED_MANTLES_654 = "88324e42e2201181728a9d060c2ec7963c51c536d29a657adadeca709868bf1b"
+CIVIL_SERVICE_PAY_657 = "f90b48107fa27098b0db35dd82c4c76b5d0be57f42e908a7fb18285c94075237"
 SIGNED_DATES = {
+    CIVIL_SERVICE_PAY_657: "1983-04-05",
     RED_MANTLES_654: "1983-01-13",
     OPTICAL_RETAIL_652: "1983-01-13",
     "635a32be80aa4668190ddab46458f4584b39485d2a76c77c615591ca783d1d64": "1982-06-30",
@@ -1132,6 +1134,9 @@ def parse(raw_input, manifest):
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
         if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639}:
             doc.update(publication_clause(doc["articles"], publication))
+        if digest == CIVIL_SERVICE_PAY_657:
+            clause = doc["articles"][-1]["text"].partition(", independentemente de qualquer apostila")[0]
+            doc.update(publication_clause([{"text": clause.replace("a partir de", "a contar de", 1)}], publication))
         if digest == PROSECUTOR_FINANCE_624:
             # Article 7 follows the fixed commencement date with a separate repeal.
             opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas as disposições em contrário")
