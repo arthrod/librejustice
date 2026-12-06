@@ -1,0 +1,19 @@
+{
+  "completed_requests": 8,
+  "first_started": 1796534266.8150148,
+  "http_status": {
+    "200": 8
+  },
+  "inventory_source_requests": 6,
+  "last_finished": 1796534697.046793,
+  "minimum_seconds_after_response": 60.0005202293396,
+  "q2_requested_ids": [
+    1912,
+    1513,
+    1490,
+    654,
+    785,
+    24
+  ],
+  "queue_sha256": "166c97085a0baabad610abd27b64c5d8f12ef5345e3126a7cfa41f74ef8caaaa"
+}

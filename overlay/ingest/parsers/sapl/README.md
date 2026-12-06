@@ -45,3 +45,27 @@ Acre act 2508 has a reviewed one-page transcription tied to the official PDF's S
 | Rondônia, partial | 39 / 126 | 3,900 / 12,506 | 0 | 3,900 | 0 | 0 |
 
 The Acre exclusion was SAPL ID 3772 on page 3. The 67 Rondônia summaries mentioning annexes in this capture contributed zero verified attachments. Counts describe these local freezes of the collector, which include more pages than the checked-in samples.
+
+## Acre Tier A capture (issue 645)
+
+The dedicated local generation is `/Users/arthrod/_data/librejustice/ac-tier-a/issue-645-v1`. Run these commands from the repository root with the overlay Python dependencies installed. Offline classification uses macOS textutil and Poppler's pdftotext, pdfimages and pdfdetach.
+
+```sh
+gen=/Users/arthrod/_data/librejustice/ac-tier-a/issue-645-v1
+python -m overlay.ingest.parsers.sapl.ac_queue "$gen"
+python -m overlay.ingest.parsers.sapl.acquire_ac --root "$gen" --policy-only
+```
+
+The first command reproduces the checked-in Q2 sample, complete queue and page bindings. The second checks current robots and the homepage for published terms. Inspect `policy/current.json`, the saved HTML and any linked terms. Record the reviewed fingerprint with `--approve-policy SHA256`. The observed homepage linked to CC BY 4.0 and displayed “Atribuir Fonte - Compartilhar Igual”. The discrepancy is preserved in the policy evidence. This run is for local acquisition.
+
+```sh
+python -u -m overlay.ingest.parsers.sapl.acquire_ac --root "$gen" --limit 2366
+```
+
+To continue a stopped batch, repeat the same command against the same generation. The worker verifies the original draw, receipts and source blobs, then starts at the first outstanding ID. `--limit` caps additional inventory rows. All generations of this worker share the lock, persistent clock and publisher stop record in `ac-tier-a/host`. A stopped policy check requires inspection. After an interrupted request without a verifiable committed response, inspect the in-flight record and request log before deciding whether another GET is justified. Keep a publisher denial in place.
+
+For an offline snapshot, run `python -m overlay.ingest.parsers.sapl.ac_progress "$gen"`. To checkpoint a running worker, run `python -m overlay.ingest.parsers.sapl.ac_watch "$gen" --pid WORKER_PID`. The observer records snapshots on startup, after the Q2 sample, every 100 receipts and when the worker exits. `requests.jsonl` records source request start and finish times. The initial policy observations for this generation also have timestamps in `bootstrap/{robots,home}.json`.
+
+`results.jsonl` covers all 2,366 IDs. Each verified text includes source identity evidence and a URL-bound receipt. A captured scan or an unresolved attachment can still count as metadata only. The acquisition status distinguishes pending rows from retrieved files. The 11 rows without a frozen original link remain eligible for Q2. The previously reviewed Portaria 55/2006 is outside Tier A.
+
+For this generation the local launcher is `$gen/run.sh`. It uses the generation's private Python environment, starts one bounded worker, waits for its offline observer, and audits request spacing and order at exit. Start or restart it in a detached terminal with `tmux new-session -d -s librejustice-645 "$gen/run.sh"`. The worker's host lock also covers manual restarts. To audit while it runs, use `"$gen/venv/bin/python" -m overlay.ingest.parsers.sapl.ac_audit "$gen"`. Timestamped offline checkpoints and URL-bound receipts remain available after the terminal exits.
