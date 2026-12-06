@@ -4,10 +4,10 @@ This specification freezes the shared contracts between Session S1 (including Am
 
 ## 1. Jurisdiction Enum (`jurisdiction-tags`)
 
-Every `source-manifest`, `normalized-document`, `sentinel`, and `eval` question MUST use one of these exact 4 jurisdiction tags:
+Source manifests, normalized documents, sentinels, dated lookups, and evaluation questions accept the following jurisdiction tags:
 
 - `br.federal`
-- `br.sp.estadual`
+- `br.<uf>.estadual` for each of the 27 lowercase UF codes in `overlay/manifests/state-sources.json`, including `br.sp.estadual`
 - `br.sp.municipal.sao_paulo`
 - `br.federal.cvm`
 

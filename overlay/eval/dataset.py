@@ -10,6 +10,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+BENCHMARK_TAGS = ("br.federal", "br.sp.estadual", "br.sp.municipal.sao_paulo", "br.federal.cvm")
+
+
 def dated_cases():
     data = yaml.safe_load((ROOT / "fixtures/dated_lookups.yaml").read_text())
     return {case["id"]: case for case in data["cases"]}
@@ -49,6 +52,6 @@ def read_questions(path, *, full=True):
             ):
                 raise ValueError(f"Incorrect dated lookup labels for {q['id']}")
             dated[case["id"]] += 1
-    if full and (min(counts[tag] for tag in tags) < 8 or refusals < 10 or dated != Counter(cases.keys())):
+    if full and (min(counts[tag] for tag in BENCHMARK_TAGS) < 8 or refusals < 10 or dated != Counter(cases.keys())):
         raise ValueError("Question set does not cover all jurisdictions, advice requests and dated lookups")
     return rows

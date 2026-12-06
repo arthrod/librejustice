@@ -15,7 +15,11 @@ DATED_LOOKUPS_PATH = REPO_ROOT / "overlay" / "fixtures" / "dated_lookups.yaml"
 INTERFACES_PATH = REPO_ROOT / "overlay" / "contracts" / "interfaces.md"
 RAW_DIR = REPO_ROOT / "overlay" / "fixtures" / "raw"
 
-EXPECTED_TAGS = [
+VALID_TAGS = json.loads((REPO_ROOT / "overlay/contracts/normalized-document.schema.json").read_bytes())[
+    "properties"
+]["jurisdiction"]["enum"]
+
+REQUIRED_COVERAGE_TAGS = [
     "br.federal",
     "br.sp.estadual",
     "br.sp.municipal.sao_paulo",
@@ -63,7 +67,7 @@ def validate_dated_lookups_data(data: object, repo_root: Path = REPO_ROOT) -> li
             errors.append(f"{case_id}: reviewed must be true (got {entry.get('reviewed')!r})")
 
         jurisdiction = entry.get("expected_jurisdiction")
-        if jurisdiction not in EXPECTED_TAGS:
+        if jurisdiction not in VALID_TAGS:
             errors.append(f"{case_id}: invalid expected_jurisdiction {jurisdiction!r}")
 
         capture_file = entry.get("capture_file")
@@ -116,7 +120,7 @@ def main() -> int:
             return 1
         tag = entry.get("jurisdiction")
         doc_id = entry.get("id")
-        if tag not in EXPECTED_TAGS:
+        if tag not in VALID_TAGS:
             print(f"FAIL: sentinel #{idx} has invalid jurisdiction {tag!r}", file=sys.stderr)
             return 1
         if not isinstance(doc_id, str) or not (lexml_re.match(doc_id) or synthetic_re.match(doc_id)):
@@ -125,7 +129,7 @@ def main() -> int:
         counts[tag] += 1
         seen_ids.add(doc_id)
 
-    for tag in EXPECTED_TAGS:
+    for tag in REQUIRED_COVERAGE_TAGS:
         if counts[tag] < 3:
             print(f"FAIL: jurisdiction {tag} has {counts[tag]} sentinels (need >= 3)", file=sys.stderr)
             return 1
