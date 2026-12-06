@@ -7,7 +7,7 @@ from datetime import date
 from functools import cache
 
 from overlay.ingest.core.store import now_iso_utc, resolve_store_dir
-from .corpus import CONFIG, OVERLAY, SCHEMA, VALIDATOR, articles, documents, observed_topic, transcription_note
+from .corpus import CONFIG, OVERLAY, SCHEMA, VALIDATOR, articles, dated_history_warning, documents, observed_topic, transcription_note
 
 MESSAGES = json.loads((OVERLAY / "locales/pt-BR/jl.json").read_text())["jl"]
 STOP = set(
@@ -351,11 +351,8 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
         if detail["history"] == "unavailable":
             if when == today:
                 parts.append(MESSAGES["temporal"]["history_unavailable"])
-            elif doc.get("date") and when < doc["date"]:
-                parts.append(f"A consulta de {when} é anterior à data do ato ({doc['date']}). "
-                             "O histórico disponível não comprova a aplicação desta regra nessa data.")
             else:
-                parts.append(f"O histórico disponível não permite confirmar a redação vigente em {when}.")
+                parts.append(dated_history_warning(when, doc.get("date")))
     else:
         parts.append(
             "Não encontrei uma norma que responda à pergunta nas fontes disponíveis."
