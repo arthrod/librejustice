@@ -32,3 +32,49 @@ jobs:
               make -C overlay lint-i18n merge-dry-run citations eval UV_PY=env
               UV_PY=env python -m pytest -q overlay/tests/e2e mcp/test_lj_mcp.py
             '
+
+  rust:
+    runs-on: ubuntu-latest
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake libclang-dev nasm protobuf-compiler
+      - name: Build workspace
+        run: cargo build --locked --workspace
+      - name: Test workspace
+        run: cargo test --locked --workspace
+
+  gate:
+    name: Plan 2 legislation gate
+    if: always()
+    needs: [overlay, rust]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record results for the tested revision
+        env:
+          CHECKS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          jobs = json.loads(os.environ["CHECKS"])
+          ledger = {"candidate": os.environ["GITHUB_SHA"], "jobs": jobs}
+          Path("ci-ledger.json").write_text(json.dumps(ledger, indent=2) + "\n")
+          raise SystemExit(any(job["result"] != "success" for job in jobs.values()))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-ledger-${{ github.sha }}
+          path: ci-ledger.json
+          if-no-files-found: error
