@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 9381
-    assert report["inventory_count"] == 9380
+    assert report["inventory"]["catalogue_records"] == 9395
+    assert report["inventory_count"] == 9394
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -298,6 +298,11 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert order["catalogue_date"] == "1983-01-06"
     assert order["printed_signature_date"] == "1983-01-14"
     assert order["publication_date"] == order["commencement_date"] == "1983-01-18"
+    payroll, = [d for d in docs if d["number"] == "657" and d["date"] == "1983-04-05"]
+    assert payroll["catalogue_date"] == "1983-03-29"
+    assert payroll["publication_date"] == payroll["commencement_date"] == "1983-04-06"
+    assert payroll["retroactive_effects_from"] == "1983-03-01"
+    assert len(payroll["articles"]) == 18
     for number in ("632", "633", "634", "635"):
         law, = [d for d in docs if d["number"] == number and d["date"] == "1982-12-20"]
         assert law["printed_signature_date"] == "1982-12-21"
