@@ -123,7 +123,9 @@ impl Catalogue {
     fn lookup(&self, name: &str, spec: &Value, v: &Value) -> String {
         let arg = string(&v["params"][0]);
         let ty = string(&spec["return_type"]);
-        let subject = if name == "chamber" {
+        let subject = if name == "article_status" {
+            "status.to_ascii_uppercase().as_str()"
+        } else if name == "chamber" {
             "(chamber, matters)"
         } else {
             arg
