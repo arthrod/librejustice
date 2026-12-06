@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from ..audit_attachments import audit_attachments
+from overlay.ingest.parsers.federal.audit_attachments import audit_attachments
 
 
 class AttachmentAuditTest(TestCase):

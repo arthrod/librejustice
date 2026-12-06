@@ -27,9 +27,10 @@ def _verified_rows(path, expected_digest):
     return rows
 
 
-def load_sample(replay_dir: Path) -> list[tuple[dict, dict]]:
+def load_sample(replay_dir: Path, *, pins=None) -> list[tuple[dict, dict]]:
     """Bind the committed draw to the actual pinned 790 candidate and ledger rows."""
-    pins = json.loads((PILOT / "summary.json").read_bytes())["sha256"]
+    if pins is None:
+        pins = json.loads((PILOT / "summary.json").read_bytes())["sha256"]
     candidates = _verified_rows(replay_dir / "federal.jsonl", pins["federal.jsonl"])
     ledger = _verified_rows(replay_dir / "ledger.jsonl", pins["ledger.jsonl"])
     if len(candidates) != 790 or candidates.keys() != ledger.keys():
