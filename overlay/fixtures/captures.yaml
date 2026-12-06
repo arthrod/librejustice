@@ -8299,3 +8299,70 @@ captures:
     role: original_text
     url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1921/lei-1857-30.12.1921.html
     fetched_at: "2026-12-04T01:37:34.416287+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/39707/lei.html.gz
+    sha256: 69fda59bb88e772f6992ccbdac7030251e13cfc024eed0c92af21c5989b7233b
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1958/lei-5041-19.12.1958.html
+    fetched_at: "2026-12-04T01:27:25.961221+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/39707/quadro-1.jpg
+    sha256: 251d031a28f4cb25dc352a0e5711d77b8e31ff54ec6e96e87b246798e0d9d900
+    media_type: image/jpeg
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1958/lei%20n.5.041,%20de%2019.12.1958_1.JPG
+    fetched_at: "2026-12-04T03:55:52.912514+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/40202/lei.html.gz
+    sha256: 150205fcc3f80285d4b6d69905bd36e307092ab648ad1691f6c66fc18d693ec3
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1959/lei-5406-24.08.1959.html
+    fetched_at: "2026-12-04T01:27:05.723889+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/40202/quadro-1.jpg
+    sha256: fe16aabc23fa363e8935f42414eec8f667eec99ba849996b26b7eb0703266bdf
+    media_type: image/jpeg
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1959/lei%20n.5.406,%20de%2024.08.1959.JPG
+    fetched_at: "2026-12-04T03:56:30.712619+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/43455/lei.html.gz
+    sha256: 8db7a6d6ae47e13afd828518537c237f402a42dfca16964a9b1c4929c2123066
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1963/lei-7899-28.05.1963.html
+    fetched_at: "2026-12-04T01:25:05.296744+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/43455/quadro-1.jpg
+    sha256: f3769c393183bfaeb613f8687e27ca99be77b1e636485fad80e38de7d2dee1ec
+    media_type: image/jpeg
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1963/lei-7899-img1-28.05.1963.jpg
+    fetched_at: "2026-12-04T03:59:50.917441+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/43455/quadro-2.jpg
+    sha256: 0d94bb9a12734de88085b120b5f67b6a1a8b58deef60c246891c33d87cbfe22a
+    media_type: image/jpeg
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1963/lei-7899-img2-28.05.1963.jpg
+    fetched_at: "2026-12-04T03:59:47.735954+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/65084/lei.html.gz
+    sha256: ad5449ec62335da2e5c83c41895b850b56d80d45bf3d92643f69a21e21a969c3
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1905/lei-974-20.12.1905.html
+    fetched_at: "2026-12-04T01:38:26.103917+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-formal-inline/65084/quadro-1.jpg
+    sha256: 889b0e975d1edd46c6aa7ce939ee26ce2cb43add307b2db38f5e227b14057b6d
+    media_type: image/jpeg
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1905/lei%20n.974,%20de%2020.12.1905.JPG
+    fetched_at: "2026-12-04T03:41:10.646187+00:00"
