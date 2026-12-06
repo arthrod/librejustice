@@ -2,7 +2,7 @@
   "buckets": {
     "failed": 1,
     "full_text": 109,
-    "metadata_only": 1655
+    "metadata_only": 1823
   },
   "catalog_complete": false,
   "failed_records": [
@@ -14,11 +14,11 @@
       "year": null
     }
   ],
-  "inventory_count": 1765,
-  "next_publisher_offset": 1765,
+  "inventory_count": 1933,
+  "next_publisher_offset": 1933,
   "statuses": {
-    "in_force": 1449,
-    "revoked": 282,
-    "unknown": 34
+    "in_force": 1587,
+    "revoked": 308,
+    "unknown": 38
   }
 }

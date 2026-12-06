@@ -25,7 +25,8 @@ def test_extended_catalogue_matches_reader_and_its_archived_report():
     registry = json.loads((REPO_ROOT / "overlay/manifests/state-sources.json").read_bytes())
     reader = next(unit["verified_ingest"] for unit in registry if unit["uf"] == "RJ")
     manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
-    report = reconcile(archive, REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975", manifest, 126)
+    pages = len(list((archive / "receipts").glob("*.json")))
+    report = reconcile(archive, REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975", manifest, pages)
     report.pop("records")
     assert report == json.loads((REPO_ROOT / reader["catalog_report"]).read_bytes())
     assert reader["partial_inventory_count"] == report["inventory_count"]
