@@ -196,6 +196,12 @@ def test_law_116_uses_the_publishers_replacement_and_keeps_its_attribution():
     first, second = law["articles"]
     assert [first["number"], second["number"]] == ["1", "2"]
     assert "Dia Estadual do Carteiro e dos Correios" in first["text"]
-    assert "Nova redação dada pela Lei nº 4826/2006" in first["text"]
+    assert first["editorial_notes"] == ["Nova redação dada pela Lei nº 4826/2006."]
     assert "a comemorar-se" not in law["text"]
-    assert first["history"] == "unavailable"
+    assert first["history"] == "verified"
+    original, replacement = first["versions"]
+    assert original["effective_from"] == "1977-01-25"
+    assert original["effective_to"] == "2006-08-21"
+    assert replacement["effective_from"] == "2006-08-22"
+    assert replacement["text"] == first["text"]
+    assert second["history"] == "unavailable"
