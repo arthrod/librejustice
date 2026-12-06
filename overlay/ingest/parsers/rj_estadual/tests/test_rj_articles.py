@@ -161,3 +161,14 @@ def test_summarized_budgets_without_detailed_annexes_are_metadata_only():
     for d in budgets.values():
         assert d["availability"] == "metadata_only" and d["articles"] == [] and not d["text"]
         assert d["capture"]["sha256"] and d["metadata_only_reason"] == "missing_detailed_budget_annexes"
+
+
+def test_law_179_preserves_entity_corrections_after_heading_list():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    articles = next(d["articles"] for d in docs if d["number"] == "179")
+    assert [a["number"] for a in articles] == ["1", "2", "3"]
+    assert "Casa da Mãe Pobre" in articles[0]["text"]
+    assert "Izabel a Redentora" in articles[1]["text"]
+    assert "revogadas as disposições em contrário" in articles[2]["text"]
