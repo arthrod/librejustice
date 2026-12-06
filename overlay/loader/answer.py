@@ -274,7 +274,7 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
         if detail["status"] in MESSAGES["temporal"]:
             parts.append(MESSAGES["temporal"][detail["status"]])
         if detail["status"] == "revoked":
-            parts.append("Esta norma foi revogada.")
+            parts.append("Esta norma foi revogada." if doc["status"] == "revoked" else "Este dispositivo foi revogado.")
         if detail["history"] == "unavailable":
             parts.append(MESSAGES["temporal"]["history_unavailable"])
     else:
