@@ -201,6 +201,14 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert law679["printed_signature_date"] == "1983-11-08"
     assert law679["publication_date"] == law679["commencement_date"] == "1983-11-09"
     assert law679["status"] == "in_force"
+    law680, = [doc for doc in docs if doc["number"] == "680" and doc.get("date") == "1983-11-08"]
+    assert [article["number"] for article in law680["articles"]] == [str(n) for n in range(1, 11)]
+    assert all("VETADO" in article["text"] for article in law680["articles"][5:8])
+    assert "711/83" not in law680["articles"][5]["text"]
+    assert "711/83" in law680["articles"][5]["editorial_notes"][0]
+    assert law680["catalogue_date"] == "1983-10-25"
+    assert law680["publication_date"] == law680["commencement_date"] == "1983-11-09"
+    assert law680["status"] == "revoked"
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
