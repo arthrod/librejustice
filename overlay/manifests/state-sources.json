@@ -46,13 +46,13 @@
         "bytes": 20802
       }
     ],
-    "enumeration": "https://sapl.al.al.leg.br/norma/pesquisar",
+    "enumeration": "https://sapl.al.al.leg.br/api/norma/normajuridica/?page_size=500&page=1&ordering=id",
     "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": "Record has an empty end-of-validity field and a Texto Compilado tab. Current force and compiled content remain unverified.",
     "access_terms": "SAPL footer describes attribution and share-alike but links CC BY 4.0. Attachment licensing and bulk access remain unresolved.",
-    "count": null,
-    "count_source": null,
+    "count": 4068,
+    "count_source": "overlay/inventories/sapl/al/report.json",
     "sample": {
       "title": "Lei nº 8.971 de 2023-09-20",
       "law_date": "2023-09-20",
@@ -66,7 +66,8 @@
     "inventory_scope": "SAPL searches multiple types of norms by date, number, publication, subject and end of validity.",
     "text_publisher": "SAPL da Assembleia Legislativa",
     "survey_fixture": "overlay/fixtures/raw/al_e1/e1-survey.json",
-    "official_status": "Governor’s text establishes school mental-health policy in art. 1 and cites the supplementary DOE of 21 September as authoritative."
+    "official_status": "Governor’s text establishes school mental-health policy in art. 1 and cites the supplementary DOE of 21 September as authoritative.",
+    "publication": "pending"
   },
   {
     "uf": "AM",
@@ -871,7 +872,10 @@
       "partial_inventory_count": 26271,
       "full_text": 1,
       "metadata_only": 26257,
-      "stored_status_counts": {"revoked": 2, "unknown": 26256},
+      "stored_status_counts": {
+        "revoked": 2,
+        "unknown": 26256
+      },
       "failed": 13,
       "scope": "Combined observations for three ALEP categories and the Casa Civil ordinary-law snapshot. Ambiguous cross-authority candidate matches stay separate. The constitution, current legal status and complete official article coverage are outstanding."
     }
