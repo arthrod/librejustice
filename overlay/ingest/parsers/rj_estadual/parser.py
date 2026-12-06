@@ -144,6 +144,17 @@ def parse(raw_input, manifest):
     reason = "missing_detailed_budget_annexes" if digest in INCOMPLETE_BUDGET_CAPTURES else None
     doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract,
                          metadata_only_reason=reason)
+    if digest == "f097ab1225382794aa27316d5f369f3d4934fab890088f5360e194594de4b582":
+        first = doc["articles"][0]
+        wording, note = first["text"].split(" * ", 1)
+        first.update(text=wording, editorial_notes=[note], history="verified", versions=[
+            dict(text="Art. 1º - Fica instituído o Dia do Carteiro, a comemorar-se no dia 25 de janeiro de cada ano.",
+                 effective_from="1977-01-25", effective_to="2006-08-21", status="superseded",
+                 amended_by=None, evidence="commencement_clause"),
+            dict(text=wording, effective_from="2006-08-22", effective_to=None, status="in_force",
+                 amended_by="urn:lex:br;rio.de.janeiro:estadual:lei:2006-08-21;4826",
+                 evidence="commencement_clause"),
+        ])
     signed = SIGNED_DATES.get(doc["capture"]["sha256"])
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]

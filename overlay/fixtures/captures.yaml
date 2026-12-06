@@ -2469,3 +2469,11 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/4832e458623ce6370325659f006ca454.json
+
+  - path: overlay/fixtures/raw/rj_estadual/lei_4826_2006.html.gz
+    sha256: 3b1317d9ae4d70ce826f02cb368afa84fc4d6e7f22662e0ec01be6686ea06991
+    media_type: text/html
+    content_encoding: gzip
+    role: amending_act
+    url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/f685e7fff40f410d832571d3006306af?OpenDocument
+    fetched_at: "2026-12-06T07:55:12.467347+00:00"
