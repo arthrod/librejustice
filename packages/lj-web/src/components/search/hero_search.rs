@@ -125,6 +125,16 @@ pub fn HeroSearch() -> impl IntoView {
     let lang = crate::i18n::use_reader_lang();
     let query = RwSignal::new(String::new());
     let state_source = RwSignal::new(String::new());
+    let served_states = Resource::new_blocking(
+        move || juris.prioritizes_laws(),
+        |brazil| async move {
+            if brazil {
+                crate::app::served_state_sources().await.unwrap_or_default()
+            } else {
+                Vec::new()
+            }
+        },
+    );
     let choice = RwSignal::new(None::<(String, Scope)>);
     let scope = Signal::derive(move || {
         let code = juris.code();
@@ -171,7 +181,11 @@ pub fn HeroSearch() -> impl IntoView {
             Scope::Textes => {
                 let mut path = format!("/norm-search?q={}", encode_query(&trimmed));
                 let source = state_source.get_untracked();
-                if untrack(|| juris.prioritizes_laws()) && !source.is_empty() {
+                if untrack(|| juris.prioritizes_laws())
+                    && served_states.with_untracked(|states| {
+                        states.as_ref().is_some_and(|ids| ids.contains(&source))
+                    })
+                {
                     path.push_str("&source=");
                     path.push_str(&encode_query(&source));
                 }
@@ -232,19 +246,7 @@ pub fn HeroSearch() -> impl IntoView {
     let form = view! {
         <form on:submit=on_submit class="flex flex-col gap-2.5">
             <Show when=move || juris.prioritizes_laws() && scope.get() == Scope::Textes>
-                <label class="flex items-center gap-2 text-sm text-[var(--color-ink-muted)]">
-                    "Estado da legislação"
-                    <select
-                        prop:value=move || state_source.get()
-                        on:change=move |ev| state_source.set(event_target_value(&ev))
-                    >
-                        <option value="">"Todos"</option>
-                        {lj_dtos::brazilian_sources::entries()
-                            .filter(|(_, state, _)| !state.is_empty())
-                            .map(|(source, state, _)| view! { <option value=source>{state}</option> })
-                            .collect_view()}
-                    </select>
-                </label>
+                <StateSelector selected=state_source sources=served_states />
             </Show>
             <div class="flex flex-col gap-2 sm:flex-row">
                 <div class="group relative flex h-14 w-full min-w-0 items-center gap-2 rounded-md border border-[var(--color-rule)] bg-[var(--color-parchment)] px-3 text-base transition-colors has-[:focus-visible]:border-[var(--color-ink)] sm:flex-1">
@@ -361,6 +363,34 @@ pub fn HeroSearch() -> impl IntoView {
             {form}
             {examples}
         </section>
+    }
+}
+
+#[component]
+fn StateSelector(selected: RwSignal<String>, sources: Resource<Vec<String>>) -> impl IntoView {
+    view! {
+        <Suspense fallback=|| ()>
+            {move || Suspend::new(async move {
+                let served = sources.await;
+                let options = lj_dtos::brazilian_sources::entries()
+                    .filter(|(id, state, _)| !state.is_empty() && served.iter().any(|s| s == id))
+                    .map(|(id, state, _)| view! {
+                        <option value=id selected=move || selected.with(|value| value == id)>
+                            {state}
+                        </option>
+                    })
+                    .collect::<Vec<_>>();
+                (!options.is_empty()).then(|| view! {
+                    <label class="flex items-center gap-2 text-sm text-[var(--color-ink-muted)]">
+                        "Estado da legislação"
+                        <select on:change=move |ev| selected.set(event_target_value(&ev))>
+                            <option value="" selected=move || selected.with(String::is_empty)>"Todos"</option>
+                            {options}
+                        </select>
+                    </label>
+                })
+            })}
+        </Suspense>
     }
 }
 

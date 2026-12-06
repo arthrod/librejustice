@@ -150,6 +150,8 @@ def synchronize(db, store, state, run=subprocess.run, *, setup=False):
             verify_pending(db, corpus)
             run(["lj-ingest", "precompute"], env=env, check=True)
     with db.transaction():
+        if count or not db.execute("SELECT to_regclass('public.jl_reader_state_sources')").fetchone()[0]:
+            db.execute(Path(__file__).with_name("state_sources.sql").read_text())
         db.execute("""INSERT INTO jl_native_applied SELECT * FROM pending ON CONFLICT(uid)
                       DO UPDATE SET digest=EXCLUDED.digest""")
         db.execute(
