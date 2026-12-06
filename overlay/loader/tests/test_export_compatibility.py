@@ -34,13 +34,16 @@ def test_unknown_article_suffix_cannot_match_base_article(tmp_path):
 
 
 def test_revoked_without_dated_history_is_never_current(tmp_path):
-    seed(tmp_path, status="revoked")
+    record = seed(tmp_path, status="revoked")
     [path] = export_corpus(tmp_path, tmp_path / "state")
     [article] = json.loads(path.read_text())["articles"]
     assert article["versions"][0]["status"] == "revoked"
     reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path)
     assert reply["quotes"] == []
-    assert reply["citation_details"][0]["status"] == "revoked"
+    detail, = reply["citation_details"]
+    assert detail["status"] == "revoked" and detail["effective_from"] is None
+    assert detail["status_observed_at"] == record["fetched_at"][:10]
+    assert detail["status_observed_at"] in reply["text"]
 
 
 def test_snapshot_without_historical_evidence_has_no_open_past_in_native_index(

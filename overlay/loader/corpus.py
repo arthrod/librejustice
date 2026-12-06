@@ -91,7 +91,7 @@ def revoked_article(doc, article):
             versions.append({**version, "status": status, "effective_to": before.isoformat()})
     versions.append({
         "text": article["text"], "effective_from": observed, "effective_to": None,
-        "status": "revoked",
+        "status": "revoked", "status_observed_at": observed,
     })
     return {**article, "versions": versions}
 

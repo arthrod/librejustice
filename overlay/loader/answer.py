@@ -290,6 +290,8 @@ def evidence(doc, article, when, historical):
         ):
             for key in ("effective_from", "effective_to", "status"):
                 detail[key] = version.get(key)
+            if observed := version.get("status_observed_at"):
+                detail.update(status_observed_at=observed, effective_from=None)
             if detail["status"] == "unknown":
                 detail["history"] = "unavailable"
             return detail, version["text"] if detail["status"] in {
@@ -380,6 +382,8 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
             parts.append(MESSAGES["temporal"][detail["status"]])
         if detail["status"] == "revoked":
             parts.append("Esta norma foi revogada." if doc["status"] == "revoked" else "Este dispositivo foi revogado.")
+        if observed := detail.get("status_observed_at"):
+            parts.append(f"A fonte registrava a revogação em {observed}. A data em que ela produziu efeitos é desconhecida.")
         if detail["history"] == "unavailable":
             if when == today:
                 parts.append(MESSAGES["temporal"]["history_unavailable"])
