@@ -732,3 +732,15 @@ def test_state_pay_ceiling_preserves_the_assembly_repeal_notice():
     assert [article["number"] for article in law["articles"]] == [str(n) for n in range(1, 10)]
     assert law["articles"][4]["text"] == "Art. 5º - Artigo e parágrafos revogados pelo artigo 4º da Lei 619/82"
     assert law["articles"][3]["text"].endswith("art. 1º.")
+
+
+def test_investment_budget_1981_1983_reports_missing_annexes_and_conflicting_dates():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    budget = next(doc for doc in docs if doc["number"] == "376")
+    assert budget["date"] == "1980-11-27"
+    assert budget["printed_signature_date"] == "1980-11-20"
+    assert "publicação em 21 de novembro" in budget["publisher_edition_note"]
+    assert budget["metadata_only_reason"] == "missing_investment_budget_annexes"
+    assert budget["availability"] == "metadata_only" and not budget.get("articles")
