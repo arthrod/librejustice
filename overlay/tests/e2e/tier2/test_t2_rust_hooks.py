@@ -210,10 +210,10 @@ def test_t2_f11_overlay_answer_rejects_invalid_payloads_and_unknown_as_of(
     invalid_payloads = [
         {"question": ""},
         {"question": "Qual o prazo da LGPD?", "as_of": "2021-99-99"},
-        {"question": "Qual norma se aplica?", "jurisdiction": "br.rj.estadual"},
+        {"question": "Qual norma se aplica?", "jurisdiction": "br.zz.estadual"},
     ]
 
-    if base_url:
+    def check_requests(base_url: str) -> None:
         for body_obj in invalid_payloads:
             req = urllib.request.Request(
                 f"{base_url}/api/overlay/answer",
@@ -227,7 +227,10 @@ def test_t2_f11_overlay_answer_rejects_invalid_payloads_and_unknown_as_of(
 
         refusal_req = urllib.request.Request(
             f"{base_url}/api/overlay/answer",
-            data=json.dumps({"question": "Devo processar meu vizinho hoje?"}).encode("utf-8"),
+            data=json.dumps({
+                "question": "Devo processar meu vizinho hoje?",
+                "jurisdiction": "br.rj.estadual",
+            }).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
@@ -236,6 +239,9 @@ def test_t2_f11_overlay_answer_rejects_invalid_payloads_and_unknown_as_of(
             data = json.loads(resp.read().decode("utf-8"))
             assert data["refusal"] is True
             assert data["disclaimer_included"] is True
+
+    if base_url:
+        check_requests(base_url)
         return
 
     overlay_qa = repo_root / "packages" / "lj-api" / "src" / "overlay_qa.rs"
@@ -284,16 +290,7 @@ def test_t2_f11_overlay_answer_rejects_invalid_payloads_and_unknown_as_of(
     thread.start()
     try:
         port = server.server_address[1]
-        for body_obj in invalid_payloads:
-            req = urllib.request.Request(
-                f"http://127.0.0.1:{port}/api/overlay/answer",
-                data=json.dumps(body_obj).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            with pytest.raises(urllib.error.HTTPError) as exc_info:
-                opener.open(req, timeout=10)
-            assert exc_info.value.code in {400, 422}
+        check_requests(f"http://127.0.0.1:{port}")
     finally:
         server.shutdown()
         server.server_close()
