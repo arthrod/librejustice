@@ -42,7 +42,7 @@ def _read_edition(uid, entry):
 
 def apply_reviewed_edition(doc):
     row = doc["publisher_record"]
-    if (row["id"], row["numero"], row["data"], row["ano"], row["tipo"]) == (
+    if (row["id"], row["numero"], row["data"], row["ano"], row.get("tipo")) == (
             4083, "273", "1965-08-24", 1965, 1):
         edition = reviewed_editions()["4139"]
         articles, note = _read_edition(4139, edition)
@@ -57,7 +57,7 @@ def apply_reviewed_edition(doc):
         })
         return
     entry = reviewed_editions().get(str(row["id"]))
-    if not entry or (row["numero"], row["ano"], row["data"], row["tipo"]) != (
+    if not entry or (row["numero"], row["ano"], row["data"], row.get("tipo")) != (
             entry["number"], int(entry["date"][:4]), entry.get("catalogue_date", entry["date"]), 1):
         return
     articles, note = _read_edition(row["id"], entry)
