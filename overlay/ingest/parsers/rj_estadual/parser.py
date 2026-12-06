@@ -252,6 +252,7 @@ def extract(body):
 BUDGET_1980_CAPTURE = "fe87b291852f1e9203dc9f006d2ec2444f71bcd2f1c8868f9ef0c028357d0c56"
 
 SIGNED_DATES = {
+    "66a7228d1a69f065e99ad9b35b9278b02b6f360f070d3d95945cff115ac87021": "1980-06-30",
     BUDGET_1980_CAPTURE: "1979-11-26",
     "890d1d800df03e7beac92f1cc0269c05f545c1d9747ec30f45d6ab00213b7164": "1979-07-06",
     "aa778fc28ea2b7ebcd402f82e009ac9f541f9076face76fce00241f24c602329": "1975-11-13",
@@ -270,6 +271,9 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 330 combines its original 40% annex with later compensation rules
+    # and both versions of article 3 governing continued payment during leave.
+    "66a7228d1a69f065e99ad9b35b9278b02b6f360f070d3d95945cff115ac87021": "police_gratuity_versions_require_review",
     # Law 288, article 2: the price-base provision between items II and IV
     # has no distinct amended article identified in the captured text.
     "3061d09ce2d459fe51adf7b2323a127adbbaa10c95fe6bb0c71ccb64187727da": "tax_amendment_target_requires_review",
