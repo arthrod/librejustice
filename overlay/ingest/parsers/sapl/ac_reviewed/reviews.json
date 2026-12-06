@@ -65,5 +65,74 @@
       ],
       "note": "Pages 1–6 concern a separate DETRAN amendment and its tables. Pages 7–8 match the inventory subject; the law number and enactment date are blank on page 7. Page 8 records the legislative session on 11 December 2008. The inventory lists enacted Law 2106 on 29 December 2008."
     }
+  },
+  "b33a35ff5ace8965bbaddd2bb52fefd84771d5054e1cf4d3d8789e06b3ab6a29": {
+    "inventory": {
+      "id": 1196,
+      "numero": "214",
+      "ano": 1968,
+      "tipo": 3,
+      "data": "1968-11-11",
+      "texto_integral": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1968/1196/1196_texto_integral.doc"
+    },
+    "review": {
+      "method": "visual comparison of all rendered original pages, annex amounts and extracted text",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "heading": "LEI N. 214, DE 11 DE NOVEMBRO DE 1968",
+      "closing": "JORGE KALUME",
+      "article_count": 3,
+      "issuer": "O GOVERNADOR DO ESTADO DO ACRE",
+      "annexes": [
+        "I — CRÉDITOS SUPLEMENTARES",
+        "II — ANULAÇÕES"
+      ],
+      "amounts_in_centavos_of_cruzeiro_novo": {
+        "I": [
+          835960,
+          677500,
+          340000
+        ],
+        "II": [
+          320000,
+          206600,
+          1008860,
+          60000,
+          258000
+        ]
+      },
+      "total_per_annex_in_centavos": 1853460,
+      "text_sha256": "bb00ba47b365cb10275512359b3b66eeff098a5918df3a7df02db5495174ea83",
+      "render_sha256": "451cd6e1f2c7f6e51e7703d0c9946367d2e91c139d4ed62e10962b58fe178542"
+    }
+  },
+  "3a1cffbdabf4008a1a905d07633542ef3e90380d826ea5cec0a09c6051885c5e": {
+    "inventory": {
+      "id": 3529,
+      "numero": "187",
+      "ano": 2008,
+      "tipo": 2,
+      "data": "2008-07-14",
+      "texto_integral": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3529/3529_texto_integral.pdf"
+    },
+    "review": {
+      "method": "visual inspection of all five scan pages",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "identity_status": "mismatched_source_identity",
+      "heading": "AUTÓGRAFO — PROJETO DE LEI COMPLEMENTAR N. 6/2008; LEI COMPLEMENTAR N. 187, DE 18 DE julho DE 2008",
+      "sanction_date": "2008-07-18",
+      "legislative_session_date": "2008-07-14",
+      "article_count": 15,
+      "note": "The cover and governor sanction box carry the handwritten date 18 July 2008. The 14 July date in the frozen act record identifies the legislative session on the last page. The publisher also records 18 July as the publication date. These distinct date roles are preserved."
+    }
   }
 }

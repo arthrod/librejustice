@@ -1,0 +1,796 @@
+{
+  "manifest_sha256": "5091cb59eb87f869875249dc58c1556db611894dfcc06a6951a70417b5cb248b",
+  "sample_ids": [
+    1912,
+    1513,
+    1490,
+    654,
+    785,
+    24,
+    1210,
+    1900,
+    819,
+    392,
+    6,
+    1592,
+    3647,
+    1314,
+    3525,
+    3503,
+    1196,
+    85,
+    3529,
+    1823
+  ],
+  "reviewed_count": 20,
+  "records": [
+    {
+      "rank": 1,
+      "id": 1912,
+      "official_title": "Lei Ordinária nº 1.712, de 27 de janeiro de 2006",
+      "inventory_page": 13,
+      "inventory_page_sha256": "1e24431fa0cb50e89bbf73c6618f3fb8b990bdab6950770eb6c1182a8def7728",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/1912/1912_texto_integral.doc",
+      "review_note": "Three articles institute the State Diversity Day. Art. 1 specifies September 13. The closing identifies Deputy Helder Paiva as acting president of the State Assembly.",
+      "visually_inspected_pages": [],
+      "source_sha256": "1fde3129ca9e5e5a962340138314f15ab064c79203f9f0fcff24601d0e0c2bdf",
+      "source_bytes": 23552,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 1,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "84d2586510d28d0aadd1f7d7622896bfda76fec252beac0b6bc083b2ba3a2932",
+      "source_first_text_line": "LEI N. 1.712, DE 27 DE JANEIRO DE 2006",
+      "derived_pdf": "offline-review/q2/1912.pdf",
+      "derived_pdf_sha256": "713373a1c1a76ae658783d1d7cf4e207fbab95000413867139f24eef0058908b",
+      "native_tokens": 268,
+      "rendered_tokens": 265,
+      "changed_spans": 1,
+      "difference_examples": [
+        {
+          "native": [
+            "page",
+            "page",
+            "2"
+          ],
+          "rendered": []
+        }
+      ],
+      "normalized_heading": "lei n. 1.712, de 27 de janeiro de 2006"
+    },
+    {
+      "rank": 2,
+      "id": 1513,
+      "official_title": "Lei Ordinária nº 502, de 03 de setembro de 1973",
+      "inventory_page": 33,
+      "inventory_page_sha256": "b9fb6993139bb8a5219548cc74ce142c8190bac5ef3356411cfd9f53609e0e8e",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1973/1513/1513_texto_integral.doc",
+      "review_note": "Inspected all three rendered pages, including the governor's closing and Anexo Único. The nine appropriations reconcile to Cr$3,762,000. The textutil conversion dropped budget code 2.14.03.13.07.1.54; the reviewed transcript uses the independently rendered pages.",
+      "visually_inspected_pages": [
+        1,
+        2,
+        3
+      ],
+      "source_sha256": "b4adc73fe688899c444863e513744578eb82a64bfb39ff773a2d1f662b9bb201",
+      "source_bytes": 23040,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "visually_verified_transcription",
+      "pdf_pages": 3,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction. Visual inspection of the listed rendered pages.",
+      "pdf_text_sha256": "1dfd3cff0b482ef4a929fb77d5ab67dd9bd4aa676cd89ac94b5281db3e89a6de",
+      "source_first_text_line": "LEI N. 502, DE 3 DE SETEMBRO 1973",
+      "derived_pdf": "offline-review/1513/lei-502.pdf",
+      "derived_pdf_sha256": "c18f2a224d1f670514c8c748e59336885c99c670a257e89027e448e30d9497b9",
+      "native_tokens": 1166,
+      "rendered_tokens": 1177,
+      "changed_spans": 4,
+      "difference_examples": [
+        {
+          "native": [],
+          "rendered": [
+            "1"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "2"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "2",
+            ".",
+            "14",
+            ".",
+            "03",
+            ".",
+            "13",
+            ".",
+            "07",
+            ".",
+            "1",
+            ".",
+            "54"
+          ]
+        }
+      ],
+      "reviewed_heading": "LEI N. 502, DE 3 DE SETEMBRO 1973"
+    },
+    {
+      "rank": 3,
+      "id": 1490,
+      "official_title": "Lei Ordinária nº 479, de 14 de agosto de 1972",
+      "inventory_page": 33,
+      "inventory_page_sha256": "b9fb6993139bb8a5219548cc74ce142c8190bac5ef3356411cfd9f53609e0e8e",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1972/1490/1490_texto_integral.doc",
+      "review_note": "Six articles on conveyance of rural state land. Its Article 2 explicitly references the table annexed to Instrução Especial INCRA 1/72 and the Tabela Price, rather than an annex of Lei 479. The closing names Governor Francisco Wanderley Dantas.",
+      "visually_inspected_pages": [],
+      "source_sha256": "6dfea62dbc42d8098da0a4c56633498f2d9dc1867fc2f1b36ef72b2a5ff4bab7",
+      "source_bytes": 14336,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 2,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "54ab807404c3b29bb0b0d08a77601eb1bd35bcfe3984177c17488363a4c414dc",
+      "source_first_text_line": "LEI N. 479, DE 14 DE AGOSTO DE 1972",
+      "derived_pdf": "offline-review/q2/1490.pdf",
+      "derived_pdf_sha256": "a957b42a4c72fefdfa37d9e530e36fbf9a1ed1e196c900f1e08c1f7653a2542a",
+      "native_tokens": 490,
+      "rendered_tokens": 487,
+      "changed_spans": 2,
+      "difference_examples": [
+        {
+          "native": [],
+          "rendered": [
+            "1"
+          ]
+        },
+        {
+          "native": [
+            "seite",
+            "\\",
+            "*",
+            "arabisch"
+          ],
+          "rendered": []
+        }
+      ],
+      "normalized_heading": "lei n. 479, de 14 de agosto de 1972"
+    },
+    {
+      "rank": 4,
+      "id": 654,
+      "official_title": "Lei Ordinária nº 946, de 02 de julho de 1990",
+      "inventory_page": 28,
+      "inventory_page_sha256": "2bb117cb816b02bdb7eb1baf2215e791c29ec4d19b79ea40336c20bf357018aa",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1990/654/654_texto_integral.doc",
+      "review_note": "Five articles authorize state refinancing borrowing. Article 1 specifies Cr$471,397,653.08. The closing names Governor Edson Simões Cadaxo.",
+      "visually_inspected_pages": [],
+      "source_sha256": "3258ac7e92d235f9a09d70bbaa993dfefa74609191d5ab83dee5c57e5173e127",
+      "source_bytes": 13824,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 1,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "8d7d1c2d514cfb7d7e9c61503daf204a7fdb298eed37a19455b3794ef11dca59",
+      "source_first_text_line": "LEI N. 946, DE 2 DE JULHO DE 1990",
+      "derived_pdf": "offline-review/q2/654.pdf",
+      "derived_pdf_sha256": "b468262c3fed2ee1bdce01ff97a9c96a2d7505618a0babdb791707da93ce5e84",
+      "native_tokens": 344,
+      "rendered_tokens": 344,
+      "changed_spans": 0,
+      "difference_examples": [],
+      "normalized_heading": "lei n. 946, de 2 de julho de 1990"
+    },
+    {
+      "rank": 5,
+      "id": 785,
+      "official_title": "Lei Ordinária nº 334, de 17 de junho de 1970",
+      "inventory_page": 34,
+      "inventory_page_sha256": "6d2855cb8bb56e4fea283eda84e3389dab749285746f961a80c015c6e9254243",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1970/785/785_texto_integral.doc",
+      "review_note": "The two-article act authorizes donation of a Rural Willys vehicle to the meteorological station of Rio Branco. The closing names Governor Jorge Kalume.",
+      "visually_inspected_pages": [],
+      "source_sha256": "af0b972c89a1a12b43c7cd50cdcb66da36bf54029eda7252975377ce7ee0a42e",
+      "source_bytes": 10752,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 1,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "b735f0b8f8ebfc461137914b8239f5f55acb5ea3010cf8179515a16c5c622fac",
+      "source_first_text_line": "LEI N. 334, DE 17 DE JUNHO DE 1970",
+      "derived_pdf": "offline-review/q2/785.pdf",
+      "derived_pdf_sha256": "19c19ea2a4869dad2e189cf338eebbfaa08646f12e211c35da6c38d347c7cbab",
+      "native_tokens": 168,
+      "rendered_tokens": 168,
+      "changed_spans": 0,
+      "difference_examples": [],
+      "normalized_heading": "lei n. 334, de 17 de junho de 1970"
+    },
+    {
+      "rank": 6,
+      "id": 24,
+      "official_title": "Lei Ordinária nº 1.531, de 22 de janeiro de 2004",
+      "inventory_page": 19,
+      "inventory_page_sha256": "84e5d35206151c786a3ceb173f6527b9c9e9a24a1c54201d9d10090b89d2ed8c",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2004/24/24_texto_integral.doc",
+      "review_note": "Three amending articles. The boundary changes include lengthy descriptions and an embedded quotation of the earlier act. Compared all 27 rendered pages' extracted tokens; pagination fields explain their differences.",
+      "visually_inspected_pages": [],
+      "source_sha256": "6aae678c4e33702705456d1c1b578500c9a09a400f2aaac898340113218fac6d",
+      "source_bytes": 135680,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 27,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "9155c0eafa8a8e1dce6eab23a9c004f759c33a382deb8d2b6e3d849f857ef37b",
+      "source_first_text_line": "LEI N. 1.531, DE 22 DE JANEIRO DE 2004",
+      "derived_pdf": "offline-review/q2/24.pdf",
+      "derived_pdf_sha256": "455525b4234ead76298c6e6ee68a81045075b3665083c57705561829da0d5116",
+      "native_tokens": 22231,
+      "rendered_tokens": 22254,
+      "changed_spans": 26,
+      "difference_examples": [
+        {
+          "native": [],
+          "rendered": [
+            "2"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "3"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "4"
+          ]
+        }
+      ],
+      "normalized_heading": "lei n. 1.531, de 22 de janeiro de 2004"
+    },
+    {
+      "rank": 7,
+      "id": 1210,
+      "official_title": "Lei Ordinária nº 741, de 04 de dezembro de 1981",
+      "inventory_page": 30,
+      "inventory_page_sha256": "fd52c60dc169c316a2fcaab2499bcce393eed430f5ed12fc3455584b81ffe763",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1981/1210/1210_texto_integral.doc",
+      "review_note": "Nine articles address the 13th salary of state public servants. The closing identifies José Fernandes do Rêgo as acting governor.",
+      "visually_inspected_pages": [],
+      "source_sha256": "98457d67042916abd3ef4a91e662c44c9b740141431a0639a7ff4d8da3db42da",
+      "source_bytes": 15360,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 2,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "6636f29257d90a1b2964326eb7a01b3cc125deb42307a8bccf82cbc096ff4a7b",
+      "source_first_text_line": "LEI N. 741, DE 4 DE DEZEMBRO DE 1981",
+      "derived_pdf": "offline-review/q2/1210.pdf",
+      "derived_pdf_sha256": "5a50c6f3825add44d28c2fe479453038e90b2f770c4fc278d155a42f14cfde97",
+      "native_tokens": 487,
+      "rendered_tokens": 487,
+      "changed_spans": 0,
+      "difference_examples": [],
+      "normalized_heading": "lei n. 741, de 4 de dezembro de 1981"
+    },
+    {
+      "rank": 8,
+      "id": 1900,
+      "official_title": "Lei Ordinária nº 1.703, de 26 de janeiro de 2006",
+      "inventory_page": 13,
+      "inventory_page_sha256": "1e24431fa0cb50e89bbf73c6618f3fb8b990bdab6950770eb6c1182a8def7728",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/1900/1900_texto_integral.doc",
+      "review_note": "Three articles adjust pay by 10%. The body identifies Annexes IV and V as annexes of the amended Law 1429/2002; this original ends at Governor Jorge Viana's closing.",
+      "visually_inspected_pages": [],
+      "source_sha256": "fe676b43864e8ab0bbbc6dc256d26144c1989ae2a2098ec110a9ee7ddc33b747",
+      "source_bytes": 30208,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 1,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "d05a8527cf5c3df4cc11aafec7b9d33ab1d33419fefcad6aa667a7caa28203fa",
+      "source_first_text_line": "LEI N. 1.703, DE 26 DE JANEIRO DE 2006",
+      "derived_pdf": "offline-review/q2/1900.pdf",
+      "derived_pdf_sha256": "0cb77ac8d513b1f7a488feecf8a191baa9ae0d1cd8a6b1072f8bb44a68b74c09",
+      "native_tokens": 193,
+      "rendered_tokens": 190,
+      "changed_spans": 1,
+      "difference_examples": [
+        {
+          "native": [
+            "page",
+            "page",
+            "2"
+          ],
+          "rendered": []
+        }
+      ],
+      "normalized_heading": "lei n. 1.703, de 26 de janeiro de 2006"
+    },
+    {
+      "rank": 9,
+      "id": 819,
+      "official_title": "Lei Ordinária nº 32, de 05 de outubro de 1965",
+      "inventory_page": 37,
+      "inventory_page_sha256": "aae3ce7c0483a654a8edd889103d5dd474fa0d96281787c2035c81c006a197b3",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1965/819/819_texto_integral.doc",
+      "review_note": "On page 1 Articles 1 and 2 refer to Annexes I–III, including Cr$608,788,200 in Annex III. The extracted text includes grand totals for I and II. Page 11, the last page, ends with a Cr$6,850,000 subtotal. Annex III completeness remains unverified.",
+      "visually_inspected_pages": [
+        1,
+        11
+      ],
+      "source_sha256": "883b299f0d4db95626850f764c212f81fbf4edc3d5a16fc5632a8b3eb8b79790",
+      "source_bytes": 60416,
+      "source_kind": "doc",
+      "bucket": "metadata_only",
+      "assessment": "attachment_or_table_requires_review",
+      "pdf_pages": 11,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction. Visual inspection of the listed rendered pages.",
+      "pdf_text_sha256": "7cd8bc96da1727ab4bdcd4b5ad83a54b31cfbe3659078a9e79d60f4c6b1e6e57",
+      "source_first_text_line": "LEI N. 32, DE 5 DE OUTUBRO DE 1965",
+      "derived_pdf": "offline-review/q2/819.pdf",
+      "derived_pdf_sha256": "1b78072310c47d8fea3f8a28dfe0bcebc646b9b234ef5a63810fe1457872f599",
+      "native_tokens": 8555,
+      "rendered_tokens": 8546,
+      "changed_spans": 14,
+      "difference_examples": [
+        {
+          "native": [
+            "a",
+            "n",
+            "e",
+            "x",
+            "o"
+          ],
+          "rendered": [
+            "anexo"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "1"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "2"
+          ]
+        }
+      ],
+      "normalized_heading": "lei n. 32, de 5 de outubro de 1965"
+    },
+    {
+      "rank": 10,
+      "id": 392,
+      "official_title": "Lei Ordinária nº 1.570, de 23 de julho de 2004",
+      "inventory_page": 18,
+      "inventory_page_sha256": "5113c7d1f8f9e91914930568c0ca8f2db7cc03d5d2fbf4d7ccda1344bbe8cf18",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2004/392/392_texto_integral.doc",
+      "review_note": "Three articles amend the territorial limits of Porto Acre. Article 1 contains the memorial descritivo for the municipality. The closing names Governor Jorge Viana.",
+      "visually_inspected_pages": [],
+      "source_sha256": "9f8b5488fd87cb7b0386bf3f239ab6fed67169bd1eb87c5f1894de9fa5dde8f7",
+      "source_bytes": 39424,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 4,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "c2c25f78f72ff33304df7443795dadef1d5d6d932f552a75c12967e2cb2524c8",
+      "source_first_text_line": "LEI N. 1570, DE 23 DE JULHO DE 2004",
+      "derived_pdf": "offline-review/q2/392.pdf",
+      "derived_pdf_sha256": "ec4bc932c3a042d98051df26902907d77fb05ac752e1a7a89944314e2af4cc15",
+      "native_tokens": 2761,
+      "rendered_tokens": 2761,
+      "changed_spans": 3,
+      "difference_examples": [
+        {
+          "native": [],
+          "rendered": [
+            "2"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "3"
+          ]
+        },
+        {
+          "native": [
+            "page",
+            "page",
+            "2"
+          ],
+          "rendered": [
+            "4"
+          ]
+        }
+      ],
+      "normalized_heading": "lei n. 1570, de 23 de julho de 2004"
+    },
+    {
+      "rank": 11,
+      "id": 6,
+      "official_title": "Lei Ordinária nº 6, de 04 de dezembro de 1963",
+      "inventory_page": 38,
+      "inventory_page_sha256": "2d7ac1a1842cdab86f6d030c92c8305e10d3a4fa570413c4b1f8201b33e7fce7",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1963/6/6_texto_integral.pdf",
+      "review_note": "The rendered one-page original explicitly prints Lei N. 6, dated 4 December 1963, and names the four citizens in Article 1. Article 2 and the signature of Governor José Augusto de Araújo close the page. Embedded PDF Title incorrectly says Lei Nº 05.",
+      "visually_inspected_pages": [
+        1
+      ],
+      "source_sha256": "5b3749265af7a0f12d1dd341f896d3f9a0591a352f1f9c43269482861b840abf",
+      "source_bytes": 30909,
+      "source_kind": "pdf",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 1,
+      "method": "Original PDF text-layer inspection. Visual inspection of the listed rendered pages.",
+      "pdf_text_sha256": "2c13c0168490b7163b62cbcfd58338c6a2a8ae10959da306d705b8e6d990ba04",
+      "source_first_text_line": "LEI N. 6, DE 4 DE DEZEMBRO DE 1963",
+      "normalized_heading": "lei n. 6, de 4 de dezembro de 1963"
+    },
+    {
+      "rank": 12,
+      "id": 1592,
+      "official_title": "Lei Ordinária nº 551, de 10 de dezembro de 1974",
+      "inventory_page": 32,
+      "inventory_page_sha256": "37a5488870ff9341f0c9dfd4ee2d6b4234953890d9cf889cbc1ef2fa63b5e02e",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1974/1592/1592_texto_integral.doc",
+      "review_note": "Nine articles establish state pay increases. Article 1 increases the stated commission positions and functions by twenty percent; Article 9 specifies the effective date. The closing names Governor Francisco Wanderley Dantas.",
+      "visually_inspected_pages": [],
+      "source_sha256": "160720126b7263e9829732b67d430f8631150b7d7bd9f9a1ec4bb4feedfdf2b4",
+      "source_bytes": 14336,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 2,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "780d23d3765f848576c763da8558c3345a17af86ec3b77c643b2ee2219e29225",
+      "source_first_text_line": "LEI N. 551, DE 10 DE DEZEMBRO DE 1974",
+      "derived_pdf": "offline-review/q2/1592.pdf",
+      "derived_pdf_sha256": "ae3ee8d662057e1d322102973ec541e047b56b859dc04dce7872e83cc422d556",
+      "native_tokens": 419,
+      "rendered_tokens": 416,
+      "changed_spans": 2,
+      "difference_examples": [
+        {
+          "native": [],
+          "rendered": [
+            "1"
+          ]
+        },
+        {
+          "native": [
+            "seite",
+            "\\",
+            "*",
+            "arabisch"
+          ],
+          "rendered": []
+        }
+      ],
+      "normalized_heading": "lei n. 551, de 10 de dezembro de 1974"
+    },
+    {
+      "rank": 13,
+      "id": 3647,
+      "official_title": "Lei Ordinária nº 2.106, de 29 de dezembro de 2008",
+      "inventory_page": 4,
+      "inventory_page_sha256": "2a4027d3991d158d72b342ba59bdffdc9537d523b8e5a19dedf82904a9521b88",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3647/3647_texto_integral.pdf",
+      "review_note": "The eight image-only pages contain two legislative instruments. Pages 1–6 concern DETRAN; pages 7–8 have the inventory subject (amendments to Law 1688/2005), but no enacted Law 2106 number or 29 December date. The signed legislative session date is 11 December. A mixed, unnumbered legislative packet cannot substantiate an enacted-law facsimile.",
+      "visually_inspected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "source_sha256": "bd983c489dba1c8b51f2e2c4c5cd3929633fb990c54a9c31321c619533f67a99",
+      "source_bytes": 2526174,
+      "source_kind": "pdf",
+      "bucket": "metadata_only",
+      "assessment": "unverified_legislative_attachment",
+      "pdf_pages": 8,
+      "method": "Original PDF text-layer inspection. Visual inspection of the listed rendered pages.",
+      "pdf_text_sha256": "a61f149fa51d21a7666743f05977a61c858db20e63ecc70834dd3885b3062550",
+      "source_first_text_line": null,
+      "reviewed_heading": "Altera e acresce dispositivos da Lei n. 1.688, de 8 de dezembro de 2005."
+    },
+    {
+      "rank": 14,
+      "id": 1314,
+      "official_title": "Lei Ordinária nº 797, de 14 de novembro de 1984",
+      "inventory_page": 30,
+      "inventory_page_sha256": "fd52c60dc169c316a2fcaab2499bcce393eed430f5ed12fc3455584b81ffe763",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1984/1314/1314_texto_integral.doc",
+      "review_note": "Two articles recognize PIRANI – Associação Educacional Mantenedora as a public utility. The closing names Governor Nabor Teles da Rocha Júnior.",
+      "visually_inspected_pages": [],
+      "source_sha256": "d4f3c32931789bf1bcc542496759adfc669c4d6c41003c11203216792a9d40ed",
+      "source_bytes": 10752,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 1,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "82302e4fdb465629cbcd9645e502cb43eff927dcf8fc2d8892104e457ec8f355",
+      "source_first_text_line": "LEI N. 797, DE 14 DE NOVEMBRO DE 1984",
+      "derived_pdf": "offline-review/q2/1314.pdf",
+      "derived_pdf_sha256": "bf8d7ec558240ae1439afc677b17e3e0f163766a2921982ab38afe73844e6752",
+      "native_tokens": 114,
+      "rendered_tokens": 114,
+      "changed_spans": 0,
+      "difference_examples": [],
+      "normalized_heading": "lei n. 797, de 14 de novembro de 1984"
+    },
+    {
+      "rank": 15,
+      "id": 3525,
+      "official_title": "Lei Ordinária nº 2.012, de 12 de julho de 2008",
+      "inventory_page": 5,
+      "inventory_page_sha256": "12666b478ab660ee34e3bf915a91e494dc72d7545930e27c29bc08d23ced744b",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3525/3525_texto_integral.pdf",
+      "review_note": "All three visible PDF pages were inspected. The heading and closing state 18 July 2008, whereas the frozen act identity is 12 July 2008. The law number 2012 and its subject match; the original is retained as conflicting evidence, without a verified facsimile or full-text claim.",
+      "visually_inspected_pages": [
+        1,
+        2,
+        3
+      ],
+      "source_sha256": "b8c88d8b4bd4514e86c1ce20b354229ad351d88f938a03b37d5fdba52a305436",
+      "source_bytes": 55654,
+      "source_kind": "pdf",
+      "bucket": "metadata_only",
+      "assessment": "mismatched_source_identity",
+      "pdf_pages": 3,
+      "method": "Original PDF text-layer inspection. Visual inspection of the listed rendered pages.",
+      "pdf_text_sha256": "a42375bb2c116f1f01258ac0e45ea378b6ddd90fddb29aacad79ef3436833fe4",
+      "source_first_text_line": "LEI N. 2.012, DE 18 DE JULHO DE 2008",
+      "normalized_heading": "lei n. 2.012, de 18 de julho de 2008"
+    },
+    {
+      "rank": 16,
+      "id": 3503,
+      "official_title": "Lei Ordinária nº 1.971, de 28 de dezembro de 2007",
+      "inventory_page": 6,
+      "inventory_page_sha256": "e271f79d3f7f4bccabc94f06a030e0c7003f87230e1aeec69626aa46757b7550",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2007/3503/3503_texto_integral.doc",
+      "review_note": "Original heading (visually checked on page 1) and extracted Rio Branco closing both say 27 December 2007. The frozen SAPL title/date say 28 December 2007. Native and independent rendered extraction place some appropriation labels and amounts in different orders. The date and table issues remain open.",
+      "visually_inspected_pages": [
+        1
+      ],
+      "source_sha256": "7cb1ce34ff010d9ca717423390a89857efd9398ecec179883e40eef96b8fa0d7",
+      "source_bytes": 148480,
+      "source_kind": "doc",
+      "bucket": "metadata_only",
+      "assessment": "mismatched_source_identity",
+      "pdf_pages": 9,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction. Visual inspection of the listed rendered pages.",
+      "pdf_text_sha256": "c6ec33185c8ce4c5b54d08a25ad7d3facbbd9e2715529636e09735b46410dde1",
+      "source_first_text_line": "LEI N. 1.971, DE 27 DE DEZEMBRO DE 2007",
+      "derived_pdf": "offline-review/q2/3503.pdf",
+      "derived_pdf_sha256": "56ab9df8d871db62ed9893fade4f8e97b1cccfc6462b9947fc2d87b8f01c823c",
+      "native_tokens": 3572,
+      "rendered_tokens": 3577,
+      "changed_spans": 31,
+      "difference_examples": [
+        {
+          "native": [],
+          "rendered": [
+            "em",
+            "r",
+            "$",
+            "1",
+            ",",
+            "00"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "1",
+            ".",
+            "881",
+            ".",
+            "199",
+            ".",
+            "460",
+            ",",
+            "00"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "431",
+            ".",
+            "996",
+            ".",
+            "320",
+            ",",
+            "00"
+          ]
+        }
+      ],
+      "normalized_heading": "lei n. 1.971, de 27 de dezembro de 2007"
+    },
+    {
+      "rank": 17,
+      "id": 1196,
+      "official_title": "Lei Ordinária nº 214, de 11 de novembro de 1968",
+      "inventory_page": 36,
+      "inventory_page_sha256": "3713f015c7023d7b5b2ab506b1bfc4f044d284c40780afd1c2384bea170de3c3",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1968/1196/1196_texto_integral.doc",
+      "review_note": "Visually checked all three pages and all three operative articles. Annex I authorizes NCR,534.60 (8,359.60 + 6,775 + 3,400); Annex II offsets that exact amount (3,200 + 2,066 + 10,088.60 + 600 + 2,580). Preserved the rendered column layout in the checked transcript.",
+      "visually_inspected_pages": [
+        1,
+        2,
+        3
+      ],
+      "source_sha256": "b33a35ff5ace8965bbaddd2bb52fefd84771d5054e1cf4d3d8789e06b3ab6a29",
+      "source_bytes": 16896,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "visually_verified_transcription",
+      "pdf_pages": 3,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction. Visual inspection of the listed rendered pages.",
+      "pdf_text_sha256": "bb00ba47b365cb10275512359b3b66eeff098a5918df3a7df02db5495174ea83",
+      "source_first_text_line": "LEI N. 214, DE 11 DE NOVEMBRO DE 1968",
+      "derived_pdf": "offline-review/q2/1196.pdf",
+      "derived_pdf_sha256": "451cd6e1f2c7f6e51e7703d0c9946367d2e91c139d4ed62e10962b58fe178542",
+      "native_tokens": 582,
+      "rendered_tokens": 580,
+      "changed_spans": 3,
+      "difference_examples": [
+        {
+          "native": [],
+          "rendered": [
+            "1"
+          ]
+        },
+        {
+          "native": [],
+          "rendered": [
+            "2"
+          ]
+        },
+        {
+          "native": [
+            "seite",
+            "\\",
+            "*",
+            "arabisch"
+          ],
+          "rendered": []
+        }
+      ],
+      "reviewed_heading": "LEI N. 214, DE 11 DE NOVEMBRO DE 1968"
+    },
+    {
+      "rank": 18,
+      "id": 85,
+      "official_title": "Lei Ordinária nº 1.491, de 24 de janeiro de 2003",
+      "inventory_page": 22,
+      "inventory_page_sha256": "94ecb0fc8fa9ccd58c1a391906702d875521151d8881b69fde0437cc466bab7a",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2003/85/85_texto_integral.doc",
+      "review_note": "Two operative articles amend Law 528/1974. The quoted prior-law provisions include Article 75's military-police language. The document closes in Rio Branco under Governor Jorge Viana.",
+      "visually_inspected_pages": [],
+      "source_sha256": "199a479ec3a3680b7fc4de8f3deba1b5f6f733ee12f072f6c55bfce1f263922f",
+      "source_bytes": 27136,
+      "source_kind": "doc",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 2,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "6c1a800b32a7ffdb3e5173870c6194fd27de8d4ef067451bb31617251e5f9dd2",
+      "source_first_text_line": "LEI N. 1.491, DE 24 DE JANEIRO DE 2003",
+      "derived_pdf": "offline-review/q2/85.pdf",
+      "derived_pdf_sha256": "69810291946e769a1bed59b8b08f9845db41b154cb405ec0ba7fd863f864f75f",
+      "native_tokens": 1129,
+      "rendered_tokens": 1125,
+      "changed_spans": 1,
+      "difference_examples": [
+        {
+          "native": [
+            "page",
+            "3",
+            "page",
+            "page"
+          ],
+          "rendered": []
+        }
+      ],
+      "normalized_heading": "lei n. 1.491, de 24 de janeiro de 2003"
+    },
+    {
+      "rank": 19,
+      "id": 3529,
+      "official_title": "Lei Complementar nº 187, de 14 de julho de 2008",
+      "inventory_page": 5,
+      "inventory_page_sha256": "12666b478ab660ee34e3bf915a91e494dc72d7545930e27c29bc08d23ced744b",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3529/3529_texto_integral.pdf",
+      "review_note": "All five scanned pages were inspected. The autógrafo identifies Bill 6/2008 and handwritten Complementary Law 187 of 18 July 2008. The governor's sanction box also says 18 July; the final session signature block says 14 July. SAPL lists the latter as the act date and 18 July as the publication date. The fifteen articles and legislative attachment are retained without conflating these dates.",
+      "visually_inspected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_sha256": "3a1cffbdabf4008a1a905d07633542ef3e90380d826ea5cec0a09c6051885c5e",
+      "source_bytes": 1716379,
+      "source_kind": "pdf",
+      "bucket": "metadata_only",
+      "assessment": "mismatched_source_identity",
+      "pdf_pages": 5,
+      "method": "Original PDF text-layer inspection. Visual inspection of the listed rendered pages.",
+      "pdf_text_sha256": "2e9faebbd47a57f8d00d2f73a2e412bbf5353a95a112f2278b24f69ee5d14b62",
+      "source_first_text_line": null,
+      "reviewed_heading": "AUTÓGRAFO — PROJETO DE LEI COMPLEMENTAR N. 6/2008; LEI COMPLEMENTAR N. 187, DE 18 DE julho DE 2008"
+    },
+    {
+      "rank": 20,
+      "id": 1823,
+      "official_title": "Lei Complementar nº 58, de 17 de julho de 1998",
+      "inventory_page": 25,
+      "inventory_page_sha256": "1f2bbf90608f03a1e7fd1aa9ab381fd2af965b73811a21e256f040afcf4aa263",
+      "request_status": "captured",
+      "source_url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1998/1823/1823_texto_integral.rtf",
+      "review_note": "The eight-article RTF identifies Complementary Law 58 of 17 July 1998 on temporary public employment. The closing names Governor Orleir Messias Cameli; Article 8 expressly repeals Complementary Law 50/1996.",
+      "visually_inspected_pages": [],
+      "source_sha256": "8a750b8e808c9ebaec8c39e3991a5383d41d737669428072e943ef26b970a8da",
+      "source_bytes": 11635,
+      "source_kind": "rtf",
+      "bucket": "full_text",
+      "assessment": "verified_original_text",
+      "pdf_pages": 2,
+      "method": "Word native textutil conversion and independent LibreOffice PDF render with Poppler text extraction.",
+      "pdf_text_sha256": "9cbfcdf26b758269d18904c783e048bd92fe327aa471ee127718d1787cc5fa33",
+      "source_first_text_line": "LEI COMPLEMENTAR N. 58, DE 17 DE JULHO DE 1998",
+      "derived_pdf": "offline-review/q2/1823.pdf",
+      "derived_pdf_sha256": "a8f686a6115ba2ef001f3fc6fbcc30ca9b5fa634315e2446ad55b3204c3f416d",
+      "native_tokens": 815,
+      "rendered_tokens": 815,
+      "changed_spans": 0,
+      "difference_examples": [],
+      "normalized_heading": "lei complementar n. 58, de 17 de julho de 1998"
+    }
+  ]
+}

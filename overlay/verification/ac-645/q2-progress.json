@@ -1,0 +1,763 @@
+{
+  "acquisition": {
+    "captured": 20,
+    "pending": 2346
+  },
+  "buckets": {
+    "failed": 0,
+    "full_text": 15,
+    "metadata_only": 2351
+  },
+  "ids": [
+    1912,
+    1513,
+    1490,
+    654,
+    785,
+    24,
+    1210,
+    1900,
+    819,
+    392,
+    6,
+    1592,
+    3647,
+    1314,
+    3525,
+    3503,
+    1196,
+    85,
+    3529,
+    1823
+  ],
+  "inventory_count": 3736,
+  "manifest_sha256": "5091cb59eb87f869875249dc58c1556db611894dfcc06a6951a70417b5cb248b",
+  "method": "First 20 ascending SHA256(ASCII Q2-AC-v1/{manifest_sha256}/{decimal_id}), numeric ID tiebreak.",
+  "q2": [
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 3,
+        "date": "2006-01-27",
+        "heading": "lei n. 1.712, de 27 de janeiro de 2006",
+        "identity_verified": true,
+        "number": 1712,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "1fde3129ca9e5e5a962340138314f15ab064c79203f9f0fcff24601d0e0c2bdf",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/1912/1912_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 1912,
+      "inventory_page": 13,
+      "kind": "doc",
+      "page_sha256": "1e24431fa0cb50e89bbf73c6618f3fb8b990bdab6950770eb6c1182a8def7728",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1912",
+      "sha256": "1fde3129ca9e5e5a962340138314f15ab064c79203f9f0fcff24601d0e0c2bdf",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/1912/1912_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 1.712, de 27 de janeiro de 2006"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "date": "1973-09-03",
+        "heading": "lei n. 502, de 3 de setembro 1973",
+        "identity_verified": true,
+        "number": 502,
+        "type": "lei",
+        "visual_review": {
+          "annex": "ANEXO ÚNICO",
+          "article_count": 3,
+          "budget_items_cruzeiros": [
+            60000,
+            50000,
+            240000,
+            100000,
+            200000,
+            360000,
+            100000,
+            1052000,
+            1600000
+          ],
+          "closing": "FRANCISCO WANDERLEY DANTAS",
+          "heading": "LEI N. 502, DE 3 DE SETEMBRO 1973",
+          "issuer": "O GOVERNADOR DO ESTADO DO ACRE",
+          "method": "visual comparison of all rendered original pages and extracted text",
+          "pages": [
+            1,
+            2,
+            3
+          ],
+          "render_sha256": "c18f2a224d1f670514c8c748e59336885c99c670a257e89027e448e30d9497b9",
+          "text_sha256": "1dfd3cff0b482ef4a929fb77d5ab67dd9bd4aa676cd89ac94b5281db3e89a6de",
+          "total_cruzeiros": 3762000
+        }
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "b4adc73fe688899c444863e513744578eb82a64bfb39ff773a2d1f662b9bb201",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1973/1513/1513_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 1513,
+      "inventory_page": 33,
+      "kind": "doc",
+      "page_sha256": "b9fb6993139bb8a5219548cc74ce142c8190bac5ef3356411cfd9f53609e0e8e",
+      "reason": "visually_verified_transcription",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1513",
+      "sha256": "b4adc73fe688899c444863e513744578eb82a64bfb39ff773a2d1f662b9bb201",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1973/1513/1513_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 502, de 03 de setembro de 1973"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 6,
+        "date": "1972-08-14",
+        "heading": "lei n. 479, de 14 de agosto de 1972",
+        "identity_verified": true,
+        "number": 479,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "6dfea62dbc42d8098da0a4c56633498f2d9dc1867fc2f1b36ef72b2a5ff4bab7",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1972/1490/1490_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 1490,
+      "inventory_page": 33,
+      "kind": "doc",
+      "page_sha256": "b9fb6993139bb8a5219548cc74ce142c8190bac5ef3356411cfd9f53609e0e8e",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1490",
+      "sha256": "6dfea62dbc42d8098da0a4c56633498f2d9dc1867fc2f1b36ef72b2a5ff4bab7",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1972/1490/1490_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 479, de 14 de agosto de 1972"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 5,
+        "date": "1990-07-02",
+        "heading": "lei n. 946, de 2 de julho de 1990",
+        "identity_verified": true,
+        "number": 946,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "3258ac7e92d235f9a09d70bbaa993dfefa74609191d5ab83dee5c57e5173e127",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1990/654/654_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 654,
+      "inventory_page": 28,
+      "kind": "doc",
+      "page_sha256": "2bb117cb816b02bdb7eb1baf2215e791c29ec4d19b79ea40336c20bf357018aa",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/654",
+      "sha256": "3258ac7e92d235f9a09d70bbaa993dfefa74609191d5ab83dee5c57e5173e127",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1990/654/654_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 946, de 02 de julho de 1990"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 2,
+        "date": "1970-06-17",
+        "heading": "lei n. 334, de 17 de junho de 1970",
+        "identity_verified": true,
+        "number": 334,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "af0b972c89a1a12b43c7cd50cdcb66da36bf54029eda7252975377ce7ee0a42e",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1970/785/785_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 785,
+      "inventory_page": 34,
+      "kind": "doc",
+      "page_sha256": "6d2855cb8bb56e4fea283eda84e3389dab749285746f961a80c015c6e9254243",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/785",
+      "sha256": "af0b972c89a1a12b43c7cd50cdcb66da36bf54029eda7252975377ce7ee0a42e",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1970/785/785_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 334, de 17 de junho de 1970"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 3,
+        "date": "2004-01-22",
+        "heading": "lei n. 1.531, de 22 de janeiro de 2004",
+        "identity_verified": true,
+        "number": 1531,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "6aae678c4e33702705456d1c1b578500c9a09a400f2aaac898340113218fac6d",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2004/24/24_texto_integral.doc"
+        },
+        "publication": {
+          "date": "2004-01-22"
+        }
+      },
+      "id": 24,
+      "inventory_page": 19,
+      "kind": "doc",
+      "page_sha256": "84e5d35206151c786a3ceb173f6527b9c9e9a24a1c54201d9d10090b89d2ed8c",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/24",
+      "sha256": "6aae678c4e33702705456d1c1b578500c9a09a400f2aaac898340113218fac6d",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2004/24/24_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 1.531, de 22 de janeiro de 2004"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 9,
+        "date": "1981-12-04",
+        "heading": "lei n. 741, de 4 de dezembro de 1981",
+        "identity_verified": true,
+        "number": 741,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "98457d67042916abd3ef4a91e662c44c9b740141431a0639a7ff4d8da3db42da",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1981/1210/1210_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 1210,
+      "inventory_page": 30,
+      "kind": "doc",
+      "page_sha256": "fd52c60dc169c316a2fcaab2499bcce393eed430f5ed12fc3455584b81ffe763",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1210",
+      "sha256": "98457d67042916abd3ef4a91e662c44c9b740141431a0639a7ff4d8da3db42da",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1981/1210/1210_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 741, de 04 de dezembro de 1981"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 3,
+        "date": "2006-01-26",
+        "heading": "lei n. 1.703, de 26 de janeiro de 2006",
+        "identity_verified": true,
+        "number": 1703,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "fe676b43864e8ab0bbbc6dc256d26144c1989ae2a2098ec110a9ee7ddc33b747",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/1900/1900_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 1900,
+      "inventory_page": 13,
+      "kind": "doc",
+      "page_sha256": "1e24431fa0cb50e89bbf73c6618f3fb8b990bdab6950770eb6c1182a8def7728",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1900",
+      "sha256": "fe676b43864e8ab0bbbc6dc256d26144c1989ae2a2098ec110a9ee7ddc33b747",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/1900/1900_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 1.703, de 26 de janeiro de 2006"
+    },
+    {
+      "bucket": "metadata_only",
+      "evidence": {
+        "date": "1965-10-05",
+        "heading": "lei n. 32, de 5 de outubro de 1965",
+        "identity_verified": true,
+        "number": 32,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "883b299f0d4db95626850f764c212f81fbf4edc3d5a16fc5632a8b3eb8b79790",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1965/819/819_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 819,
+      "inventory_page": 37,
+      "kind": "doc",
+      "page_sha256": "aae3ce7c0483a654a8edd889103d5dd474fa0d96281787c2035c81c006a197b3",
+      "reason": "attachment_or_table_requires_review",
+      "record_url": "https://sapl.al.ac.leg.br/norma/819",
+      "sha256": "883b299f0d4db95626850f764c212f81fbf4edc3d5a16fc5632a8b3eb8b79790",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1965/819/819_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 32, de 05 de outubro de 1965"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 3,
+        "date": "2004-07-23",
+        "heading": "lei n. 1570, de 23 de julho de 2004",
+        "identity_verified": true,
+        "number": 1570,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "9f8b5488fd87cb7b0386bf3f239ab6fed67169bd1eb87c5f1894de9fa5dde8f7",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2004/392/392_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 392,
+      "inventory_page": 18,
+      "kind": "doc",
+      "page_sha256": "5113c7d1f8f9e91914930568c0ca8f2db7cc03d5d2fbf4d7ccda1344bbe8cf18",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/392",
+      "sha256": "9f8b5488fd87cb7b0386bf3f239ab6fed67169bd1eb87c5f1894de9fa5dde8f7",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2004/392/392_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 1.570, de 23 de julho de 2004"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 2,
+        "date": "1963-12-04",
+        "heading": "lei n. 6, de 4 de dezembro de 1963",
+        "identity_verified": true,
+        "number": 6,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "pdf",
+          "sha256": "5b3749265af7a0f12d1dd341f896d3f9a0591a352f1f9c43269482861b840abf",
+          "status": "identity_verified_facsimile",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1963/6/6_texto_integral.pdf"
+        },
+        "publication": {}
+      },
+      "id": 6,
+      "inventory_page": 38,
+      "kind": "pdf",
+      "page_sha256": "2d7ac1a1842cdab86f6d030c92c8305e10d3a4fa570413c4b1f8201b33e7fce7",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/6",
+      "sha256": "5b3749265af7a0f12d1dd341f896d3f9a0591a352f1f9c43269482861b840abf",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1963/6/6_texto_integral.pdf",
+      "status": "captured",
+      "title": "Lei Ordinária nº 6, de 04 de dezembro de 1963"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 9,
+        "date": "1974-12-10",
+        "heading": "lei n. 551, de 10 de dezembro de 1974",
+        "identity_verified": true,
+        "number": 551,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "160720126b7263e9829732b67d430f8631150b7d7bd9f9a1ec4bb4feedfdf2b4",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1974/1592/1592_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 1592,
+      "inventory_page": 32,
+      "kind": "doc",
+      "page_sha256": "37a5488870ff9341f0c9dfd4ee2d6b4234953890d9cf889cbc1ef2fa63b5e02e",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1592",
+      "sha256": "160720126b7263e9829732b67d430f8631150b7d7bd9f9a1ec4bb4feedfdf2b4",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1974/1592/1592_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 551, de 10 de dezembro de 1974"
+    },
+    {
+      "bucket": "metadata_only",
+      "evidence": {
+        "identity_verified": false,
+        "visual_review": {
+          "heading": "Altera e acresce dispositivos da Lei n. 1.688, de 8 de dezembro de 2005.",
+          "identity_status": "unverified_legislative_attachment",
+          "matching_subject_pages": [
+            7,
+            8
+          ],
+          "method": "visual inspection of all eight scan pages",
+          "note": "Pages 1–6 concern a separate DETRAN amendment and its tables. Pages 7–8 match the inventory subject; the law number and enactment date are blank on page 7. Page 8 records the legislative session on 11 December 2008. The inventory lists enacted Law 2106 on 29 December 2008.",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      },
+      "fallback": {
+        "original": {
+          "kind": "pdf",
+          "sha256": "bd983c489dba1c8b51f2e2c4c5cd3929633fb990c54a9c31321c619533f67a99",
+          "status": "attachment_or_other_publication"
+        },
+        "publication": {}
+      },
+      "id": 3647,
+      "inventory_page": 4,
+      "kind": "pdf",
+      "page_sha256": "2a4027d3991d158d72b342ba59bdffdc9537d523b8e5a19dedf82904a9521b88",
+      "reason": "unverified_legislative_attachment",
+      "record_url": "https://sapl.al.ac.leg.br/norma/3647",
+      "sha256": "bd983c489dba1c8b51f2e2c4c5cd3929633fb990c54a9c31321c619533f67a99",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3647/3647_texto_integral.pdf",
+      "status": "captured",
+      "title": "Lei Ordinária nº 2.106, de 29 de dezembro de 2008"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 2,
+        "date": "1984-11-14",
+        "heading": "lei n. 797, de 14 de novembro de 1984",
+        "identity_verified": true,
+        "number": 797,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "d4f3c32931789bf1bcc542496759adfc669c4d6c41003c11203216792a9d40ed",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1984/1314/1314_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 1314,
+      "inventory_page": 30,
+      "kind": "doc",
+      "page_sha256": "fd52c60dc169c316a2fcaab2499bcce393eed430f5ed12fc3455584b81ffe763",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1314",
+      "sha256": "d4f3c32931789bf1bcc542496759adfc669c4d6c41003c11203216792a9d40ed",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1984/1314/1314_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 797, de 14 de novembro de 1984"
+    },
+    {
+      "bucket": "metadata_only",
+      "evidence": {
+        "date": "2008-07-18",
+        "format_gap": "pdf_images_require_review",
+        "heading": "lei n. 2.012, de 18 de julho de 2008",
+        "number": 2012,
+        "text_assessment": "mismatched_source_identity",
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "pdf",
+          "sha256": "b8c88d8b4bd4514e86c1ce20b354229ad351d88f938a03b37d5fdba52a305436",
+          "status": "identity_mismatch"
+        },
+        "publication": {}
+      },
+      "id": 3525,
+      "inventory_page": 5,
+      "kind": "pdf",
+      "page_sha256": "12666b478ab660ee34e3bf915a91e494dc72d7545930e27c29bc08d23ced744b",
+      "reason": "mismatched_source_identity",
+      "record_url": "https://sapl.al.ac.leg.br/norma/3525",
+      "sha256": "b8c88d8b4bd4514e86c1ce20b354229ad351d88f938a03b37d5fdba52a305436",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3525/3525_texto_integral.pdf",
+      "status": "captured",
+      "title": "Lei Ordinária nº 2.012, de 12 de julho de 2008"
+    },
+    {
+      "bucket": "metadata_only",
+      "evidence": {
+        "date": "2007-12-27",
+        "format_gap": "embedded_attachment_or_table",
+        "heading": "lei n. 1.971, de 27 de dezembro de 2007",
+        "number": 1971,
+        "text_assessment": "mismatched_source_identity",
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "7cb1ce34ff010d9ca717423390a89857efd9398ecec179883e40eef96b8fa0d7",
+          "status": "identity_mismatch"
+        },
+        "publication": {}
+      },
+      "id": 3503,
+      "inventory_page": 6,
+      "kind": "doc",
+      "page_sha256": "e271f79d3f7f4bccabc94f06a030e0c7003f87230e1aeec69626aa46757b7550",
+      "reason": "mismatched_source_identity",
+      "record_url": "https://sapl.al.ac.leg.br/norma/3503",
+      "sha256": "7cb1ce34ff010d9ca717423390a89857efd9398ecec179883e40eef96b8fa0d7",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2007/3503/3503_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 1.971, de 28 de dezembro de 2007"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "date": "1968-11-11",
+        "heading": "lei n. 214, de 11 de  novembro de 1968",
+        "identity_verified": true,
+        "number": 214,
+        "type": "lei",
+        "visual_review": {
+          "amounts_in_centavos_of_cruzeiro_novo": {
+            "I": [
+              835960,
+              677500,
+              340000
+            ],
+            "II": [
+              320000,
+              206600,
+              1008860,
+              60000,
+              258000
+            ]
+          },
+          "annexes": [
+            "I — CRÉDITOS SUPLEMENTARES",
+            "II — ANULAÇÕES"
+          ],
+          "article_count": 3,
+          "closing": "JORGE KALUME",
+          "heading": "LEI N. 214, DE 11 DE NOVEMBRO DE 1968",
+          "issuer": "O GOVERNADOR DO ESTADO DO ACRE",
+          "method": "visual comparison of all rendered original pages, annex amounts and extracted text",
+          "pages": [
+            1,
+            2,
+            3
+          ],
+          "render_sha256": "451cd6e1f2c7f6e51e7703d0c9946367d2e91c139d4ed62e10962b58fe178542",
+          "text_sha256": "bb00ba47b365cb10275512359b3b66eeff098a5918df3a7df02db5495174ea83",
+          "total_per_annex_in_centavos": 1853460
+        }
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "b33a35ff5ace8965bbaddd2bb52fefd84771d5054e1cf4d3d8789e06b3ab6a29",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1968/1196/1196_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 1196,
+      "inventory_page": 36,
+      "kind": "doc",
+      "page_sha256": "3713f015c7023d7b5b2ab506b1bfc4f044d284c40780afd1c2384bea170de3c3",
+      "reason": "visually_verified_transcription",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1196",
+      "sha256": "b33a35ff5ace8965bbaddd2bb52fefd84771d5054e1cf4d3d8789e06b3ab6a29",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1968/1196/1196_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 214, de 11 de novembro de 1968"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 2,
+        "date": "2003-01-24",
+        "heading": "lei n. 1.491, de 24 de janeiro de 2003",
+        "identity_verified": true,
+        "number": 1491,
+        "type": "lei"
+      },
+      "fallback": {
+        "original": {
+          "kind": "doc",
+          "sha256": "199a479ec3a3680b7fc4de8f3deba1b5f6f733ee12f072f6c55bfce1f263922f",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2003/85/85_texto_integral.doc"
+        },
+        "publication": {}
+      },
+      "id": 85,
+      "inventory_page": 22,
+      "kind": "doc",
+      "page_sha256": "94ecb0fc8fa9ccd58c1a391906702d875521151d8881b69fde0437cc466bab7a",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/85",
+      "sha256": "199a479ec3a3680b7fc4de8f3deba1b5f6f733ee12f072f6c55bfce1f263922f",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2003/85/85_texto_integral.doc",
+      "status": "captured",
+      "title": "Lei Ordinária nº 1.491, de 24 de janeiro de 2003"
+    },
+    {
+      "bucket": "metadata_only",
+      "evidence": {
+        "identity_verified": false,
+        "visual_review": {
+          "article_count": 15,
+          "heading": "AUTÓGRAFO — PROJETO DE LEI COMPLEMENTAR N. 6/2008; LEI COMPLEMENTAR N. 187, DE 18 DE julho DE 2008",
+          "identity_status": "mismatched_source_identity",
+          "legislative_session_date": "2008-07-14",
+          "method": "visual inspection of all five scan pages",
+          "note": "The cover and governor sanction box carry the handwritten date 18 July 2008. The 14 July date in the frozen act record identifies the legislative session on the last page. The publisher also records 18 July as the publication date. These distinct date roles are preserved.",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sanction_date": "2008-07-18"
+        }
+      },
+      "fallback": {
+        "original": {
+          "kind": "pdf",
+          "sha256": "3a1cffbdabf4008a1a905d07633542ef3e90380d826ea5cec0a09c6051885c5e",
+          "status": "identity_mismatch"
+        },
+        "publication": {
+          "date": "2008-07-18"
+        }
+      },
+      "id": 3529,
+      "inventory_page": 5,
+      "kind": "pdf",
+      "page_sha256": "12666b478ab660ee34e3bf915a91e494dc72d7545930e27c29bc08d23ced744b",
+      "reason": "mismatched_source_identity",
+      "record_url": "https://sapl.al.ac.leg.br/norma/3529",
+      "sha256": "3a1cffbdabf4008a1a905d07633542ef3e90380d826ea5cec0a09c6051885c5e",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2008/3529/3529_texto_integral.pdf",
+      "status": "captured",
+      "title": "Lei Complementar nº 187, de 14 de julho de 2008"
+    },
+    {
+      "bucket": "full_text",
+      "evidence": {
+        "article_count": 8,
+        "date": "1998-07-17",
+        "heading": "lei complementar n. 58, de 17 de julho de 1998",
+        "identity_verified": true,
+        "number": 58,
+        "type": "lei complementar"
+      },
+      "fallback": {
+        "original": {
+          "kind": "rtf",
+          "sha256": "8a750b8e808c9ebaec8c39e3991a5383d41d737669428072e943ef26b970a8da",
+          "status": "identity_verified_original",
+          "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1998/1823/1823_texto_integral.rtf"
+        },
+        "publication": {}
+      },
+      "id": 1823,
+      "inventory_page": 25,
+      "kind": "rtf",
+      "page_sha256": "1f2bbf90608f03a1e7fd1aa9ab381fd2af965b73811a21e256f040afcf4aa263",
+      "reason": "verified_original_text",
+      "record_url": "https://sapl.al.ac.leg.br/norma/1823",
+      "sha256": "8a750b8e808c9ebaec8c39e3991a5383d41d737669428072e943ef26b970a8da",
+      "source_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1998/1823/1823_texto_integral.rtf",
+      "status": "captured",
+      "title": "Lei Complementar nº 58, de 17 de julho de 1998"
+    }
+  ],
+  "queue_sha256": "166c97085a0baabad610abd27b64c5d8f12ef5345e3126a7cfa41f74ef8caaaa",
+  "request_audit": {
+    "completed_requests": 22,
+    "first_started": 1796534266.8150148,
+    "http_status": {
+      "200": 22
+    },
+    "inventory_source_requests": 20,
+    "last_finished": 1796535564.359278,
+    "minimum_seconds_after_response": 60.0005202293396,
+    "q2_requested_ids": [
+      1912,
+      1513,
+      1490,
+      654,
+      785,
+      24,
+      1210,
+      1900,
+      819,
+      392,
+      6,
+      1592,
+      3647,
+      1314,
+      3525,
+      3503,
+      1196,
+      85,
+      3529,
+      1823
+    ],
+    "queue_sha256": "166c97085a0baabad610abd27b64c5d8f12ef5345e3126a7cfa41f74ef8caaaa"
+  },
+  "results_sha256": "b8299604477d1ff5f483fc41e7a9345d947320cdd4bf7e5ada6b05c71d2379d0",
+  "sample_size": 20,
+  "source_kinds": {
+    "doc": 15,
+    "pdf": 4,
+    "rtf": 1
+  },
+  "tier_a_count": 2366
+}
