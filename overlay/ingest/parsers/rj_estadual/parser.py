@@ -674,7 +674,9 @@ def extract(body):
 BUDGET_1980_CAPTURE = "fe87b291852f1e9203dc9f006d2ec2444f71bcd2f1c8868f9ef0c028357d0c56"
 
 OPTICAL_RETAIL_652 = "207bc767192dc90208257e9ea8ac1223181f83454a54f1c93b4a085708be250c"
+RED_MANTLES_654 = "88324e42e2201181728a9d060c2ec7963c51c536d29a657adadeca709868bf1b"
 SIGNED_DATES = {
+    RED_MANTLES_654: "1983-01-13",
     OPTICAL_RETAIL_652: "1983-01-13",
     "635a32be80aa4668190ddab46458f4584b39485d2a76c77c615591ca783d1d64": "1982-06-30",
     "028de256f1c2f0d45e8ed2b20811732d359b79bf91605a5128e46deb8d4cb614": "1982-06-30",
@@ -1093,6 +1095,15 @@ def parse(raw_input, manifest):
         )
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
+    if digest == RED_MANTLES_654:
+        date_source = "publisher_heading"
+        doc.update(
+            printed_signature_date="1983-01-14",
+            publisher_edition_note=(
+                "O cadastro indica 6 de janeiro de 1983. O cabeçalho e a fórmula de promulgação "
+                "indicam 13 de janeiro de 1983, e o fecho indica 14 de janeiro de 1983."
+            ),
+        )
     if digest == OPTICAL_RETAIL_652:
         date_source = "publisher_heading"
         doc.update(
