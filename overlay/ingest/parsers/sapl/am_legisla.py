@@ -32,7 +32,7 @@ def apply_reviewed_edition(doc):
     end = paragraphs.index(entry["signature"], start)
     articles = []
     for paragraph in paragraphs[start:end]:
-        marker = re.match(r"Art\. (\d+)º ", paragraph)
+        marker = re.match(r"Art\. (\d+)(?:º|\.) ", paragraph)
         if marker:
             articles.append(start_article(marker[1], paragraph, []))
         else:
@@ -40,6 +40,8 @@ def apply_reviewed_edition(doc):
     if [a["number"] for a in articles] != [str(i) for i in range(1, entry["articles"] + 1)]:
         raise ValueError("unexpected article sequence in Legisla.AM edition")
     note = next(p for p in paragraphs[end:] if p.startswith("Este texto não substitui o "))
+    if "edition_note" in entry:
+        note += " " + entry["edition_note"]
     if "catalogue_date" in entry:
         doc.update(catalogue_date=row["data"], date=entry["date"], date_source="signed_original",
                    publication_date=entry["publication_date"],
