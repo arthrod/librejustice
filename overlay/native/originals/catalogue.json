@@ -7,6 +7,9 @@
     "publication_record": "https://legis.senado.leg.br/norma/549954/publicacao/15763242",
     "articles": [
       "49"
-    ]
+    ],
+    "article_text_sha256": {
+      "49": "66d97f739ee3f2083ff5972cca07c5dd468a869a1e00ad5790d28aed09d78f00"
+    }
   }
 }
