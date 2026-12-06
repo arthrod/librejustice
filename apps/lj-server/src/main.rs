@@ -24,6 +24,8 @@ use tower_http::services::ServeDir;
 use tower_http::set_header::SetResponseHeader;
 use tracing::Instrument as _;
 
+#[path = "../../../overlay/web/coverage_reader.rs"]
+mod coverage_reader;
 mod pinned_render;
 mod tracing_executor;
 mod web_backend;
@@ -165,7 +167,10 @@ async fn run() -> Result<()> {
     let leptos_fallback = leptos_axum::file_and_error_handler_with_context(
         {
             let web_client = web_client.clone();
-            move || provide_context(web_client.clone())
+            move || {
+                provide_context(web_client.clone());
+                provide_context(coverage_reader::read as lj_web::app::CoverageReader);
+            }
         },
         shell,
     );
@@ -205,7 +210,10 @@ async fn run() -> Result<()> {
             routes,
             {
                 let web_client = web_client.clone();
-                move || provide_context(web_client.clone())
+                move || {
+                    provide_context(web_client.clone());
+                    provide_context(coverage_reader::read as lj_web::app::CoverageReader);
+                }
             },
             {
                 let leptos_options = leptos_options.clone();
@@ -681,6 +689,7 @@ async fn html_cache_policy(
     req: axum::extract::Request,
     next: axum::middleware::Next,
 ) -> axum::response::Response {
+    let live_coverage = lj_dtos::BRAZIL_OVERLAY && req.uri().path() == "/sources";
     let mut resp = next.run(req).await;
     let is_html = resp
         .headers()
@@ -688,9 +697,10 @@ async fn html_cache_policy(
         .and_then(|v| v.to_str().ok())
         .is_some_and(|v| v.starts_with("text/html"));
     if is_html
-        && !resp
-            .headers()
-            .contains_key(axum::http::header::CACHE_CONTROL)
+        && (live_coverage
+            || !resp
+                .headers()
+                .contains_key(axum::http::header::CACHE_CONTROL))
     {
         resp.headers_mut().insert(
             axum::http::header::CACHE_CONTROL,
