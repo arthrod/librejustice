@@ -14,8 +14,22 @@ use crate::pages::{
     JuridictionYearPage, JuridictionsPage, Landing, LawCodePage, LegalNotice, LoginLinkPage,
     LoginPage, McpGuide, NormFondPage, NormNodePage, NormYearPage, NormesPage, NotFound,
     NoticePage, OpenSource, Privacy, ProfilePage, QuantumPage, RedactPage, ResetPasswordPage,
-    SearchPage, SourcesPage, Terms, TextesPage, ToolsPage,
+    SearchPage, Terms, TextesPage, ToolsPage,
 };
+
+#[cfg(feature = "ssr")]
+pub type CoverageFuture =
+    std::pin::Pin<Box<dyn std::future::Future<Output = Option<String>> + Send>>;
+#[cfg(feature = "ssr")]
+pub type CoverageReader = fn() -> CoverageFuture;
+
+#[cfg(not(brazil_overlay))]
+use crate::pages::SourcesPage;
+#[cfg(brazil_overlay)]
+#[path = "../../../overlay/web/sources.rs"]
+mod state_sources;
+#[cfg(brazil_overlay)]
+use state_sources::SourcesPage;
 
 /// Applies `.dark` before the first paint, from `lj-theme` else `prefers-color-scheme`.
 /// Placed BEFORE HydrationScripts/MetaTags so it runs before hydration.
