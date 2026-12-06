@@ -950,3 +950,66 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/acfcc4a85d66224f032565a2006cbffb.json
+  - path: overlay/fixtures/raw/mg_estadual/lei_24755_2024.html.gz
+    sha256: 201ecf11e258a49f02885a89e86ee76831f7a8149ac3d86f922c2193bd8867ed
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l24755_2024.html
+    fetched_at: '2026-12-06T05:37:28.578169+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_24756_2024.html.gz
+    sha256: b91f192486250252a92019de75ab5d9e0e68519178da4139a5f1acecaf9ba3ec
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l24756_2024.html
+    fetched_at: '2026-12-06T05:37:33.951500+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_24791_2024.html.gz
+    sha256: 844d11191f62c9339ef024c2c6cae9ec49e4391c756aad44593566f9ae3101be
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l24791_2024.html
+    fetched_at: '2026-12-06T05:37:38.633807+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_24967_2024.html.gz
+    sha256: b9bfe699802d540c0c9414a2a9d7f45ce2d11f8089ebb1e0eacb490e3d9004da
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l24967_2024.html
+    fetched_at: '2026-12-06T05:37:43.030428+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_24987_2024.html.gz
+    sha256: b8a26969b44304e5760b8c8fef47eb5e04105a75f49ccffcf056b7c535edd8bb
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l24987_2024.html
+    fetched_at: '2026-12-06T05:37:47.983944+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_25070_2024.html.gz
+    sha256: f433d1110c018b42143fd2575ce9fe926b875e87490de4aa03f18756b2d1b6d6
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25070_2024.html
+    fetched_at: '2026-12-06T05:37:52.574376+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_25071_2024.html.gz
+    sha256: 4a8f1180b5cf6caa7d4f1ab379c475158b21cf91ab777420589a7a3b5919ef10
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25071_2024.html
+    fetched_at: '2026-12-06T05:37:56.938821+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_25125_2024.html.gz
+    sha256: 80ee3180d6692a0002ea9076135719e97fe511491a65fc9ed28b8c5c4ff33ba2
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25125_2024.html
+    fetched_at: '2026-12-06T05:38:02.362148+00:00'
+    content_encoding: gzip

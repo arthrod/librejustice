@@ -119,7 +119,9 @@ def load_generation(db, state, run):
     db.execute("CREATE TEMP TABLE pending AS SELECT uid FROM reviewed")
     verify_pending(db, state / "ingest/corpus")
     if not sealed:
-        db.execute("INSERT INTO jl_reviewed_generation VALUES(true,%s)", (fingerprint,))
+        with db.transaction():
+            db.execute((Path(__file__).parents[1] / "native/state_sources.sql").read_text())
+            db.execute("INSERT INTO jl_reviewed_generation VALUES(true,%s)", (fingerprint,))
 
 
 @contextmanager
