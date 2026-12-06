@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from overlay.ingest.core.runner import InventoryResult, MANIFESTS_DIR
+from overlay.ingest.core.runner import InventoryResult, MANIFESTS_DIR, REPO_ROOT
 from overlay.ingest.core.state_adapter import StateCapture
 from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, start_article
 
@@ -12,7 +12,7 @@ from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, s
 def verified_body(content, profile):
     # Keep form feeds: RS is a complete gazette and several acts cross pages.
     output = subprocess.run(
-        ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
+        ["pdftotext", "-" + profile.get("extraction_order", "layout"), "-enc", "UTF-8", "-", "-"],
         input=content, capture_output=True, check=True, timeout=60,
     ).stdout.decode("utf-8")
     pages = output.split("\f")
@@ -20,6 +20,9 @@ def verified_body(content, profile):
         raise ValueError("Incomplete PDF page extraction")
     selected = pages[profile["page_start"] - 1:profile["page_end"]]
     lines = [" ".join(line.split()) for page in selected for line in page.splitlines()]
+    if prefix := profile.get("page_header_prefix"):
+        # The MT page header shares a line with the continuation of a species name.
+        lines = [line.removeprefix(prefix) for line in lines]
     if lines.count(profile["heading"]) != 1:
         raise ValueError("Expected unique official act heading")
     first = lines.index(profile["heading"])
@@ -52,6 +55,7 @@ class StateAdapter:
         survey = json.loads((MANIFESTS_DIR / "state-sources.json").read_bytes())
         row, = [row for row in survey if row["uf"] == uf.upper()]
         self.sample = row["sample"]
+        self.gazette = row["gazette"] if self.profile.get("text_capture") == "gazette" else None
         profile = self.profile
         self.identifier = f"urn:jl:{uf}_estadual:lei:{profile['date']};{profile['number']}"
         if (manifest["source_id"] != f"{uf}_estadual"
@@ -68,7 +72,11 @@ class StateAdapter:
     def fetch(self, act):
         raw = self.raw_input
         content = raw if isinstance(raw, bytes) else Path(raw).read_bytes()
-        return StateCapture(act, act["url"], content, act["fetched_at"])
+        dependencies = ()
+        if gazette := self.gazette:
+            dependencies = (StateCapture(gazette, gazette["url"], (REPO_ROOT / gazette["path"]).read_bytes(),
+                                         gazette["fetched_at"]),)
+        return StateCapture(act, act["url"], content, act["fetched_at"], dependencies)
 
     def status(self, act):
         # Neither original publication nor a commencement clause verifies current force.
@@ -79,7 +87,14 @@ class StateAdapter:
         if (capture.act != sample or capture.url != sample["url"]
                 or capture.fetched_at != sample["fetched_at"] or capture.sha256 != sample["sha256"]):
             raise ValueError("PDF capture differs from the frozen official sample")
-        text, articles = verified_body(capture.content, profile)
+        body_capture = capture
+        if gazette := self.gazette:
+            body_capture, = capture.dependencies
+            if (body_capture.act != gazette or body_capture.url != gazette["url"]
+                    or body_capture.fetched_at != gazette["fetched_at"]
+                    or body_capture.sha256 != gazette["sha256"]):
+                raise ValueError("Gazette differs from the frozen official edition")
+        text, articles = verified_body(body_capture.content, profile)
         reason = profile.get("metadata_only_reason")
         doc = {
             "id": self.identifier, "source_id": self.manifest["source_id"],
@@ -92,11 +107,13 @@ class StateAdapter:
             "fetched_at": capture.fetched_at, "schema_version": self.manifest["schema_version"],
             "capture": {"sha256": sample["sha256"], "media_type": "application/pdf",
                         "role": "original_text", "retrieved_at": capture.fetched_at},
-            "facsimile": {"source_url": capture.url, "capture_path": sample["path"],
+            "facsimile": {"source_url": body_capture.url, "capture_path": body_capture.act["path"],
                           "pages": profile["pages"], "article_page_start": profile["page_start"],
                           "article_page_end": profile["page_end"], "identity_method": "official_pdf_heading"},
             "record_url": sample["record_url"],
         }
+        if self.gazette:
+            doc["facsimile"].update(sha256=body_capture.sha256, fetched_at=body_capture.fetched_at)
         if publication := sample.get("publication_date") or sample.get("published_on"):
             doc["publication_date"] = publication
         if reason:
