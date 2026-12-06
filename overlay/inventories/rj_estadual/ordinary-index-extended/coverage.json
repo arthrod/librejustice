@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 102,
-    "metadata_only": 1662
+    "full_text": 108,
+    "metadata_only": 1656
   },
   "catalog_complete": false,
   "failed_records": [
