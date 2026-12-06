@@ -10,6 +10,8 @@ from overlay.ingest.parsers.statutory_articles import start_article
 
 
 AMENDMENT_SEQUENCES = {
+    # Law 55/1976 extends the three quoted scholarship provisions.
+    "ad74d1dbf8fd89ce5a87108d9d0f0313542c52209a87969970e8b7fa68726754": [1, 1, 2, 3, 2],
     # Law 96/1976 quotes articles 8, 48 and 274 of the amended legislation.
     "1d5bb24ee90f54cff91911d2da3373ca01f95ead30aa90607e0a736566adb9d5": [1, 8, 48, 2, 274, 3],
     # Law 155 quotes the leave provisions; Law 163 quotes the tax provision.
