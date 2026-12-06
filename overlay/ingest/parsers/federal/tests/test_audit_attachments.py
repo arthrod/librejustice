@@ -108,6 +108,15 @@ class AttachmentAuditTest(TestCase):
         self.assertTrue(self.audit(source.replace(", aprovada", ". Outra planta aprovada"))["gaps"])
         self.assertTrue(self.audit(source.replace(", aprovada", ", anexa a este decreto, aprovada"))["gaps"])
 
+    def test_budget_and_abbreviated_docket_references_identify_the_external_source(self):
+        for phrase in ("consignados em anexo ao Orçamento Geral da União",
+                       "planta DE-3200.00-8100-942-PNE 010, constante Proc. MME n° 27000.003361/88-05"):
+            self.assertEqual(self.audit(f"<p>{phrase}.</p>")["references"][0]["kind"], "external_reference")
+            self.assertTrue(self.audit(f"<p>{phrase}, conforme tabela deste decreto.</p>")["gaps"])
+        for phrase in ("consignados em anexo ao presente decreto",
+                       "planta DE-3200.00-8100-942-PNE 010, constante Proc. MME a identificar"):
+            self.assertTrue(self.audit(f"<p>{phrase}.</p>")["gaps"])
+
     def test_survey_plan_in_identified_agency_docket(self):
         reference = "planta constante do Processo PRONI N° 43000.101104/87-50"
         self.assertEqual(self.audit(f"<p>{reference}.</p>")["references"][0]["kind"], "external_reference")
