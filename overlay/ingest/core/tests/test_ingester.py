@@ -876,3 +876,23 @@ def test_hydration_error_rejects_refresh_even_with_tolerant_threshold(tmp_path, 
     assert code != 0
     assert any("publisher unavailable" in message for message in report["errors"])
     assert _read_store(store) == []
+
+
+def test_resume_verifies_inventory_prefix(tmp_path):
+    from overlay.ingest.core.runner import run_ingest
+
+    first, second = _load_fixture_records()
+    args = dict(manifest_path=FIXTURE_STUB_MANIFEST, store_dir=tmp_path, batch_size=1)
+
+    def interrupt(number, state):
+        raise InterruptedError
+
+    with pytest.raises(InterruptedError):
+        run_ingest(**args, raw_input=[first, second], on_batch_commit=interrupt)
+    for changed in ([second, first], []):
+        code, report = run_ingest(**args, raw_input=changed, resume=True)
+        assert code != 0
+        assert "prefix" in " ".join(report["errors"]).lower()
+        assert not _read_store(tmp_path)
+    assert run_ingest(**args, raw_input=[first, second], resume=True)[0] == 0
+    assert {row["id"] for row in _read_store(tmp_path)} == {first["id"], second["id"]}
