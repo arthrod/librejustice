@@ -35,9 +35,11 @@ CENTERED_DATELINES = {
 VETERANS_DAY_390 = "40bc94dbc3b61082a8574de9f81298a28007436472272eb3e0903c10e9e07ba2"
 POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
 FORENSIC_STAFFING_550 = "cfbb64f96b6dc8d144ced5af608fc3b2c8e2e10d358669fe202964dea3ee9d27"
+SPLIT_HEADING_552 = "5aec2997a0805673d3f592353cfbd8016e3e28ed22395ef6bfc0fe9306741a73"
 SPLIT_HEADING_553 = "53651a7debb8bebf7f3817a341e76f50050aaedb35033a5c9696124ec8e39bc4"
 TAX_APPEALS_547 = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70"
 AMENDMENT_SEQUENCES = {
+    SPLIT_HEADING_552: [1, 7, 2, 7, 3, 11, 4, 13, 5, 6],
     TAX_APPEALS_547: [1, 255, 256, 260, 263, 265, 266, 267, 268, 271, 2, 3, 4],
     # Law 484 prints the quoted provision in regular weight before the new paragraph.
     "5308c223a447831937d6b375f553ae65a34db2b14bdf69c35056d2c7ad3bed72": [1, 11, 2],
@@ -184,7 +186,7 @@ def extract(body):
     date = datetime.strptime(act_date[1], "%m/%d/%Y").date()
     if date.year != int(identity[2]):
         raise ValueError("conflicting ALERJ identity years")
-    if digest == SPLIT_HEADING_553:
+    if digest in {SPLIT_HEADING_552, SPLIT_HEADING_553}:
         # The publisher splits the law label, number and date across font runs.
         section = re.sub(
             r'<b><font face="Arial">LEI N</font></b><font face="Arial">º</font>'
@@ -806,6 +808,11 @@ def parse(raw_input, manifest):
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
     if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544}:
         doc["consolidated"] = True
+    if digest == SPLIT_HEADING_552:
+        doc["publisher_edition_note"] = (
+            "A edição da ALERJ imprime marcas vermelhas «V» após trechos dos arts. 1º a 4º. "
+            "A captura não identifica o significado dessas marcas."
+        )
     if digest == SPLIT_HEADING_553:
         doc.update(date_source="publisher_heading", printed_signature_date="1982-07-09",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 8 de julho de 1982. "
