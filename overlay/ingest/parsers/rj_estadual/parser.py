@@ -739,6 +739,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # The staffing schedules in Law 699 do not reliably pair class labels with counts.
+    "cf21b6794c6054c12e2e3f49e40ab354805aea4b9b16bb6659dd9e68b19ec705": "unverifiable_staffing_annex_table_alignment",
     # The 1984 budget and the 1984–1986 investment budget omit their detailed schedules.
     "2829dc69c11d53db40deb9354357850273615d49ad509acd3718ce3e9292fcc1": "missing_detailed_budget_annexes",
     "3b87b69b353a029acae72f90c0e62eb41469e7fe2e6598d79ab6a76e575a29e1": "missing_investment_budget_annexes",
