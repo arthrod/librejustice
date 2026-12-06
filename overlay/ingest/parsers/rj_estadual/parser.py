@@ -21,7 +21,9 @@ TAX_FEES_383 = "0bb666936f4812db6952d15feaa4fdd90b5f2a69d6a5fa70cae7b8091deaa82e
 ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0243b13ef"
 FIRST_INSTANCE_420 = "4f2d741c621484be3bfda0abdf9bab23c1d2bd6fa36a9bea77888edd1f320fee"
 DEVELOPMENT_COUNCIL_421 = "33b7f1c9a4a8638c735264a637d56ef83b93135f0489f73d1f9b26dc062d667c"
+BAND_OFFICERS_457 = "74e0fe648d1d5df1d9f630b41d606b14eeef535b11a6564ed3c865505e9395b9"
 AMENDMENT_SEQUENCES = {
+    BAND_OFFICERS_457: [1, 6, 15, 18, 2],
     # Laws 386 and 454 print the quoted provisions in regular weight.
     "dd3f769d6840bc2ea70061251d37314ecefe3126cdbc3b8beba78ec5445995e0": [1, 65, 2],
     "94e72b83515494749a1f4dc3e7294f60f3a81467edca74a34b267849872db50c": [1, 1, 2],
@@ -274,6 +276,11 @@ def extract(body):
         if [int(number) for _, number in markers] != reviewed_sequence:
             raise ValueError("unexpected quoted ALERJ provisions")
         markers = [markers[0], *markers[-14:]]
+    if digest == BAND_OFFICERS_457:
+        # ALERJ bolds the three provisions quoted inside article 1.
+        if [int(number) for _, number in markers] != reviewed_sequence:
+            raise ValueError("unexpected quoted articles in ALERJ Law 457")
+        markers = [markers[0], markers[-1]]
     if digest == TAX_FEES_383:
         # Article 2 quotes twelve Tax Code provisions in bold.
         if [int(number) for _, number in markers] != reviewed_sequence:
@@ -350,6 +357,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # The staffing act ends after the signature and omits Annexes I–II and Tables I–II.
+    "828d6eab2a77e70ef360c46c7980b127129a3c48584c22ad21608d773c192c10": "missing_legislative_staffing_schedules",
     "2d226eac20dcb2af427cb75b580fcdf10478c061322cfcde8b934317882ca172": "military_police_statute_consolidation_requires_review",
     INVESTMENT_BUDGET_376: "missing_investment_budget_annexes",
     "e78b0ed9425ef3af27cd135cddfd5e4af1ddb64650487ea2a7506f0fd00e8b6a": "missing_penitentiary_pay_annex_i",
