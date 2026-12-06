@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from overlay.ingest.core.publisher_archive import observe
 from overlay.ingest.core.publisher_http import PublisherClient
 from overlay.ingest.parsers.rj_estadual.inventory import parse_page
+from overlay.ingest.parsers.rj_estadual.status import evidence, verified
 
 ORIGIN = "https://www3.alerj.rj.gov.br"
 FIRST = "/CONTLEI.NSF/LeiOrdInt?OpenForm&Count=15&ResortAscending=0"
@@ -25,6 +26,7 @@ def enumerate_pages(root, limit=None, client=None):
     start = 1
     target = FIRST
     records = {}
+    statuses = {}
     pages = []
     overlap = 0
     while True:
@@ -34,6 +36,15 @@ def enumerate_pages(root, limit=None, client=None):
         if not rows.keys() - records.keys() or any(records[i] != rows[i] for i in shared):
             raise ValueError("unstable or repeated ALERJ pagination")
         overlap += len(shared)
+        receipt = json.loads((Path(root) / "receipts" / (key + ".json")).read_bytes())
+        for act, row in rows.items():
+            label = row["publisher_status"]
+            valid_identity = row["year"] is not None and row["number"].isdigit() and int(row["number"]) > 0
+            statuses[act] = {
+                "status": verified(label) if valid_identity else "unknown",
+                "evidence": evidence(receipt, "Status", label),
+                **({} if valid_identity else {"reason": "missing numbered and dated law identity"}),
+            }
         records.update(rows)
         pages.append(start)
         if not following:
@@ -48,7 +59,7 @@ def enumerate_pages(root, limit=None, client=None):
     return {"complete": start is None, "next_start": start, "pages": pages, "count": len(records),
             "overlapping_rows": overlap, "counts_by_year": dict(sorted(Counter(
                 str(row["year"] or "unknown") for row in records.values()).items())),
-            "records": records}
+            "records": records, "statuses": statuses}
 
 
 if __name__ == "__main__":
