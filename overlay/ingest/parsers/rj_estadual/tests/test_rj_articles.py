@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 7883
-    assert report["inventory_count"] == 7882
+    assert report["inventory"]["catalogue_records"] == 7939
+    assert report["inventory_count"] == 7938
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -111,6 +111,13 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert main in law535["source_url"] and alias in law535["publisher_aliases"][0]["source_url"]
     assert any(item["id"] == alias and item.get("canonical_id") == law535["id"]
                for item in report["inventory"]["excluded"])
+    for number, article_count, status in [("549", 3, "in_force"), ("551", 2, "revoked")]:
+        law, = [d for d in docs if d["number"] == number and d.get("title", "").startswith(f"LEI Nº {number}, DE 30 DE JUNHO DE 1982")]
+        assert law["id"].endswith(f"1982-06-30;{number}")
+        assert (law["catalogue_date"], law["date_source"]) == ("1982-07-30", "signed_original")
+        assert law["publication_date"] == "1982-07-01"
+        assert len(law["articles"]) == article_count
+        assert law["status"] == status
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
