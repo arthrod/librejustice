@@ -8,6 +8,7 @@ COPY apps apps
 COPY overlay/locales overlay/locales
 COPY overlay/web overlay/web
 COPY overlay/manifests/state-sources.json overlay/manifests/state-sources.json
+COPY overlay/config overlay/config
 ENV CC=clang CXX=clang++ CARGO_PROFILE_DEV_DEBUG=0 CARGO_BUILD_JOBS=4 JL_OVERLAY=1
 ARG JL_JUDICIARY=0
 RUN cargo build --locked -p lj-ingest -p lj-server
