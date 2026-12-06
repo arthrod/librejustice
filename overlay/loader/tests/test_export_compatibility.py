@@ -158,3 +158,24 @@ def test_revoked_act_with_open_article_version_reaches_index_and_dated_answer(tm
         reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path, as_of=day)
         assert reply["citation_details"][0]["status"] == expected
         assert bool(reply["quotes"]) == (expected == "superseded")
+
+
+def test_annex_cannot_establish_commencement_for_enclosing_law():
+    from overlay.ingest.parsers.federal.official_sources import _act_commencement
+
+    article = {"number": "4", "title_path": "ANEXO II",
+               "text": "Art. 4º Este decreto entra em vigor na data de sua publicação."}
+    assert _act_commencement([article], "2020-01-01") is None
+
+
+def test_act_revocation_preserves_verified_earlier_vacatio(tmp_path):
+    version = {
+        "text": "Art. 1º Aplicação futura.", "effective_from": "2026-11-01",
+        "effective_to": "2026-12-03", "status": "not_yet_in_force", "amended_by": None,
+        "evidence": "commencement_clause",
+    }
+    seed(tmp_path, status="revoked", articles=[{
+        "number": "1", "text": version["text"], "history": "verified", "versions": [version],
+    }])
+    reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path, as_of="2026-12-01")
+    assert reply["citation_details"][0]["status"] == "not_yet_in_force"
