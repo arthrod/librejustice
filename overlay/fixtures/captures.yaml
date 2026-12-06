@@ -2645,3 +2645,10 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/b7c6d76551e6043c032565a10067bfe3.json
+
+  - path: overlay/fixtures/raw/sapl/am/6631.pdf
+    sha256: f87af7dc99fe4f06308a5e375f99e40ca4c0bbe6a407824e3827097dd737ab5d
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/1993/6631/6631_texto_integral.pdf
+    fetched_at: "2026-12-06T08:11:56.819286+00:00"

@@ -163,6 +163,25 @@ def normalize_record(uf, row, page, page_sha256, manifest, *, include_acquisitio
             raise ValueError(f"{uf.upper()} inventory conflicts with the verified law")
         doc.update(original)
         doc.pop("metadata_only_reason", None)
+    if uf == "am" and identity == 6631 and include_acquisition:
+        pdf = ROOT / "overlay/fixtures/raw/sapl/am/6631.pdf"
+        url = "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/1993/6631/6631_texto_integral.pdf"
+        if (str(number), act_date, row.get("texto_integral")) == ("2177", "1993-01-12", url.replace("https:", "http:", 1)):
+            digest = sha256(pdf.read_bytes()).hexdigest()
+            if digest != "f87af7dc99fe4f06308a5e375f99e40ca4c0bbe6a407824e3827097dd737ab5d":
+                raise ValueError("Amazonas Law 2177 facsimile digest mismatch")
+            lines = [
+                "Art. 1º - É assegurada a todos as entidades reconhecidas de utilidade pública na forma da Lei Estadual nº 86/63 a publicação gratuita no Diário Oficial do Estado do Amazonas dos atos necessários à sua atividade regular.",
+                "Art. 2º - Revogadas as disposições em contrário, esta Lei entrará em vigor na data de sua publicação.",
+            ]
+            text = "\n".join(lines)
+            fetched = "2026-12-06T08:11:56.819286+00:00"
+            doc.pop("metadata_only_reason")
+            doc.update(availability="full_text", text=text, date_source="original_text", source_url=url,
+                       fetched_at=fetched, articles=[start_article(str(i), line, []) for i, line in enumerate(lines, 1)],
+                       capture=dict(sha256=digest, media_type="application/pdf", role="original_text", retrieved_at=fetched),
+                       facsimile=dict(capture_path=str(pdf.relative_to(ROOT)), page=1, method="reviewed_transcription",
+                                      transcription_sha256=sha256(text.encode()).hexdigest()))
     if uf == "ac" and identity in (1196, 1513) and include_acquisition:
         _apply_reviewed_acre_budget(doc, row)
     if uf == "ac" and identity == 2508:
