@@ -24,6 +24,9 @@ from . import result_cache
 from .assembly_titles import unique_registrations, registered_caption
 
 
+HTML_REVISION = 2
+
+
 def fold(text):
     return " ".join(unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower().split())
 
@@ -301,12 +304,14 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
     if (base.get("capture") or {}).get("role") == "inventory" and "source_situation" in base:
         result["status_evidence"] = {"source_url": base["source_url"], "capture": base["capture"],
                                      "title": base["title"]}
+    for field in ("commencement_date", "retroactive_effects_from"):
+        result.pop(field, None)
+        if media == "text/html" and field in parsed:
+            result[field] = parsed[field]
     if media == "text/html":
-        if parsed.get("commencement_date"):
-            result["commencement_date"] = parsed["commencement_date"]
         if parsed["status"] == "revoked":
             result["status"] = "revoked"
-        result["alesp_markup_revision"] = 1
+        result["alesp_markup_revision"] = HTML_REVISION
     return result
 
 
@@ -350,7 +355,7 @@ def recover_capture(db, root, doc, *, has_assets, has_gazette=False, unique_subj
                     and doc.get("source_url") and doc.get("text", "").strip()
                     and any(isinstance(a, dict) and a.get("text", "").strip() for a in articles))
         unchanged = row and row[0] == "captured" and row[2] == capture.get("sha256")
-        replay_markup = capture.get("media_type") == "text/html" and not doc.get("alesp_markup_revision")
+        replay_markup = capture.get("media_type") == "text/html" and doc.get("alesp_markup_revision") != HTML_REVISION
         if evidence and (not row or row[0] != "captured" or (unchanged and not replay_markup)):
             return doc, "previously_verified"
         # Rebuild from the official catalogue summary before parsing updated bytes.

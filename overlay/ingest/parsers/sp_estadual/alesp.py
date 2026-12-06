@@ -53,6 +53,16 @@ def status_observation_date(doc):
     return (capture.get("retrieved_at") or doc.get("fetched_at") or "")[:10]
 
 
+def provision_repeal_observation(doc, article):
+    dates = []
+    if doc.get("status") == "revoked":
+        dates.append(status_observation_date(doc))
+    if article.get("status") == "revoked":
+        capture = doc.get("capture") or {}
+        dates.append((capture.get("retrieved_at") or doc.get("fetched_at") or "")[:10])
+    return min((stamp for stamp in dates if stamp), default="")
+
+
 def version_status(doc, version):
     if ((doc.get("source_situation") in {"2", "3", "4", "6"} or doc.get("status") == "revoked")
             and version["status"] == "in_force" and not version.get("effective_to")):
@@ -1298,7 +1308,8 @@ def parse_act_html(
     }
     if pub_date is not None:
         doc["publication_date"] = pub_date
-        doc.update(publication_clause(articles, pub_date))
+        if role == "original_text":
+            doc.update(publication_clause(articles, pub_date))
     commencement = _extract_commencement_from_articles(articles, pub_date)
     if commencement:
         doc["commencement_date"] = commencement[0]
@@ -1772,9 +1783,8 @@ def resolve_article_at(
             "effective_to": None, "amended_by": None,
         }
 
-    observed = status_observation_date(doc)
-    act_revoked = doc.get("status") == "revoked" and observed and as_of >= observed
-    if act_revoked or (matched_art.get("status") == "revoked" and as_of == (doc.get("fetched_at") or "")[:10]):
+    observed = provision_repeal_observation(doc, matched_art)
+    if observed and as_of >= observed:
         return {
             "doc_id": doc.get("id"), "article": matched_art["number"], "as_of": as_of,
             "text": matched_art["text"], "status": "revoked", "history": "unavailable",
@@ -1803,6 +1813,8 @@ def resolve_article_at(
         eff_to = ver.get("effective_to")
         if eff_from <= as_of and (eff_to is None or as_of <= str(eff_to)):
             status = version_status(doc, ver)
+            if observed and status in {"in_force", "superseded"} and (not eff_to or eff_to >= observed):
+                status = "unknown"
             return {
                 "doc_id": doc.get("id"),
                 "article": matched_art["number"],
