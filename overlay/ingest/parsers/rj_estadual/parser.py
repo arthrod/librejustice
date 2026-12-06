@@ -735,6 +735,9 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # The 1984 budget and the 1984–1986 investment budget omit their detailed schedules.
+    "2829dc69c11d53db40deb9354357850273615d49ad509acd3718ce3e9292fcc1": "missing_detailed_budget_annexes",
+    "3b87b69b353a029acae72f90c0e62eb41469e7fe2e6598d79ab6a76e575a29e1": "missing_investment_budget_annexes",
     # Law 692 repeats the Article 4 deadline under one of two Article 5 labels.
     "9a1aa9a5d0f5aef37bcb40e2bf8233f80e35800027889d0929f660ba19e8ae2d": "duplicate_article_5_in_publisher_edition",
     # Law 675 opens with the promulgation formula and bill number of Law 673.
