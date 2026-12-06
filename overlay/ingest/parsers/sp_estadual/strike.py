@@ -15,18 +15,43 @@ def decoration(style):
         return "line-through" in declarations[-1].lower().split()
 
 
+def top_level_rules(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    # Leave conditional (@media, @supports) declarations to the renderer. A
+    # print-only deletion is not evidence about the displayed legal text.
+    start = depth = 0
+    selectors = ""
+    for token in re.finditer(r""""(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[{};]""", css):
+        delimiter = token[0]
+        if delimiter == "{":
+            if depth == 0:
+                selectors = css[start:token.start()].strip()
+                body = token.end()
+            depth += 1
+        elif delimiter == "}" and depth:
+            depth -= 1
+            if depth == 0:
+                if not selectors.startswith("@"):
+                    yield selectors, css[body:token.start()]
+                start = token.end()
+        elif delimiter == ";" and depth == 0:
+            start = token.end()
+
+
 class StrikeMarkup:
     def __init__(self):
         self.stack = []
         self.rules = []
-        self.seen = False
+        self.screen_stylesheet = True
 
     @property
     def struck(self):
         return bool(self.stack and self.stack[-1][1])
 
     def stylesheet(self, css):
-        for selectors, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        if not self.screen_stylesheet:
+            return
+        for selectors, declarations in top_level_rules(css):
             value = decoration(declarations)
             if value is None:
                 continue
@@ -36,6 +61,8 @@ class StrikeMarkup:
                     self.rules.append((match[1].lower() if match[1] else None, match[2], value))
 
     def start(self, tag, attrs):
+        if tag == "style":
+            self.screen_stylesheet = (attrs.get("media") or "").strip().lower() in {"", "all", "screen"}
         if tag in VOID:
             return
         if tag in CLOSE_PARAGRAPH:
@@ -50,7 +77,6 @@ class StrikeMarkup:
             if matches:
                 value = max(matches)[2]
         marked = marked or bool(value)
-        self.seen |= marked
         self.stack.append((tag, self.struck or marked))
 
     def end(self, tag):

@@ -105,3 +105,33 @@ def test_official_fixture_hashes_are_replayable():
     for receipt in json.loads((RAW / "s2/captures.json").read_text()):
         raw = gzip.decompress((RAW / "s2" / receipt["file"]).read_bytes())
         assert hashlib.sha256(raw).hexdigest() == receipt["sha256"]
+
+
+@pytest.mark.parametrize(("css", "deleted"), [
+    ("@media print { .old { text-decoration:line-through } }", False),
+    ("/* Senate printer stylesheet */ .old { text-decoration:line-through }", True),
+])
+def test_stylesheet_comments_and_conditional_print_rules(css, deleted):
+    doc = parse("<html><head><style>" + css + "</style></head><body>"
+                '<p class="old">Artigo 1º - Texto anterior.</p>'
+                "<p>Artigo 2º - Esta lei entra em vigor.</p></body></html>")
+    assert ("1" not in {a["number"] for a in doc["articles"]}) is deleted
+
+
+def test_annex_heading_alone_does_not_establish_an_operative_act():
+    doc = parse("<html><body><h1>LEI 1</h1><p>ANEXO I</p><p>Sem dispositivo.</p></body></html>")
+    assert doc["availability"] == "metadata_only"
+
+
+def test_an_ambiguous_new_capture_keeps_the_prior_observation(monkeypatch):
+    from overlay.ingest.parsers.sp_estadual import normalize
+
+    original = {"availability": "full_text", "text": "Texto original", "articles": [],
+                "capture": {"sha256": "a" * 64, "role": "original_text"}, "fetched_at": "2025-01-01"}
+    candidate = {"availability": "metadata_only", "official_body_capture": {"sha256": "b" * 64}}
+    reason = "unclosed deletion obscures remaining ALESP text"
+    monkeypatch.setattr(normalize, "recover_capture", lambda *args, **kw: (candidate, reason))
+    row, state = normalize.recover(None, None, original)
+    assert state == "previously_verified"
+    assert row["text"] == original["text"] and row["fetched_at"] == original["fetched_at"]
+    assert row["pending_capture_review"] == {"reason": reason, **candidate["official_body_capture"]}
