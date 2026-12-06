@@ -19,6 +19,7 @@ allowed_core_files:
   - packages/lj-dtos/src/lib.rs
   - packages/lj-api/Cargo.toml
   - packages/lj-api/src/config.rs
+  - packages/lj-api/src/legi.rs
   - packages/lj-api/src/routes.rs
   - packages/lj-api/src/state.rs
   - packages/lj-api/src/lib.rs

@@ -2964,16 +2964,40 @@ async fn search_textes_uncached(
     let jurisdictions = searched_jurisdictions(q, &stated_orders, &home);
     // The citation lands on the index before any name is resolved, and a landing
     // consumes the query by construction: nothing is left to search.
-    let cited = match cites {
+    let mut cited = match cites {
         true => repo_hits.cited_articles(q, &home, at).await?,
         false => Vec::new(),
     };
-    let identified = match cites && cited.is_empty() {
+    cited.retain(|row| source.is_none_or(|expected| row.source == expected));
+    let mut identified = match cites && cited.is_empty() {
         true => identified_texts(&repo_hits, q, &jurisdictions).await?,
         false => IdentifiedTexts::default(),
     };
+    if let Some(source) = source {
+        // Whole-text identity rows carry no article source. Check membership
+        // using the same publisher and corpus filters as the browse endpoint.
+        let mut matching = Vec::new();
+        for row in identified.texts {
+            if text_uid.as_ref().is_some_and(|uid| *uid != row.text_uid) {
+                continue;
+            }
+            let filters = lj_store::repository::ArticleBrowseFilters {
+                home: &home,
+                text_uid: Some(&row.text_uid),
+                jurisdictions: &stated,
+                source: Some(source),
+                category,
+                at,
+                valid_from,
+            };
+            if !repo_hits.list_texts(filters, 1, 0).await?.is_empty() {
+                matching.push(row);
+            }
+        }
+        identified.texts = matching;
+    }
     let named = named_text(state, &repo_hits, q).await?;
-    let designation = match cites && cited.is_empty() {
+    let mut designation = match cites && cited.is_empty() {
         true => {
             let filters = lj_store::repository::ArticleBrowseFilters {
                 home: &home,
@@ -2990,6 +3014,9 @@ async fn search_textes_uncached(
         }
         false => None,
     };
+    if let (Some(source), Some(designation)) = (source, designation.as_mut()) {
+        designation.articles.retain(|row| row.source == source);
+    }
     let (pinned, pinned_more) = match route_articles(mode, cited, designation, identified) {
         ArticleRoute::Reference(rows) => {
             let read_from = match answers_place {
