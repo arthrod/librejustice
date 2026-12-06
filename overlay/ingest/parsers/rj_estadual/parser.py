@@ -1194,6 +1194,9 @@ def parse(raw_input, manifest):
         if digest == PAYROLL_LEVELING_680:
             opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas")
             doc.update(publication_clause([{"text": opening}], publication))
+        if digest == "333161758997bbd2b57e5fc0d8e5388cd165ebb3e168941bfa344f0bfd4857d6":
+            opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas")
+            doc.update(publication_clause([{"text": opening}], publication))
         if digest == PROSECUTOR_FINANCE_624:
             # Article 7 follows the fixed commencement date with a separate repeal.
             opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas as disposições em contrário")
