@@ -37,3 +37,13 @@ def test_raw_ledger_and_unpublished_cache(tmp_path):
     source.with_name(source.name + "-wal").write_bytes(b"nonempty")
     with pytest.raises(ValueError, match="WAL"):
         list(stream_rows(editions["acquisition"]))
+
+
+def test_malformed_unwanted_rows_are_not_silently_skipped(tmp_path):
+    state, unified = tmp_path / "state", tmp_path / "unified"
+    state.mkdir()
+    unified.mkdir()
+    (state / "sp_estadual.jsonl").write_text('{"id":"urn:jl:unusable"}\n')
+    (edition,) = discover_editions(state, unified)
+    with pytest.raises(ValueError, match="row 1 has invalid id_norma"):
+        list(stream_rows(edition, {"19"}))
