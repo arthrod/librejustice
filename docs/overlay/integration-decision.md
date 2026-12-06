@@ -31,6 +31,12 @@ allowed_core_files:
   - apps/lj-ingest/src/pipeline/slugs.rs
   - mcp/lj_mcp.py
   - mcp/test_lj_mcp.py
+  - apps/lj-ingest/src/main.rs
+  - apps/lj-ingest/src/pipeline/mod.rs
+  - apps/lj-ingest/src/pipeline/court_sites.rs
+  - apps/lj-ingest/src/pipeline/stj.rs
+  - packages/lj-parse/src/court_sites.rs
+  - packages/lj-norm/src/applicability.rs
   - packages/lj-store/src/repository/similar.rs
 ```
 
@@ -50,25 +56,7 @@ The approved client and test paths preserve the consultation date when the origi
 
 ## Original judicial features (2026-12-03, #108)
 
-The judiciary series branches from the legislation split. Its opt-in implementation
-and fixtures are on `codex/plan2-parked-judiciary`. The pre-judiciary legislation
-baseline is `29135e3`, the parent of the first STJ replay commit. The original
-interleaved stack remains available at `29e6803`.
-
-| Formerly approved path | Legislation decision |
-|---|---|
-| `apps/lj-ingest/src/main.rs` | Reverted. The separate stack registers the STJ command. |
-| `apps/lj-ingest/src/pipeline/mod.rs` | Reverted. The module and export belong to the STJ loader. |
-| `apps/lj-ingest/src/pipeline/court_sites.rs` | Reverted. Only STJ called the extracted candidate helper. |
-| `apps/lj-ingest/src/pipeline/stj.rs` | Removed. This entire loader consumes joined STJ deliveries. |
-| `packages/lj-parse/src/court_sites.rs` | Reverted. Native court registration and decision HTML parsing travel with the court corpus. |
-| `packages/lj-norm/src/applicability.rs` | Reverted. The added mapping only routes the STJ gazette. |
-| `packages/lj-store/src/repository/similar.rs` | Kept. Its test compiles the bundled release migration. The historical individual SQL files no longer exist. |
-
-To verify the split, run `git diff --exit-code 29135e3 HEAD -- overlay/ingest/judiciary overlay/verification/stj`.
-To compare upstream merge conflicts, run `git merge-tree --write-tree --name-only REV d6f0ed3` for
-the previous legislation tip `1a9a457` and for the split tip. Compare the paths before
-the first blank line, excluding the tree hash.
+The seven approved paths connect the STJ importer to native decision extraction and storage, route the judicial gazette to Brazil, and exercise the original similar-decision index test against its consolidated migration.
 
 ## Rationale (Go/No-Go Analysis)
 

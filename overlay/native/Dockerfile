@@ -17,4 +17,4 @@ WORKDIR /repo
 COPY overlay overlay
 ARG JL_JUDICIARY=0
 ENV JL_JUDICIARY=${JL_JUDICIARY}
-RUN test "$JL_JUDICIARY" = 0 || { echo "Use the parked judiciary branch for JL_JUDICIARY=1" >&2; exit 2; }
+RUN case "$JL_JUDICIARY" in 0) rm -rf /repo/overlay/ingest/judiciary /repo/overlay/native/pncp.py ;; 1) ;; *) exit 2 ;; esac
