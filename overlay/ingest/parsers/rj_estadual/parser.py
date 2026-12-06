@@ -38,7 +38,9 @@ FORENSIC_STAFFING_550 = "cfbb64f96b6dc8d144ced5af608fc3b2c8e2e10d358669fe202964d
 SPLIT_HEADING_552 = "5aec2997a0805673d3f592353cfbd8016e3e28ed22395ef6bfc0fe9306741a73"
 SPLIT_HEADING_553 = "53651a7debb8bebf7f3817a341e76f50050aaedb35033a5c9696124ec8e39bc4"
 TAX_APPEALS_547 = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70"
+STAFFING_556 = "675ecde69bfff2c4bc259be8be8f3d56a9a5e519cc33f31209b5c0d6a49eb0ea"
 AMENDMENT_SEQUENCES = {
+    "ff385cb014b3172d058cf4b67452f4b2fb007960a28ce29d10f3c4b120f4d657": [1, 2, 3, 4, 5, 6, 1, 3, 7],
     SPLIT_HEADING_552: [1, 7, 2, 7, 3, 11, 4, 13, 5, 6],
     TAX_APPEALS_547: [1, 255, 256, 260, 263, 265, 266, 267, 268, 271, 2, 3, 4],
     # Law 484 prints the quoted provision in regular weight before the new paragraph.
@@ -482,6 +484,13 @@ def extract(body):
             article["text"] = " ".join((article["text"][:note.start()] + article["text"][note.end():]).split())
             article["editorial_notes"] = [note[1]]
         articles[22]["text"] = re.sub(r"\*II - \.+", "II - (Revogado)", articles[22]["text"], count=1)
+    if digest == STAFFING_556:
+        _, heading, annex = article_section[1].partition("ANEXO A QUE SE REFERE A ART.1º.")
+        if not heading or not annex:
+            raise ValueError("missing IASERJ staffing annex in ALERJ Law 556")
+        lines = [line.strip() for line in re.findall(r"<font[^>]*>([^<]+)</font>", annex, re.I)]
+        rows = [" | ".join(re.split(r" {2,}", line)) for line in lines]
+        articles.append(start_article("anexo", heading + "\n" + "\n".join(rows), []))
     if digest == FORENSIC_STAFFING_550:
         first = articles[0]
         wording, marker, note = first["text"].partition(" *(")

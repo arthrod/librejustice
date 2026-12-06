@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 7981
-    assert report["inventory_count"] == 7980
+    assert report["inventory"]["catalogue_records"] == 8009
+    assert report["inventory_count"] == 8008
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -129,6 +129,14 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert [a["text"].count("” V") for a in pension["articles"]] == [1, 1, 2, 1, 0, 0]
     assert "1º de fevereiro de 1983" in pension["articles"][4]["text"]
     assert "marcas vermelhas" in pension["publisher_edition_note"]
+    law555, = [d for d in docs if d["number"] == "555" and d["availability"] == "full_text"]
+    assert [article["number"] for article in law555["articles"]] == list("1234567")
+    assert all(label in law555["articles"][5]["text"] for label in ("Art. 1", "Art. 3"))
+    law556, = [d for d in docs if d["number"] == "556" and d["date"] == "1982-08-11"]
+    assert [article["number"] for article in law556["articles"]] == ["1", "2", "3", "anexo"]
+    schedule = law556["articles"][-1]["text"]
+    assert "Assistente II | 08" in schedule and "Chefe de Setor | 03" in schedule
+    assert "TOTAL | 54" in schedule
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
