@@ -20,6 +20,8 @@ from typing import Any
 import yaml
 
 from .annexes import References, SEAL_DIGESTS, text_gaps
+
+from overlay.ingest.parsers.federal.senate_inventory import elements, resolve_status
 from overlay.ingest.parsers.federal.legalize_br import (
     DATE_RE,
     LEXML_URN_RE,
@@ -618,19 +620,6 @@ def _annotate_commencement_versions(
                 ]
 
 
-def _derive_senado_status(doc_el: ET.Element) -> str:
-    for vide in doc_el.findall(".//vide"):
-        comment = (vide.findtext("comentario") or "").lower()
-        if ("revogação" in comment or "revogacao" in comment) and (
-            "norma no todo" in comment or "revogação total" in comment or "revogacao total" in comment
-        ):
-            return "revoked"
-    obs = (doc_el.findtext("observacao") or "").lower()
-    if "revogada no todo" in obs or "norma revogada" in obs:
-        return "revoked"
-    return "in_force"
-
-
 _CAMARA_HEADER_RE = re.compile(
     r"(LEI(?:\s+COMPLEMENTAR|\s+DELEGADA)?|DECRETO-LEI|DECRETO\s+LEGISLATIVO|DECRETO|MEDIDA\s+PROVIS[ÓO]RIA|EMENDA\s+CONSTITUCIONAL)"
     r"\s+N[ºo°]?\s*([\d.]+)\s*,\s*DE\s+(\d{1,2})[ºo°]?\s+DE\s+([a-zç]+)\s+DE\s+(\d{4})",
@@ -749,7 +738,7 @@ def parse_camara_html_document(
         "articles": articles,
         "consolidated": bool(consolidated),
         "availability": availability,
-        "status": "in_force" if articles else "unknown",
+        "status": "unknown",
         "licence": str(
             manifest.get("licence_note")
             or "Public Domain (Brazilian federal legislation, Lei 9.610/1998 Art. 8o IV)"
@@ -784,7 +773,7 @@ def parse_senado_document(
     """Build a normalized-document dict from a Senado XML (+ optional HTML) payload."""
     senado_xml = payload.get("senado_xml")
     doc_el: ET.Element | None = None
-    if isinstance(senado_xml, str) and senado_xml.strip():
+    if isinstance(senado_xml, (str, bytes)) and senado_xml.strip():
         root = ET.fromstring(senado_xml)
         doc_el = root.find(".//documento")
 
@@ -792,8 +781,11 @@ def parse_senado_document(
     url_doc = (ident.findtext("urlDocumento") if ident is not None else None) or ""
 
     urn = str(payload.get("urn") or "").strip()
-    if not urn and "urn=" in url_doc:
-        urn = url_doc.split("urn=", 1)[1].strip()
+    resolved = urllib.parse.parse_qs(urllib.parse.urlsplit(url_doc).query).get("urn", [])
+    if resolved and urn and resolved != [urn]:
+        raise ValueError(f"Senado identity disagrees with requested URN {urn}: {resolved}")
+    if not urn and len(resolved) == 1:
+        urn = resolved[0]
 
     doc_type = ""
     doc_date = ""
@@ -857,11 +849,12 @@ def parse_senado_document(
 
     gaps = _publication_gaps(html_body, full_text, articles)
     availability = "metadata_only" if gaps else "full_text"
-    status = _derive_senado_status(doc_el) if doc_el is not None else "unknown"
+    history = [elements(v) for v in doc_el.findall("./vides/vide")] if doc_el is not None else []
     if not source_url:
         source_url = SENADO_URN_URL.format(urn=urn)
 
     fetched_at = str(payload.get("fetched_at") or "").strip() or now_iso_utc()
+    status, decisive = resolve_status(history, fetched_at[:10])
     pub_date = _extract_senado_publication_date(doc_el)
     if pub_date is None and isinstance(html_body, str) and html_body.strip():
         pub_date = _extract_dou_publication_date(html_body)
@@ -870,8 +863,8 @@ def parse_senado_document(
         raw_cap = capture_bytes
     elif isinstance(html_body, str) and html_body.strip():
         raw_cap = html_body.encode("utf-8")
-    elif isinstance(senado_xml, str):
-        raw_cap = senado_xml.encode("utf-8")
+    elif isinstance(senado_xml, (str, bytes)):
+        raw_cap = senado_xml.encode() if isinstance(senado_xml, str) else senado_xml
     else:
         raw_cap = b""
 
@@ -914,6 +907,14 @@ def parse_senado_document(
     if pub_date is not None:
         doc["publication_date"] = pub_date
     if doc_el is not None:
+        xml_bytes = senado_xml.encode() if isinstance(senado_xml, str) else senado_xml
+        doc["act_history"] = history
+        doc["status_evidence"] = {
+            "source_url": SENADO_URN_URL.format(urn=urn),
+            "sha256": hashlib.sha256(xml_bytes).hexdigest(),
+            "vide_indexes": decisive,
+            "publications": [elements(pub) for pub in doc_el.findall("./publicacoes/publicacao")],
+        }
         original_date = next((
             _parse_ddmmyyyy(pub.findtext("data"))
             for pub in doc_el.findall(".//publicacao")
@@ -983,7 +984,7 @@ def fetch_and_parse_urn(
         "urn": urn,
         "url": pub_url,
         "fetched_at": now_iso_utc(),
-        "senado_xml": xml_bytes.decode("utf-8", errors="replace"),
+        "senado_xml": xml_bytes,
     }
     return parse_senado_document(
         payload,
@@ -1041,6 +1042,20 @@ def resolve_article_at(
         }
 
     versions = matched_art.get("versions")
+    if doc.get("status") == "revoked" and doc.get("status_evidence"):
+        observed = doc.get("status_observed_at", doc["fetched_at"])[:10]
+        closed_window = any(
+            version.get("effective_to") and version["effective_to"] < observed
+            and (version.get("effective_from") or "") <= as_of <= version["effective_to"]
+            for version in versions or []
+        )
+        if not closed_window:
+            return {
+                "doc_id": doc["id"], "article": matched_art["number"], "as_of": as_of,
+                "text": "", "status": "revoked" if as_of >= observed else "unknown",
+                "history": "unavailable", "evidence": doc["status_evidence"],
+                "effective_from": None, "effective_to": None, "amended_by": None,
+            }
     if matched_art.get("history") != "verified" or not isinstance(versions, list) or not versions:
         return {
             "doc_id": doc.get("id"),

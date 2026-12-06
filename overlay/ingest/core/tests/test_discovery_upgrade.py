@@ -53,3 +53,27 @@ def test_alesp_inventory_revocation_updates_status_and_keeps_text_capture(tmp_pa
     assert stored["status"] == "revoked" and stored["capture"] == original["capture"]
     assert stored["status_evidence"]["capture"] == inventory["capture"]
     assert store.upsert(inventory) == "duplicate"
+
+
+def test_federal_record_refresh_preserves_earlier_wording_and_status_observation(tmp_path):
+    from overlay.ingest.parsers.federal.official_sources import parse_senado_document
+    from overlay.loader.corpus import corpus_document
+
+    urn = "urn:lex:br:federal:decreto:1988-05-03;96007"
+    xml = """<root><documento><identificacao><urlDocumento>https://normas.leg.br/?urn=URN</urlDocumento>
+        </identificacao><vides><vide><codnormaposterior>570701</codnormaposterior>
+        <edicao>13836914</edicao><comentario>Declaração de Revogação Permanente da Norma no Todo</comentario>
+        </vide></vides></documento></root>""".replace("URN", urn)
+    doc = parse_senado_document({"urn": urn, "senado_xml": xml, "fetched_at": "2026-12-05T00:00:00Z"}, {})
+    store = JsonlStore("federal", tmp_path)
+    old = dict(doc, availability="full_text", fetched_at="2026-10-01T00:00:00Z", status="unknown",
+               text="Art. 1º Texto.", articles=[{"number": "1", "text": "Art. 1º Texto."}],
+               capture={"role": "original_text", "sha256": "a" * 64})
+    old.pop("status_evidence")
+    store.upsert(old)
+    assert store.upsert(doc) == "updated"
+    stored, = store.records()
+    assert stored["capture"] == old["capture"] and stored["text"] == old["text"]
+    assert stored["status_evidence"]["sha256"] == doc["capture"]["sha256"]
+    assert corpus_document(stored)["articles"][0]["versions"][-1]["date_debut"] == "2026-12-05"
+    assert store.upsert(doc) == "duplicate"

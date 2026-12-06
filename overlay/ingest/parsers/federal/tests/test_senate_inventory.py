@@ -114,3 +114,17 @@ def test_publisher_denial_stops_before_inventory_request():
     with pytest.raises(HTTPError):
         client(f"{BASE}/lista?ano=1990")
     assert calls == ["https://legis.senado.leg.br/robots.txt"]
+
+
+def test_frozen_tier_a_status_replays_official_detail(tmp_path):
+    from overlay.ingest.parsers.federal import senate_inventory
+
+    freeze(tmp_path, 1990, 1990, fetch=captures().__getitem__)
+    row, = senate_inventory.tier_a_status(tmp_path)
+    assert row["senate_id"] == "549954" and row["status"] == "not_verified"
+    assert row["status_evidence"]["sha256"] == hashlib.sha256(CDC).hexdigest()
+    assert len(row["act_history"]) == 117
+    capture = tmp_path / "blobs" / row["status_evidence"]["sha256"][:2] / row["status_evidence"]["sha256"]
+    capture.write_bytes(CDC + b" ")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        list(senate_inventory.tier_a_status(tmp_path))

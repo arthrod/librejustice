@@ -139,6 +139,68 @@ def detail(data, row):
     }
 
 
+def resolve_status(history, observed):
+    """Resolve publisher declarations in publication order, without assigning effect dates."""
+    labels = {
+        "Declaração de Revogação Permanente da Norma no Todo": "revoked",
+        "Declaração de Revigoração Permanente da Norma no Todo": "in_force",
+    }
+    decisions = []
+    for index, link in enumerate(history):
+        label = link.get("comentario", "")
+        if "norma no todo" not in label.casefold():
+            continue
+        status = labels.get(label, "unknown")
+        if (not str(link.get("codnormaposterior", "")).isdecimal()
+                or not str(link.get("edicao", "")).isdecimal() or link.get("itens")):
+            status = "unknown"
+        try:
+            published = datetime.strptime(link.get("datapub", ""), "%d/%m/%Y").date().isoformat()
+        except ValueError:
+            published = None
+            if link.get("datapub"):
+                status = "unknown"
+        if published and published > observed:
+            status = "unknown"
+        decisions.append((published, index, status))
+    if not decisions:
+        return "unknown", []
+    if len(decisions) > 1:
+        if any(day is None for day, _, _ in decisions):
+            return "unknown", [i for _, i, _ in decisions]
+        latest = max(day for day, _, _ in decisions)
+        decisions = [entry for entry in decisions if entry[0] == latest]
+    statuses = {status for _, _, status in decisions}
+    return statuses.pop() if len(statuses) == 1 else "unknown", [i for _, i, _ in decisions]
+
+
+def tier_a_status(directory):
+    """Replay completed annual inventories and yield F5 decisions with their receipts."""
+    directory = Path(directory)
+    manifest = (directory / "inventory.json").read_bytes()
+    if (directory / "inventory.sha256").read_text().strip() != sha256(manifest).hexdigest() + "  inventory.json":
+        raise ValueError("inventory manifest hash mismatch")
+    for year, info in json.loads(manifest)["years"].items():
+        rows = previous_rows(directory, info)
+        raw_list, receipt = capture(directory, f"year/{year}", f"{BASE}/lista?ano={year}", None)
+        listed, _ = listing(raw_list, int(year))
+        if receipt != info["list_capture"] or rows.keys() != listed.keys():
+            raise ValueError(f"incomplete annual inventory for {year}")
+        for uid, act in listed.items():
+            if act["tier"] != "A":
+                continue
+            raw, receipt = capture(directory, f"act/{uid}", f"{BASE}/{uid}", None)
+            if receipt != rows[uid]["detail_capture"]:
+                raise ValueError(f"detail receipt mismatch for {uid}")
+            record = detail(raw, act)
+            updated = documents(raw, "DetalheDocumento")[0].findtext("dataAtualizacao", "")
+            status, indexes = resolve_status(record["vides"], updated[:10])
+            yield {**act, "status": "not_verified" if status == "unknown" else status,
+                   "act_history": record["vides"], "status_evidence": {
+                       "source_url": receipt["url"], "sha256": receipt["sha256"],
+                       "vide_indexes": indexes, "publications": record["publications"]}}
+
+
 def previous_rows(root, info):
     raw = (root / info["file"]).read_bytes()
     if sha256(raw).hexdigest() != info["sha256"]:
@@ -266,7 +328,13 @@ def main():
     parser.add_argument("--contact", help="contact email for identified online collection; omit for offline replay")
     parser.add_argument("--annual-sample", action="store_true",
                         help="reuse the December 2026 sample lists for historical replay")
+    parser.add_argument("--tier-a-status", action="store_true",
+                        help="emit status and evidence as JSONL from a frozen generation, offline")
     args = parser.parse_args()
+    if args.tier_a_status:
+        for row in tier_a_status(args.directory):
+            print(json.dumps(row, ensure_ascii=False))
+        return
     fetch = SenateClient(args.contact) if args.contact else None
     if args.annual_sample:
         fetch = with_annual_sample(fetch)

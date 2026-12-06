@@ -79,3 +79,8 @@ def test_catalogued_camara_edition_is_identified_from_the_captured_heading(tmp_p
         "sha256": hashlib.sha256(raw).hexdigest(),
     }]}))
     assert sources._camara_publications(tmp_path) == {"urn:lex:br:federal:lei:2020-01-10;12345": url}
+
+def test_offline_record_rejects_status_links_for_a_different_act():
+    xml = "<root><documento><identificacao><urlDocumento>https://normas.leg.br/?urn=urn:lex:br:federal:decreto:1988-03-10;95804</urlDocumento></identificacao></documento></root>"
+    with pytest.raises(ValueError, match="identity"):
+        sources.parse_senado_document({"senado_xml": xml, "urn": "urn:lex:br:federal:decreto:1988-03-09;95803"}, {})
