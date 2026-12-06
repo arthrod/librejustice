@@ -3,14 +3,14 @@ from pathlib import Path
 
 from overlay.ingest.core.runner import InventoryResult
 from overlay.verification.ro_publication import verified_publication
-from .records import al_survey_document, is_bill, normalize_record
+from .records import survey_document, is_bill, normalize_record
 from .replay import replay_inventory
 
 
 def parse_snapshot(raw_input, manifest, *, include_acquisition=True):
     uf = manifest["source_id"].removesuffix("_estadual")
-    if uf == "al" and Path(raw_input).is_file():
-        doc = al_survey_document(manifest, raw_input)
+    if uf in ("al", "am") and Path(raw_input).is_file():
+        doc = survey_document(manifest, raw_input)
         return InventoryResult(1, [doc], index_count=manifest["index_count_query"]["inventory_count"]), {"status": "partial", "unique_ids": 1}
     evidence, captured = replay_inventory(uf, Path(raw_input))
     excluded = []

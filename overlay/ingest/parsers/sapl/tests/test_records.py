@@ -87,3 +87,13 @@ class RecordTests(unittest.TestCase):
         self.assertTrue(records.is_bill(bill))
         with self.assertRaises(ValueError):
             normalize("ro", bill, digest)
+
+
+def test_amazonas_keeps_the_reviewed_survey_identity():
+    import yaml
+    manifest = yaml.safe_load((ROOT / "overlay/manifests/am_estadual.yaml").read_bytes())
+    row = {"id": 15281, "ano": 2026, "numero": "8637", "__str__": "Lei Ordinária nº 8.637",
+           "data": "2026-11-30", "link_detail_backend": "/norma/15281", "texto_integral": manifest["text_source"]}
+    doc = records.normalize_record("am", row, 1, "a" * 64, manifest)
+    assert doc["id"] in manifest["core_set"] and len(doc["articles"]) == 8
+    assert doc["publisher_record"] == row
