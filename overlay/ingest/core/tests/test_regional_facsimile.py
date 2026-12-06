@@ -23,12 +23,13 @@ def test_frozen_sample_via_source_entry_point(uf, last_article, tmp_path, capsys
     sample = SURVEY[uf]["sample"]
     assert main(["--source", source, "--store-dir", str(tmp_path)]) == 0
     report = json.loads(capsys.readouterr().out)
-    expected = 4068 if uf == "al" else 1
+    expected = {"al": 4068, "am": 15044}.get(uf, 1)
     assert report["inventory_count"] == report["valid"] == expected
     assert report["core_set_present"] == 1
-    assert report["full_text"] == int(last_article is not None)
+    expected_full = 3 if uf == "am" else int(last_article is not None)
+    assert report["full_text"] == expected_full
     assert report["metadata_only"] == expected - report["full_text"]
-    assert (report["coverage_ratio"] == 1) == (uf == "al")
+    assert (report["coverage_ratio"] == 1) == (uf in {"al", "am"})
     docs = map(json.loads, (tmp_path / f"{source}.jsonl").read_text().splitlines())
     doc, = [row for row in docs if row["capture"]["sha256"] == sample["sha256"]]
     assert doc["status"] == "unknown"
