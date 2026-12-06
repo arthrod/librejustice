@@ -123,6 +123,12 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert budget["printed_signature_date"] == "1982-07-09"
     assert budget["publication_date"] == "1982-07-19"
     assert [article["number"] for article in budget["articles"]] == ["1", "2"]
+    pension, = [d for d in docs if d["number"] == "552" and d["date"] == "1982-06-30"]
+    assert pension["publication_date"] == "1982-07-01"
+    assert [article["number"] for article in pension["articles"]] == list("123456")
+    assert [a["text"].count("” V") for a in pension["articles"]] == [1, 1, 2, 1, 0, 0]
+    assert "1º de fevereiro de 1983" in pension["articles"][4]["text"]
+    assert "marcas vermelhas" in pension["publisher_edition_note"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
