@@ -104,3 +104,13 @@ def test_express_replacement_of_another_laws_article_is_not_a_fourth_article():
     law = next(d for d in docs if d["number"] == "14")
     assert [a["number"] for a in law["articles"]] == ["1", "2", "3"]
     assert "Art.11" in law["articles"][0]["text"]
+
+
+def test_1978_promulgation_dates_and_cited_decree_article():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = {d["number"]: d for d in resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents}
+    for number in ("183", "184", "185"):
+        assert [a["number"] for a in docs[number]["articles"]] == ["1", "2"]
+        assert "CLAUDIO MOACYR" not in docs[number]["articles"][1]["text"]
+    assert "Art. 12 - O capital social" in docs["184"]["articles"][0]["text"]

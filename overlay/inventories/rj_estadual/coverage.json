@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 14,
-    "metadata_only": 210
+    "full_text": 18,
+    "metadata_only": 206
   },
   "catalog_complete": false,
   "inventory_count": 225,
