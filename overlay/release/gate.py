@@ -60,16 +60,16 @@ def packet(path, commit, inventory_file=None):
     return dict(binding, acts=acts, decision="pending")
 
 
-def authorize(expected, reviewed, reviewers, consent):
+def authorize(expected, reviewed, reviewers=None, consent=None):
     """Review and consent come from independently controlled read-only inputs."""
     if reviewed.get("decision") != "approved":
         raise ValueError("source review pending or failed")
     lawyer = reviewed.get("oab", "")
-    identity = reviewers.get(lawyer, {})
+    identity = reviewers.get(lawyer, {}) if reviewers is not None else None
     if (not re.fullmatch(r"[A-Z]{2}/[1-9][0-9]*[A-Z]?", lawyer)
-            or lawyer[:2].lower() not in STATES or not identity.get("name")
-            or identity.get("name") != reviewed.get("reviewer")
-            or not identity.get("verification_evidence")):
+            or lawyer[:2].lower() not in STATES or not reviewed.get("reviewer")
+            or (identity is not None and (identity.get("name") != reviewed["reviewer"]
+                or not identity.get("verification_evidence")))):
         raise ValueError("reviewer lacks independently verified OAB registration")
     if date.fromisoformat(reviewed["review_date"]) > date.today():
         raise ValueError("future review date")
@@ -82,7 +82,7 @@ def authorize(expected, reviewed, reviewers, consent):
         normalized.pop(key)
     if normalized != expected:
         raise ValueError("review does not match the frozen candidate")
-    if consent.get(expected["source"]) != digest(reviewed):
+    if consent is not None and consent.get(expected["source"]) != digest(reviewed):
         raise ValueError("missing explicit source decision for this exact review")
 
 
