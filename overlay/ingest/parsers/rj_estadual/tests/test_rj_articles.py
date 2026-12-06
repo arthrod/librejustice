@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 9129
-    assert report["inventory_count"] == 9128
+    assert report["inventory"]["catalogue_records"] == 9143
+    assert report["inventory_count"] == 9142
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -275,7 +275,7 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
         law, = [d for d in docs if d["number"] == number and d["date"] == "1982-12-20"]
         assert law["printed_signature_date"] == "1982-12-21"
         assert law["publication_date"] == law["commencement_date"] == "1982-12-22"
-    for number in ("636", "638"):
+    for number in ("636", "638", "639"):
         law, = [d for d in docs if d["number"] == number and d["date"] == "1982-12-23"]
         assert law["printed_signature_date"] == "1982-12-27"
         assert law["publication_date"] == law["commencement_date"] == "1982-12-29"
@@ -1518,3 +1518,20 @@ def test_paragraph_delimited_alerj_acts_preserve_their_outer_articles():
             assert "Art. 146 -" in articles[2]["text"]
         else:
             assert "1º de janeiro de 1983" in articles[-1]["text"]
+
+
+def test_meier_lodge_law_uses_replacement_article_without_losing_original():
+    import gzip
+
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    captures = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    raw = gzip.decompress(
+        (captures / "ab87684ffacdf1f2c7253dee41452e70e66c279cb3e0f68cbdc87cd95226815c.gz").read_bytes()
+    )
+    _, number, _, articles, _, rendition = extract(raw)
+    assert number == "639"
+    assert [article["number"] for article in articles] == ["1", "2"]
+    assert articles[0]["text"] == "Art. 1º - É concedido o Título de Utilidade Pública a Loja Méier - AMORC, com sede neste Estado."
+    assert articles[0]["editorial_notes"] == ["Nova redação dada pela Lei nº 693/1983."]
+    assert "Art. 1º - É concedido o Título de Utilidade Pública a LOJA CAPÍTULO MÉIER-AMORC" in rendition

@@ -1,26 +1,26 @@
 {
   "source_id": "rj_estadual",
   "status": "partial",
-  "generated_at": "2026-12-06T18:55:35Z",
-  "total": 9128,
-  "valid": 9128,
+  "generated_at": "2026-12-06T18:57:39Z",
+  "total": 9142,
+  "valid": 9142,
   "invalid": 0,
   "duplicate": 0,
-  "new": 9128,
+  "new": 9142,
   "updated": 0,
-  "inventory_count": 9128,
-  "full_text": 596,
-  "metadata_only": 8532,
+  "inventory_count": 9142,
+  "full_text": 597,
+  "metadata_only": 8545,
   "failed": 0,
   "failed_records": [],
-  "store_count": 9128,
-  "non_consolidated_count": 9106,
-  "non_consolidated": 9106,
+  "store_count": 9142,
+  "non_consolidated_count": 9119,
+  "non_consolidated": 9119,
   "core_set_total": 1,
   "core_set_present": 1,
   "missing_core_set": [],
   "core_set_coverage": 1.0,
-  "index_count": 9128,
+  "index_count": 9142,
   "coverage_ratio": 1.0,
   "invalid_ratio": 0.0,
   "invalid_ratio_threshold": 0.0,
@@ -29,7 +29,7 @@
   "errors": [],
   "inventory": {
     "status": "partial",
-    "catalogue_records": 9129,
+    "catalogue_records": 9143,
     "excluded": [
       {
         "id": "99c5dfbca0b119d383257e68007a0959",
@@ -43,10 +43,10 @@
         "canonical_id": "urn:lex:br;rio.de.janeiro:estadual:lei:1982-03-23;535"
       }
     ],
-    "records_sha256": "e738c9234f1d636e8329b073cf7994b2f6ead83012916bf4d6eb227716174f55",
-    "eligible_observed": 9128,
-    "next_start": 9129
+    "records_sha256": "5c1e0f19eca6be1085c8f7fd3c0fbeb0df29af802dc79845e80daf84465f90c6",
+    "eligible_observed": 9142,
+    "next_start": 9143
   },
-  "store_path": "/tmp/lj-rj-batch-1213/partial/rj_estadual.jsonl",
+  "store_path": "/tmp/lj-rj-batch-1214-retry/partial/rj_estadual.jsonl",
   "inventory_scope": "Numbered ordinary laws on the frozen ALERJ catalogue pages and verified individual originals. Pagination is incomplete. Excludes the unnumbered, undated placeholder."
 }
