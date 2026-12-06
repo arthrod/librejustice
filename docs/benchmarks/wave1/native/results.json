@@ -1,0 +1,1094 @@
+{
+  "images": {
+    "jl-plan2-legislation-cron:768e269": "sha256:b4521e047eef07f82a4f428b2e15df471c844d7f7d2fc2efd0c97ad26dc27c11",
+    "jl-upstream-108-pg:latest": "sha256:1945a200ab08a12c606431e29b81e10a25adb30d61e6b936789e206da7f1e18d"
+  },
+  "inputs": {
+    "baseline": {
+      "ba_estadual": {
+        "rows": 1,
+        "bytes": 19311,
+        "sha256": "2795ec711bb50f91643256600aeb7521ebdf1cf4f726bf440dd172f6fd5b7124"
+      },
+      "federal": {
+        "rows": 32,
+        "bytes": 4195844,
+        "sha256": "edd962f37480b2bcef69a49a614c77beeb7e52cc1cd562daf2a1c596fbd311a0"
+      },
+      "mg_estadual": {
+        "rows": 1,
+        "bytes": 2337,
+        "sha256": "25e022d6208dbf9143578fe161c4797f223022c5c966bb4692f11dbec392a130"
+      },
+      "pr_estadual": {
+        "rows": 1,
+        "bytes": 2079,
+        "sha256": "5fb57f5475af9193da40bcece52522a06b67ed41a68fe947d97db017b887ef1a"
+      },
+      "rj_estadual": {
+        "rows": 1,
+        "bytes": 2478,
+        "sha256": "c513b7d23f210768cb31a2af9bb8d9cfddd0d392c23e79c007a369e14f7eda5f"
+      },
+      "rs_estadual": {
+        "rows": 1,
+        "bytes": 3760,
+        "sha256": "fe44e61cfa19a583a229f2769fe5268d23c353f0dad381aea6bfe23dc45e30a1"
+      },
+      "sp_estadual": {
+        "rows": 32,
+        "bytes": 172041,
+        "sha256": "ff2b8ac3cb9614d33cb62829f79daf96ab9af855d36336c97540af444eb8c2db"
+      }
+    },
+    "refresh": {
+      "ba_estadual": {
+        "rows": 1,
+        "bytes": 19311,
+        "sha256": "2795ec711bb50f91643256600aeb7521ebdf1cf4f726bf440dd172f6fd5b7124"
+      },
+      "federal": {
+        "rows": 40,
+        "bytes": 4268889,
+        "sha256": "5e3cf63c1e141749ab99b42d6e35ec62480904faf415aad6e012b8429b0e5546"
+      },
+      "mg_estadual": {
+        "rows": 1,
+        "bytes": 2337,
+        "sha256": "25e022d6208dbf9143578fe161c4797f223022c5c966bb4692f11dbec392a130"
+      },
+      "pr_estadual": {
+        "rows": 1,
+        "bytes": 2079,
+        "sha256": "5fb57f5475af9193da40bcece52522a06b67ed41a68fe947d97db017b887ef1a"
+      },
+      "rj_estadual": {
+        "rows": 1,
+        "bytes": 2478,
+        "sha256": "c513b7d23f210768cb31a2af9bb8d9cfddd0d392c23e79c007a369e14f7eda5f"
+      },
+      "rs_estadual": {
+        "rows": 1,
+        "bytes": 3760,
+        "sha256": "fe44e61cfa19a583a229f2769fe5268d23c353f0dad381aea6bfe23dc45e30a1"
+      },
+      "sp_estadual": {
+        "rows": 40,
+        "bytes": 189718,
+        "sha256": "9884081e7fbf5b5d58787a6123e43031a97c36185dd60aba70bf38e7c22cd51a"
+      }
+    }
+  },
+  "trials": [
+    [
+      {
+        "phase": "baseline",
+        "applied": 69,
+        "seconds": 14.164797389006708,
+        "client_maxrss_bytes": 60686336,
+        "client_cgroup_peak_bytes": 106496000,
+        "wal_bytes": 35050416,
+        "before": {
+          "relations": {
+            "legal_text": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2990080
+            },
+            "legal_article": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2957312
+            },
+            "legal_toc_edge": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 40960
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 8192,
+            "referential_texts_pkey": 8192,
+            "legal_text_text_uid_key": 8192,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 8192,
+            "legal_text_nature_idx": 8192,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 8192,
+            "idx_legal_text_norm_catalogue": 8192,
+            "legal_text_bm25": 2899968,
+            "legal_article_pkey": 8192,
+            "idx_legal_article_vigueur": 8192,
+            "idx_legal_article_reading": 8192,
+            "legal_article_id_key": 8192,
+            "idx_legal_article_source_uid": 8192,
+            "idx_legal_article_reading_rank": 8192,
+            "idx_legal_article_reading_rank_stale": 8192,
+            "legal_article_bm25": 2899968,
+            "legal_toc_edge_pkey": 8192,
+            "idx_legal_toc_edge_text": 8192,
+            "idx_legal_toc_edge_child_uid": 8192,
+            "idx_legal_toc_edge_child_cid": 8192,
+            "idx_legal_toc_edge_art_num": 8192,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968
+          },
+          "db_cgroup_peak_bytes": 666042368,
+          "database_bytes": 211982015
+        },
+        "after": {
+          "relations": {
+            "legal_text": {
+              "rows": 69,
+              "table_bytes": 73728,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2705,
+              "table_bytes": 14278656,
+              "index_bytes": 8257536
+            },
+            "legal_toc_edge": {
+              "rows": 3239,
+              "table_bytes": 950272,
+              "index_bytes": 1466368
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 69,
+              "table_bytes": 4685824,
+              "index_bytes": 49152
+            },
+            "jl_native_applied": {
+              "rows": 69,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 417792,
+            "idx_legal_article_vigueur": 393216,
+            "idx_legal_article_reading": 401408,
+            "legal_article_id_key": 188416,
+            "idx_legal_article_source_uid": 401408,
+            "idx_legal_article_reading_rank": 458752,
+            "idx_legal_article_reading_rank_stale": 98304,
+            "legal_article_bm25": 5898240,
+            "legal_toc_edge_pkey": 565248,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 434176,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 352256,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 32768,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 730812416,
+          "database_bytes": 238917311
+        }
+      },
+      {
+        "phase": "refresh",
+        "applied": 16,
+        "seconds": 2.063445067993598,
+        "client_maxrss_bytes": 57413632,
+        "client_cgroup_peak_bytes": 73494528,
+        "wal_bytes": 1686176,
+        "before": {
+          "relations": {
+            "legal_text": {
+              "rows": 69,
+              "table_bytes": 73728,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2705,
+              "table_bytes": 14278656,
+              "index_bytes": 8257536
+            },
+            "legal_toc_edge": {
+              "rows": 3239,
+              "table_bytes": 950272,
+              "index_bytes": 1466368
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 69,
+              "table_bytes": 4685824,
+              "index_bytes": 49152
+            },
+            "jl_native_applied": {
+              "rows": 69,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 417792,
+            "idx_legal_article_vigueur": 393216,
+            "idx_legal_article_reading": 401408,
+            "legal_article_id_key": 188416,
+            "idx_legal_article_source_uid": 401408,
+            "idx_legal_article_reading_rank": 458752,
+            "idx_legal_article_reading_rank_stale": 98304,
+            "legal_article_bm25": 5898240,
+            "legal_toc_edge_pkey": 565248,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 434176,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 352256,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 32768,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 730812416,
+          "database_bytes": 238917311
+        },
+        "after": {
+          "relations": {
+            "legal_text": {
+              "rows": 85,
+              "table_bytes": 90112,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2788,
+              "table_bytes": 14557184,
+              "index_bytes": 8372224
+            },
+            "legal_toc_edge": {
+              "rows": 3325,
+              "table_bytes": 950272,
+              "index_bytes": 1531904
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 85,
+              "table_bytes": 4792320,
+              "index_bytes": 57344
+            },
+            "jl_native_applied": {
+              "rows": 85,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 450560,
+            "idx_legal_article_vigueur": 409600,
+            "idx_legal_article_reading": 417792,
+            "legal_article_id_key": 196608,
+            "idx_legal_article_source_uid": 417792,
+            "idx_legal_article_reading_rank": 483328,
+            "idx_legal_article_reading_rank_stale": 98304,
+            "legal_article_bm25": 5898240,
+            "legal_toc_edge_pkey": 589824,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 458752,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 368640,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 40960,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 730812416,
+          "database_bytes": 239523519
+        }
+      },
+      {
+        "phase": "unchanged",
+        "applied": 0,
+        "seconds": 0.244576249999227,
+        "client_maxrss_bytes": 40050688,
+        "client_cgroup_peak_bytes": 44294144,
+        "wal_bytes": 15376,
+        "before": {
+          "relations": {
+            "legal_text": {
+              "rows": 85,
+              "table_bytes": 90112,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2788,
+              "table_bytes": 14557184,
+              "index_bytes": 8372224
+            },
+            "legal_toc_edge": {
+              "rows": 3325,
+              "table_bytes": 950272,
+              "index_bytes": 1531904
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 85,
+              "table_bytes": 4792320,
+              "index_bytes": 57344
+            },
+            "jl_native_applied": {
+              "rows": 85,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 450560,
+            "idx_legal_article_vigueur": 409600,
+            "idx_legal_article_reading": 417792,
+            "legal_article_id_key": 196608,
+            "idx_legal_article_source_uid": 417792,
+            "idx_legal_article_reading_rank": 483328,
+            "idx_legal_article_reading_rank_stale": 98304,
+            "legal_article_bm25": 5898240,
+            "legal_toc_edge_pkey": 589824,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 458752,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 368640,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 40960,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 730812416,
+          "database_bytes": 239523519
+        },
+        "after": {
+          "relations": {
+            "legal_text": {
+              "rows": 85,
+              "table_bytes": 90112,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2788,
+              "table_bytes": 14557184,
+              "index_bytes": 8372224
+            },
+            "legal_toc_edge": {
+              "rows": 3325,
+              "table_bytes": 950272,
+              "index_bytes": 1531904
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 85,
+              "table_bytes": 4792320,
+              "index_bytes": 57344
+            },
+            "jl_native_applied": {
+              "rows": 85,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 450560,
+            "idx_legal_article_vigueur": 409600,
+            "idx_legal_article_reading": 417792,
+            "legal_article_id_key": 196608,
+            "idx_legal_article_source_uid": 417792,
+            "idx_legal_article_reading_rank": 483328,
+            "idx_legal_article_reading_rank_stale": 98304,
+            "legal_article_bm25": 5898240,
+            "legal_toc_edge_pkey": 589824,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 458752,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 368640,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 40960,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 730812416,
+          "database_bytes": 239531711
+        }
+      }
+    ],
+    [
+      {
+        "phase": "baseline",
+        "applied": 69,
+        "seconds": 21.14870563900331,
+        "client_maxrss_bytes": 58589184,
+        "client_cgroup_peak_bytes": 115499008,
+        "wal_bytes": 46373400,
+        "before": {
+          "relations": {
+            "legal_text": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2990080
+            },
+            "legal_article": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2957312
+            },
+            "legal_toc_edge": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 40960
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 8192,
+            "referential_texts_pkey": 8192,
+            "legal_text_text_uid_key": 8192,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 8192,
+            "legal_text_nature_idx": 8192,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 8192,
+            "idx_legal_text_norm_catalogue": 8192,
+            "legal_text_bm25": 2899968,
+            "legal_article_pkey": 8192,
+            "idx_legal_article_vigueur": 8192,
+            "idx_legal_article_reading": 8192,
+            "legal_article_id_key": 8192,
+            "idx_legal_article_source_uid": 8192,
+            "idx_legal_article_reading_rank": 8192,
+            "idx_legal_article_reading_rank_stale": 8192,
+            "legal_article_bm25": 2899968,
+            "legal_toc_edge_pkey": 8192,
+            "idx_legal_toc_edge_text": 8192,
+            "idx_legal_toc_edge_child_uid": 8192,
+            "idx_legal_toc_edge_child_cid": 8192,
+            "idx_legal_toc_edge_art_num": 8192,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968
+          },
+          "db_cgroup_peak_bytes": 684621824,
+          "database_bytes": 211982015
+        },
+        "after": {
+          "relations": {
+            "legal_text": {
+              "rows": 69,
+              "table_bytes": 81920,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2705,
+              "table_bytes": 14311424,
+              "index_bytes": 8249344
+            },
+            "legal_toc_edge": {
+              "rows": 3239,
+              "table_bytes": 950272,
+              "index_bytes": 1466368
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 69,
+              "table_bytes": 4685824,
+              "index_bytes": 49152
+            },
+            "jl_native_applied": {
+              "rows": 69,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 417792,
+            "idx_legal_article_vigueur": 393216,
+            "idx_legal_article_reading": 401408,
+            "legal_article_id_key": 188416,
+            "idx_legal_article_source_uid": 401408,
+            "idx_legal_article_reading_rank": 458752,
+            "idx_legal_article_reading_rank_stale": 98304,
+            "legal_article_bm25": 5890048,
+            "legal_toc_edge_pkey": 565248,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 434176,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 352256,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 32768,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 757153792,
+          "database_bytes": 238950079
+        }
+      },
+      {
+        "phase": "refresh",
+        "applied": 16,
+        "seconds": 1.4942720479884883,
+        "client_maxrss_bytes": 57081856,
+        "client_cgroup_peak_bytes": 69935104,
+        "wal_bytes": 904488,
+        "before": {
+          "relations": {
+            "legal_text": {
+              "rows": 69,
+              "table_bytes": 81920,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2705,
+              "table_bytes": 14311424,
+              "index_bytes": 8249344
+            },
+            "legal_toc_edge": {
+              "rows": 3239,
+              "table_bytes": 950272,
+              "index_bytes": 1466368
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 69,
+              "table_bytes": 4685824,
+              "index_bytes": 49152
+            },
+            "jl_native_applied": {
+              "rows": 69,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 417792,
+            "idx_legal_article_vigueur": 393216,
+            "idx_legal_article_reading": 401408,
+            "legal_article_id_key": 188416,
+            "idx_legal_article_source_uid": 401408,
+            "idx_legal_article_reading_rank": 458752,
+            "idx_legal_article_reading_rank_stale": 98304,
+            "legal_article_bm25": 5890048,
+            "legal_toc_edge_pkey": 565248,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 434176,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 352256,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 32768,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 757153792,
+          "database_bytes": 238950079
+        },
+        "after": {
+          "relations": {
+            "legal_text": {
+              "rows": 85,
+              "table_bytes": 90112,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2788,
+              "table_bytes": 14598144,
+              "index_bytes": 8355840
+            },
+            "legal_toc_edge": {
+              "rows": 3325,
+              "table_bytes": 950272,
+              "index_bytes": 1531904
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 85,
+              "table_bytes": 4792320,
+              "index_bytes": 57344
+            },
+            "jl_native_applied": {
+              "rows": 85,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 442368,
+            "idx_legal_article_vigueur": 409600,
+            "idx_legal_article_reading": 417792,
+            "legal_article_id_key": 196608,
+            "idx_legal_article_source_uid": 417792,
+            "idx_legal_article_reading_rank": 475136,
+            "idx_legal_article_reading_rank_stale": 106496,
+            "legal_article_bm25": 5890048,
+            "legal_toc_edge_pkey": 589824,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 458752,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 368640,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 40960,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 757153792,
+          "database_bytes": 239548095
+        }
+      },
+      {
+        "phase": "unchanged",
+        "applied": 0,
+        "seconds": 0.2734040590003133,
+        "client_maxrss_bytes": 39997440,
+        "client_cgroup_peak_bytes": 43601920,
+        "wal_bytes": 15376,
+        "before": {
+          "relations": {
+            "legal_text": {
+              "rows": 85,
+              "table_bytes": 90112,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2788,
+              "table_bytes": 14598144,
+              "index_bytes": 8355840
+            },
+            "legal_toc_edge": {
+              "rows": 3325,
+              "table_bytes": 950272,
+              "index_bytes": 1531904
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 85,
+              "table_bytes": 4792320,
+              "index_bytes": 57344
+            },
+            "jl_native_applied": {
+              "rows": 85,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 442368,
+            "idx_legal_article_vigueur": 409600,
+            "idx_legal_article_reading": 417792,
+            "legal_article_id_key": 196608,
+            "idx_legal_article_source_uid": 417792,
+            "idx_legal_article_reading_rank": 475136,
+            "idx_legal_article_reading_rank_stale": 106496,
+            "legal_article_bm25": 5890048,
+            "legal_toc_edge_pkey": 589824,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 458752,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 368640,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 40960,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 757153792,
+          "database_bytes": 239548095
+        },
+        "after": {
+          "relations": {
+            "legal_text": {
+              "rows": 85,
+              "table_bytes": 90112,
+              "index_bytes": 3063808
+            },
+            "legal_article": {
+              "rows": 2788,
+              "table_bytes": 14598144,
+              "index_bytes": 8355840
+            },
+            "legal_toc_edge": {
+              "rows": 3325,
+              "table_bytes": 950272,
+              "index_bytes": 1531904
+            },
+            "legal_article_passage": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 66699264
+            },
+            "text_publication": {
+              "rows": 0,
+              "table_bytes": 8192,
+              "index_bytes": 2924544
+            },
+            "jl_native_observation": {
+              "rows": 85,
+              "table_bytes": 4792320,
+              "index_bytes": 57344
+            },
+            "jl_native_applied": {
+              "rows": 85,
+              "table_bytes": 49152,
+              "index_bytes": 16384
+            },
+            "jl_native_handoff": {
+              "rows": 1,
+              "table_bytes": 16384,
+              "index_bytes": 16384
+            }
+          },
+          "indexes": {
+            "idx_legal_text_title_key": 16384,
+            "referential_texts_pkey": 16384,
+            "legal_text_text_uid_key": 16384,
+            "idx_legal_text_eli": 8192,
+            "idx_legal_text_nor": 8192,
+            "idx_legal_text_instrument_key": 8192,
+            "legal_text_jurisdiction_idx": 16384,
+            "legal_text_nature_idx": 16384,
+            "legal_text_role_idx": 8192,
+            "idx_legal_text_slug_jurisdiction": 16384,
+            "idx_legal_text_norm_catalogue": 16384,
+            "legal_text_bm25": 2916352,
+            "legal_article_pkey": 442368,
+            "idx_legal_article_vigueur": 409600,
+            "idx_legal_article_reading": 417792,
+            "legal_article_id_key": 196608,
+            "idx_legal_article_source_uid": 417792,
+            "idx_legal_article_reading_rank": 475136,
+            "idx_legal_article_reading_rank_stale": 106496,
+            "legal_article_bm25": 5890048,
+            "legal_toc_edge_pkey": 589824,
+            "idx_legal_toc_edge_text": 57344,
+            "idx_legal_toc_edge_child_uid": 458752,
+            "idx_legal_toc_edge_child_cid": 57344,
+            "idx_legal_toc_edge_art_num": 368640,
+            "legal_article_passage_pkey": 8192,
+            "legal_article_passage_vec": 66666496,
+            "text_publication_pkey": 8192,
+            "text_publication_issue_idx": 8192,
+            "text_publication_id_key": 8192,
+            "text_publication_bm25": 2899968,
+            "jl_native_observation_pkey": 40960,
+            "jl_native_observation_uid_observed_key": 16384,
+            "jl_native_applied_pkey": 16384,
+            "jl_native_handoff_pkey": 16384
+          },
+          "db_cgroup_peak_bytes": 757153792,
+          "database_bytes": 239556287
+        }
+      }
+    ]
+  ]
+}
