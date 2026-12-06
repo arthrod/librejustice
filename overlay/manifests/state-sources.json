@@ -428,7 +428,6 @@
     "enumeration_documentation": "https://www.alerj.rj.gov.br/Alerj/Biblioteca",
     "partial_inventory": {
       "scope": "First 15 records in ALERJ ordinary laws, sorted by ascending number",
-      "year": 1975,
       "type": "lei",
       "count": 15,
       "act_ids": [
@@ -451,7 +450,11 @@
       "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=2&url=L0NPTlRMRUkuTlNGL0xlaU9yZEludD9PcGVuRm9ybSZDb3VudD0xNSZSZXNvcnRBc2NlbmRpbmc9MA%3D%3D",
       "path": "overlay/fixtures/raw/rj_estadual/ordinary_laws_page_1.html.gz",
       "sha256": "11b61cb5fec1d8202f9e53f3de73e0c5ed190d15cd57d3d7b22ccaed469658a3",
-      "fetched_at": "2026-12-06T04:35:02.399698+00:00"
+      "fetched_at": "2026-12-06T04:35:02.399698+00:00",
+      "counts_by_year": {
+        "1975": 14,
+        "unknown": 1
+      }
     }
   },
   {
