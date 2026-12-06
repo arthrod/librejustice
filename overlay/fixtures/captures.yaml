@@ -3483,3 +3483,10 @@ captures:
     role: original_text
     url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/2016/6/1353
     fetched_at: "2026-12-06T09:12:24.278407+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/12944.pdf
+    sha256: f6dbd9809c70add57fa36156f4e9395c36eea08b3960974649405606b4e9702f
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2023/12944/6646.pdf
+    fetched_at: "2026-12-06T08:22:55.714195+00:00"

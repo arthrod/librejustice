@@ -203,3 +203,17 @@ def test_aseel_promulgation_and_publication_supersede_the_catalogue_dates():
     assert doc["date"] == "2019-11-13" and doc["publication_date"] == "2019-11-28"
     assert "DOE de 28 de novembro de 2019" in doc["publisher_edition_note"]
     assert len(doc["articles"]) == 2 and "ASEEL" in doc["articles"][0]["text"]
+
+
+def test_amazonas_fee_tables_keep_page_ranges_and_express_commencement():
+    from overlay.ingest.parsers.sapl.am_fees import URL, apply_fee_facsimile
+    row = dict(id=12944, tipo=1, numero="6646", ano=2023, data="2023-12-15", texto_integral=URL)
+    doc = dict(publisher_record=row, availability="metadata_only", articles=[])
+    apply_fee_facsimile(doc)
+    assert doc["commencement_date"] == "2024-01-01" and doc["commencement_evidence"]["page"] == 9
+    assert [(t["first_page"], t["last_page"]) for t in doc["facsimile"]["tables"]] == [
+        (10, 11), (11, 11), (11, 12), (12, 13), (13, 15)]
+    assert doc["availability"] == "metadata_only" and doc["articles"] == []
+    changed = dict(publisher_record={**row, "texto_integral": URL + ".old"})
+    apply_fee_facsimile(changed)
+    assert "commencement_date" not in changed and "facsimile" not in changed
