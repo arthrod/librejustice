@@ -100,6 +100,17 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
     assert report["inventory"]["catalogue_records"] == 7771
+    assert report["inventory_count"] == 7770
+    alias = "ac627f1f3535910003256583006d4389"
+    main = "f432d58c97d3c1e403256583006d5f0d"
+    law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
+    assert law535["id"] == "urn:lex:br;rio.de.janeiro:estadual:lei:1982-03-23;535"
+    assert [a["number"] for a in law535["articles"]] == ["1", "2", "3"]
+    assert law535["publication_date"] == "1982-03-24"
+    assert law535["publisher_aliases"][0]["publisher_id"] == alias
+    assert main in law535["source_url"] and alias in law535["publisher_aliases"][0]["source_url"]
+    assert any(item["id"] == alias and item.get("canonical_id") == law535["id"]
+               for item in report["inventory"]["excluded"])
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
@@ -1109,3 +1120,26 @@ def test_publication_commencement_ignores_qualified_and_nested_clauses():
         "Art. 1º - O art. 27 passa a vigorar com a redação: " + direct,
     ):
         assert publication_clause([{"text": text}], date) == {}
+
+
+def test_verified_publisher_alias_rejects_divergent_edition():
+    import pytest
+    from overlay.ingest.parsers.rj_estadual.identity import merge_verified_aliases
+    from overlay.ingest.parsers.rj_estadual.parser import parse
+
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    editions = []
+    for key in ("f432d58c97d3c1e403256583006d5f0d", "ac627f1f3535910003256583006d4389"):
+        receipt = json.loads((archive / "receipts" / f"{key}.json").read_bytes())
+        doc, = parse(archive / "blobs" / f"{receipt['sha256']}.gz",
+                     {**manifest, "index_count_query": {"capture": receipt}})
+        editions.append(doc)
+    main, alias = editions
+    for change in (
+        {"articles": [{**alias["articles"][0], "text": "Different text"}, *alias["articles"][1:]]},
+        {"retroactive_effects_from": "1981-01-01"},
+        {"status": "revoked"},
+    ):
+        with pytest.raises(ValueError, match="alias disagrees"):
+            merge_verified_aliases([main, {**alias, **change}])

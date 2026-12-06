@@ -843,9 +843,13 @@ def _parse_archive(root, manifest, numbered_only=False):
             documents.append(doc)
         except (OSError, KeyError, ValueError) as exc:
             failures.append(FailedRecord(key, str(exc), url))
+    from .identity import merge_verified_aliases
+
+    documents = merge_verified_aliases(documents)
     _apply_verified_payroll_repeal(root, documents)
     _apply_funarj_transfer_history(root, documents)
-    return InventoryResult(len(planned), documents, failures, index_count=len(planned))
+    count = len(documents) + len(failures)
+    return InventoryResult(count, documents, failures, index_count=count)
 
 
 def _apply_verified_payroll_repeal(root, documents):
