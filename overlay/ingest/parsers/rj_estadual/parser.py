@@ -144,7 +144,7 @@ def extract(body):
         if lead:
             # The amending text can quote an explicitly identified article of
             # another law without enclosing it in quotation marks (Lei 14/1975).
-            target = re.search(r"\bart\.\s*(\d+)\s+d[ao] (?:Decreto-lei|Lei)\b.*passa a vigor(?:ar)? com a seguinte redação:\s*$",
+            target = re.search(r"\bart(?:\.|igo)\s*(\d+)\s+d[ao] (?:Decreto-lei|Lei)\b.*passa a (?:vigor(?:ar)? com|ter) a seguinte redação:\s*$",
                                previous_line, re.I)
             paired = re.search(r"\bart\.\s*(\d+) e (\d+) do Decreto-lei\b.*passam a ter a seguinte redação:\s*$",
                                previous_line, re.I)

@@ -287,3 +287,14 @@ def test_law_227_discloses_the_different_year_printed_beside_the_signature():
     exported = corpus_document(law)["articles"]
     assert [article["num"] for article in exported] == ["1", "2"]
     assert all(law["publisher_edition_note"] in article["nota"] for article in exported)
+
+
+def test_law_233_keeps_the_amended_contribution_rule_under_article_one():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "233"]
+    first, last = law["articles"]
+    assert first["number"] == "1" and "Art.11" in first["text"]
+    assert "30 (trinta) dias do término do mandato" in first["text"]
+    assert last["number"] == "2" and "data de sua publicação" in last["text"]
