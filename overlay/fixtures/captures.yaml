@@ -3157,7 +3157,7 @@ captures:
     fetched_at: "2026-12-06T08:55:50.862401+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/legisla.json
-    sha256: e170f4fd73d6b73e45ad43971630c19c492bc3cad12899d2a82fd2e46ac1264c
+    sha256: ccd477be5b5edc6450fc88fdb4ed2b7122153d29a21fa14dbd113b2da45e8e63
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/sapl/am/legisla.json
@@ -3175,3 +3175,10 @@ captures:
     role: original_text
     url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/1965/3/9907
     fetched_at: "2026-12-06T08:57:54.367844+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/4139-legisla.html
+    sha256: 4671e2ed04000eaf6ccfac916853e52bf4737f2a7b14e5bfc752c25b6dad8bab
+    media_type: text/html
+    role: original_text
+    url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/1965/10/10079
+    fetched_at: "2026-12-06T09:02:06.892358+00:00"
