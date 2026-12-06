@@ -8,7 +8,7 @@ E1 has a legislature entry for all 26 states and the Federal District. The table
 | AL | Assembleia Legislativa de Alagoas | unverified | Directory entry only |
 | AM | Assembleia Legislativa do Amazonas | unverified | Directory entry only |
 | AP | Assembleia Legislativa do Amapá | unverified | Directory entry only |
-| BA | Assembleia Legislativa da Bahia | unverified | Portal returned HTML |
+| BA | Assembleia Legislativa da Bahia | sampled | SEDUR Lei 14.800/2024, articles 1–11 |
 | CE | Assembleia Legislativa do Ceará | unverified | Portal returned HTML |
 | DF | Câmara Legislativa do Distrito Federal | unverified | Portal returned HTML |
 | ES | Assembleia Legislativa do Espírito Santo | blocked | No response within 20 s |
