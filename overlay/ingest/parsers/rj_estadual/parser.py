@@ -337,7 +337,37 @@ def _parse_archive(root, manifest, numbered_only=False):
             documents.append(doc)
         except (OSError, KeyError, ValueError) as exc:
             failures.append(FailedRecord(key, str(exc), url))
+    _apply_verified_payroll_repeal(root, documents)
     return InventoryResult(len(planned), documents, failures, index_count=len(planned))
+
+
+def _apply_verified_payroll_repeal(root, documents):
+    from overlay.ingest.core.publisher_archive import observe
+
+    by_digest = {doc["capture"]["sha256"]: doc for doc in documents}
+    act = by_digest.get("cd81f1234992f8dd5bf608a535185fe7437b990831208979b6d4fb890ce412c0")
+    repeal = by_digest.get("929d827a0b802a7772433539a5b8a0bc53f5af0a7e649303cea669e1958b35ba")
+    if not act or not repeal:
+        return
+
+    def original_fifth_article(raw):
+        text = plain(raw.decode("cp1252"))
+        start = text.index("Art. 5º - O reforço")
+        end = text.index("Art. 6º -", start)
+        return re.sub(r"\s*\*\s*\(Parágrafos revogados pela Lei 271/79\s*\)", "",
+                      text[start:end]).replace("* ", "").strip()
+
+    key = act["source_url"].split("/")[-1].split("?")[0].lower()
+    prior = observe(root, key, act["source_url"], None, original_fifth_article)
+    article = act["articles"][4]
+    # The ALERJ ficha records republication on May 2. November 15 is the
+    # repealer's publication and commencement, distinct from its signature.
+    article.update(history="verified", versions=[
+        dict(text=prior, effective_from="1979-05-02", effective_to="1979-11-14",
+             status="superseded", amended_by=None, evidence="publication"),
+        dict(text=article["text"], effective_from="1979-11-15", effective_to=None,
+             status="in_force", amended_by=repeal["id"], evidence="commencement_clause"),
+    ])
 
 
 def parse_snapshot(raw_input, manifest):
