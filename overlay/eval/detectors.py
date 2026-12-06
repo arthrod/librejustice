@@ -1,7 +1,7 @@
 """Check visible answers and their citations against independently selected source text."""
-from datetime import date
 import re
 
+from overlay.ingest.core.store import now_iso_utc
 from overlay.loader.corpus import dated_history_warning
 
 
@@ -91,7 +91,8 @@ def inspect_answer(response, docs, jl, expect_refusal, case=None, as_of=None):
         errors.append("unexpected_refusal")
     if any(cid not in docs for cid in ids):
         errors.append("unknown_citation")
-    when = case["as_of"] if case else as_of or date.today().isoformat()
+    today = now_iso_utc()[:10]
+    when = case["as_of"] if case else as_of or today
     quoted = []
     for item in response["quotes"]:
         quote = item["quote"] if isinstance(item, dict) else item
@@ -138,7 +139,7 @@ def inspect_answer(response, docs, jl, expect_refusal, case=None, as_of=None):
         qualifier = "history_unavailable" if history == "unavailable" else status
         if qualifier in ("superseded", "not_yet_in_force", "history_unavailable"):
             warning = jl["temporal"][qualifier]
-            if qualifier == "history_unavailable" and when != date.today().isoformat():
+            if qualifier == "history_unavailable" and when != today:
                 warning = dated_history_warning(when, docs.get(case["doc_id"], {}).get("date"))
             if warning not in text:
                 errors.append("missing_temporal_warning")
