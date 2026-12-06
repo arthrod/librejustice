@@ -1305,6 +1305,9 @@ pub const DEFAULT_READER_PLACE: &str = "FR-M";
 /// Optional place for an unscoped request entering the overlay.
 pub const OVERLAY_READER_PLACE: Option<&str> = if BRAZIL_OVERLAY { Some("BR") } else { None };
 
+#[path = "../../../overlay/config/reader_sources.rs"]
+pub mod brazilian_sources;
+
 /// Set JL_OVERLAY=1 for both the server and hydration builds.
 pub const BRAZIL_OVERLAY: bool = match option_env!("JL_OVERLAY") {
     Some(value) => matches!(value.as_bytes(), b"1"),

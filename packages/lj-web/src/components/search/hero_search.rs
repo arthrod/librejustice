@@ -124,6 +124,7 @@ pub fn HeroSearch() -> impl IntoView {
     let juris = use_reader_scope();
     let lang = crate::i18n::use_reader_lang();
     let query = RwSignal::new(String::new());
+    let state_source = RwSignal::new(String::new());
     let choice = RwSignal::new(None::<(String, Scope)>);
     let scope = Signal::derive(move || {
         let code = juris.code();
@@ -168,7 +169,13 @@ pub fn HeroSearch() -> impl IntoView {
                 juris.path_untracked(&format!("/decision-search?{qs}"))
             }
             Scope::Textes => {
-                juris.path_untracked(&format!("/norm-search?q={}", encode_query(&trimmed)))
+                let mut path = format!("/norm-search?q={}", encode_query(&trimmed));
+                let source = state_source.get_untracked();
+                if untrack(|| juris.prioritizes_laws()) && !source.is_empty() {
+                    path.push_str("&source=");
+                    path.push_str(&encode_query(&source));
+                }
+                juris.path_untracked(&path)
             }
             Scope::Journals if trimmed.is_empty() => juris.path_untracked("/journal-search"),
             Scope::Journals => {
@@ -215,6 +222,21 @@ pub fn HeroSearch() -> impl IntoView {
 
     let form = view! {
         <form on:submit=on_submit class="flex flex-col gap-2.5">
+            <Show when=move || juris.prioritizes_laws() && scope.get() == Scope::Textes>
+                <label class="flex items-center gap-2 text-sm text-[var(--color-ink-muted)]">
+                    "Estado da legislação"
+                    <select
+                        prop:value=move || state_source.get()
+                        on:change=move |ev| state_source.set(event_target_value(&ev))
+                    >
+                        <option value="">"Todos"</option>
+                        {lj_dtos::brazilian_sources::entries()
+                            .filter(|(_, state, _)| !state.is_empty())
+                            .map(|(source, state, _)| view! { <option value=source>{state}</option> })
+                            .collect_view()}
+                    </select>
+                </label>
+            </Show>
             <div class="flex flex-col gap-2 sm:flex-row">
                 <div class="group relative flex h-14 w-full min-w-0 items-center gap-2 rounded-md border border-[var(--color-rule)] bg-[var(--color-parchment)] px-3 text-base transition-colors has-[:focus-visible]:border-[var(--color-ink)] sm:flex-1">
                     {scope_selector}

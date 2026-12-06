@@ -970,6 +970,7 @@ fn source_label(source: &str, ui: &crate::i18n::NormUi) -> Option<&'static str> 
     match source {
         "legifrance" => Some(ui.source_legi),
         "jorf" => Some(ui.source_jorf),
+        id if lj_dtos::BRAZIL_OVERLAY => lj_dtos::brazilian_sources::label(id),
         _ => None,
     }
 }
@@ -981,6 +982,7 @@ fn diffuser_name(article: &LawArticleResponse) -> String {
         "legifrance" | "kali" | "jorf" => Some("Légifrance"),
         "bofip" | "bofip-retired" => Some("BOFiP-Impôts"),
         "eur-lex" | "eu-law" => Some("EUR-Lex"),
+        id if lj_dtos::BRAZIL_OVERLAY => lj_dtos::brazilian_sources::label(id),
         _ => None,
     };
     named.map(str::to_string).unwrap_or_else(|| {
