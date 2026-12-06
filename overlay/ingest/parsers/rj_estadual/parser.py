@@ -608,12 +608,16 @@ def extract(body):
         if not third["text"].endswith(note):
             raise ValueError("missing repeal attribution in ALERJ Law 588")
         third.update(text="Art. 3º - (Revogado)", editorial_notes=[note])
-    if digest == MEIER_LODGE_639:
+    if digest in {MEIER_LODGE_639, OLDER_PERSON_DAY_682}:
         first = articles[0]
         _, marker, revised = first["text"].partition(" * Art. 1º - ")
         wording, attribution, note = revised.partition(" * ")
-        if not marker or not wording or not attribution or note != "Nova redação dada pela Lei nº 693/1983.":
-            raise ValueError("missing replacement or amendment attribution in ALERJ Law 639")
+        expected_note = {
+            MEIER_LODGE_639: "Nova redação dada pela Lei nº 693/1983.",
+            OLDER_PERSON_DAY_682: "Nova redação dada pela Lei nº 4318/2004.",
+        }[digest]
+        if not marker or not wording or not attribution or note != expected_note:
+            raise ValueError("missing replacement or amendment attribution in ALERJ article 1")
         first.update(text="Art. 1º - " + wording, editorial_notes=[note])
     if digest == FIRE_SERVICE_FUND_622:
         attribution = re.compile(r" *(?:\* )?\(([^()]+Lei 10167/(?:2023|023))\)")
@@ -688,6 +692,7 @@ BUDGET_1980_CAPTURE = "fe87b291852f1e9203dc9f006d2ec2444f71bcd2f1c8868f9ef0c0283
 OPTICAL_RETAIL_652 = "207bc767192dc90208257e9ea8ac1223181f83454a54f1c93b4a085708be250c"
 RED_MANTLES_654 = "88324e42e2201181728a9d060c2ec7963c51c536d29a657adadeca709868bf1b"
 CIVIL_SERVICE_PAY_657 = "f90b48107fa27098b0db35dd82c4c76b5d0be57f42e908a7fb18285c94075237"
+OLDER_PERSON_DAY_682 = "81b31023ee4ecb717ab20b849c81a45a6c7a9abcec8d04e36b3f0983893ed230"
 PAYROLL_LEVELING_680 = "f04560468cf7103477ab21d7a4f9429793c466b3590b1053bc19375fb296e536"
 
 SIGNED_DATES = {
@@ -1016,7 +1021,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639, OLDER_PERSON_DAY_682}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
@@ -1179,6 +1184,16 @@ def parse(raw_input, manifest):
                 "O fecho indica 8 de novembro de 1983."
             ),
         )
+    if digest == OLDER_PERSON_DAY_682:
+        signed = "1983-11-18"
+        date_source = "publisher_heading"
+        doc.update(
+            printed_signature_date="1983-11-20",
+            publisher_edition_note=(
+                "O cabeçalho indica 18 de novembro de 1983. O fecho indica 20 de novembro, "
+                "e o cadastro indica 2 de dezembro de 1983."
+            ),
+        )
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
         doc["date_source"] = date_source
@@ -1186,7 +1201,7 @@ def parse(raw_input, manifest):
         doc["date"] = signed
     if publication and publication >= doc["date"]:
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
-        if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639}:
+        if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639, OLDER_PERSON_DAY_682}:
             doc.update(publication_clause(doc["articles"], publication))
         if digest == CIVIL_SERVICE_PAY_657:
             clause = doc["articles"][-1]["text"].partition(", independentemente de qualquer apostila")[0]
