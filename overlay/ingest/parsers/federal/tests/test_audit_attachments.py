@@ -117,6 +117,18 @@ class AttachmentAuditTest(TestCase):
                        "planta DE-3200.00-8100-942-PNE 010, constante Proc. MME a identificar"):
             self.assertTrue(self.audit(f"<p>{phrase}.</p>")["gaps"])
 
+    def test_perimeter_sources_require_attribution_and_preserve_other_references(self):
+        for phrase in (
+            "A descrição técnica baseia-se na planta nº ASG-02/20.248, de 13-4-87, elaborada pela TELERJ.",
+            "Perímetro (fonte de referência: Planta do imóvel elaborada pelo RT José da Silva).",
+            "Perímetro (fontes de referência: Planta fornecida pelo proprietário e Foto n° 1.388).",
+            "Perímetro (fonte de referência: planta fornecida pelo Projeto Fundiário Médio São Francisco, "
+            "resultante dos trabalhos de medição e demarcação.)",
+        ):
+            self.assertEqual(self.audit(f"<p>{phrase}</p>")["references"][0]["kind"], "external_reference")
+            self.assertTrue(self.audit(f"<p>{phrase} Ver tabela anexa.</p>")["gaps"])
+        self.assertTrue(self.audit("<p>Planta do imóvel elaborada pelo RT José da Silva.</p>")["gaps"])
+
     def test_survey_plan_in_identified_agency_docket(self):
         reference = "planta constante do Processo PRONI N° 43000.101104/87-50"
         self.assertEqual(self.audit(f"<p>{reference}.</p>")["references"][0]["kind"], "external_reference")

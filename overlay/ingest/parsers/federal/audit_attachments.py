@@ -107,6 +107,26 @@ def _staff_membership(line, mark):
     )
 
 
+def _survey_source(line, mark):
+    """Identify a credited survey used to write the perimeter description."""
+    if mark[0].casefold() != "planta":
+        return False
+    before, after = line[:mark.start()], line[mark.end():]
+    if re.search(r"descrição técnica baseia-se na $", before, re.I):
+        return bool(re.fullmatch(
+            r" n[º°] [A-Z0-9]+(?:[./-][A-Z0-9]+)+, de \d{1,2}-\d{1,2}-\d{2,4}, elaborada pela [A-Z]{2,}\.",
+            after,
+        ))
+    if not re.search(r"\(fontes? de referência: $", before, re.I):
+        return False
+    return bool(re.match(
+        r" (?:fornecida pelo proprietário e Foto n[°º]\s*[\d.]+(?: [A-Z0-9 -]+ Projeto \d+ [A-Z0-9 -]+)?\)\.?$|"
+        r"do imóvel elaborada pelo RT [A-ZÀ-Ÿ][\w-]+(?: (?:d[aeo]s?|[A-ZÀ-Ÿ][\w-]+)){1,8}\)\.?$|"
+        r"fornecida pelo Projeto Fundiário [^().,;]{3,80}, resultante dos trabalhos de medição e demarcação\.)",
+        after,
+    ))
+
+
 def _external(line, marks):
     """Close only references with an explicit external instrument or custodian."""
     patterns = (
@@ -123,7 +143,7 @@ def _external(line, marks):
         r"aprovadas? mediante ato do diretor da divisão\b",
         r"^plantas? de situação[^.;]{0,140}(?:aprovad[oa]s? mediante ato|constantes? do processo)",
     )
-    return all(any(re.search(pattern, line[m.start():], re.I) for pattern in patterns)
+    return all(_survey_source(line, m) or any(re.search(pattern, line[m.start():], re.I) for pattern in patterns)
                for m in marks)
 
 
