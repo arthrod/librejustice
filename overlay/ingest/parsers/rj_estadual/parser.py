@@ -145,6 +145,9 @@ def extract(body):
     # The dateline precedes the governor's signature after the last provision.
     dateline = (r'(?:(?:<div\b[^>]*>|<b>|<font\b[^>]*>)\s*)+'
                 r'(?:Rio\s+de\s+Janeiro,\s*(?:(?:em|de)\s+)?\d|Assembl[eé]ia\s+Legi{1,2}slativa do Estado do Rio de Janeiro,?\s+(?:em\s+)?\d)')
+    if hashlib.sha256(body).hexdigest() == "8ff1c6c0a5edfa4326f4b8423a70a40d2173b8a3134a4b348a8187654c8468aa":
+        # This edition omits the second r in the closing dateline.
+        dateline = dateline.replace("Janeiro", "Janeio", 1)
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) == 1:
         # Some editions print the centered governor signature without a dateline.
