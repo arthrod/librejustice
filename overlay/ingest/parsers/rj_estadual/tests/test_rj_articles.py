@@ -550,3 +550,18 @@ def test_ipalerj_mixed_editions_stay_metadata_only():
     assert not pension["articles"]
     for number in ("319", "321"):
         assert [article["number"] for article in laws[number]["articles"]] == ["1", "2"]
+
+
+def test_ugah_name_and_military_statute_quotations_preserve_outer_articles():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    laws = {doc["number"]: doc for doc in docs}
+    for number in ("322", "323"):
+        assert [a["number"] for a in laws[number]["articles"]] == ["1", "2"]
+        assert "data de sua publicação" in laws[number]["articles"][1]["text"]
+    assert "UGAH" in laws["322"]["articles"][0]["text"]
+    for provision in ("Art. 91", "Art. 92", "30 (trinta) anos"):
+        assert provision in laws["323"]["articles"][0]["text"]
+    assert laws["324"]["date"] == "1980-06-18"
+    assert "18 de junho de 1990" in laws["324"]["text"]
