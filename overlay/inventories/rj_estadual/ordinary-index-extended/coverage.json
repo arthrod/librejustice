@@ -2,7 +2,7 @@
   "buckets": {
     "failed": 1,
     "full_text": 269,
-    "metadata_only": 3987
+    "metadata_only": 4113
   },
   "catalog_complete": false,
   "failed_records": [
@@ -14,7 +14,7 @@
       "year": null
     }
   ],
-  "inventory_count": 4257,
+  "inventory_count": 4383,
   "metadata_only_reasons": {
     "amended_text_and_annex_tables_require_review": 1,
     "article_8_absent_from_publisher_edition": 1,
@@ -22,12 +22,12 @@
     "missing_commissioned_post_allocation_annex": 1,
     "missing_detailed_budget_annexes": 3,
     "missing_pay_tables_i_and_ii": 1,
-    "no_verified_original_in_import": 3979
+    "no_verified_original_in_import": 4105
   },
-  "next_publisher_offset": 4257,
+  "next_publisher_offset": 4383,
   "statuses": {
-    "in_force": 3645,
-    "revoked": 499,
-    "unknown": 113
+    "in_force": 3761,
+    "revoked": 506,
+    "unknown": 116
   }
 }
