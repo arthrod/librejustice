@@ -1,0 +1,200 @@
+{
+  "utc": "2026-12-06T05:07:46.066927+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "sqlite": "3.54.1",
+  "pdftotext": "pdftotext version 26.11.0",
+  "inputs": {
+    "BA": {
+      "title": "Lei nº 14.800, de 17 de dezembro de 2024",
+      "publisher": "Secretaria de Desenvolvimento Urbano do Estado da Bahia",
+      "url": "https://www.ba.gov.br/sedur/lei-estadual-no-148002024-2",
+      "record_url": "https://www.ba.gov.br/sedur/lei-estadual-no-148002024-2",
+      "path": "overlay/fixtures/raw/ba_estadual/lei_14800_2024.html.gz",
+      "fetched_at": "2026-12-06T04:33:53.394860+00:00",
+      "sha256": "b67e34cd716cd1a9c0fba922cd343e27271ce1319197a28daaca3b8b1633d7b4",
+      "file_bytes": 20444,
+      "decoded_bytes": 85357,
+      "file_sha256": "cb80448a13e04a59fe3421eac13d886bf83d408c6c754a480ba89173efc524e9"
+    },
+    "MG": {
+      "title": "Lei nº 25.087, de 23 de dezembro de 2024",
+      "publisher": "Secretaria de Estado de Fazenda de Minas Gerais",
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25087_2024.html",
+      "record_url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25087_2024.html",
+      "path": "overlay/fixtures/raw/mg_estadual/lei_25087_2024.html.gz",
+      "fetched_at": "2026-12-06T04:32:28Z",
+      "sha256": "2c6364a774cbbf3003bbb118a6c73163aa532c711413be368919f8e7b1aa23fd",
+      "file_bytes": 5955,
+      "decoded_bytes": 24529,
+      "file_sha256": "a7dbf77cf01b5bbfd79f432556ad87cefbee66c38a27a13592b2aab84facb1ab"
+    },
+    "RS": {
+      "title": "Lei nº 15.149, de 16 de abril de 2018",
+      "publisher": "Diário Oficial do Estado do Rio Grande do Sul (arquivo da Procuradoria-Geral do Estado)",
+      "url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
+      "record_url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
+      "path": "overlay/fixtures/raw/rs_estadual/diario_2018_04_17.pdf",
+      "fetched_at": "2026-12-06T04:33:10.939304+00:00",
+      "sha256": "ec94b20a4a295b428961f0299e832ec91a55b57afc402afb7f00c6d5eb4d9fb8",
+      "page": 5,
+      "file_bytes": 1051272,
+      "decoded_bytes": 1051272,
+      "file_sha256": "ec94b20a4a295b428961f0299e832ec91a55b57afc402afb7f00c6d5eb4d9fb8"
+    }
+  },
+  "phases": {
+    "initial": {
+      "sources": {
+        "BA": {
+          "seconds": 0.710855,
+          "max_rss_bytes": 42172416,
+          "inventory_count": 1,
+          "full_text": 1,
+          "metadata_only": 0,
+          "new": 1,
+          "updated": 0,
+          "duplicate": 0,
+          "failed": 0,
+          "coverage_ratio": null,
+          "id": "urn:jl:ba_estadual:lei:2024-12-17;14800",
+          "articles": 11,
+          "text_utf8_bytes": 9198,
+          "jsonl_bytes": 19311,
+          "jsonl_sha256": "2795ec711bb50f91643256600aeb7521ebdf1cf4f726bf440dd172f6fd5b7124"
+        },
+        "MG": {
+          "seconds": 0.866356,
+          "max_rss_bytes": 42008576,
+          "inventory_count": 1,
+          "full_text": 1,
+          "metadata_only": 0,
+          "new": 1,
+          "updated": 0,
+          "duplicate": 0,
+          "failed": 0,
+          "coverage_ratio": null,
+          "id": "urn:jl:mg_estadual:lei:2024-12-23;25087",
+          "articles": 2,
+          "text_utf8_bytes": 986,
+          "jsonl_bytes": 2337,
+          "jsonl_sha256": "25e022d6208dbf9143578fe161c4797f223022c5c966bb4692f11dbec392a130"
+        },
+        "RS": {
+          "seconds": 3.00792,
+          "max_rss_bytes": 45891584,
+          "inventory_count": 1,
+          "full_text": 1,
+          "metadata_only": 0,
+          "new": 1,
+          "updated": 0,
+          "duplicate": 0,
+          "failed": 0,
+          "coverage_ratio": null,
+          "id": "urn:jl:rs_estadual:lei:2018-04-16;15149",
+          "articles": 2,
+          "text_utf8_bytes": 1602,
+          "jsonl_bytes": 3760,
+          "jsonl_sha256": "fe44e61cfa19a583a229f2769fe5268d23c353f0dad381aea6bfe23dc45e30a1"
+        }
+      },
+      "snapshot": {
+        "seconds": 0.526901,
+        "max_rss_bytes": 43286528,
+        "indexed_rows": 3,
+        "fts_art_hits": 3,
+        "database_bytes": 81920,
+        "fts_shadow_bytes": 28672,
+        "page_bytes_by_object": {
+          "by_kind": 4096,
+          "by_number": 4096,
+          "docs": 32768,
+          "snapshot": 4096,
+          "sqlite_autoindex_docs_1": 4096,
+          "sqlite_schema": 4096,
+          "terms_config": 4096,
+          "terms_data": 16384,
+          "terms_docsize": 4096,
+          "terms_idx": 4096
+        }
+      },
+      "store_logical_bytes_including_reports": 27352
+    },
+    "unchanged_replay": {
+      "sources": {
+        "BA": {
+          "seconds": 0.851434,
+          "max_rss_bytes": 42319872,
+          "inventory_count": 1,
+          "full_text": 1,
+          "metadata_only": 0,
+          "new": 0,
+          "updated": 0,
+          "duplicate": 1,
+          "failed": 0,
+          "coverage_ratio": null,
+          "id": "urn:jl:ba_estadual:lei:2024-12-17;14800",
+          "articles": 11,
+          "text_utf8_bytes": 9198,
+          "jsonl_bytes": 19311,
+          "jsonl_sha256": "2795ec711bb50f91643256600aeb7521ebdf1cf4f726bf440dd172f6fd5b7124"
+        },
+        "MG": {
+          "seconds": 0.735,
+          "max_rss_bytes": 42434560,
+          "inventory_count": 1,
+          "full_text": 1,
+          "metadata_only": 0,
+          "new": 0,
+          "updated": 0,
+          "duplicate": 1,
+          "failed": 0,
+          "coverage_ratio": null,
+          "id": "urn:jl:mg_estadual:lei:2024-12-23;25087",
+          "articles": 2,
+          "text_utf8_bytes": 986,
+          "jsonl_bytes": 2337,
+          "jsonl_sha256": "25e022d6208dbf9143578fe161c4797f223022c5c966bb4692f11dbec392a130"
+        },
+        "RS": {
+          "seconds": 1.730362,
+          "max_rss_bytes": 44580864,
+          "inventory_count": 1,
+          "full_text": 1,
+          "metadata_only": 0,
+          "new": 0,
+          "updated": 0,
+          "duplicate": 1,
+          "failed": 0,
+          "coverage_ratio": null,
+          "id": "urn:jl:rs_estadual:lei:2018-04-16;15149",
+          "articles": 2,
+          "text_utf8_bytes": 1602,
+          "jsonl_bytes": 3760,
+          "jsonl_sha256": "fe44e61cfa19a583a229f2769fe5268d23c353f0dad381aea6bfe23dc45e30a1"
+        }
+      },
+      "snapshot": {
+        "seconds": 0.835479,
+        "max_rss_bytes": 42811392,
+        "indexed_rows": 3,
+        "fts_art_hits": 3,
+        "database_bytes": 81920,
+        "fts_shadow_bytes": 28672,
+        "page_bytes_by_object": {
+          "by_kind": 4096,
+          "by_number": 4096,
+          "docs": 32768,
+          "snapshot": 4096,
+          "sqlite_autoindex_docs_1": 4096,
+          "sqlite_schema": 4096,
+          "terms_config": 4096,
+          "terms_data": 16384,
+          "terms_docsize": 4096,
+          "terms_idx": 4096
+        }
+      },
+      "store_logical_bytes_including_reports": 27352
+    }
+  }
+}

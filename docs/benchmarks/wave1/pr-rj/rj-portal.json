@@ -1,0 +1,93 @@
+{
+  "revision": "4d42f164a2d34cc9853eeebe4ea82cf2e2af0efc",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "sqlite": "3.54.1",
+  "dependencies": {
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.4",
+    "openpyxl": "3.1.5"
+  },
+  "phases": {
+    "portal.scan": {
+      "complete": false,
+      "next_start": 225,
+      "pages": [
+        1,
+        15,
+        29,
+        43,
+        57,
+        71,
+        85,
+        99,
+        113,
+        127,
+        141,
+        155,
+        169,
+        183,
+        197,
+        211
+      ],
+      "count": 225,
+      "overlapping_rows": 15,
+      "counts_by_year": {
+        "1975": 18,
+        "1976": 92,
+        "1977": 72,
+        "1978": 42,
+        "unknown": 1
+      },
+      "compressed_pages_bytes": 221001,
+      "receipts_bytes": 5124,
+      "overlapping_1975_capture_ids": [
+        "d82d0de806ef8f68032565aa0077792d",
+        "f63f8ef885b7ba54032565ca0080435c"
+      ],
+      "records_sha256": "0335ab551b148af9d70709c3f09efd4148304c6c361d5bf90288711ca04c5671",
+      "elapsed_seconds": 1.272323,
+      "peak_rss_bytes": 45891584
+    },
+    "portal.rescan": {
+      "complete": false,
+      "next_start": 225,
+      "pages": [
+        1,
+        15,
+        29,
+        43,
+        57,
+        71,
+        85,
+        99,
+        113,
+        127,
+        141,
+        155,
+        169,
+        183,
+        197,
+        211
+      ],
+      "count": 225,
+      "overlapping_rows": 15,
+      "counts_by_year": {
+        "1975": 18,
+        "1976": 92,
+        "1977": 72,
+        "1978": 42,
+        "unknown": 1
+      },
+      "compressed_pages_bytes": 221001,
+      "receipts_bytes": 5124,
+      "overlapping_1975_capture_ids": [
+        "d82d0de806ef8f68032565aa0077792d",
+        "f63f8ef885b7ba54032565ca0080435c"
+      ],
+      "records_sha256": "0335ab551b148af9d70709c3f09efd4148304c6c361d5bf90288711ca04c5671",
+      "elapsed_seconds": 0.88798,
+      "peak_rss_bytes": 46907392
+    }
+  }
+}
