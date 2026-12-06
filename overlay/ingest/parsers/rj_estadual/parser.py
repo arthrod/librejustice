@@ -1172,6 +1172,10 @@ def parse(raw_input, manifest):
             "O art. 3º imprime «Esta Lei entrará em vigor. 1º de janeiro de 1983», "
             "com ponto entre a fórmula de vigência e a data."
         )
+    if digest == "2298bde2416c4b7e8d093182fb785202c424cc0205ffd8ae077e3a54b1dd8e77":
+        doc["publisher_edition_note"] = (
+            "A ficha da ALERJ registra republicação em 12 de setembro de 1983."
+        )
     label = doc["status"]
     doc["status"] = verified(label)
     if label:
