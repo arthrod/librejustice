@@ -8,7 +8,7 @@ E1 has a legislature entry for all 26 states and the Federal District. The table
 | AL | Assembleia Legislativa de Alagoas | unverified | Directory entry only |
 | AM | Assembleia Legislativa do Amazonas | unverified | Directory entry only |
 | AP | Assembleia Legislativa do Amapá | unverified | Directory entry only |
-| BA | Assembleia Legislativa da Bahia | unverified | Portal returned HTML |
+| BA | Assembleia Legislativa da Bahia | sampled | SEDUR Lei 14.800/2024, articles 1–11 |
 | CE | Assembleia Legislativa do Ceará | unverified | Portal returned HTML |
 | DF | Câmara Legislativa do Distrito Federal | unverified | Portal returned HTML |
 | ES | Assembleia Legislativa do Espírito Santo | blocked | No response within 20 s |
@@ -21,12 +21,12 @@ E1 has a legislature entry for all 26 states and the Federal District. The table
 | PB | Assembleia Legislativa da Paraíba | unverified | Directory entry only |
 | PE | Assembleia Legislativa de Pernambuco | unverified | Portal returned HTML |
 | PI | Assembleia Legislativa do Piauí | unverified | Directory entry only |
-| PR | Assembleia Legislativa do Paraná | unverified | Portal returned HTML |
-| RJ | Assembleia Legislativa do Rio de Janeiro | unverified | Portal returned HTML |
+| PR | Assembleia Legislativa do Paraná | sampled | State legislation portal, Lei 22.058/2024, articles 1–2 |
+| RJ | Assembleia Legislativa do Rio de Janeiro | sampled | ALERJ Lei 10.387/2024, articles 1–3 |
 | RN | Assembleia Legislativa do Rio Grande do Norte | unverified | Directory entry only |
 | RO | Assembleia Legislativa de Rondônia | unverified | Directory entry only |
 | RR | Assembleia Legislativa de Roraima | unverified | Directory entry only |
-| RS | Assembleia Legislativa do Rio Grande do Sul | blocked | No response within 20 s |
+| RS | Assembleia Legislativa do Rio Grande do Sul | sampled | Diário Oficial of 17 April 2018, Lei 15.149/2018, p. 5 |
 | SC | Assembleia Legislativa de Santa Catarina | unverified | Portal returned HTML |
 | SE | Assembleia Legislativa de Sergipe | unverified | Directory entry only |
 | SP | Assembleia Legislativa de São Paulo | sampled | Pinned LC 863/1999 |
