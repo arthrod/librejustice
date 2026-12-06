@@ -34,7 +34,7 @@ def extract(body):
     publisher_status = situation[1].strip() if situation else None
     # The dateline precedes the governor's signature after the last provision.
     dateline = (r'(?:(?:<div\b[^>]*>|<b>|<font\b[^>]*>)\s*)+'
-                r'(?:Rio\s+de\s+Janeiro,\s*\d|Assembl[eé]ia Legislativa do Estado do Rio de Janeiro,\s*em\s+\d)')
+                r'(?:Rio\s+de\s+Janeiro,\s*\d|Assembl[eé]ia Legislativa do Estado do Rio de Janeiro,\s*(?:em\s+)?\d)')
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
@@ -57,7 +57,7 @@ def extract(body):
         if lead:
             # The amending text can quote an explicitly identified article of
             # another law without enclosing it in quotation marks (Lei 14/1975).
-            target = re.search(r"\bart\.\s*(\d+)\s+da Lei\b.*passa a vigorar com a seguinte redação:\s*$",
+            target = re.search(r"\bart\.\s*(\d+)\s+d[ao] (?:Decreto-lei|Lei)\b.*passa a vigor(?:ar)? com a seguinte redação:\s*$",
                                previous_line, re.I)
             if not target or target[1] != lead[1]:
                 visible.append(int(lead[1]))
