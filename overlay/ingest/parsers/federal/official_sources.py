@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import html as html_lib
 import http.client
@@ -7,15 +8,18 @@ import os
 import re
 import tempfile
 import time
-import unicodedata
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+import yaml
+
+from .annexes import References, SEAL_DIGESTS, text_gaps
 from overlay.ingest.parsers.federal.legalize_br import (
     DATE_RE,
     LEXML_URN_RE,
@@ -23,15 +27,12 @@ from overlay.ingest.parsers.federal.legalize_br import (
     resolve_cache_dir,
 )
 
+from overlay.ingest.parsers.statutory_articles import (
+    FEDERAL, append_paragraph, classify_heading, start_article, strip_accents_upper,
+)
+
 SENADO_URN_URL = "https://legis.senado.leg.br/dadosabertos/legislacao/urn?urn={urn}"
 SENADO_PUB_URL = "https://legis.senado.leg.br/norma/{doc_id}/publicacao/{id_binario}"
-CAMARA_CONSOLIDATED_FALLBACKS: dict[str, str] = {
-    "urn:lex:br:federal:lei:2018-08-14;13709": (
-        "https://www2.camara.leg.br/legin/fed/lei/2018/"
-        "lei-13709-14-agosto-2018-787077-normaatualizada-pl.html"
-    ),
-}
-
 _MONTHS_PT: dict[str, int] = {
     "janeiro": 1,
     "fevereiro": 2,
@@ -48,18 +49,6 @@ _MONTHS_PT: dict[str, int] = {
     "dezembro": 12,
 }
 
-_ART_START_RE = re.compile(
-    r"^(?i:art(?:igo)?)\.?\s*"
-    r"(?P<num>(?:[lL](?=\d)|\d)(?:\d{0,2}(?:\.\d{3})+|\d*))"
-    r"(?P<ord>[ºo°])?"
-    r"(?P<suffix>(?:-[A-Za-z]+)*)"
-    r"(?P<rest>.*)$"
-)
-_HEADING_RE = re.compile(
-    r"^(LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|PARTE|PRE[ÂA]MBULO|"
-    r"DISPOSI[ÇC][ÕO]ES\s+(?:GERAIS|FINAIS|TRANSIT[ÓO]RIAS|PRELIMINARES)|ATO\s+DAS\s+DISPOSI[ÇC][ÕO]ES)\b",
-    re.IGNORECASE,
-)
 _BLOCK_TAGS = frozenset({"p", "div", "dir", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr"})
 _SKIP_TAGS = frozenset({"head", "script", "style", "noscript", "strike", "del", "s", "nav", "header", "footer"})
 
@@ -94,7 +83,7 @@ class _ParagraphHTMLParser(HTMLParser):
             return
         if t in _BLOCK_TAGS:
             self._flush()
-        elif t == "br":
+        elif t in {"br", "td", "th"}:
             self._buf.append(" ")
 
     def handle_endtag(self, tag: str) -> None:
@@ -127,70 +116,6 @@ class _ParagraphHTMLParser(HTMLParser):
         return self.paragraphs
 
 
-def _strip_accents_upper(text: str) -> str:
-    nfkd = unicodedata.normalize("NFKD", text)
-    return "".join(ch for ch in nfkd if not unicodedata.combining(ch)).upper()
-
-
-def _match_article_start(para: str, *, allow_quoted: bool = False) -> str | None:
-    """Return normalized article number if paragraph starts an article, else None."""
-    candidate = para.lstrip()
-    if allow_quoted and candidate.startswith(('"', "“")):
-        candidate = candidate.lstrip('"“').lstrip()
-
-    m = _ART_START_RE.match(candidate)
-    if not m:
-        return None
-
-    ord_mark = m.group("ord")
-    rest = m.group("rest") or ""
-
-    if rest.startswith("."):
-        if re.match(r"^\.\d", rest):
-            return None
-    elif rest == "" or rest[0].isspace():
-        after = rest.lstrip()
-        if after:
-            after_no_dash = re.sub(r"^[-–—]\s*", "", after)
-            if after_no_dash and not (
-                after_no_dash[0].isupper() or after_no_dash[0] in '(["“'
-            ):
-                return None
-        elif not ord_mark:
-            return None
-    else:
-        return None
-
-    raw_num = m.group("num").replace(".", "")
-    if raw_num.startswith(("l", "L")):
-        raw_num = "1" + raw_num[1:]
-    suffix = (m.group("suffix") or "").upper()
-    return f"{raw_num}{suffix}"
-
-
-def _classify_heading(para: str) -> tuple[int, str] | None:
-    if len(para) > 220 or not _HEADING_RE.match(para):
-        return None
-    upper = _strip_accents_upper(para)
-    if upper.startswith("PREAMBULO"):
-        return (0, "PREAMBULO")
-    if upper.startswith("ATO DAS DISPOSICOES"):
-        return (0, "ATO_DAS_DISPOSICOES")
-    if upper.startswith("PARTE"):
-        return (1, "PARTE")
-    if upper.startswith("LIVRO"):
-        return (1, "LIVRO")
-    if upper.startswith("TITULO"):
-        return (2, "TITULO")
-    if upper.startswith("CAPITULO"):
-        return (3, "CAPITULO")
-    if upper.startswith("SECAO"):
-        return (4, "SECAO")
-    if upper.startswith("SUBSECAO"):
-        return (5, "SUBSECAO")
-    return (6, "DISPOSICOES")
-
-
 def _extract_articles_from_paragraphs(
     paragraphs: list[str],
     *,
@@ -203,40 +128,28 @@ def _extract_articles_from_paragraphs(
     seen_first_article = False
 
     for para in paragraphs:
-        art_num = _match_article_start(para, allow_quoted=allow_quoted)
+        art_num = FEDERAL.match_article_start(para, allow_quoted=allow_quoted)
         if art_num is not None:
             seen_first_article = True
             if current_art is not None:
                 articles.append(current_art)
-            current_art = {
-                "number": art_num,
-                "text": para,
-                "history": "unavailable",
-            }
-            if heading_stack:
-                current_art["title_path"] = " > ".join(t for _, _, t in heading_stack)
+            current_art = start_article(art_num, para, heading_stack)
             body_paragraphs.append(para)
             continue
 
-        heading_info = _classify_heading(para)
+        if seen_first_article and re.fullmatch(
+            r"ANEX[OA]S?(?:\s+[IVXLCDM0-9]+)?(?:\s*[-—–:]\s*.+)?", para, re.I
+        ):
+            if current_art is not None:
+                articles.append(current_art)
+                current_art = None
+            heading_stack = [(0, "ANEXO", para)]
+            body_paragraphs.append(para)
+            continue
+
+        heading_info = classify_heading(para)
         if heading_info is not None:
-            rank, kind = heading_info
-            if rank >= 1:
-                heading_stack = [item for item in heading_stack if item[1] != "PREAMBULO"]
-            if kind in {"PARTE", "LIVRO"}:
-                existing_idx = next(
-                    (idx for idx, (_, existing_kind, _) in enumerate(heading_stack) if existing_kind == kind),
-                    None,
-                )
-                if existing_idx is not None:
-                    del heading_stack[existing_idx:]
-                else:
-                    while heading_stack and heading_stack[-1][0] > rank:
-                        heading_stack.pop()
-            else:
-                while heading_stack and heading_stack[-1][0] >= rank:
-                    heading_stack.pop()
-            heading_stack.append((rank, kind, para))
+            FEDERAL.push_heading(heading_stack, para, heading_info)
             if seen_first_article:
                 body_paragraphs.append(para)
             continue
@@ -244,7 +157,7 @@ def _extract_articles_from_paragraphs(
         if current_art is not None:
             if _looks_like_portal_chrome(para):
                 continue
-            current_art["text"] = f"{current_art['text']}\n{para}"
+            append_paragraph(current_art, para)
             body_paragraphs.append(para)
         elif seen_first_article:
             body_paragraphs.append(para)
@@ -258,14 +171,39 @@ def _extract_articles_from_paragraphs(
     return full_text, articles
 
 
+def _publication_body(html_text: str) -> tuple[str, bool]:
+    roots = list(re.finditer(r"<html\b", html_text, re.I))
+    if len(roots) == 2:
+        return re.split(r"</html\s*>", html_text[roots[1].start():], maxsplit=1, flags=re.I)[0], True
+    return html_text, False
+
+
+def _publication_gaps(html_text, text, articles):
+    if not articles:
+        return [{"reason": "no_official_articles"}]
+    gaps = text_gaps(text)
+    if re.search(r"<html\b", html_text, re.I) and not _is_complete_html(html_text):
+        gaps.append({"reason": "incomplete_html"})
+    if articles[0]["number"] != "1" and re.search(r"republica[çc][ãa]o", html_text, re.I):
+        gaps.append({"reason": "partial_republication"})
+    refs = References()
+    refs.feed(_publication_body(html_text)[0])
+    refs.close()
+    for role, ref in refs.assets:
+        if ref.startswith("data:") and ";base64," in ref:
+            try:
+                data = base64.b64decode(re.sub(r"\s", "", ref.split(",", 1)[1]), validate=True)
+            except ValueError:
+                data = b""
+            if hashlib.sha256(data).hexdigest() in SEAL_DIGESTS:
+                continue
+        gaps.append({"reason": "unverified_attachment", "role": role})
+    return gaps
+
+
 def extract_articles_from_html(html_text: str) -> tuple[str, list[dict[str, Any]]]:
     """Parse statutory HTML into (full_text, articles[]) with number, text, and title_path."""
-    # Senado embeds the official document inside a second HTML root, surrounded
-    # by site navigation. Keep the preamble and annexes inside that document.
-    roots = list(re.finditer(r"<html\b", html_text, re.I))
-    embedded = len(roots) == 2
-    if embedded:
-        html_text = re.split(r"</html\s*>", html_text[roots[1].start():], maxsplit=1, flags=re.I)[0]
+    html_text, embedded = _publication_body(html_text)
     parser = _ParagraphHTMLParser()
     parser.feed(html_text)
     parser.close()
@@ -370,7 +308,7 @@ def fetch_senado_urn_xml(urn: str, cache_dir: Path | None = None) -> bytes:
 def corrected_discovery_identity(record: dict[str, Any], xml: bytes) -> str | None:
     """Match an archive entry against the Senate's descriptions independently of its date."""
     def words(text: str) -> set[str]:
-        text = re.sub(r"\bART\.?(?=\s|$)", "ARTIGO", _strip_accents_upper(text))
+        text = re.sub(r"\bART\.?(?=\s|$)", "ARTIGO", strip_accents_upper(text))
         text = re.sub(r"\bN[Oº°]\.?\s+(?=\d)", "", text)
         text = re.sub(r"(?<=\d)[Oº°]\b", "", text)
         return set(re.findall(r"[A-Z0-9]+", text))
@@ -535,6 +473,35 @@ def _extract_senado_publication_date(doc_el: ET.Element | None) -> str | None:
                 if parsed:
                     return parsed
     return None
+
+
+def _act_commencement(articles, publication_date, doc_type):
+    """Read a standalone, unqualified act-wide clause from a numbered article."""
+    if not publication_date:
+        return None
+    clauses = []
+    for article in articles:
+        if re.search(r"\b(?:anexo|regulamento|apêndice)\b", article.get("title_path", ""), re.I):
+            continue
+        text = article["text"]
+        if re.search(r"\bentra(?:rá)? em vigor\b", text, re.I):
+            clauses.append(" ".join(text.split()).lower())
+    if len(clauses) != 1:
+        return None
+    clause = re.fullmatch(
+        r"art\.\s*\d+[º°o]?\s*[.\-]?\s*(?:esta lei|este (?:código|decreto)) "
+        r"entra(?:rá)? em vigor (?:na data de sua publicação|"
+        r"(?:dentro de |após )(\d{1,3}|cento e oitenta) dias a contar de sua publicação)\.",
+        clauses[0],
+    )
+    if not clause:
+        return None
+    is_decree = "este decreto" in clauses[0]
+    if (is_decree and doc_type != "decreto") or (not is_decree and doc_type not in {"lei", "lei.complementar"}):
+        return None
+    days = clause[1] or "0"
+    offset = 180 if days == "cento e oitenta" else int(days)
+    return (date.fromisoformat(publication_date) + timedelta(days=offset)).isoformat()
 
 
 def _extract_dou_publication_date(html_or_text: str) -> str | None:
@@ -712,7 +679,7 @@ def parse_camara_html_document(
 
     m_hdr = _CAMARA_HEADER_RE.search(head_plain)
     if m_hdr:
-        kind_norm = re.sub(r"\s+", " ", _strip_accents_upper(m_hdr.group(1))).lower()
+        kind_norm = re.sub(r"\s+", " ", strip_accents_upper(m_hdr.group(1))).lower()
         doc_type = _HEADER_KIND_TO_DOC_TYPE.get(kind_norm, "lei")
         number = m_hdr.group(2).replace(".", "").strip() or "0"
         parsed_dt = _parse_pt_date_parts(m_hdr.group(3), m_hdr.group(4), m_hdr.group(5))
@@ -759,7 +726,8 @@ def parse_camara_html_document(
         or "revogada pela" in lower_html
     )
     consolidated = bool(articles) and has_consolidation_markers and not is_republicacao
-    availability = "full_text" if articles else "metadata_only"
+    gaps = _publication_gaps(html_text, full_text, articles)
+    availability = "metadata_only" if gaps else "full_text"
     pub_date = publication_date or _extract_dou_publication_date(html_text)
 
     doc_fetched_at = (fetched_at or "").strip() or now_iso_utc()
@@ -796,6 +764,8 @@ def parse_camara_html_document(
         },
         "schema_version": "1.1.0",
     }
+    if gaps:
+        doc["publication_gaps"] = gaps
     if pub_date is not None:
         doc["publication_date"] = pub_date
     return doc
@@ -885,7 +855,8 @@ def parse_senado_document(
     if not full_text:
         full_text = ementa or title
 
-    availability = "full_text" if articles else "metadata_only"
+    gaps = _publication_gaps(html_body, full_text, articles)
+    availability = "metadata_only" if gaps else "full_text"
     status = _derive_senado_status(doc_el) if doc_el is not None else "unknown"
     if not source_url:
         source_url = SENADO_URN_URL.format(urn=urn)
@@ -938,9 +909,40 @@ def parse_senado_document(
         },
         "schema_version": "1.1.0",
     }
+    if gaps:
+        doc["publication_gaps"] = gaps
     if pub_date is not None:
         doc["publication_date"] = pub_date
+    if doc_el is not None:
+        original_date = next((
+            _parse_ddmmyyyy(pub.findtext("data"))
+            for pub in doc_el.findall(".//publicacao")
+            if (pub.findtext("tipo") or "").strip() == "PUB"
+        ), None)
+        if commencement := _act_commencement(articles, original_date, doc_type):
+            doc["commencement_date"] = commencement
     return doc
+
+
+@cache
+def _camara_publications(root: Path = Path(__file__).resolve().parents[4]) -> dict[str, str]:
+    """Discover alternative editions by the act heading in a verified capture."""
+    registry = root / "overlay/fixtures/captures.yaml"
+    publications = {}
+    if not registry.is_file():
+        return publications
+    for entry in yaml.safe_load(registry.read_text())["captures"]:
+        url = entry["url"]
+        if (entry["role"] != "consolidated_text"
+                or not url.startswith("https://www2.camara.leg.br/legin/fed/")):
+            continue
+        raw = (root / entry["path"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+            raise ValueError(f"Invalid Câmara capture digest for {url}")
+        doc = parse_camara_html_document(raw, {}, source_url=url)
+        if doc["consolidated"] and doc["availability"] == "full_text":
+            publications[doc["id"]] = url
+    return publications
 
 
 def fetch_and_parse_urn(
@@ -961,9 +963,11 @@ def fetch_and_parse_urn(
     capture_media_type = "application/xml"
     capture_role = "act_record"
 
-    if not is_consolidated and urn in CAMARA_CONSOLIDATED_FALLBACKS:
-        camara_url = CAMARA_CONSOLIDATED_FALLBACKS[urn]
+    if not is_consolidated and (camara_url := _camara_publications().get(urn)):
         html_text, capture_bytes = fetch_camara_html(camara_url, cache_dir=cache_dir)
+        edition = parse_camara_html_document(capture_bytes, manifest, source_url=camara_url)
+        if edition["id"] != urn or not edition["consolidated"] or edition["availability"] != "full_text":
+            raise ValueError(f"Câmara edition disagrees with requested publication {urn}")
         is_consolidated = True
         pub_url = camara_url
         capture_media_type = "text/html"

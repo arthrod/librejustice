@@ -1,0 +1,10 @@
+services:
+  proxy:
+    image: caddy:2.11.4-alpine
+    command: [caddy, run, --resume, --config, /etc/caddy/Caddyfile]
+    ports: ["127.0.0.1:8300:8300"]
+    restart: unless-stopped
+    volumes:
+      - config:/config
+volumes:
+  config:

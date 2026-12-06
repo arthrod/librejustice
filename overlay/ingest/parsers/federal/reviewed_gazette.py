@@ -9,8 +9,9 @@ from .gazette_columns import extract as extract_columns
 
 def supplement(doc, archive, gaps, assets, fetch, blob, digest):
     registry = Path(__file__).with_name("reviewed") / "gazettes.json"
-    item = json.loads(registry.read_text()).get(doc["id"])
-    if not item or doc["capture"]["sha256"] != item["parent_sha256"]:
+    items = json.loads(registry.read_text()).values()
+    item = next((row for row in items if row["parent_sha256"] == doc["capture"]["sha256"]), None)
+    if not item:
         return
     publications = [item, *item.get("additional_publications", [])]
     for publication in publications:

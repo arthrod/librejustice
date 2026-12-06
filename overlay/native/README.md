@@ -36,3 +36,7 @@ Metadata-only inventory remains in the source stores. Native full-text search co
 ## Regression checks
 
 Run `python3 -m pytest overlay/native/test_native.py` in the overlay test environment for export, duplicate, prose and metadata-promotion cases. To test journal recovery on a **disposable migrated database**, run `compose run --rm -e JL_NATIVE_DISPOSABLE_DB=1 cron python3 -m overlay.native.test_sync` with that database configured. The test inserts a unique fixture, interrupts the import after the native write, retries precomputation, then verifies the latest wording and both retained observations.
+
+The legislation build runs legislation sync. To package STJ ingestion, CNJ staging
+and PNCP, use the separate `codex/plan2-parked-judiciary` branch and its opt-in
+build instructions.

@@ -16,7 +16,7 @@ from .acquire import atomic_gzip
 def reader_version():
     code = Path(__file__).parent
     digest = hashlib.sha256()
-    for name in ("normalize.py", "alesp.py", "acquire.py", "assets.py", "transcribe.py",
+    for name in ("normalize.py", "alesp.py", "strike.py", "acquire.py", "assets.py", "transcribe.py",
                  "office.py", "finance_parts.py", "gazette.py", "budget_grid.py", "budget-glyphs.json", "budget-additional-glyphs.json", "assembly_titles.py", "reviewed_regions.py", "reviewed-gazette-regions.json", "gazette_pages.py", "pdf_jobs.py", "result_cache.py"):
         path = code / name
         if path.exists():

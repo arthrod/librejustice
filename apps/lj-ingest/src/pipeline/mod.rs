@@ -59,8 +59,6 @@ mod courtlistener;
 mod curated_probe;
 mod ddd;
 mod decisia;
-mod stj;
-pub use stj::load_stj;
 mod decision_text;
 mod derived_states;
 mod dila;

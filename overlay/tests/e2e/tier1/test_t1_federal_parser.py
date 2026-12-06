@@ -342,6 +342,8 @@ def test_t1_f3_three_bucket_ingest_and_idempotency(
     )
 
     manifest = _load_federal_manifest(repo_root)
+    # This fixture supplies publisher captures only for the core lookup.
+    manifest["index_count_query"]["hydrate_discovered"] = False
     manifest["url"] = f"file://{tarball}"
     manifest["core_set"] = [lgpd_urn]
     manifest["invalid_ratio_threshold"] = 0.5

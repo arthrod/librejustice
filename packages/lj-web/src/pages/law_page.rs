@@ -530,6 +530,21 @@ fn code_display_name(article: &LawArticleResponse) -> String {
         .unwrap_or_else(|| article.code.replace('-', " "))
 }
 
+/// Brazilian imports carry explicit version states. The native monoversion
+/// default (VIGUEUR) records observed wording without a verified legal start.
+fn brazilian_status(jurisdiction: &str, state: &str) -> Option<&'static str> {
+    if !jurisdiction.eq_ignore_ascii_case("BR") {
+        return None;
+    }
+    match state.to_ascii_uppercase().as_str() {
+        "IN_FORCE" => None,
+        "REVOKED" | "ABROGE" => Some("REVOKED"),
+        "NOT_YET_IN_FORCE" | "VIGUEUR_DIFF" => Some("NOT_YET_IN_FORCE"),
+        "SUPERSEDED" | "REMPLACE" => Some("SUPERSEDED"),
+        _ => Some("UNKNOWN"),
+    }
+}
+
 /// Page chargée : SEO (title/meta/OG/canonical/JSON-LD) + en-tête, méta, corps,
 /// timeline, décisions citantes.
 #[component]
@@ -585,7 +600,10 @@ fn LawArticleLoaded(
             && article.applicability.as_ref().is_some_and(|a| {
                 a.status == ApplicabilityStatus::Applicable && a.ends_on.is_none()
             });
-    let validity =
+    let explicit_status = brazilian_status(&article.jurisdiction, &article.etat);
+    let validity = if let Some(state) = explicit_status {
+        (!withheld).then(|| (false, status_label(state)))
+    } else {
         (!withheld && !article.date_debut.is_empty() && !served_is_upcoming).then(|| {
             if let Some(d) = frozen_on.as_deref() {
                 (false, (ui.in_force_on)(&format_iso_date(dates, Some(d))))
@@ -611,20 +629,22 @@ fn LawArticleLoaded(
                     (ui.since)(&format_iso_date(dates, Some(&article.date_debut))),
                 )
             }
-        });
+        })
+    };
     // L'API sert la version en vigueur quand la route ne porte pas de date : une
     // version close en réponse dit alors qu'aucune ne s'applique plus.
-    let expired_notice =
-        (!withheld && article.expired && !reader_holds && !article.date_debut.is_empty()).then(
-            || {
-                expired_banner(match article_key().get_untracked().date {
-                    None => ui.article_expired,
-                    Some(_) => ui.version_expired,
-                })
-            },
-        );
-    let reach = validity
-        .is_some()
+    let expired_notice = (!withheld
+        && explicit_status.is_none()
+        && article.expired
+        && !reader_holds
+        && !article.date_debut.is_empty())
+    .then(|| {
+        expired_banner(match article_key().get_untracked().date {
+            None => ui.article_expired,
+            Some(_) => ui.version_expired,
+        })
+    });
+    let reach = (validity.is_some() && explicit_status.is_none())
         .then(|| compact_reach(&article))
         .flatten();
     let applicability = applicability_view(
@@ -662,7 +682,7 @@ fn LawArticleLoaded(
     let upcoming = article
         .upcoming_version_date
         .as_deref()
-        .filter(|_| !withheld && frozen_on.is_none())
+        .filter(|_| !withheld && frozen_on.is_none() && explicit_status.is_none())
         .map(|d| {
             let subject = if article.date_debut == d {
                 ui.will_enter_into_force
@@ -1718,11 +1738,22 @@ fn Timeline(article: LawArticleResponse) -> impl IntoView {
             </A>
         }
     });
+    let jurisdiction = article.jurisdiction;
     let modified_by = article.modified_by;
     let rows = article
         .versions
         .into_iter()
-        .map(|v| timeline_item(v, &text, &num, &current, &modified_by, &suffix))
+        .map(|v| {
+            timeline_item(
+                v,
+                &jurisdiction,
+                &text,
+                &num,
+                &current,
+                &modified_by,
+                &suffix,
+            )
+        })
         .collect();
     view! {
         <div class="flex flex-col gap-1">
@@ -1765,6 +1796,7 @@ fn compare_href(
 
 fn timeline_item(
     version: LawArticleVersion,
+    jurisdiction: &str,
     text: &str,
     num: &str,
     current: &str,
@@ -1796,7 +1828,7 @@ fn timeline_item(
     });
     let etat = view! {
         <span class="block text-xs uppercase tracking-[0.16em] text-[var(--color-ink-subtle)]">
-            {status_label(&version.etat)}
+            {status_label(brazilian_status(jurisdiction, &version.etat).unwrap_or(&version.etat))}
             {a_venir}
         </span>
     };
@@ -1960,6 +1992,21 @@ fn related_item(mut item: CoCitedArticle, ui: &crate::i18n::NormUi) -> AnyView {
 mod tests {
     use super::validity_label;
     use crate::i18n::Lang;
+
+    #[test]
+    fn brazilian_observations_and_inactive_versions_have_separate_headlines() {
+        for (state, label) in [
+            ("VIGUEUR", "UNKNOWN"),
+            ("unknown", "UNKNOWN"),
+            ("REVOKED", "REVOKED"),
+            ("not_yet_in_force", "NOT_YET_IN_FORCE"),
+            ("superseded", "SUPERSEDED"),
+        ] {
+            assert_eq!(super::brazilian_status("BR", state), Some(label));
+        }
+        assert_eq!(super::brazilian_status("BR", "in_force"), None);
+        assert_eq!(super::brazilian_status("FR", "VIGUEUR"), None);
+    }
 
     /// KALI laisse `status` à `VIGUEUR` sur des versions dépassées : c'est la
     /// fenêtre, et elle seule, qui dit ce qui s'applique.

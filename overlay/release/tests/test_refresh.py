@@ -1,0 +1,32 @@
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+
+REPO = Path(__file__).resolve().parents[3]
+
+
+class Refresh(unittest.TestCase):
+    def test_interrupted_candidate_leaves_previous_generation_serving(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            active = root / "active"
+            active.write_text("previous")
+            docker = root / "docker"
+            docker.write_text("""#!/bin/sh
+case " $* " in
+  *" --force-recreate "*) echo offline > "$ACTIVE"; exit 130;;
+  *" --wait reader "*) touch "$ACTIVE.interrupted"; exit 130;;
+  *" reload "*) echo switched > "$ACTIVE";;
+esac
+""")
+            docker.chmod(0o755)
+            commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, cwd=REPO).strip()
+            result = subprocess.run(["overlay/release/deploy", "refresh"], cwd=REPO, env=dict(
+                os.environ, PATH=directory + ":" + os.environ["PATH"], ACTIVE=str(active),
+                JL_BUILD_COMMIT=commit, JL_CANDIDATE_STORE=directory, JL_REVIEW_DIR=directory))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(active.read_text(), "previous")
+            self.assertTrue((root / "active.interrupted").exists())

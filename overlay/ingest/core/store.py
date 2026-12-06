@@ -51,6 +51,16 @@ def content_digest(doc: dict[str, Any]) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def previous_alesp_ids(doc_id, publisher_id):
+    prefix = "urn:jl:sp_estadual:"
+    sequence = f";seq-alesp-{publisher_id}"
+    if not publisher_id or not doc_id.startswith(prefix) or not doc_id.endswith(sequence):
+        return ()
+    identity = doc_id[len(prefix):-len(sequence)]
+    old_prefix = "urn:lex:br;sao.paulo:estadual:" + identity
+    return (old_prefix + ";0", old_prefix + sequence, f"{prefix}{identity};{publisher_id}")
+
+
 class JsonlStore:
     """JSON Lines store keyed by document ID with deduplication and incremental updates."""
 
@@ -90,13 +100,7 @@ class JsonlStore:
         return self._dirty
 
     def _migrate_alesp_sequence(self, doc_id, publisher_id):
-        prefix = "urn:jl:sp_estadual:"
-        sequence = f";seq-alesp-{publisher_id}"
-        if not publisher_id or not doc_id.startswith(prefix) or not doc_id.endswith(sequence):
-            return False
-        identity = doc_id[len(prefix):-len(sequence)]
-        old_prefix = "urn:lex:br;sao.paulo:estadual:" + identity
-        old_ids = (old_prefix + ";0", old_prefix + sequence, f"{prefix}{identity};{publisher_id}")
+        old_ids = previous_alesp_ids(doc_id, publisher_id)
         for old_id in old_ids:
             old = self._records.get(old_id)
             if old and str(old.get("id_norma")) == str(publisher_id):

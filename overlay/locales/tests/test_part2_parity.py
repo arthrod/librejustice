@@ -167,7 +167,9 @@ def test_part2_norm_semantic_checks() -> None:
     assert "{text}" in norm["compare_title"]["template"]
 
     # Match fields
-    assert len(norm["article_status"]["arms"]) == 13
+    assert norm["article_status"]["arms"]["NOT_YET_IN_FORCE"] == "Ainda não estava em vigor"
+    assert norm["article_status"]["arms"]["UNKNOWN"] == "Situação não verificada"
+    assert norm["article_status"]["arms"]["REVOKED"] == "Revogado"
     assert norm["article_status"]["default"] is None
     assert len(norm["action_verb"]["arms"]) == 3
     assert norm["action_verb"]["default"] is None

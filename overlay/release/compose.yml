@@ -1,0 +1,60 @@
+# Standalone profile. Do not merge with the general-purpose stack.
+services:
+  database:
+    profiles: [production]
+    build:
+      context: ../..
+      dockerfile: infra/Dockerfile.pg
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+      PGDATA: /var/lib/postgresql/18/data
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks: [generation]
+    command: [postgres, -c, "shared_preload_libraries=pg_search,vchord,pg_cron", -c, cron.database_name=postgres]
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres]
+      interval: 2s
+      retries: 90
+  reader:
+    profiles: [production]
+    build:
+      context: ../..
+      dockerfile: overlay/release/Dockerfile
+      args:
+        PACKAGED_IMAGE: jl-brazil:${JL_BUILD_COMMIT:?set packaged revision}
+    user: "1000:1000"
+    command: [python3, -m, overlay.release.production]
+    healthcheck:
+      test: [CMD, python3, -c, "import json, os, urllib.request; h=json.load(urllib.request.urlopen('http://127.0.0.1:8300/internal/health', timeout=3)); raise SystemExit(h.get('status') != 'ok' or h.get('version') != os.environ['LIBREJUSTICE_API_VERSION'])"]
+      interval: 5s
+      retries: 12
+      start_period: 2h
+    read_only: true
+    tmpfs: [/tmp]
+    networks:
+      generation: {}
+      routing:
+        aliases: ["${JL_GENERATION:?unique candidate name}"]
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      LIBREJUSTICE_DB_URL: postgresql://postgres@database/postgres
+      LIBREJUSTICE_API_VERSION: ${JL_BUILD_COMMIT}
+      TMPDIR: /var/lib/jl-snapshot/ingest
+      LEPTOS_SITE_ADDR: 0.0.0.0:8300
+    volumes:
+      - snapshot:/var/lib/jl-snapshot
+      - ${JL_CANDIDATE_STORE:?set candidate store}:/candidate:ro
+      - ${JL_REVIEW_DIR:?set trusted review directory}:/review:ro
+
+networks:
+  generation:
+    internal: true
+  routing:
+    external: true
+    name: jl-reviewed-edge_default
+volumes:
+  pgdata:
+  snapshot:
