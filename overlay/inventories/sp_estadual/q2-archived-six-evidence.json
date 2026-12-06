@@ -1,0 +1,131 @@
+[
+  {
+    "id_norma": "140133",
+    "date": "1865-04-20",
+    "number": "69",
+    "publication_date": "1865-04-20",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-archived-six/140133.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1865/lei-69-20.04.1865.html",
+      "sha256": "197b5bcc2775e61a8de02564dc5d2d1e29a02e9a9be26b41dde9479cc8b54a26",
+      "retrieved_at": "2026-12-04T01:40:33.852514+00:00"
+    },
+    "heading": "LEI N. 69, DE 20 DE ABRIL DE 1865",
+    "closure_prefix": "Mando portanto",
+    "signature": "Mando portanto á iodas as Auctoridades a quem o conhecimento e execução da referida Lei pertencer que a cumpram e façam cumprir tão inteiramente como n'ella se contém. O Secretario desta Provincia a faça imprimir, publicar, e correr. Dada no Palacio do Governo de S. Paulo aos vinte dias do mez de Abril de mil oitocentos e sessenta e cinco.",
+    "publication": "Publicada na Secretaria do Governo de São Paulo aos vinte dias do mez de Abril de mil oitocentos e sessenta e cinco.",
+    "articles": [
+      "único"
+    ],
+    "unnumbered_tail": null
+  },
+  {
+    "id_norma": "138571",
+    "date": "1871-03-30",
+    "number": "38",
+    "publication_date": "1871-03-30",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-archived-six/138571.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1871/lei-38-30.03.1871.html",
+      "sha256": "ca953c7a29187d81013494e199a04e29451a0941f70c47bcebb2395c95347fed",
+      "retrieved_at": "2026-12-04T01:40:27.323355+00:00"
+    },
+    "heading": "LEI N. 38",
+    "closure_prefix": "Mando, postanto,",
+    "signature": "Dada no Palacio do Governo de S. Paulo, aos trinta dias do mez de Março do anno de mil oitocentos setenta e um.",
+    "publication": "Publicada na Secretaria do Governo de S. Paulo, aos trinta dias do mez de Março do anno de mil oitocentos setenta e um.",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "unnumbered_tail": null
+  },
+  {
+    "id_norma": "138069",
+    "date": "1875-03-20",
+    "number": "9",
+    "publication_date": "1875-03-20",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-archived-six/138069.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1875/lei-9-20.03.1875.html",
+      "sha256": "5f5ee93db2a737541de83d9617bdce2fa48ca405fc9427ebd3223a494bb1a412",
+      "retrieved_at": "2026-12-04T01:40:22.601922+00:00"
+    },
+    "heading": "LEI N. 9",
+    "closure_prefix": "Mando, portanto,",
+    "signature": "Dada no Palacio do Governo de S. Paulo, aos vinte dias do mez de Março de mil oitocentos setenta e cinco.",
+    "publication": "Publicada na Secretaria do Governo de S. Paulo, aos vinte dias do mez de Março de mil oitocentos setenta e cinco.",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "unnumbered_tail": null,
+    "continuation_prefix": "uma para o sexo masculino na Capella Velha"
+  },
+  {
+    "id_norma": "138521",
+    "date": "1882-03-30",
+    "number": "35",
+    "publication_date": "1882-03-30",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-archived-six/138521.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1882/lei-35-30.03.1882.html",
+      "sha256": "155f701607ee01137638cdf7b4b626ed4ad67e5d10cf491386df83c4b7a2d508",
+      "retrieved_at": "2026-12-04T01:40:05.714214+00:00"
+    },
+    "heading": "LEI N. 35",
+    "closure_prefix": "Mando, portanto,",
+    "signature": "Dada no palacio do governo da provincia de S. Paulo, aos trinta de Março de mil oitocentos e oitenta e dous.",
+    "publication": "Publicada na secretaria do governo da provincia de S. Paulo, aos trinta de Março de mil oitocentos e oitenta e dous.",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "unnumbered_tail": "Revogadas as disposições em contrario."
+  },
+  {
+    "id_norma": "138283",
+    "date": "1886-04-07",
+    "number": "21",
+    "publication_date": "1886-04-07",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-archived-six/138283.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1886/lei-21-07.04.1886.html",
+      "sha256": "cfb9453c0a9b0180a286d15248cb4b76245d93b2cfe942af71cc8e555319cf0d",
+      "retrieved_at": "2026-12-04T01:39:57.540668+00:00"
+    },
+    "heading": "LEI N. 21",
+    "closure_prefix": "Mando, portanto,",
+    "signature": "Dada no palacio do governo da provincia de S. Paulo, aos sete dias do mez de Abril de mil oito centos e oitenta e seis.",
+    "publication": "Publicada na secretaria do governo da provincia de S. Paulo, aos sete dias do mez de Abril de mil oito centos e oitenta e seis.",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "unnumbered_tail": null
+  },
+  {
+    "id_norma": "72366",
+    "date": "1971-11-23",
+    "number": "0",
+    "publication_date": "1971-11-24",
+    "capture": {
+      "path": "overlay/fixtures/raw/sp_estadual/q2-archived-six/72366.html.gz",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1971/lei-0E-23.11.1971.html",
+      "sha256": "bfd80c2164d9232ee7b73cbe91df17e785b695e4f5453a86c501e73236e75ae1",
+      "retrieved_at": "2026-12-04T01:18:43.379331+00:00"
+    },
+    "heading": "LEI DE 23 DE NOVEMBRO DE 1971",
+    "closure_prefix": "Palácio dos Bandeirantes,",
+    "signature": "Palácio dos Bandeirantes, 23 de novembro de 1971.",
+    "publication": "Publicada na Assessoria Técnico-Legislativa, aos 23 de novembro de 1971.",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "unnumbered_tail": null
+  }
+]

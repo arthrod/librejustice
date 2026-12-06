@@ -15,3 +15,21 @@ def test_1873_provincial_act_recovers_all_original_provisions():
     assert "Mando, portanto" not in articles[8]["text"]
     assert "JOÃO THEODORO XAVIER" in body
     assert "Publicada na Secretaria do Governo" in body
+
+
+def test_six_archived_acts_preserve_single_article_lists_and_unnumbered_repeal():
+    import json
+
+    root = Path(__file__).resolve().parents[3]
+    evidence = json.loads((root / "overlay/inventories/sp_estadual/q2-archived-six-evidence.json").read_bytes())
+    results = {
+        e["id_norma"]: extract(gzip.decompress((root / e["capture"]["path"]).read_bytes()), e)
+        for e in evidence
+    }
+    assert len(results) == 6
+    assert results["140133"][1][0]["number"] == "único"
+    assert "uma para o sexo masculino na Capella Velha" in results["138069"][1][0]["text"]
+    assert "Revogadas as disposições em contrario." in results["138521"][0]
+    assert "Revogadas as disposições em contrario." not in results["138521"][1][-1]["text"]
+    assert "trinta réis por quinze kilos de café" in results["138283"][1][1]["text"]
+    assert "Maria Ramos Gonzales" in results["72366"][1][0]["text"]

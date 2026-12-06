@@ -8147,3 +8147,51 @@ captures:
     role: original_text
     url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1873/lei-69-20.04.1873.html
     fetched_at: "2026-12-06T15:42:12.239924+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-archived-six/140133.html.gz
+    sha256: 0c2ca061d09b965a7a123766002fac3c38d722cd585d25b59e4ad41cf9b36989
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1865/lei-69-20.04.1865.html
+    fetched_at: "2026-12-04T01:40:33.852514+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-archived-six/138571.html.gz
+    sha256: b18c0638f95f57a791ef61b2879a82d1c370e84c8786132cbb693c4d36acc67a
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1871/lei-38-30.03.1871.html
+    fetched_at: "2026-12-04T01:40:27.323355+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-archived-six/138069.html.gz
+    sha256: ab19caabcb7741b53dc92767d19704d944f872975733a82a52b89753324e00d5
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1875/lei-9-20.03.1875.html
+    fetched_at: "2026-12-04T01:40:22.601922+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-archived-six/138521.html.gz
+    sha256: 13b6ce96d536148d5c85670a34f8860e03803daad44d1d3552b67f026ecc0cb8
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1882/lei-35-30.03.1882.html
+    fetched_at: "2026-12-04T01:40:05.714214+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-archived-six/138283.html.gz
+    sha256: 2e84c5706d8577fab13fed528720fa3175ec3777748ddd947bebeeadc47f46ff
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1886/lei-21-07.04.1886.html
+    fetched_at: "2026-12-04T01:39:57.540668+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-archived-six/72366.html.gz
+    sha256: c99b76e814224375764b6c4a28d09e69c7dea53df821e2d147b8625b55a4bccb
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1971/lei-0E-23.11.1971.html
+    fetched_at: "2026-12-04T01:18:43.379331+00:00"
