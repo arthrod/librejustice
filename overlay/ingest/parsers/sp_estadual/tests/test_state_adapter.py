@@ -139,3 +139,20 @@ def test_capture_replays_history_on_fresh_adapter_without_network(monkeypatch):
     replay = sp_estadual.StateAdapter(manifest).parse(capture)
     article = next(a for a in replay["articles"] if a["number"] == "6")
     assert article["versions"][1]["effective_from"] == "2003-07-27"
+
+
+def test_ambiguous_legal_heading_requires_publisher_record_identity(monkeypatch):
+    import pytest
+    from overlay.ingest.core.state_adapter import StateCapture
+    manifest = yaml.safe_load((OVERLAY / "manifests/sp_estadual.yaml").read_text())
+    adapter = sp_estadual.StateAdapter(manifest, inventory_bytes=(RAW / "alesp_normas_excerpt.xml").read_bytes(), selected_urls={})
+    row = next(item for item in adapter.inventory().documents if item["id_norma"] == "2035")
+    act = dict(row, id="urn:jl:sp_estadual:lei.complementar:2003-06-26;2035")
+    body = (RAW / "lc944_2003.html").read_bytes()
+    url = "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2003/lei.complementar-944-26.06.2003.html"
+    def capture(contents):
+        return StateCapture(act, url, contents, act["fetched_at"])
+    with pytest.raises(ValueError, match="record identity"):
+        adapter.parse(capture(body))
+    link = b'<a href="https://www.al.sp.gov.br/norma/2035">Ficha informativa</a>'
+    assert adapter.parse(capture(body + link))["id"] == act["id"]
