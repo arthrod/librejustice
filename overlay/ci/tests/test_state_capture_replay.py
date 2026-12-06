@@ -94,7 +94,7 @@ def test_replays_ordered_annexes_from_verified_bytes(tmp_path):
     path.write_bytes(gzip.compress(payload))
     row["attachment_captures"] = [{
         "url": url, "media_type": "text/csv", "sha256": hashlib.sha256(payload).hexdigest(),
-        "status": "transcribed", "retrieved_at": row["capture"]["retrieved_at"],
+        "status": "awaiting_transcription", "retrieved_at": row["capture"]["retrieved_at"],
     }]
     with CaptureVerifier(tmp_path) as verifier:
         parsed = verifier.replay(BASE, row)
@@ -112,3 +112,15 @@ def test_bare_heading_does_not_identify_catalog_suffix(tmp_path):
     listing.write_bytes(gzip.compress(json.dumps(records).encode()))
     with CaptureVerifier(tmp_path) as verifier, pytest.raises(ValueError, match="identity"):
         verifier.replay(BASE, row)
+
+
+def test_media_inference_only_for_binding_from_acquisition_ledger(tmp_path):
+    row = claim(tmp_path)
+    del row["capture"]["media_type"]
+    with CaptureVerifier(tmp_path) as verifier:
+        with pytest.raises(ValueError, match="capture_media_mismatch"):
+            verifier.replay(BASE, row)
+        assert verifier.replay(BASE, row, acquisition=True)["capture"]["media_type"] == "text/html"
+        row["capture"]["media_type"] = "application/pdf"
+        with pytest.raises(ValueError, match="capture_media_mismatch"):
+            verifier.replay(BASE, row, acquisition=True)

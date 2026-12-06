@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import quote, urljoin, urlsplit
 
 from overlay.ingest.core.runner import IncompleteInventoryError
-from overlay.ingest.parsers.sp_estadual import acquire, alesp, assets, budgets, finance_parts
+from overlay.ingest.parsers.sp_estadual import acquire, alesp, assets, budget_grid, budgets, finance_parts
 from overlay.ingest.parsers.sp_estadual.normalize import fold, normalize
 from overlay.ingest.parsers.sp_estadual.office import office_text
 from overlay.ingest.parsers.sp_estadual.transcribe import extract
@@ -114,8 +114,6 @@ class CaptureVerifier:
             return None, []
         if not isinstance(claims, list) or [item.get("url") for item in claims] != expected:
             raise ValueError("linked_content_requires_extraction")
-        if any(item.get("status") != "transcribed" for item in claims):
-            raise ValueError("linked_content_requires_extraction")
         texts, proofs = [], []
         for sequence, (url, item) in enumerate(zip(expected, claims), 1):
             address = urlsplit(url)
@@ -128,8 +126,17 @@ class CaptureVerifier:
                 raise ValueError("attachment_media_mismatch")
             if re.search(r"\.(?:docx?|xlsx?|xlsm|csv|ods|odt|zip)$", address.path, re.I):
                 text, method = office_text(payload, address.path)
-            else:
+            elif mime.startswith("image/"):
+                # A previous OCR status is neither an extraction nor a reason to
+                # skip deterministic glyph-grid replay against the original image.
+                grid = budget_grid.read(payload)
+                if grid is None or grid["unknown_cells"]:
+                    raise ValueError("attachment_requires_reviewed_transcription")
+                text, method = grid["text"], "publisher_budget_grid"
+            elif mime == "application/pdf":
                 text, method = extract(payload, defer_pdf_ocr=True)
+            else:
+                raise ValueError("unsupported_attachment_media")
             if not text.strip():
                 raise ValueError("empty_attachment_text")
             proofs.append(dict(url=url, file=str(file), sha256=item["sha256"], media_type=mime,
@@ -138,7 +145,7 @@ class CaptureVerifier:
             texts.append(text)
         return "\n\n".join(texts), proofs
 
-    def replay(self, base, edition):
+    def replay(self, base, edition, *, acquisition=False):
         identifier = base["id_norma"]
         if not isinstance(identifier, str) or not re.fullmatch(r"\d+", identifier) or edition.get("id_norma") != identifier:
             raise ValueError("edition_identity_conflict")
@@ -158,7 +165,8 @@ class CaptureVerifier:
             raise ValueError("invalid_capture_timestamp") from exc
         raw = read_capture(self.root / "blobs" / digest[:2] / (digest + ".gz"), digest)
         pdf = raw.startswith(b"%PDF-")
-        if capture.get("media_type") != ("application/pdf" if pdf else "text/html"):
+        claimed_media = capture.get("media_type")
+        if not (acquisition and claimed_media is None) and claimed_media != ("application/pdf" if pdf else "text/html"):
             raise ValueError("capture_media_mismatch")
         records = self.catalog(identifier)
         if not records:
@@ -186,7 +194,9 @@ class CaptureVerifier:
                             attachment_text=supplement, defer_pdf_ocr=True)
         except (IncompleteInventoryError, subprocess.TimeoutExpired) as exc:
             raise ValueError(str(exc)) from exc
-        kind, number, date = alesp._extract_title_meta(row["title"])
+        # normalize verifies a PDF's signed heading against the inventory. Its
+        # output title is the inventory abstract, which may cite another law.
+        kind, number, date = (None, None, None) if pdf else alesp._extract_title_meta(row["title"])
         if (kind and kind != base["doc_type"]) or (number and number != base["number"]) or (date and date != base["date"]):
             raise ValueError("capture_heading_identity_conflict")
         require_provisions(row)
