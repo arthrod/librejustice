@@ -213,7 +213,12 @@ def test_amazonas_fee_tables_keep_page_ranges_and_express_commencement():
     assert doc["commencement_date"] == "2024-01-01" and doc["commencement_evidence"]["page"] == 9
     assert [(t["first_page"], t["last_page"]) for t in doc["facsimile"]["tables"]] == [
         (10, 11), (11, 11), (11, 12), (12, 13), (13, 15)]
-    assert doc["availability"] == "metadata_only" and doc["articles"] == []
+    assert doc["availability"] == "full_text"
+    assert [a["number"] for a in doc["articles"]] == [
+        *map(str, range(1, 45)), "tabela-i", "tabela-ii", "tabela-iii", "tabela-iv", "tabela-v"]
+    assert doc["articles"][43]["title_path"].endswith("CAPÍTULO V — DISPOSIÇÕES FINAIS")
+    assert "265.639,60" in doc["articles"][45]["text"]
+    assert "Tribunal Pleno." in doc["articles"][-1]["text"]
     pages = doc["facsimile"]["schedule_pages"]
     assert [page["page"] for page in pages] == list(range(10, 16))
     grids = [block["rows"] for page in pages for block in page["blocks"] if "rows" in block]
