@@ -3,16 +3,33 @@
     "uf": "AC",
     "publisher": "Assembleia Legislativa do Acre",
     "legislature_host": "www.al.ac.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "url": "https://sapl.al.ac.leg.br/api/norma/normajuridica/",
+        "http_status": 200,
+        "bytes": 7367,
+        "sha256": "2bdd579ce193ab367422adc4292c9f182a9f84883e1d5c7d183d7b7e6a1dde60",
+        "path": "overlay/inventories/sapl/ac/probe.json.gz"
+      }
+    ],
+    "enumeration": "https://sapl.al.ac.leg.br/api/norma/normajuridica/?page_size=500&page=1&ordering=id",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
-    "count": null,
-    "count_source": null,
-    "sample": null
+    "count": 3736,
+    "count_source": "overlay/inventories/sapl/ac/report.json",
+    "sample": {
+      "id": 2508,
+      "title": "Portaria  Secretaria da Mesa nº 55, de",
+      "record_url": "https://sapl.al.ac.leg.br/norma/2508",
+      "original_text_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/2508/2508_texto_integral.pdf",
+      "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/2508/2508_texto_integral.pdf",
+      "sha256": "875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d",
+      "path": "overlay/fixtures/raw/sapl/ac/sample.pdf"
+    },
+    "publication": "pending"
   },
   {
     "uf": "AL",
@@ -395,15 +412,24 @@
     "publisher": "Assembleia Legislativa de Rondônia",
     "legislature_host": "www.al.ro.leg.br",
     "status": "unverified",
-    "probe": null,
-    "enumeration": null,
+    "probe": [
+      {
+        "url": "https://sapl.al.ro.leg.br/api/norma/normajuridica/",
+        "http_status": 200,
+        "bytes": 8490,
+        "sha256": "cd58d205a2c0d070314c149ea30cbb125939adb1cb9404b1ad9ff815f454101b",
+        "path": "overlay/inventories/sapl/ro/probe.json.gz"
+      }
+    ],
+    "enumeration": "https://sapl.al.ro.leg.br/api/norma/normajuridica/?page_size=500&page=1&ordering=id",
     "text_format": null,
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
-    "count": null,
-    "count_source": null,
-    "sample": null
+    "count": 12506,
+    "count_source": "overlay/inventories/sapl/ro/report.json",
+    "sample": null,
+    "publication": "pending"
   },
   {
     "uf": "RR",

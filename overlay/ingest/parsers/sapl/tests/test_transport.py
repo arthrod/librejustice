@@ -1,0 +1,57 @@
+from io import BytesIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
+
+from overlay.ingest.parsers.sapl.inventory import inspect, page_url
+from overlay.ingest.parsers.sapl.transport import acquire, Client, STATE_USER_AGENT
+
+
+def response(body):
+    result = BytesIO(body)
+    result.status = 200
+    return result
+
+
+class TransportTests(unittest.TestCase):
+    @patch("overlay.ingest.parsers.sapl.transport.time.sleep")
+    def test_policy_identity_retry(self, sleep):
+        client = Client("ac")
+        url = page_url("ac", 1)
+        client.open = Mock(side_effect=[
+            response(b"User-agent: *\nDisallow: /private\nCrawl-delay: 60"),
+            HTTPError(url, 429, "busy", {"Retry-After": "75"}, None), response(b"page")])
+        self.assertEqual(client.read(url), b"page")
+        self.assertEqual(client.interval, 60)
+        sleep.assert_any_call(75)
+        self.assertEqual(client.open.call_args.args[0].get_header("User-agent"), STATE_USER_AGENT)
+        with self.assertRaises(PermissionError):
+            client.read(client.origin + "/private")
+        for target in (url.replace("https:", "http:"), url.replace(".br/", ".br.evil/")):
+            with self.assertRaises(ValueError):
+                client.read(target)
+        self.assertEqual(client.open.call_count, 3)
+
+    @patch("overlay.ingest.parsers.sapl.transport.Client.read")
+    def test_resume_and_verify_receipts(self, read):
+        def data(n):
+            return json.dumps(dict(pagination=dict(page=n, total_entries=2, total_pages=2,
+                                                   start_index=n, end_index=n),
+                                   results=[dict(id=n, ano=2020, tipo=1)])).encode()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            read.side_effect = [data(1), TimeoutError("timeout")]
+            with self.assertRaises(TimeoutError):
+                acquire("ro", root)
+            partial = json.loads((root / "acquisition-report.json").read_bytes())
+            self.assertEqual(partial["missing_pages"], [2])
+            read.side_effect = [data(2)]
+            acquire("ro", root)
+            self.assertEqual(inspect("ro", root)[0]["status"], "complete")
+            self.assertEqual(read.call_count, 3)
+            (root / "1.json").write_bytes(data(2))
+            with self.assertRaisesRegex(ValueError, "invalid receipt"):
+                acquire("ro", root)
