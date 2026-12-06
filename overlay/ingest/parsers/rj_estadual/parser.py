@@ -456,6 +456,10 @@ def parse(raw_input, manifest):
         for article in doc["articles"]:
             article["text"] = article["text"].removesuffix(" (NR)")
             article["editorial_notes"] = ["Nova redação dada pela Lei nº 5463/2009."]
+    if digest == "857de15e664cc9780c9a4e6aa2e609466e5243f917a26065a17ed19171f24136":
+        doc.update(date_source="publisher_heading", printed_signature_date="1998-01-19",
+                   publisher_edition_note="O cabeçalho e a fórmula de promulgação indicam 15 de janeiro de 1981. "
+                                          "O fecho da edição indica 19 de janeiro de 1998.")
     if digest == INVESTMENT_BUDGET_376:
         doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
                    publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
