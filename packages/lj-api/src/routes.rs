@@ -2682,6 +2682,19 @@ struct TextesArgs {
     valid_from: Option<chrono::NaiveDate>,
 }
 
+/// Supply the overlay reader only when the caller leaves the corpus open.
+pub(crate) fn default_norm_search_place(
+    places: &[String],
+    jurisdictions: &[String],
+    code: Option<&str>,
+) -> Option<String> {
+    if places.is_empty() && jurisdictions.is_empty() && code.is_none() {
+        lj_dtos::OVERLAY_READER_PLACE.map(str::to_owned)
+    } else {
+        None
+    }
+}
+
 /// The places read from and the orders searched, both repeated: what applies in
 /// any place is served, the default reader's when none is named.
 fn textes_args(p: &ArticleSearchQuery, raw: Option<&str>) -> Result<TextesArgs> {
@@ -2708,8 +2721,8 @@ fn textes_args(p: &ArticleSearchQuery, raw: Option<&str>) -> Result<TextesArgs> 
     }
     let mut places = repeated("place");
     let jurisdictions = repeated("jurisdiction");
-    if places.is_empty() && jurisdictions.is_empty() && p.code.is_none() {
-        places.extend(lj_dtos::OVERLAY_READER_PLACE.map(str::to_owned));
+    if let Some(place) = default_norm_search_place(&places, &jurisdictions, p.code.as_deref()) {
+        places.push(place);
     }
     Ok(TextesArgs {
         places,
@@ -3207,6 +3220,22 @@ async fn revoke_api_key(
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn default_norm_reader_applies_only_to_unscoped_searches() {
+        let fr = [String::from("FR")];
+        assert_eq!(
+            default_norm_search_place(&[], &[], None).as_deref(),
+            if lj_dtos::BRAZIL_OVERLAY {
+                Some("BR")
+            } else {
+                None
+            }
+        );
+        assert_eq!(default_norm_search_place(&fr, &[], None), None);
+        assert_eq!(default_norm_search_place(&[], &fr, None), None);
+        assert_eq!(default_norm_search_place(&[], &[], Some("cgi")), None);
+    }
 
     /// The kinds the client's beacon sends, by name: one the server does not
     /// read is a 422 nobody sees.

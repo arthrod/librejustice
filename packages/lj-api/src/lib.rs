@@ -32,7 +32,14 @@ pub mod journals_joafe;
 pub mod journals_raa;
 pub mod jurisdiction_hubs;
 pub mod jurisdictions;
+#[cfg(not(brazil_overlay))]
 pub mod legi;
+#[cfg(brazil_overlay)]
+#[path = "../../../overlay/config/legi.rs"]
+pub mod legi;
+#[cfg(brazil_overlay)]
+#[path = "legi.rs"]
+mod upstream_legi;
 pub mod locale;
 pub mod mail;
 pub mod mcp;
