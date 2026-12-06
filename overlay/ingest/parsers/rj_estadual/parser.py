@@ -391,6 +391,7 @@ def _parse_archive(root, manifest, numbered_only=False):
         except (OSError, KeyError, ValueError) as exc:
             failures.append(FailedRecord(key, str(exc), url))
     _apply_verified_payroll_repeal(root, documents)
+    _apply_funarj_transfer_history(documents)
     return InventoryResult(len(planned), documents, failures, index_count=len(planned))
 
 
@@ -420,6 +421,28 @@ def _apply_verified_payroll_repeal(root, documents):
              status="superseded", amended_by=None, evidence="publication"),
         dict(text=article["text"], effective_from="1979-11-15", effective_to=None,
              status="in_force", amended_by=repeal["id"], evidence="commencement_clause"),
+    ])
+
+
+def _apply_funarj_transfer_history(documents):
+    by_digest = {doc["capture"]["sha256"]: doc for doc in documents}
+    act = by_digest.get(FUNARJ_291)
+    amendment = by_digest.get("83207cb7cf34c85d139c1c0303a1a4a4c8f5606d14b7c7a56bbe617d82e183da")
+    if not act or not amendment:
+        return
+    article = act["articles"][2]
+    exception = amendment["articles"][1]["text"].split(" - ", 1)[1]
+    note = " *(Lei 310/80, Art. 2º-" + exception
+    if article["text"].count(note) != 1:
+        raise ValueError("FUNARJ transfer note differs from the signed amending provision")
+    # The publisher repeats the identical museum list item with an asterisk.
+    # Article 2 excludes only the real property. Both laws commence on publication.
+    prior = article["text"].replace(note, "").replace("; * 5 - Museu", "; 5 - Museu")
+    article.update(history="verified", versions=[
+        dict(text=prior, effective_from="1979-12-11", effective_to="1980-03-26",
+             status="superseded", amended_by=None, evidence="publication"),
+        dict(text=article["text"], effective_from="1980-03-27", effective_to=None,
+             status="in_force", amended_by=amendment["id"], evidence="commencement_clause"),
     ])
 
 
