@@ -1,0 +1,993 @@
+{
+  "scope": "Paraná ordinary-law annual catalog pages, type 1, organization 1100. The 2020 page was rejected for duplicate fields. Acquisition stopped on HTTP 403 after 1968. Older years and other law types remain outstanding.",
+  "count": 17725,
+  "unique_portal_ids": 17724,
+  "years": {
+    "1968": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1968&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "58cec7f9a3fd20fc5c7fbe56581acb1f0ac52407c3cae6d9985e30356f7648e6",
+      "fetched_at": "2026-12-06T04:44:43.144190+00:00",
+      "count": 186
+    },
+    "1969": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1969&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "8ae1e7985912776629706202561e1126c9d0d6f691af7854693eaa7711d3aa30",
+      "fetched_at": "2026-12-06T04:44:40.208290+00:00",
+      "count": 171
+    },
+    "1970": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1970&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "5c7f24d40e5e5140fe2e562d58ef443c43a15cf38f7854d09d45eb080aec8ed9",
+      "fetched_at": "2026-12-06T04:44:37.306453+00:00",
+      "count": 120
+    },
+    "1971": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1971&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "3ff9aea45b2b59231f75f5ba14141bd25e11b5f6d34039cbc667706ea0b1fab5",
+      "fetched_at": "2026-12-06T04:44:34.834426+00:00",
+      "count": 82
+    },
+    "1972": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1972&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "0ab2ca651e0d8f1c5ccc2d822120b9eaa458d5b4cfddddfee74ed41d19ecd803",
+      "fetched_at": "2026-12-06T04:44:32.534265+00:00",
+      "count": 112
+    },
+    "1973": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1973&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "8bac477581d140237b48208ea9c9e7f2fa1e9b7cfa1b6aaa1dba706d84806443",
+      "fetched_at": "2026-12-06T04:44:30.018678+00:00",
+      "count": 176
+    },
+    "1974": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1974&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "6025b1ae411451e526a6d7bb4cb99d7b8764961bb75a057bf2112fc6cad5d387",
+      "fetched_at": "2026-12-06T04:44:27.241382+00:00",
+      "count": 148
+    },
+    "1975": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1975&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "6fae32398419d8ad0b49739207ee518b0eec4929f1927d449a8063b82f9f9af6",
+      "fetched_at": "2026-12-06T04:44:23.616326+00:00",
+      "count": 122
+    },
+    "1976": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1976&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "77ab9eefaaa87f69eb172f530549e72d2dbfb18f77a1cf7499ab0ae0a70f28a5",
+      "fetched_at": "2026-12-06T04:44:21.233472+00:00",
+      "count": 97
+    },
+    "1977": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1977&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "f6d1e3663398c6b410f393b708b188a2a4de11b60915315fcba99c9648107e89",
+      "fetched_at": "2026-12-06T04:44:18.932188+00:00",
+      "count": 133
+    },
+    "1978": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1978&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "691e1bf6bb289407d2a5ce4820dec753d0ea6b712a1b89755b82575e6549f2b0",
+      "fetched_at": "2026-12-06T04:44:16.468000+00:00",
+      "count": 83
+    },
+    "1979": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1979&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "51b489765ce6343ae1e7bf0d04fa94d3d1c1e717b5fc997d1d3ff571403655fb",
+      "fetched_at": "2026-12-06T04:44:14.189558+00:00",
+      "count": 224
+    },
+    "1980": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1980&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "b97965f109795382c35cf7a763cd7377edc304066bce6abffc20e3b95b946a5f",
+      "fetched_at": "2026-12-06T04:44:11.239961+00:00",
+      "count": 159
+    },
+    "1981": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1981&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "5da7b30d351ba1f89c086784c790db9529fb3534916f7249972f60b13821eb55",
+      "fetched_at": "2026-12-06T04:44:08.413330+00:00",
+      "count": 131
+    },
+    "1982": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1982&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "ff8f2d2fb05193f6654b93295d1f0af7167f187c6c12cf6ec254e19112de95e1",
+      "fetched_at": "2026-12-06T04:44:05.918123+00:00",
+      "count": 129
+    },
+    "1983": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1983&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "6095a247a296a3507df7ad996f8f3b08c09d126326479597ee7956906da97932",
+      "fetched_at": "2026-12-06T04:44:03.348234+00:00",
+      "count": 139
+    },
+    "1984": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1984&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "bb04a69ba27955854ed46a1c75fb6c00ce9c7d20a0ab477a9d38c1d40972036a",
+      "fetched_at": "2026-12-06T04:44:00.613085+00:00",
+      "count": 242
+    },
+    "1985": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1985&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "149b04ba7f7ddb3ee699d745a6581c4261b15d9f2861fd7826b80a73c9a2ca63",
+      "fetched_at": "2026-12-06T04:43:57.191492+00:00",
+      "count": 149
+    },
+    "1986": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1986&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "145f1efa841214f02926ae2e47caa33d2cee4fa66840b10c1d209113d568df69",
+      "fetched_at": "2026-12-06T04:43:54.403668+00:00",
+      "count": 225
+    },
+    "1987": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1987&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "bbd49210a85d29e34520f66a965597bc1212eea536dec2ac890737cb545653a6",
+      "fetched_at": "2026-12-06T04:43:51.286833+00:00",
+      "count": 272
+    },
+    "1988": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1988&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "c9ff2c688260afd839a9f2e3a9870ed1e5bb0fd2b684de6076677e22f9c61b73",
+      "fetched_at": "2026-12-06T04:43:47.120012+00:00",
+      "count": 222
+    },
+    "1989": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1989&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "bc7ef8296b6a53ac4ca3c36566e1eb58ed4c1e33a2c30867bd53cc7ecd5661b5",
+      "fetched_at": "2026-12-06T04:43:44.199543+00:00",
+      "count": 251
+    },
+    "1990": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1990&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "a7ae712f58f5a0562fac44a8e85a5fbc3d44ba3df0d579fcd23c151bc288c525",
+      "fetched_at": "2026-12-06T04:43:40.885411+00:00",
+      "count": 333
+    },
+    "1991": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1991&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "3ea3deeb5a03b81eed521de05d335b7d8eb0eead0545e64b045c45cc25e4cfbb",
+      "fetched_at": "2026-12-06T04:43:37.014281+00:00",
+      "count": 386
+    },
+    "1992": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1992&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "868095ec6c41cd83a6c6020fb45be645fcba60f46126a7126ffb712e9975f0b7",
+      "fetched_at": "2026-12-06T04:43:32.820871+00:00",
+      "count": 345
+    },
+    "1993": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1993&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "5549e23c6dfbef395632d1d75445a26f789a20406e9240468edb0eafce36cc8b",
+      "fetched_at": "2026-12-06T04:43:28.918888+00:00",
+      "count": 469
+    },
+    "1994": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1994&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "fb2111e97df41cf257bb3e8cec813cd96d773b1bc105386b3d1158f516b4effd",
+      "fetched_at": "2026-12-06T04:43:24.442425+00:00",
+      "count": 335
+    },
+    "1995": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1995&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "30f69d1955f463671e24635706871eeef6d48d5bab867ba2cb3ca8afc34bf63d",
+      "fetched_at": "2026-12-06T04:43:20.629503+00:00",
+      "count": 274
+    },
+    "1996": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1996&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "896e4e74af56545ac2d86c6c901e5609250cd7a7c9149a63311d47c9679a682b",
+      "fetched_at": "2026-12-06T04:43:17.130597+00:00",
+      "count": 355
+    },
+    "1997": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1997&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "6f0bb36b881fc4a84075d12b3b6ebe603399a1013ef0cd241299d22eafcb6308",
+      "fetched_at": "2026-12-06T04:43:13.351908+00:00",
+      "count": 328
+    },
+    "1998": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1998&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "a4ce2d84a83d8115fe132f6048f0894909fde50bbc57d5ce93fc9dd741e849ba",
+      "fetched_at": "2026-12-06T04:43:09.470363+00:00",
+      "count": 432
+    },
+    "1999": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1999&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "f8400de088b47bb323a98bced65a5fdceff34a9279b78ebabfa0a8e3d2cc0f63",
+      "fetched_at": "2026-12-06T04:43:05.246025+00:00",
+      "count": 413
+    },
+    "2000": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2000&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "bf15f07612b2f147870ca225e39402db560893de59fea9b4d3e414434eabed16",
+      "fetched_at": "2026-12-06T04:43:01.117002+00:00",
+      "count": 207
+    },
+    "2001": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2001&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "626540cbafc01b94cfef5d4a98ead8ebac17b5ed8e435acaf45263f6f7e4e71d",
+      "fetched_at": "2026-12-06T04:42:58.045264+00:00",
+      "count": 387
+    },
+    "2002": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2002&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "83a6843f6441d26f900eb9b87550e45dc74c3ee170a1d10aca6ab042a05053f4",
+      "fetched_at": "2026-12-06T04:42:53.909517+00:00",
+      "count": 573
+    },
+    "2003": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2003&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "693a4550766556a2e15594c9716c1d0889b93e764c9312d029ae22ab96881b3e",
+      "fetched_at": "2026-12-06T04:42:48.862798+00:00",
+      "count": 295
+    },
+    "2004": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2004&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "4ef09a576f937d34b6a796bde5aa4c42ed9b4a085fc186a7572f3db83a098eb9",
+      "fetched_at": "2026-12-06T04:42:45.266480+00:00",
+      "count": 330
+    },
+    "2005": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2005&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "97585cd18cd4448044d8bcee3db6a71c8d0a9fa5bddfdd87cc13359dff696af7",
+      "fetched_at": "2026-12-06T04:42:41.242754+00:00",
+      "count": 385
+    },
+    "2006": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2006&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "ca4851636bb056c7a1e3e66b0e19ce53caedf4d106cf5f6310e48efce124f99b",
+      "fetched_at": "2026-12-06T04:42:37.111071+00:00",
+      "count": 384
+    },
+    "2007": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2007&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "7ff2dd10e6856594426e1a1602674cd40bf0beddc2e49ac6ce051e0664a54de5",
+      "fetched_at": "2026-12-06T04:42:32.698535+00:00",
+      "count": 407
+    },
+    "2008": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2008&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "b9652e858f36555c42bade7f30b31d4bc748728bc416858ac55ab32ee3eb754b",
+      "fetched_at": "2026-12-06T04:42:28.255341+00:00",
+      "count": 287
+    },
+    "2009": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2009&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "5c0b884df2c74c4febc21022521d05efb5d99069fba5968c43b9f4f96e019df1",
+      "fetched_at": "2026-12-06T04:42:24.183607+00:00",
+      "count": 342
+    },
+    "2010": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2010&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "10d9e1827382a273495412a72c7daa65b4c88fa13713969fed9173bf2c74e16f",
+      "fetched_at": "2026-12-06T04:42:19.775256+00:00",
+      "count": 419
+    },
+    "2011": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2011&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "d72c8e8b038e96d203cc2befe5cba74769dfc14448fd2a9102c2328421d270a6",
+      "fetched_at": "2026-12-06T04:42:14.891105+00:00",
+      "count": 261
+    },
+    "2012": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2012&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "0b3941e0ab56ca0104a7ebbb7fdd8733210065a1123ec6f033e493e1d34cf1dd",
+      "fetched_at": "2026-12-06T04:42:11.110110+00:00",
+      "count": 412
+    },
+    "2013": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2013&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "105884a6116073bc0a4be76623a7bf3962ee06685e4fda49105b559f271fb655",
+      "fetched_at": "2026-12-06T04:42:05.968466+00:00",
+      "count": 453
+    },
+    "2014": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2014&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "640c34469b9132eceb4e2c04bf470a0bbb933259b9a2454a2916900a560e19f3",
+      "fetched_at": "2026-12-06T04:42:00.616415+00:00",
+      "count": 559
+    },
+    "2015": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2015&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "1bee76952b354d2f4fc1bf8658d1329704f3ca223e59bdec05c94acb3f4a0f90",
+      "fetched_at": "2026-12-06T04:41:54.457880+00:00",
+      "count": 282
+    },
+    "2016": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2016&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "ca10739aeb70ab106c6d2fcd05aa92c3cde29465c29ad9285ece32cda1906fcf",
+      "fetched_at": "2026-12-06T04:41:50.044245+00:00",
+      "count": 258
+    },
+    "2017": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2017&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "537665cdba25f02959737917cd3a8ca212e17057c7fd2d994d08bf20957341af",
+      "fetched_at": "2026-12-06T04:41:45.757972+00:00",
+      "count": 464
+    },
+    "2018": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2018&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "be7ad72ddb907fa03c651f94da8f5d969d5816626a4350eb3df921589b01a9c4",
+      "fetched_at": "2026-12-06T04:41:39.666730+00:00",
+      "count": 400
+    },
+    "2019": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2019&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "fe00bee8692528c0e5933d008c9cca8b83ebd402ee5b48fefee1cbe9b2011b15",
+      "fetched_at": "2026-12-06T04:41:33.717458+00:00",
+      "count": 320
+    },
+    "2021": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2021&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "b42060537f7ee8a3c3a8da445316b941eea96b8887caa8413f1f311ff49830de",
+      "fetched_at": "2026-12-06T04:41:23.314207+00:00",
+      "count": 448
+    },
+    "2022": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2022&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "eb7bbf74e86a6d057bef81d1a2e7c7f8bd6aab0c23f80936ad2434f85730f9df",
+      "fetched_at": "2026-12-06T04:41:16.260212+00:00",
+      "count": 400
+    },
+    "2023": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2023&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "c5d663d36fea3a698efd41c064fe7dcef77991c813549a30791b2c3c81422fcc",
+      "fetched_at": "2026-12-06T04:41:10.277606+00:00",
+      "count": 522
+    },
+    "2024": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2024&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "f28f33fc66e173ed4d50533734262c5726e42f14b0ac1c3cdf7543bc376aaae5",
+      "fetched_at": "2026-12-06T04:41:02.863360+00:00",
+      "count": 415
+    },
+    "2025": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2025&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "ae943a482026e9794dff53479c021d42fdcfe1e3ab7bddbc6aa0fd6854cc0686",
+      "fetched_at": "2026-12-06T04:41:00.647789+00:00",
+      "count": 682
+    },
+    "2026": {
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2026&isPaginado=false",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "sha256": "f211f6d31d78edd451b436c72818f1eca06ebee868423fa2c3e0ca230ca47b54",
+      "fetched_at": "2026-12-06T04:40:51.633259+00:00",
+      "count": 590
+    }
+  }
+}

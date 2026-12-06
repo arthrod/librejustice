@@ -141,11 +141,13 @@ class JsonlStore:
                            act_history=doc["act_history"], status_observed_at=observed)
             elif (self.source_id == "sp_estadual" and doc.get("id_norma")
                     and doc["id_norma"] == existing.get("id_norma")
-                    and doc.get("status") == "revoked" and doc.get("source_situation") == "5"
+                    and "source_situation" in doc and doc.get("status") in {"unknown", "revoked"}
+                    and (existing.get("status") != "revoked" or doc["status"] == "revoked")
                     and capture.get("role") == "inventory"
                     and re.fullmatch(r"[a-f0-9]{64}", str(capture.get("sha256", "")))):
-                doc = dict(existing, status="revoked", source_situation="5",
-                           status_evidence={"source_url": doc.get("source_url"), "capture": capture})
+                doc = dict(existing, status=doc["status"], source_situation=doc["source_situation"],
+                           status_evidence={"source_url": doc.get("source_url"), "capture": capture,
+                                            "title": doc.get("title")})
             else:
                 return "updated" if migrated else "duplicate"
         digest = content_digest(doc)

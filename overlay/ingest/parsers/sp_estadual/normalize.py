@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 from .acquire import database_path, linked_ficha
 from overlay.ingest.core.runner import IncompleteInventoryError
-from .alesp import parse_act_html
+from .alesp import parse_act_html, safe_record
 from .strike import StrikeMarkup
 from . import result_cache
 from .assembly_titles import unique_registrations, registered_caption
@@ -269,7 +269,7 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
         text = "\n".join(" ".join(line.split()) for line in "".join(body.body).splitlines() if line.strip())
         if attachment_text:
             text += "\n" + attachment_text
-        options = dict(source_url=url, discover_siblings=False, urn_override=base["id"],
+        options = dict(publication_date_override=base.get("publication_date"), source_url=url, discover_siblings=False, urn_override=base["id"],
                        date_override=base["date"], doc_type_override=base["doc_type"], number_override=base["number"])
         parsed = parse_act_html(html, {}, paragraph_breaks=body.heading_ended_at_break, **options)
         lines = "".join(body.unlinked_text)
@@ -298,12 +298,20 @@ def normalize(base, raw, url, digest, fetched, *, attachment_text=None, catalog_
             "articles": articles, "availability": "full_text", "consolidated": consolidated,
             "capture": {"sha256": digest, "media_type": media, "retrieved_at": fetched,
                         "role": "consolidated_text" if consolidated else "original_text"}}
+    if (base.get("capture") or {}).get("role") == "inventory" and "source_situation" in base:
+        result["status_evidence"] = {"source_url": base["source_url"], "capture": base["capture"],
+                                     "title": base["title"]}
     if media == "text/html":
+        if parsed.get("commencement_date"):
+            result["commencement_date"] = parsed["commencement_date"]
+        if parsed["status"] == "revoked":
+            result["status"] = "revoked"
         result["alesp_markup_revision"] = 1
     return result
 
 
 def recover(db, root, doc, **options):
+    doc = safe_record(doc)
     result, state = recover_capture(db, root, doc, **options)
     if state == "unclosed deletion obscures remaining ALESP text" and doc.get("availability") == "full_text":
         pending = result.get("official_body_capture") or {}

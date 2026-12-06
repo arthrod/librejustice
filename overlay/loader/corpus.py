@@ -26,7 +26,10 @@ def documents(
     store_dir=None, state_dir=None, *, words=None, number=None, jurisdiction=None, kind=None
 ):
     path = snapshot(store_dir, state_dir, VALIDATOR.validate)
-    yield from query(path, words, number, jurisdiction, kind)
+    from overlay.ingest.parsers.sp_estadual.alesp import safe_record
+
+    for doc in query(path, words, number, jurisdiction, kind):
+        yield safe_record(doc)
 
 
 def export_versions(versions):
@@ -60,9 +63,19 @@ def source_articles(doc):
         yield {"number": "body", "text": "\n".join(paragraphs) or doc["text"]}
 
 
+def revocation_observed(doc):
+    if doc.get("source_id") == "sp_estadual" and doc.get("status") == "revoked":
+        from overlay.ingest.parsers.sp_estadual.alesp import status_observation_date
+
+        return status_observation_date(doc)
+    return doc.get("status_observed_at", doc["fetched_at"])[:10]
+
+
 def revoked_article(doc, article):
     """Reconcile article windows with the publisher's observed act revocation."""
-    observed = doc.get("status_observed_at", doc["fetched_at"])[:10]
+    observed = revocation_observed(doc)
+
+    observed = revocation_observed(doc)
     versions = []
     for version in sorted(article.get("versions", []), key=lambda item: item["effective_from"] or ""):
         start, end = version["effective_from"], version["effective_to"]
@@ -92,6 +105,12 @@ def articles(doc):
     used = set()
     repeats = Counter()
     for article in source_articles(doc):
+        if doc.get("source_id") == "sp_estadual" and article.get("versions"):
+            from overlay.ingest.parsers.sp_estadual.alesp import version_status
+
+            article = {**article, "versions": [
+                {**version, "status": version_status(doc, version)} for version in article["versions"]
+            ]}
         if doc.get("status") == "revoked" or article.get("status") == "revoked":
             article = revoked_article(doc, article)
         number = (
@@ -164,6 +183,13 @@ def gazette_table_note(doc, article):
 
 
 def corpus_document(doc):
+    situation = None
+    if doc["source_id"] == "sp_estadual":
+        from overlay.ingest.parsers.sp_estadual.alesp import SITUATIONS, safe_record
+
+        code = doc.get("source_situation")
+        situation = SITUATIONS.get(code)
+        doc = safe_record(doc)
     commencement = doc.get("commencement_date")
     output = []
     for article in articles(doc):
@@ -194,7 +220,7 @@ def corpus_document(doc):
                 entry["nota"] += f" A cópia consultada menciona {topic}."
         if doc["status"] == "revoked" or article.get("status") == "revoked":
             subject = "ato" if doc["status"] == "revoked" else "dispositivo"
-            entry["nota"] = f"Na consulta de {doc.get('status_observed_at', doc['fetched_at'])[:10]}, o {subject} constava como revogado."
+            entry["nota"] = f"Na consulta de {revocation_observed(doc)}, o {subject} constava como revogado."
         if doc["source_id"] == "federal":
             for i in doc.get("status_evidence", {}).get("vide_indexes", []):
                 link = doc["act_history"][i]
@@ -203,6 +229,16 @@ def corpus_document(doc):
                     entry["nota"] = "\n".join(filter(None, (entry.get("nota"),
                         f"{link['comentario']} (Senado Federal, edição {link['edicao']}). "
                         f"https://legis.senado.leg.br/dadosabertos/legislacao/{target}")))
+
+        if (doc["source_id"] == "sp_estadual" and commencement and doc.get("publication_date")
+                and doc["publication_date"] < commencement and not article.get("versions")
+                and entry.get("versions")):
+            end = date.fromisoformat(commencement) - timedelta(days=1)
+            entry["versions"].insert(0, dict(date_debut=doc["publication_date"], date_fin=end.isoformat(),
+                                             status="not_yet_in_force", texte=article["text"]))
+            entry["versions"][-1]["date_debut"] = max(commencement, entry["versions"][-1]["date_debut"])
+        if situation:
+            entry["nota"] = "\n".join(filter(None, (entry.get("nota"), f"Situação na ALESP: {situation}.")))
         if commencement:
             entry["nota"] = "\n".join(filter(None, (
                 entry.get("nota"), f"Início de vigência do ato: {commencement}."

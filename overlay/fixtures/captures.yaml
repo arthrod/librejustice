@@ -300,3 +300,235 @@ captures:
     role: "act_record"
     url: "fixture://overlay/fixtures/raw/se_e1/e1-survey.json"
     fetched_at: "2026-12-06T04:38:55.526897+00:00"
+
+  # Plan 2 state publisher captures and locally generated evidence
+  - path: overlay/fixtures/raw/am_estadual_e1/lei_8637_2026.pdf
+    sha256: a57b4eb1c7f28463ec71fd7072d1efe544a7f9b873f992811165c6cd4b387939
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15281/8637.pdf
+    fetched_at: '2026-12-06T04:39:46+00:00'
+
+  - path: overlay/fixtures/raw/am_estadual_e1/search-page.html.gz
+    sha256: 3c33ac92513aad4b1e664a1f50b001a01d8cf77ff8149b35c116d204a1ebfce5
+    media_type: text/html
+    role: inventory
+    url: https://sapl.al.am.leg.br/norma/pesquisar?salvar=Pesquisar
+    fetched_at: '2026-12-06T04:38:32+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/ap_estadual_e1/lei_0066_1993.html
+    sha256: f174fbe32c5187190870ecd087a8bf22f13a94aee94392d64d34eefd34e27768
+    media_type: text/html
+    role: consolidated_text
+    url: https://elegis.al.ap.leg.br/portal/legislacao/290
+    fetched_at: '2026-12-06T04:37:34+00:00'
+
+  - path: overlay/fixtures/raw/ba_estadual/lei_14800_2024.html.gz
+    sha256: cb80448a13e04a59fe3421eac13d886bf83d408c6c754a480ba89173efc524e9
+    media_type: text/html
+    role: original_text
+    url: https://www.ba.gov.br/sedur/lei-estadual-no-148002024-2
+    fetched_at: '2026-12-06T04:33:53.394860+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/df_estadual/lei-7586-2024.html
+    sha256: 90c2ca157e5cb029b5b08735220857c62fe392113418f7bb6eb9d2db6f5ab554
+    media_type: text/html
+    role: original_text
+    url: https://www.sinj.df.gov.br/sinj/Norma/43755320e8774e288dbdc2b93e55cffd/Lei_7586_2024.html
+    fetched_at: '2026-12-06T04:37:38.255159+00:00'
+
+  - path: overlay/fixtures/raw/go_estadual/lei-22941-2024.pdf
+    sha256: c42f29877ef7e144ff98bbb4146ae93d146c6ca4d33e07ee1394140621812ca1
+    media_type: application/pdf
+    role: original_text
+    url: https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/109402/pdf
+    fetched_at: '2026-12-06T04:37:59.998386+00:00'
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_25087_2024.html.gz
+    sha256: a7dbf77cf01b5bbfd79f432556ad87cefbee66c38a27a13592b2aab84facb1ab
+    media_type: text/html
+    role: original_text
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25087_2024.html
+    fetched_at: '2026-12-06T04:32:28Z'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/mg_estadual/sef_2024_tax_laws.html.gz
+    sha256: 25ea017e339ff893b22dccd9153856a04ff42dcb55124fc19e996057f63e1f23
+    media_type: text/html
+    role: inventory
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/leis_ordinarias_2024.html
+    fetched_at: '2026-12-06T04:34:10.839187+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/ms_estadual/lei-6278-2024.html
+    sha256: 1c1d9a7c97d4528ee7a72db1e8363f07c4b956e1890cab392a5fe81bf0ce90ba
+    media_type: text/html
+    role: original_text
+    url: https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/4693f97af1a2d6b704258b5d006e0093
+    fetched_at: '2026-12-06T04:37:38.988171+00:00'
+
+  - path: overlay/fixtures/raw/mt_estadual/challenge-redirect.html
+    sha256: 18220b036835f2034c375b742175dfd9655c48d4e0bb77afa23e79d7adc37deb
+    media_type: text/html
+    role: access_response
+    url: https://www.al.mt.gov.br/norma-juridica/urn%3Alex%3Abr%3Bmato.grosso%3Aestadual%3Alei.ordinaria%3A2024-03-01%3B12434/gerar-pdf-redacao
+    observed_on: '2026-12-06'
+    fetch_time_unrecorded: true
+
+  - path: overlay/fixtures/raw/pa_estadual_e1/lei_11797_2026.pdf
+    sha256: 1be9cb7ace0050c5e496d707aec543926de81d726bf005e3799f6b443370ee64
+    media_type: application/pdf
+    role: original_text
+    url: https://bancodeleis.alepa.pa.gov.br/arquivos/lei_20261125155843_efb3258a.pdf
+    fetched_at: '2026-12-06T04:38:20+00:00'
+
+  - path: overlay/fixtures/raw/pa_estadual_e1/search-page.html.gz
+    sha256: d6dc28a7cd003e1eb9e92a6fbfcb60af83bfb0691912ffca08e6f7e154cd3df0
+    media_type: text/html
+    role: inventory
+    url: https://bancodeleis.alepa.pa.gov.br/
+    fetched_at: '2026-12-06T04:38:05+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/pr_estadual/lei_22058_2024.html.gz
+    sha256: 7e99fff24d26c722f79dba2efbb21de4e72c346bd78b9b9c07bd51184af3770b
+    media_type: text/html
+    role: act_record
+    edition: Alterado
+    url: https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=331114&codItemAto=2094597
+    fetched_at: '2026-12-06T04:34:59.840133+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/pr_estadual/leis_2024.html.gz
+    sha256: bab60cc1741d92697917b61f92026fa59b84b13e95e32796671b8f5a5baabf03
+    media_type: text/html
+    role: inventory
+    url: https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2024&isPaginado=false
+    fetched_at: '2026-12-06T04:39:13.949130+00:00'
+    content_encoding: gzip
+    method: POST
+    form:
+      codTipoAto: '1'
+      codTipoAtoSelecionado: '1'
+      codOrgaoUnidade: '1100'
+      codOrgaoUnidadeSelecionado: '1100'
+      pesquisou: ''
+      anoAtoPesquisado: '0'
+      paginaAtual: ''
+      isPaginado: 'false'
+      site: '1'
+
+  - path: overlay/fixtures/raw/rj_estadual/lei_10387_2024.html.gz
+    sha256: 981fd046a133cb7f3fa53b43fede17aad39dc296d03a8ba251e5e550a7eed9e3
+    media_type: text/html
+    role: original_text
+    url: https://alerjln1.alerj.rj.gov.br/contlei.nsf/c8aa0900025feef6032564ec0060dfff/b9743798cdbd663203258b2b00639e8e
+    fetched_at: '2026-12-06T04:33:48.009523+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/rj_estadual/ordinary_laws_page_1.html.gz
+    sha256: a3d46d5f9e59ab775b4a4a45deee2af6bf904c25d4221f36f2b611b6f7d3806f
+    media_type: text/html
+    role: inventory
+    url: https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=2&url=L0NPTlRMRUkuTlNGL0xlaU9yZEludD9PcGVuRm9ybSZDb3VudD0xNSZSZXNvcnRBc2NlbmRpbmc9MA%3D%3D
+    fetched_at: '2026-12-06T04:35:02.399698+00:00'
+    content_encoding: gzip
+
+  - path: overlay/fixtures/raw/rr_estadual_e1/access.json
+    sha256: bc7e3265a965eae8c74a28df5a1bb95491d3e3196f0be0d281af0bfa07791d44
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rr_estadual_e1/access.json
+
+  - path: overlay/fixtures/raw/rs_estadual/diario_2018_04_17.pdf
+    sha256: ec94b20a4a295b428961f0299e832ec91a55b57afc402afb7f00c6d5eb4d9fb8
+    media_type: application/pdf
+    role: original_text
+    url: https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf
+    fetched_at: '2026-12-06T04:33:10.939304+00:00'
+
+  - path: overlay/fixtures/raw/sapl/ac/sample.pdf
+    sha256: 875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/2508/2508_texto_integral.pdf
+    fetch_time_unrecorded: true
+
+  - path: overlay/fixtures/raw/sc_estadual/lei-18969-2024.html
+    sha256: cefe1187aad7e6341b13f027a7c8d2d7e1e14a3880ad8eeacef9e652cb38b898
+    media_type: text/html
+    role: original_text
+    url: https://leis.alesc.sc.gov.br/ato-normativo/22475
+    fetched_at: '2026-12-06T04:38:17.561832+00:00'
+
+  # Retrieval recorded in state snapshot 20261204T012807Z-df410b2c8fe5 (matching publisher SHA-256).
+  - path: overlay/fixtures/raw/sp_estadual/s2/ato-115.html.gz
+    sha256: 96a0ee44c196373c68620a0a4f044acf2f361278800d6bb8cafca20eec176235
+    media_type: text/html
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/ato.do.presidente/2024/ato.do.presidente-115-13.11.2024.html
+    content_encoding: gzip
+    fetched_at: "2026-12-03T23:15:49.613091+00:00"
+
+  - path: overlay/fixtures/raw/sp_estadual/s2/captures.json
+    sha256: f23625e70920ba58c7e8244a397ec2b644585e6bbe82b470275a96ca9ba68ea7
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/sp_estadual/s2/captures.json
+
+  # Retrieval recorded in state snapshot 20261204T012807Z-df410b2c8fe5 (matching publisher SHA-256).
+  - path: overlay/fixtures/raw/sp_estadual/s2/decreto-65846.html.gz
+    sha256: 091e64281d363f7938fc0d450cce415d60bce7a83434a5743403a5b23e680a6c
+    media_type: text/html
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2021/decreto-65846-02.07.2021.html
+    content_encoding: gzip
+    fetched_at: "2026-12-03T23:19:00.880815+00:00"
+
+  # Retrieval recorded in state snapshot 20261204T012807Z-df410b2c8fe5 (matching publisher SHA-256).
+  - path: overlay/fixtures/raw/sp_estadual/s2/lc-1193.html.gz
+    sha256: fc513b640edc7a933a363a348f81deb89f51a2b8a866eaa3476605a58e8828ae
+    media_type: text/html
+    role: act_record
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2013/lei.complementar-1193-02.01.2013.html
+    content_encoding: gzip
+    fetched_at: "2026-12-03T23:25:48.842778+00:00"
+
+  - path: overlay/fixtures/raw/to_estadual_e1/access.json
+    sha256: be61fdf24f39c4107067566d03dc1aba4bcb883416b86c772bf1d44b5110ac88
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/to_estadual_e1/access.json
+
+  - path: overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.json
+    sha256: 7a3e8ed0779f459a16fdb8437b3ba9661daaf97b34b3df8765163d49ce30e991
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.json
+
+  - path: overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.tar.gz
+    sha256: 93a6d250b5b4f571c874359d9a0ba0753c0cccb1d76df27811b9c260e1c1f1ff
+    media_type: application/gzip
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.tar.gz
+
+  - path: overlay/fixtures/raw/rj_estadual/casa_civil_register.audit.json
+    sha256: 56b51c2248d72299ad57035d603da9c9f0f101ccf02bd99640562951ccbe3962
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/casa_civil_register.audit.json
+
+  - path: overlay/fixtures/raw/rj_estadual/casa_civil_register.receipt.json
+    sha256: febed9a69835e213522b0f0ebe1d9ea0cb8b225812eda2c2e10c9dd752b24896
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/casa_civil_register.receipt.json
+
+  - path: overlay/fixtures/raw/rj_estadual/casa_civil_register.xlsx
+    sha256: 8d21de5433f232e7e4efbe1e3125e0f62d0ed81acffb74fd4f01b31597f0b131
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    role: inventory
+    url: https://dadosabertos.rj.gov.br/dataset/07ab48cd-583d-49e6-8eaf-5682066fb605/resource/e40d5907-e533-4c13-aee4-ee4022bfc4b1/download/-6-leis-ordinarias-e-leis-complementares-todos-os-anos.xlsx
+    fetched_at: "2026-12-06T04:47:34.527562+00:00"

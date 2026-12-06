@@ -3,6 +3,7 @@ import re
 from html import unescape
 from dataclasses import replace
 
+
 from overlay.ingest.core.state_adapter import Act, StateCapture
 from . import alesp
 
@@ -92,14 +93,23 @@ class StateAdapter:
         legal_id = alesp._build_urn(doc_type=act["doc_type"], date_str=act["date"], number=act["number"])
         if doc["id"] != legal_id or (selected and not doc["articles"]):
             raise ValueError(f"Official text does not identify or contain articles for {act['id']}")
+        record_id = act.get("id_norma")
+        if act["id"] != legal_id and record_id:
+            from .acquire import linked_ficha
+            linked_id = linked_ficha(capture.content)
+            curated_url = self.selected_urls.get(record_id)
+            curated = curated_url == capture.url and list(self.selected_urls.values()).count(curated_url) == 1
+            exact_ficha = capture.url == alesp.ALESP_NORMA_URL.format(id_norma=record_id)
+            if (linked_id and linked_id != record_id) or not (linked_id or curated or exact_ficha):
+                raise ValueError(f"Ambiguous official record identity for {act['id']}")
         doc["id"] = act["id"]
         doc.update({k: act[k] for k in ("id_norma", "propositura", "source_situation") if k in act})
-        doc["status"] = self.status(act)
+        inventory_status = self.status(act)
+        if doc["status"] != "revoked" or inventory_status == "revoked":
+            doc["status"] = inventory_status
+            doc["status_evidence"] = {"source_url": act["source_url"], "capture": act["capture"],
+                                      "title": act["title"]}
         return doc
 
     def status(self, act: Act) -> str:
-        situation = act.get("source_situation")
-        if situation == "1":
-            revoked = re.search(r"\(\s*revogad[ao]\s*\)|^\s*revogad[ao]\b", act["title"], re.I)
-            return "revoked" if revoked else "in_force"
-        return "revoked" if situation == "5" else "unknown"
+        return alesp.act_status(act["title"], act.get("source_situation"))
