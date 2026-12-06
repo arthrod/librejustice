@@ -38,6 +38,7 @@ EXPECTED_ALLOWED_CORE = (
     "apps/lj-ingest/src/pipeline/slugs.rs",
     "mcp/lj_mcp.py",
     "mcp/test_lj_mcp.py",
+    "packages/lj-parse/src/court_sites.rs",
     "packages/lj-store/src/repository/similar.rs",
 )
 

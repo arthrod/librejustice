@@ -31,6 +31,7 @@ allowed_core_files:
   - apps/lj-ingest/src/pipeline/slugs.rs
   - mcp/lj_mcp.py
   - mcp/test_lj_mcp.py
+  - packages/lj-parse/src/court_sites.rs
   - packages/lj-store/src/repository/similar.rs
 ```
 
@@ -61,7 +62,7 @@ interleaved stack remains available at `29e6803`.
 | `apps/lj-ingest/src/pipeline/mod.rs` | Reverted. The module and export belong to the STJ loader. |
 | `apps/lj-ingest/src/pipeline/court_sites.rs` | Reverted. Only STJ called the extracted candidate helper. |
 | `apps/lj-ingest/src/pipeline/stj.rs` | Removed. This entire loader consumes joined STJ deliveries. |
-| `packages/lj-parse/src/court_sites.rs` | Reverted. Native court registration and decision HTML parsing travel with the court corpus. |
+| `packages/lj-parse/src/court_sites.rs` | Kept the shared HTML parser repairs for quotations, literal numbers and printed URLs used by existing court importers. Removed the STJ registration and its undated-decision exception. |
 | `packages/lj-norm/src/applicability.rs` | Reverted. The added mapping only routes the STJ gazette. |
 | `packages/lj-store/src/repository/similar.rs` | Kept. Its test compiles the bundled release migration. The historical individual SQL files no longer exist. |
 
