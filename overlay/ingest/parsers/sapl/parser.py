@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from overlay.ingest.core.runner import InventoryResult
+from overlay.verification.ro_publication import verified_publication
 from .records import is_bill, normalize_record
 from .replay import replay_inventory
 
@@ -13,6 +14,9 @@ def parse_snapshot(raw_input, manifest):
     eligible = []
     for entry in captured:
         if is_bill(entry.row):
+            # An incompatible title on a reviewed law is an identity conflict.
+            if uf == "ro":
+                verified_publication(entry.row)
             excluded.append({"id": entry.row["id"], "page": entry.page,
                              "page_url": entry.page_url, "page_sha256": entry.page_sha256,
                              "reason": "bill"})
