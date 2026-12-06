@@ -27,7 +27,9 @@
       "original_text_url": "http://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/2508/2508_texto_integral.pdf",
       "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/2006/2508/2508_texto_integral.pdf",
       "sha256": "875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d",
-      "path": "overlay/fixtures/raw/sapl/ac/sample.pdf"
+      "path": "overlay/fixtures/raw/sapl/ac/sample.pdf",
+      "display_title": "Portaria nº 55/2006",
+      "law_date": "2006-04-20"
     },
     "publication": "pending"
   },
@@ -36,7 +38,14 @@
     "publisher": "Assembleia Legislativa de Alagoas",
     "legislature_host": "www.al.al.leg.br",
     "status": "sampled",
-    "probe": null,
+    "probe": [
+      {
+        "url": "https://sapl.al.al.leg.br/norma/2651",
+        "observed_at": "2026-12-06T04:40:24.541505+00:00",
+        "http_status": 200,
+        "bytes": 20802
+      }
+    ],
     "enumeration": "https://sapl.al.al.leg.br/norma/pesquisar",
     "text_format": "application/pdf",
     "compiled_text": null,
@@ -156,6 +165,12 @@
         "url": "https://www.legislabahia.ba.gov.br/",
         "http_status": 200,
         "bytes": 32519
+      },
+      {
+        "url": "https://www.al.ba.gov.br/fserver/:imagensAlbanet:upload:05-AtoMesaDiretora110de2012.pdf",
+        "observed_at": "2026-12-06T05:07:37+00:00",
+        "http_status": 200,
+        "bytes": 88400
       }
     ],
     "enumeration": null,
@@ -184,6 +199,12 @@
       "url": "https://www.al.ba.gov.br/transparencia/legislacao-transp",
       "fetched_at": "2026-12-06T05:07:02+00:00",
       "count": 32
+    },
+    "filtered_result": {
+      "scope_pt": "Todas as entradas nas duas páginas de legislação interna da ALBA, incluindo anexos e relatórios",
+      "url": "https://www.al.ba.gov.br/transparencia/legislacao-transp",
+      "count": 39,
+      "fetched_at": "2026-12-06T05:07:02+00:00"
     }
   },
   {
@@ -196,6 +217,12 @@
         "url": "https://www.al.ce.gov.br/",
         "http_status": 200,
         "bytes": 209121
+      },
+      {
+        "url": "https://belt.al.ce.gov.br/",
+        "observed_at": "2026-12-06T04:39:26.549652+00:00",
+        "http_status": 200,
+        "bytes": 53969
       }
     ],
     "enumeration": "https://belt.al.ce.gov.br/",
@@ -321,14 +348,16 @@
     },
     "access_request_id": "ales",
     "inventory_scope": "IDAF publishes a subject catalogue of state and federal legislation in its remit, including locally hosted gazette copies. Statewide holdings and current force are unresolved.",
-    "text_publisher": "Instituto de Defesa Agropecuária e Florestal do Espírito Santo (IDAF), reproducing the Diário Oficial do Espírito Santo.",
+    "text_publisher": "Instituto de Defesa Agropecuária e Florestal do Espírito Santo (IDAF), com reprodução do Diário Oficial do Estado",
     "official_status": "Edição 26.638 reproduces the Governor’s sanction on 29 December 2025, arts. 1–2 and Anexo Único amending the fee schedule of Lei 7.001/2001.",
     "reference": {
       "path": "overlay/fixtures/raw/es_estadual_e1/idaf-catalogue.html.gz",
       "url": "https://idaf.es.gov.br/legislacao-idaf",
       "fetched_at": "2026-12-06T04:57:58+00:00",
       "sha256": "0c0b7b9939dd4bdffa34bd83b65efafaab9f10ae88bb4f7556f36452d70c9dc8"
-    }
+    },
+    "portal_observation_pt": "O portal da Assembleia não respondeu à consulta registrada.",
+    "portal_observation_url": "https://www3.al.es.gov.br/legislacao/"
   },
   {
     "uf": "GO",
@@ -375,6 +404,12 @@
         "http_status": null,
         "bytes": 0,
         "error": "curl: (28) Connection timed out after 25010 milliseconds"
+      },
+      {
+        "url": "https://seplan.ma.gov.br/uploads/seplan/docs/Lei_Ordinaria_n__12.265__de_08_de_maio_de_2024___Criacao_SEGERF_.pdf",
+        "observed_at": "2026-12-06T04:38:55.521066+00:00",
+        "http_status": 200,
+        "bytes": 268212
       }
     ],
     "enumeration": "https://seplan.ma.gov.br/legislacao-seplan",
@@ -414,6 +449,12 @@
         "url": "https://dadosabertos.almg.gov.br/",
         "http_status": null,
         "bytes": 0
+      },
+      {
+        "url": "https://www.fazenda.mg.gov.br/export/utilidades/aspectos_legais.html",
+        "observed_at": "2026-12-06T05:08:38+00:00",
+        "http_status": 200,
+        "bytes": 20524
       }
     ],
     "enumeration": null,
@@ -561,7 +602,9 @@
       "sha256": "36073459b8578fcf8af0edc121f4aba1600e66defc0ab816c8ae978a48501e32",
       "fetched_at": "2026-12-06T04:58:01.503861+00:00"
     },
-    "assembly_scope_source": "https://www.al.mt.gov.br/build/arquivos/institucional/carta-de-servicos-ao-cidadao-2024.pdf#page=106"
+    "assembly_scope_source": "https://www.al.mt.gov.br/build/arquivos/institucional/carta-de-servicos-ao-cidadao-2024.pdf#page=106",
+    "portal_observation_url": "https://www.al.mt.gov.br/norma-juridica",
+    "portal_observation_pt": "Na consulta à Assembleia, o pedido do texto foi redirecionado para uma página de verificação."
   },
   {
     "uf": "PA",
@@ -626,7 +669,14 @@
     "publisher": "Assembleia Legislativa da Paraíba",
     "legislature_host": "www.al.pb.leg.br",
     "status": "sampled",
-    "probe": null,
+    "probe": [
+      {
+        "url": "https://sefaz.pb.gov.br/termosuso",
+        "observed_at": "2026-12-06T04:39:16.729614+00:00",
+        "http_status": 200,
+        "bytes": 98793
+      }
+    ],
     "enumeration": "https://sefaz.pb.gov.br/legislacao/34-leis/66-itcd",
     "text_format": "text/html",
     "compiled_text": null,
@@ -660,6 +710,12 @@
         "url": "https://legis.alepe.pe.gov.br/",
         "http_status": 200,
         "bytes": 140051
+      },
+      {
+        "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/Legislacao/44650/Para%20Download/Lei11514_97.pdf",
+        "observed_at": "2026-12-06T04:37:59.070141+00:00",
+        "http_status": 200,
+        "bytes": 4609793
       }
     ],
     "enumeration": "http://legis.alepe.pe.gov.br",
@@ -696,6 +752,12 @@
         "http_status": null,
         "bytes": 0,
         "error": "curl: (28) Connection timed out after 25009 milliseconds"
+      },
+      {
+        "url": "https://sapl.al.pi.leg.br/norma/6431?display",
+        "observed_at": "2026-12-06T04:42:01.433402+00:00",
+        "http_status": 200,
+        "bytes": 20795
       }
     ],
     "enumeration": "https://sapl.al.pi.leg.br/norma/pesquisar",
@@ -732,6 +794,10 @@
         "url": "https://www.legislacao.pr.gov.br/",
         "http_status": 200,
         "bytes": 14384
+      },
+      {
+        "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=1968&isPaginado=false",
+        "observed_at": "2026-12-06T04:44:43.144190+00:00"
       }
     ],
     "enumeration": "https://www.legislacao.pr.gov.br/legislacao/entradaSite.do?action=iniciarProcesso",
@@ -782,7 +848,8 @@
       "full_text": 1,
       "metadata_only": 17722,
       "failed": 1,
-      "unresolved": "One portal ID has conflicting years of enactment. Collection stopped on HTTP 403; official bulk-access request pending."
+      "unresolved": "One portal ID has conflicting years of enactment. Collection stopped on HTTP 403; official bulk-access request pending.",
+      "scope_pt": "Leis ordinárias em 58 listas anuais de 1968 a 2026, exceto 2020."
     }
   },
   {
@@ -795,6 +862,15 @@
         "url": "https://www.alerj.rj.gov.br/",
         "http_status": 200,
         "bytes": 97263
+      },
+      {
+        "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=2&url=L0NPTlRMRUkuTlNGL0xlaU9yZEludD9PcGVuRm9ybSZTdGFydD0yMTEmQ291bnQ9MTUmUmVzb3J0QXNjZW5kaW5nPTA%3D",
+        "observed_at": "2026-12-06T05:02:19.153998+00:00"
+      },
+      {
+        "url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/5f4eedfad9bd2ba0032565ae0065600f?OpenDocument",
+        "observed_at": "2026-12-06T05:08:41.021483+00:00",
+        "sha256": "5559fdefa00f78f1d7f0607a63b9c82c6ad411d239b6d10ee750f1d3d86c221c"
       }
     ],
     "enumeration": null,
@@ -845,6 +921,11 @@
         "unknown": 1
       },
       "scope_pt": "Primeira página de leis ordinárias da ALERJ em ordem crescente de número"
+    },
+    "filtered_result": {
+      "scope_pt": "Identificadores distintos nas primeiras 16 páginas de leis ordinárias da ALERJ, em ordem crescente",
+      "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=2&url=L0NPTlRMRUkuTlNGL0xlaU9yZEludD9PcGVuRm9ybSZDb3VudD0xNSZSZXNvcnRBc2NlbmRpbmc9MA%3D%3D",
+      "count": 225
     }
   },
   {
@@ -852,7 +933,14 @@
     "publisher": "Assembleia Legislativa do Rio Grande do Norte",
     "legislature_host": "www.al.rn.leg.br",
     "status": "sampled",
-    "probe": null,
+    "probe": [
+      {
+        "url": "https://www.al.rn.leg.br/storage/legislacao/2025/ppqoa0ei9fnla4yyiroq0tjfpon5zt.pdf",
+        "observed_at": "2026-12-06T04:38:17.361482+00:00",
+        "http_status": 200,
+        "bytes": 118249
+      }
+    ],
     "enumeration": "https://www.al.rn.leg.br/legislacao/leis-ordinarias",
     "text_format": "application/pdf",
     "compiled_text": null,
@@ -988,7 +1076,15 @@
     "legislation_publisher": "Secretaria de Estado da Fazenda de Roraima",
     "scope": "SEFAZ state legislation download catalogue. Its 2024 ordinary-law folder lists nine individual tax-related PDFs.",
     "assembly_enumeration": "https://al.rr.leg.br/categoria/leis-ordinarias/",
-    "prior_access_fixture": "overlay/fixtures/raw/rr_estadual_e1/access.json"
+    "prior_access_fixture": "overlay/fixtures/raw/rr_estadual_e1/access.json",
+    "filtered_result": {
+      "scope_pt": "Leis ordinárias na pasta tributária de 2024 da SEFAZ/RR",
+      "url": "https://www.sefaz.rr.gov.br/downloads/legislacao?dir=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024",
+      "count": 9,
+      "fetched_at": "2026-12-06T04:56:40+00:00"
+    },
+    "portal_observation_url": "https://sapl.al.rr.leg.br/robots.txt",
+    "portal_observation_pt": "O SAPL da Assembleia retornou HTTP 403 na consulta às regras de acesso."
   },
   {
     "uf": "RS",
@@ -1000,6 +1096,11 @@
         "url": "https://www.al.rs.gov.br/legislativo/legislacaoestadual.aspx",
         "http_status": null,
         "bytes": 0
+      },
+      {
+        "url": "https://dados.rs.gov.br/dataset/?page=21",
+        "observed_at": "2026-12-06T05:11:31+00:00",
+        "bytes": 52996
       }
     ],
     "enumeration": null,
@@ -1028,6 +1129,12 @@
       "url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
       "fetched_at": "2026-12-06T04:33:10.939304+00:00",
       "count": 12
+    },
+    "filtered_result": {
+      "scope_pt": "Referências de localização distintas na seção 3.1.2 do Fundo Legislação do Arquivo Histórico do RS",
+      "url": "https://cultura.rs.gov.br/upload/arquivos/carga20211050/27135049-legislacao-merged.pdf",
+      "count": 266,
+      "fetched_at": "2026-12-06T05:08:34+00:00"
     }
   },
   {
@@ -1082,6 +1189,12 @@
         "http_status": null,
         "bytes": 0,
         "error": "curl: (28) Connection timed out after 25007 milliseconds"
+      },
+      {
+        "url": "https://al.se.leg.br/download/lei-no-8-173-de-21-de-dezembro-de-2016/?wpdmdl=154192&refresh=6b12c51b12dbf1796392219",
+        "observed_at": "2026-12-06T04:38:55.526897+00:00",
+        "http_status": 200,
+        "bytes": 347316
       }
     ],
     "enumeration": "https://al.se.leg.br/portal-da-transparencia/iplese/legislacoes/",
@@ -1210,6 +1323,8 @@
     "legislation_publisher": "Agência Nacional de Águas e Saneamento Básico (ANA)",
     "scope": "ANA’s water-use charging catalogue links state water legislation. The Tocantins PDF cites DOE 1156 and includes articles 1–41.",
     "assembly_enumeration": "https://www.al.to.leg.br/legislacaoEstadual",
-    "prior_access_fixture": "overlay/fixtures/raw/to_estadual_e1/access.json"
+    "prior_access_fixture": "overlay/fixtures/raw/to_estadual_e1/access.json",
+    "portal_observation_url": "https://www.al.to.leg.br/robots.txt",
+    "portal_observation_pt": "A tentativa de conexão com o portal da Assembleia não teve resposta."
   }
 ]
