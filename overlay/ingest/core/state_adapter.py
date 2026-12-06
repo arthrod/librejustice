@@ -1,9 +1,14 @@
 """Common ingestion boundary for official state inventories and their act captures."""
+from __future__ import annotations
+
 from dataclasses import dataclass
 from hashlib import sha256
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
-from .runner import InventoryResult
+if TYPE_CHECKING:
+    from .runner import InventoryResult
+
+STATE_USER_AGENT = "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues)"
 
 Act = dict[str, Any]
 
