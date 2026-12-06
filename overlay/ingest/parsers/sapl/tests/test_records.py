@@ -241,4 +241,9 @@ def test_tax_amendment_has_known_effects_and_undated_publication():
     assert doc["effects_from"] == "2005-01-01" and "commencement_date" not in doc
     assert doc["commencement_evidence"]["page"] == doc["facsimile"]["pages"] == 13
     assert "alínea “c”" in doc["commencement_evidence"]["text"]
-    assert doc["availability"] == "metadata_only"
+    assert doc["availability"] == "full_text"
+    first, second = doc["articles"]
+    assert [first["number"], second["number"]] == ["1", "2"]
+    assert "Art.178" in first["text"] and "TAXA DE SAÚDE PÚBLICA" in first["text"]
+    assert "C 01 1ª via de CNH 27,61" in " ".join(first["text"].split())
+    assert second["text"].endswith("de 2005.")

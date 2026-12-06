@@ -26,7 +26,7 @@ def test_frozen_sample_via_source_entry_point(uf, last_article, tmp_path, capsys
     expected = {"al": 4068, "am": 15044}.get(uf, 1)
     assert report["inventory_count"] == report["valid"] == expected
     assert report["core_set_present"] == 1
-    expected_full = 20 if uf == "am" else int(last_article is not None)
+    expected_full = 21 if uf == "am" else int(last_article is not None)
     assert report["full_text"] == expected_full
     assert report["metadata_only"] == expected - report["full_text"]
     assert (report["coverage_ratio"] == 1) == (uf in {"al", "am"})
