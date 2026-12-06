@@ -476,6 +476,10 @@ def parse(raw_input, manifest):
         wording, attribution = replacement.rsplit(" * ", 1)
         second.update(text=opening + " VI - " + wording, editorial_notes=[attribution])
         doc["consolidated"] = True
+    if digest == "09c7995928871154d465594ef53dd0087250830391e433f5c2efa6ced2ea792a":
+        doc.update(date_source="publisher_heading", printed_signature_date="1981-04-03",
+                   publisher_edition_note="O cabeçalho indica 9 de abril de 1981. "
+                                          "O fecho datado junto à assinatura indica 3 de abril de 1981.")
     if digest == INVESTMENT_BUDGET_376:
         doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
                    publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
