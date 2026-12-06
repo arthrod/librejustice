@@ -164,8 +164,8 @@ def test_summarized_budgets_without_detailed_annexes_are_metadata_only():
     manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
     archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
     docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
-    budgets = {d["number"]: d for d in docs if d["number"] in {"106", "176", "210"}}
-    assert set(budgets) == {"106", "176", "210"}
+    budgets = {d["number"]: d for d in docs if d["number"] in {"106", "176", "210", "375"}}
+    assert set(budgets) == {"106", "176", "210", "375"}
     for d in budgets.values():
         assert d["availability"] == "metadata_only" and d["articles"] == [] and not d["text"]
         assert d["capture"]["sha256"] and d["metadata_only_reason"] == "missing_detailed_budget_annexes"

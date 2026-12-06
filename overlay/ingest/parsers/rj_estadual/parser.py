@@ -136,7 +136,7 @@ def extract(body):
         raise ValueError("unrecognized ALERJ signature boundary")
     if hashlib.sha256(body).hexdigest() in INCOMPLETE_EDITION_REASONS:
         return title, identity[1], date.isoformat(), [], publisher_status, ""
-    if ((identity[1], identity[2]) in {("176", "1977"), ("277", "1979")}
+    if ((identity[1], identity[2]) in {("176", "1977"), ("277", "1979"), ("375", "1980")}
             and re.search(r"discriminação dos anexos.*?desdobramento sintético", plain(article_section[0]), re.I)
             and not re.search(r"\bANEXO\s+(?:I|1)\b", plain(article_section[1]), re.I)):
         if hashlib.sha256(body).hexdigest() in INCOMPLETE_BUDGET_CAPTURES:
@@ -322,6 +322,7 @@ INCOMPLETE_EDITION_REASONS = {
 
 # The captured budget summaries end at the signatures, before the detailed annexes.
 INCOMPLETE_BUDGET_CAPTURES = {
+    "f662ee2e683d749994e07dd68aa1646b9d48c992a6c472b9efebc7b1be8d9bb9",
     BUDGET_1980_CAPTURE,
     "d5c4525826d748775be2e7dfe789ca876580fef95f5674d852fb1f80b57fd49d",
     "b1a5f92204455e4f5fd43535cf2d2962d3ff043848e06e3231fdf4c16e7fee85",
