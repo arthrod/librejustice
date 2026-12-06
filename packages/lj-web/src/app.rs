@@ -603,7 +603,11 @@ fn provide_auth_runtime() {
     // changement d'identite (connexion, deconnexion, bascule de compte).
     let apply = move || {
         leptos::task::spawn_local(async move {
-            let mail = crate::auth::current_email().await;
+            let mail = if lj_dtos::BRAZIL_OVERLAY {
+                reader_session_email().await
+            } else {
+                crate::auth::current_email().await
+            };
             let changed = matches!(known.get_value(), Some(previous) if previous != mail);
             known.set_value(Some(mail.clone()));
             email.set(mail);
@@ -618,6 +622,22 @@ fn provide_auth_runtime() {
         auth.revision.track();
         apply();
     });
+}
+
+/// The landing accepts anonymous readers; probe an optional session without
+/// requesting their protected profile before authentication.
+#[cfg(feature = "hydrate")]
+async fn reader_session_email() -> Option<String> {
+    let origin = web_sys::window()?.location().origin().ok()?;
+    reqwest::get(format!("{origin}/internal/session/email"))
+        .await
+        .ok()?
+        .error_for_status()
+        .ok()?
+        .json::<Option<String>>()
+        .await
+        .ok()
+        .flatten()
 }
 
 /// No-op SSR : pas de session locale ni d'evenement d'auth cote serveur.

@@ -25,6 +25,8 @@ allowed_core_files:
   - packages/lj-web/Cargo.toml
   - packages/lj-web/build.rs
   - packages/lj-web/src/i18n/mod.rs
+  - packages/lj-web/src/components/search/hero_search.rs
+  - packages/lj-web/src/components/top_bar.rs
   - packages/lj-web/src/jurisdiction.rs
   - packages/lj-web/src/app.rs
   - packages/lj-web/src/pages/law_page.rs
@@ -41,6 +43,10 @@ allowed_core_files:
 ## Landing route amendment (2026-12-03, #73)
 
 The approved sixteenth path is limited to the reader landing redirect and its tests. The server chooses a jurisdiction before calling the web application. An overlay build must default to Brazil for an anonymous first visit and preserve supported reader preferences and country selections. Ordinary builds retain their French fallback.
+
+## Brazilian first search (Plan 2 P0.2, #379)
+
+The approved hero search and top bar paths select laws for a first search in Brazil and expose decision search controls when the corpus has decisions.
 
 ## Native import amendment (2026-12-03)
 

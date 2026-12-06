@@ -110,6 +110,7 @@ fn assemble_routes(state: AppState, enable_mcp: bool) -> Router {
                 .layer(middleware::from_fn_with_state(state.clone(), auth_budget)),
         )
         .nest("/account", crate::account::router())
+        .route("/session/email", get(session_email))
         .route("/me", get(get_me))
         .route("/me/api-keys", get(list_api_keys).post(create_api_key))
         .route("/me/api-keys/{key_id}", delete(revoke_api_key))
@@ -2987,6 +2988,17 @@ fn parse_legi_date(raw: &str) -> Result<chrono::NaiveDate> {
 }
 
 // ── Compte utilisateur (`/api/me/*`, RequiredUser) ────────────────────────────
+
+async fn session_email(
+    State(state): State<AppState>,
+    OptionalUser(user): OptionalUser,
+) -> Result<Response> {
+    let email = match user {
+        Some(sub) => me::get_me(&state, &sub).await?.email,
+        None => None,
+    };
+    Ok(no_store(email))
+}
 
 async fn get_me(
     State(state): State<AppState>,
