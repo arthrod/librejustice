@@ -1,0 +1,17 @@
+source_id: mt_estadual
+url: fixture://overlay/fixtures/raw/mt_estadual/lei-12434-2024.pdf
+text_source: https://www.iomat.mt.gov.br/legislacao/diario_oficial/download/769594
+inventory_scope: "One IOMAT act, identified in the March catalogue and published on pages 2–3 of extra edition 28.693."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.mt.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  Bulk access and reuse terms were not verified in the frozen survey.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:mt_estadual:lei:2024-03-01;12434
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"
