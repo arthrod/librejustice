@@ -46,12 +46,26 @@ def extract(body):
         if not article:
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
+    # Compare independently against visible line starts. Reject unsupported hierarchy.
+    lines = [plain(part) for part in re.split(r"<(?:br|div)\b[^>]*>", content, flags=re.I)]
+    visible = [int(m[1]) for line in lines if (m := re.match(r"^Art\.\s*(\d+)", line, re.I))]
+    expected = list(range(1, len(markers) + 1))
+    if visible != expected or [n for _, n in markers] != [str(n) for n in expected]:
+        raise ValueError("ambiguous ALERJ article boundaries")
     articles = []
     for i, (match, number) in enumerate(markers):
         if not number:
             raise ValueError("unrecognized ALERJ article label")
         end = markers[i + 1][0].start() if i + 1 < len(markers) else len(content)
-        articles.append(start_article(number, plain(content[match.start():end]), []))
+        previous = plain(content[:match.start()])
+        if previous.count("“") != previous.count("”") or previous.count('"') % 2:
+            raise ValueError("quoted ALERJ article boundary requires review")
+        fragment = content[match.start():end]
+        chapter = re.search(r'<div\b[^>]*>\s*<b>\s*(?:<font\b[^>]*>)?\s*(?:CAPÍTULO|TÍTULO|SEÇÃO|LIVRO)\b',
+                            fragment, re.I)
+        if chapter:
+            fragment = fragment[:chapter.start()]
+        articles.append(start_article(number, plain(fragment), []))
     return title, identity[1], date.isoformat(), articles, status, plain(section[heading.start():])
 
 

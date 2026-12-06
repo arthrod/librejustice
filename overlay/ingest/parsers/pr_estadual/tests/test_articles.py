@@ -19,3 +19,13 @@ def test_frozen_parana_act(tmp_path):
     assert doc["capture"]["sha256"].startswith("896d0fb8")
     with pytest.raises(ValueError, match="digest"):
         list(parser.parse(b"modified", manifest))
+
+
+def test_separate_unlabeled_paragraph_stays_with_its_article():
+    import gzip
+    from overlay.ingest.parsers.pr_estadual.parser import extract
+    data = gzip.open(REPO_ROOT / "overlay/fixtures/raw/pr_estadual/lei_22058_2024.html.gz").read()
+    data = data.replace(b'<b class="labelAto">Art. 2', 'Parágrafo único. Condição operacional.</p><p><b class="labelAto">Art. 2'.encode(), 1)
+    articles = extract(data)[3]
+    assert "Condição operacional" in articles[0]["text"]
+    assert "Palácio" not in articles[-1]["text"]
