@@ -4,6 +4,23 @@ Issue 533 uses the existing ALESP sample of 400 acts per tier. The draw covers 1
 
 The baseline is `20261204T140218Z-db99040b0b9f/sp_estadual.jsonl`, SHA-256 `4141571c3ab6f5c54d23606e19b9fbf013d92c34e8859c31c0048ccedb522c83`. The frozen XML inventory has SHA-256 `629718343b6ae7f13d4ae520b0798dde776b553e2f5186f9d08d9fbead61dedd`. The local evidence archive for this run is `/Users/arthrod/_data/librejustice/verification/q1-533`.
 
+## Observed results
+
+On December 6, 2026, the verifier obtained HTTP 200 responses for 1,199 selected source URLs between 04:50:32 and 05:31:59 UTC. The gazette access review excluded the remaining URL. Three robots receipts and 23 superseded catalogue-shell receipts are also archived. None contributed an act text. The canonical cohort SHA-256 is `3f8180203b523cf2c70ffe99ccc1588b6766b3d68919b26d185616398a0bab75`.
+
+| Tier | Drawn | Verified pairs | Matches | Mismatches | Unpaired | Mismatch rate among pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 400 | 358 | 354 | 4 | 42 | 1.12% |
+| B | 400 | 270 | 270 | 0 | 130 | 0.00% |
+| C | 400 | 279 | 272 | 7 | 121 | 2.51% |
+| Total | 1,200 | 907 | 896 | 11 | 293 | 1.21% |
+
+Tiers A and C exceeded the Q1 threshold among comparable acts. Tier B matched on all 270 pairs, with 130 gaps. Of the 293 unpaired acts, 289 lacked verified wording on both sides. Two signed decrees yielded verified fresh text despite missing frozen text. Two frozen texts lacked a verified fresh counterpart: the terms-restricted gazette act and a publisher alteration page showing a repeal notice. Of the 896 matches, 46 compare historical documentary wording on fully repealed or invalidated acts.
+
+All 11 mismatches involved frozen texts retaining publisher-marked deletions. For each act, the archived prior and fresh HTML agreed byte for byte after masking only the monitoring script's request identifier. An independent diagnostic extraction including the struck passages reproduced the frozen text exactly. The unstruck comparison for each remains a mismatch.
+
+[Per-act results](results.jsonl) · [Mismatch diagnoses](manual-triage.jsonl) · [Independent audit across 115 strata](independent-audit.json) · [Tier counts](summary.json)
+
 ## Run and replay
 
 From the repository root in the overlay Python environment, set `SNAPSHOT` to the directory containing the frozen JSONL and `ARCHIVE` to a local evidence directory.
@@ -22,7 +39,7 @@ Each fetching process identifies the project and its contact URL, checks robots,
 
 The archive holds the frozen sample, dated URL and HTTP receipts, SHA-256-addressed response bodies, verified extracted texts and one result per sampled act. A catalogue abstract is metadata. For a metadata-only record with a recorded public body URL, that URL supplies the fresh request target. Frozen attachments and previously downloaded source files cannot supply fresh text. The comparison checks source identity and completeness, then normalizes Unicode NFC and whitespace. Case, accents, punctuation, amounts and article ordering remain significant.
 
-On mixed redlines, the primary comparison uses the wording left unstruck by the publisher and archives a second view with the deleted passages. Some fully repealed original-edition pages preserve the entire act inside strike markup and leave a repeal notice outside it. A historical-documentary result identifies that view explicitly, requires evidence of a separate compilation and retains the notice as alternate evidence. It makes no finding about the law in force.
+On mixed redlines, the primary comparison uses the wording left unstruck by the publisher and archives a second view with the deleted passages. Some fully repealed or invalidated original-edition pages preserve the entire act inside strike markup and leave a repeal notice outside it. A historical-documentary result identifies that view explicitly, requires evidence of a separate compilation and retains the notice as alternate evidence. It makes no finding about the law in force.
 
 The mismatch denominator is the number of pairs of verified texts. Counts of missing frozen text, missing fresh text and both missing accompany every tier. A tier can establish the under-1% Q1 threshold only with the full draw compared. Capturing a catalogue shell or a response whose act identity cannot be established leaves a fresh-text gap.
 
