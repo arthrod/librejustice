@@ -127,6 +127,11 @@ def extract(body):
     dateline = (r'(?:(?:<div\b[^>]*>|<b>|<font\b[^>]*>)\s*)+'
                 r'(?:Rio\s+de\s+Janeiro,\s*(?:(?:em|de)\s+)?\d|Assembl[eé]ia\s+Legi{1,2}slativa do Estado do Rio de Janeiro,?\s+(?:em\s+)?\d)')
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
+    if len(article_section) == 1:
+        # Some editions print the centered governor signature without a dateline.
+        signature = (r'<div align="center">\s*<b>\s*<font[^>]*>'
+                     r'A\. DE P\. CHAGAS FREITAS - Governador</font></b>')
+        article_section = re.split(signature, section, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
     if hashlib.sha256(body).hexdigest() in INCOMPLETE_EDITION_REASONS:

@@ -660,3 +660,15 @@ def test_former_state_hospital_designation_stays_in_amending_article():
     assert "São Fidélis" in first["text"] and "data de sua publicação" in second["text"]
     privileges = laws["342"]["articles"][1]
     assert privileges["number"] == "2" and "prerrogativas e imunidade" in privileges["text"]
+
+
+def test_undated_governor_signature_ends_the_excursionist_law():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = (doc for doc in docs if doc["number"] == "345")
+    first, second = law["articles"]
+    assert law["date"] == "1980-08-19"
+    assert "CENTRO EXCURSIONISTA BRASILEIRO" in first["text"]
+    assert second["text"].endswith("revogadas as disposições em contrário.")
+    assert "CHAGAS FREITAS" in law["text"]
