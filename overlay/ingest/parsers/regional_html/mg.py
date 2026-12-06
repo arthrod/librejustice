@@ -10,7 +10,7 @@ from .blocks import read_blocks
 
 CHRONOLOGICAL_URL = "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html"
 
-HEADING = re.compile(r"(LEI Nº (\d{2}\.\d{3}), DE (\d{1,2} DE [A-ZÇ]+ DE \d{4})) \(MG de ?(\d{2}/\d{2}/\d{4})\)")
+HEADING = re.compile(r"(LEI Nº (\d{1,2}\.\d{3}), DE (\d{1,2} DE [A-ZÇ]+ DE \d{4})) \(MG de ?(\d{2}/\d{2}/\d{4})\)", re.I)
 
 
 def table_rows(table):
@@ -60,26 +60,42 @@ def extract(content: bytes) -> dict:
         html = content.decode("cp1252")
     if re.search(r"<p\b[^>]*>\s*\.{6,}\s*</p>", html, re.I):
         raise ValueError("SEF publication contains a printed omission marker")
-    html = re.sub(r"<table\b[^>]*>.*?</table>", table_rows, html, flags=re.I | re.S)
-    lines = [b.text for b in read_blocks(html, "class", "WordSection1")]
-    heading = HEADING.fullmatch(lines[0])
-    if not heading:
-        raise ValueError("missing MG law heading or gazette date")
+    legacy = "WordSection1" not in html
+    if not legacy:
+        html = re.sub(r"<table\b[^>]*>.*?</table>", table_rows, html, flags=re.I | re.S)
+        lines = [b.text for b in read_blocks(html, "class", "WordSection1")]
+        heading = HEADING.fullmatch(lines[0])
+        if not heading:
+            raise ValueError("missing MG law heading or gazette date")
+        signatures = []
+        for i, line in enumerate(lines[1:], 1):
+            signer = re.fullmatch(r"(ROMEU ZEMA NETO|MATEUS SIMÕES DE ALMEIDA)( ANEXO VETADO)?", line)
+            if signer:
+                signatures.append((i, signer))
+        if len(signatures) != 1:
+            raise ValueError("missing or ambiguous MG signature")
+        signature, signer = signatures[0]
+        if not lines[signature - 1].lower().startswith(f"belo horizonte, aos {heading[3].lower()};"):
+            raise ValueError("MG signature date disagrees with heading")
+        if signer[2]:
+            lines[signature:signature + 1] = [signer[1], signer[2].strip()]
+        if signature + 1 < len(lines) and not lines[signature + 1].startswith("ANEXO"):
+            raise ValueError("unexpected text after MG signature")
+        body = lines[1:signature - 1]
+    else:
+        tables = re.findall(r"<table\b[^>]*>", html, re.I)
+        if len(tables) != 2 or 'id="conteudo_tabela"' not in tables[1]:
+            raise ValueError("unverified table structure in legacy MG publication")
+        lines = [b.text for b in read_blocks(html, "id", "conteudo")]
+        heading = HEADING.fullmatch(" ".join(lines[:2]))
+        if (not heading or len(lines) < 7
+                or [line.casefold() for line in lines[-2:]] != ["newton cardoso", "governador do estado"]):
+            raise ValueError("unsupported legacy MG gazette or signature layout")
+        closing = f"Dada no Palácio da Liberdade, em Belo Horizonte, aos {heading[3]}"
+        if lines[-3].rstrip(".").casefold() != closing.casefold():
+            raise ValueError("MG signature date disagrees with heading")
+        body = lines[2:-3]
     title, number, written_date, published = heading.groups()
-    signatures = []
-    for i, line in enumerate(lines[1:], 1):
-        signer = re.fullmatch(r"(ROMEU ZEMA NETO|MATEUS SIMÕES DE ALMEIDA)( ANEXO VETADO)?", line)
-        if signer:
-            signatures.append((i, signer))
-    if len(signatures) != 1:
-        raise ValueError("missing or ambiguous MG signature")
-    signature, signer = signatures[0]
-    if not lines[signature - 1].lower().startswith(f"belo horizonte, aos {written_date.lower()};"):
-        raise ValueError("MG signature date disagrees with heading")
-    if signer[2]:
-        lines[signature:signature + 1] = [signer[1], signer[2].strip()]
-    if signature + 1 < len(lines) and not lines[signature + 1].startswith("ANEXO"):
-        raise ValueError("unexpected text after MG signature")
     day, month, year = folded(written_date).split(" de ")
     enacted = date(int(year), MONTHS.index(month) + 1, int(day)).isoformat()
     published = datetime.strptime(published, "%d/%m/%Y").date().isoformat()
@@ -87,14 +103,17 @@ def extract(content: bytes) -> dict:
         raise ValueError("MG gazette date precedes the signed enactment")
     articles = []
     title_path = []
-    for line in lines[1:signature - 1]:
+    for line in body:
         if line.startswith(("CAPÍTULO ", "SEÇÃO ")):
             title_path = [(0, "heading", line)]
             continue
         if title_path and line.isupper() and not line.startswith("Art."):
             title_path.append((1, "heading", line))
             continue
-        article = ALESP.match_article_start(line)
+        marker = re.sub(r"^(Art\. \d+[º°]? -) - ", r"\1 ", line) if legacy else line
+        article = ALESP.match_article_start(marker)
+        if legacy and re.match(r"^Art\.\s*\d", line) and article != str(len(articles) + 1):
+            raise ValueError("unresolved article boundary in legacy MG publication")
         # SEF prints amended provisions inside the enacting article, sometimes
         # with unmatched quotes. Only the next numbered enactment opens a unit.
         if article == str(len(articles) + 1):

@@ -531,8 +531,8 @@
     "verified_ingest": {
       "scope_pt": "Índice cronológico fiscal da SEF/MG. A coleta abrange 231 leis estaduais, incluindo as nove leis do índice de 2024. O total estadual permanece desconhecido.",
       "partial_inventory_count": 231,
-      "full_text": 36,
-      "metadata_only": 195,
+      "full_text": 37,
+      "metadata_only": 194,
       "failed": 0
     }
   },

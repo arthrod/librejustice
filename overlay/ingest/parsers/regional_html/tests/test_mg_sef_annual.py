@@ -10,8 +10,8 @@ from overlay.native.export import native_document
 def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     code, report = run_ingest(source_id="mg_estadual", store_dir=tmp_path)
     assert code == 0, report["errors"]
-    assert (report["inventory_count"], report["index_count"], report["full_text"]) == (231, 231, 36)
-    assert (report["metadata_only"], report["failed"]) == (195, 0)
+    assert (report["inventory_count"], report["index_count"], report["full_text"]) == (231, 231, 37)
+    assert (report["metadata_only"], report["failed"]) == (194, 0)
     registry_path = Path(__file__).resolve().parents[4] / "manifests/state-sources.json"
     state = next(row for row in json.loads(registry_path.read_bytes()) if row["uf"] == "MG")
     coverage = state["verified_ingest"]
@@ -141,3 +141,26 @@ def test_sef_originals_allow_verified_signature_and_veto_layouts():
         if key == "2025-25144":
             assert result["text"].endswith("ROMEU ZEMA NETO\nANEXO VETADO")
             assert "ANEXO VETADO" not in result["articles"][-1]["text"]
+
+
+
+def test_legacy_sef_original_preserves_two_line_heading_and_publication():
+    import gzip
+
+    from overlay.ingest.parsers.regional_html.mg import extract
+
+    archive = Path(__file__).resolve().parents[4] / "inventories/mg_estadual/chronological"
+    receipt = json.loads((archive / "receipts/1990-10102.json").read_bytes())
+    original = gzip.decompress((archive / "blobs" / f"{receipt['sha256']}.gz").read_bytes())
+    law = extract(original)
+    assert (law["number"], law["date"], law["publication_date"]) == ("10102", "1990-01-25", "1990-01-26")
+    assert law["commencement_date"] == "1990-01-26"
+    assert [article["number"] for article in law["articles"]] == ["1", "2", "3", "4"]
+    assert "Art. 7º." in law["articles"][0]["text"] and "radiodifusão sonora" in law["articles"][0]["text"]
+    assert "Art. 2º - - Ficam revogados" in law["articles"][1]["text"]
+    assert law["text"].endswith("NEWTON CARDOSO\nGovernador do Estado")
+    with pytest.raises(ValueError, match="legacy MG gazette or signature layout"):
+        extract(original.replace(b"(MG DE 26/01/1990)", b"(MG DE 26/01)"))
+    uncertain = json.loads((archive / "receipts/1989-9944.json").read_bytes())
+    with pytest.raises(ValueError, match="unresolved article boundary"):
+        extract(gzip.decompress((archive / "blobs" / f"{uncertain['sha256']}.gz").read_bytes()))
