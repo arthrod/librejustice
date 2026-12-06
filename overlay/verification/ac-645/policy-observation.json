@@ -1,0 +1,30 @@
+{
+  "agent": "JusticaLivre",
+  "licence_links": {
+    "https://creativecommons.org": {
+      "label": "Creative Commons"
+    },
+    "https://creativecommons.org/licenses/by/4.0/": {
+      "label": "Atribuir Fonte - Compartilhar Igual"
+    }
+  },
+  "minimum_delay_seconds": 60,
+  "observations": {
+    "home": {
+      "finished": 1796534330.137078,
+      "sha256": "30e7e42cbbf9403032e54bd462a2b6d4f15d1926687b83bb3ccb9814b4684bf6",
+      "started": 1796534328.927447,
+      "status": 200,
+      "url": "https://sapl.al.ac.leg.br/"
+    },
+    "robots": {
+      "finished": 1796534267.917612,
+      "sha256": "f5ee4aa21c02e8b07f4a4887bed0af5234009352b3550e940f0e385ba3d7e36a",
+      "started": 1796534266.8150148,
+      "status": 200,
+      "url": "https://sapl.al.ac.leg.br/robots.txt"
+    }
+  },
+  "review": "No additional automated-access terms were linked on the observed SAPL homepage. Preserve both footer text and target for reuse review.",
+  "reviewed_policy": "b2a572f0d58668a46928a5adf1439602220436ee122c8c1000993b57dee1231f"
+}
