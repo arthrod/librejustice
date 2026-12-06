@@ -63,7 +63,7 @@
     "uf": "BA",
     "publisher": "Assembleia Legislativa da Bahia",
     "legislature_host": "www.al.ba.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.legislabahia.ba.gov.br/",
@@ -72,13 +72,23 @@
       }
     ],
     "enumeration": null,
-    "text_format": null,
+    "text_format": "HTML (embedded escaped law text)",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 14.800, de 17 de dezembro de 2024",
+      "publisher": "Secretaria de Desenvolvimento Urbano do Estado da Bahia",
+      "url": "https://www.ba.gov.br/sedur/lei-estadual-no-148002024-2",
+      "record_url": "https://www.ba.gov.br/sedur/lei-estadual-no-148002024-2",
+      "path": "overlay/fixtures/raw/ba_estadual/lei_14800_2024.html.gz",
+      "fetched_at": "2026-12-06T04:33:53.394860+00:00",
+      "sha256": "b67e34cd716cd1a9c0fba922cd343e27271ce1319197a28daaca3b8b1633d7b4"
+    },
+    "inventory_note": "LegisBahia is the executive legislation portal. The crawler did not access it after checking robots.txt. SEDUR supplies a single law and no statewide count.",
+    "enumeration_documentation": "https://www.ba.gov.br/casacivil/perguntas-frequentes-faq"
   },
   {
     "uf": "CE",
