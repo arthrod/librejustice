@@ -44,6 +44,8 @@ BUDGET_REVISIONS_559 = "03533aaba8b7cf05f8f0d7128966483dc49e8b2c1f59d455729e14da
 IPALERJ_BENEFITS_491 = "bb030874fac9adfcecca32d257079e13645cf892858067f1ebb4370814bfb540"
 MUNICIPAL_SEATS_541 = "f7545fdeab863832632262c6ef54c347d08117da51c28c48ac63f98fbe59783b"
 AMENDMENT_SEQUENCES = {
+    # Law 585 quotes three articles of the judicial code in regular weight.
+    "bb2b6f62e20ea0011b1bea0e80317c49cc8d838dec2141cdcb729e305f064087": [1, 3, 29, 115, 2],
     # Law 570 quotes Article 166 to replace its third paragraph.
     "d876c79347fef28ffdbaadc4c7871d06dd484604a867b12ace39205715c4428a": [1, 166, 2],
     BUDGET_REVISIONS_559: [1, 103, 217, 2, 222, 3, 104, 4, 5],
@@ -902,6 +904,10 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1982-09-29",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 28 de setembro de 1982. "
                                           "O fecho e a ficha técnica de publicação indicam 29 de setembro.")
+    if digest == "dbd0f50eba5340e1e732c6361ea9d1b9b2db219067132785579dcd27793375ec":
+        doc.update(date_source="publisher_heading", printed_signature_date="1980-10-21",
+                   publisher_edition_note="O cabeçalho e o cadastro indicam 21 de outubro de 1982. "
+                                          "O fecho indica 21 de outubro de 1980.")
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
     if digest in {
