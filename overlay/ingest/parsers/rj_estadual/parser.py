@@ -81,17 +81,38 @@ def parse(raw_input, manifest):
 
 
 def parse_inventory(raw_input, manifest):
-    import json
     from pathlib import Path
+    from overlay.ingest.core.runner import InventoryResult
+
+    if not isinstance(raw_input, (str, Path)) or not Path(raw_input).is_dir():
+        return InventoryResult(1, parse(raw_input, manifest), index_count=1)
+    root = Path(raw_input)
+    if (root / "index.json").is_file():
+        return _parse_archive(root, manifest)
+
+    # The source manifest combines the independent 2024 act with the numbered
+    # acts in the 1975 archive. The raw inventory audit retains the 0/0 placeholder.
+    query = manifest["index_count_query"]
+    historical = _parse_archive(root / query["historic_archive"], manifest, numbered_only=True)
+    current, = parse(root / query["capture"]["filename"], manifest)
+    documents = [current, *historical.documents]
+    if len({d["id"] for d in documents}) != len(documents):
+        raise ValueError("overlapping law identities in ALERJ act corpora")
+    count = historical.inventory_count + 1
+    return InventoryResult(count, documents, historical.failures, index_count=count)
+
+
+def _parse_archive(root, manifest, numbered_only=False):
+    import json
     from overlay.ingest.core.publisher_archive import observe
     from overlay.ingest.core.runner import FailedRecord, InventoryResult
     from overlay.ingest.parsers.rj_estadual.inventory import DOC
     from overlay.ingest.parsers.rj_estadual.acquire import ORIGIN
 
-    if not isinstance(raw_input, (str, Path)) or not Path(raw_input).is_dir():
-        return InventoryResult(1, parse(raw_input, manifest))
-    root = Path(raw_input)
     planned = json.loads((root / "index.json").read_bytes())
+    if numbered_only:
+        planned = {key: entry for key, entry in planned.items()
+                   if not (entry.get("number") == "0" and entry.get("year") is None)}
     documents = []
     failures = []
     for key, entry in planned.items():
