@@ -39,6 +39,9 @@ def extract(body):
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
     content = article_section[0]
+    # Some originals print the ordinal in the same regular-weight font as its text.
+    content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
+                     r'\1<b>\2</b>', content, flags=re.I)
     markers = []
     for match in re.finditer(r"<b>(.*?)</b>", content, re.I | re.S):
         label = plain(match[1])
@@ -52,6 +55,7 @@ def extract(body):
     lines = [plain(part) for part in re.split(r"<(?:br|div)\b[^>]*>", content, flags=re.I)]
     visible = []
     previous_line = ""
+    replacement_articles = []
     for line in filter(None, lines):
         lead = re.match(r"^Art\.\s*(\d+)", line, re.I)
         if lead:
@@ -59,10 +63,19 @@ def extract(body):
             # another law without enclosing it in quotation marks (Lei 14/1975).
             target = re.search(r"\bart\.\s*(\d+)\s+d[ao] (?:Decreto-lei|Lei)\b.*passa a vigor(?:ar)? com a seguinte redação:\s*$",
                                previous_line, re.I)
-            if not target or target[1] != lead[1]:
+            paired = re.search(r"\bart\.\s*(\d+) e (\d+) do Decreto-lei\b.*passam a ter a seguinte redação:\s*$",
+                               previous_line, re.I)
+            if paired:
+                replacement_articles = list(paired.groups())
+            if replacement_articles:
+                if lead[1] != replacement_articles.pop(0):
+                    raise ValueError("unexpected article in quoted ALERJ amendment")
+            elif not target or lead[1] != target[1]:
                 visible.append(int(lead[1]))
         previous_line = line
     expected = list(range(1, len(markers) + 1))
+    if replacement_articles:
+        raise ValueError("incomplete quoted ALERJ amendment")
     if visible != expected or [n for _, n in markers] != [str(n) for n in expected]:
         raise ValueError("ambiguous ALERJ article boundaries")
     articles = []
