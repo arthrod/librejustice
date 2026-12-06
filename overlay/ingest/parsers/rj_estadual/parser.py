@@ -703,6 +703,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 658 Article 1 incorporates a pay scale missing from the published HTML.
+    "adf8d3bd88d4c0051189ee7993d0439efb599a101eeecf049f7d24449f633d12": "missing_vertical_pay_scale_annex",
     # Law 628 Article 1 incorporates three staffing annexes omitted from the page.
     "90ac35f36706708c31c8cf8c093a098dcb41b624a9d5ecf729d65f5b58f55199": "missing_staffing_annexes_i_to_iii",
     # Law 616 Article 1 incorporates two staffing annexes omitted from the page.
