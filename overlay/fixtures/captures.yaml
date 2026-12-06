@@ -4715,3 +4715,11 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/b33785d687e08c0f0325658e00736f84.json
+
+  - path: overlay/fixtures/raw/mg_estadual/lei_9520_1987.html.gz
+    sha256: 4be8ddf5699800f3cfa805cbae25be948b69382a129eccd596698ad7d0f19da3
+    media_type: text/html
+    role: act_record
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/l9520_1987.html
+    fetched_at: '2026-12-06T11:15:19.267289+00:00'
+    content_encoding: gzip

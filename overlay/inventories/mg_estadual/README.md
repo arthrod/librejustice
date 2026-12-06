@@ -8,7 +8,7 @@ From the repository root, compare the replay with the frozen identity list.
 python3 overlay/inventories/mg_estadual/replay.py | diff - overlay/inventories/mg_estadual/acts.csv
 ```
 
-The replay checks the decompressed capture hash, reads every table cell, validates every printed enactment date, and compares the law number and year with the first link when present. One printed law, 24.470/2023, has no link. The CSV retains that row and each identity's occurrence count. The federal flag records an explicit label. The remaining identities have no such label. Document targets were not fetched. The compressed capture's URL, time and stored-byte digest are registered in [captures.yaml](../../fixtures/captures.yaml).
+The replay checks the decompressed capture hash, reads every table cell, validates every printed enactment date, and compares the law number and year with the first link when present. One printed law, 24.470/2023, has no link. The CSV retains that row and each identity's occurrence count. The federal flag records an explicit label. The remaining identities have no such label. A separate capture of Lei 9.520/1987 contains articles 23 and 32 separated by printed omission markers. The SEF page includes the signature but supplies only an excerpt. It is registered as an act record and excluded from full-text coverage. The compressed capture's URL, time and stored-byte digest are registered in [captures.yaml](../../fixtures/captures.yaml).
 
 ## Statewide candidates
 
