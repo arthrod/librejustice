@@ -760,3 +760,15 @@ def test_council_amendments_and_revised_property_description():
     assert property_law["consolidated"] and "868, 00m2" in first["text"]
     assert "628,00m2" not in first["text"]
     assert first["editorial_notes"] == ["Nova redação dada pela Lei nº 454/1981."]
+
+
+def test_tax_fee_schedule_and_quoted_tax_code_provisions():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law = next(doc for doc in docs if doc["number"] == "383")
+    schedule, amendments, commencement = law["articles"]
+    assert [a["number"] for a in law["articles"]] == ["1", "2", "3"]
+    assert "SERVIÇOS GERAIS" in schedule["text"]
+    assert "Art. 112" in amendments["text"] and "Art. 136" in amendments["text"]
+    assert "entrará em vigor" in commencement["text"]
