@@ -83,6 +83,7 @@ def requested_kind(text):
 ARTICLE_REFERENCE = re.compile(
     r"\b(?:arts?\.?|artigos?)\s*(\d+(?:-[a-z]+)?)o?\b(?:,\s*(?:inciso\s+)?([ivxlcdm]+)\b)?"
 )
+TABLE_REFERENCE = re.compile(r"\btabela\s+([ivxlcdm]+|[0-9]+)\b")
 LAW_REFERENCE = re.compile(
     r"\b(?:lei(?:[ -](?:complementar|ordinaria|delegada)| municipal| estadual| federal)?|decreto(?:-lei)?|"
     r"resolucao(?: cvm)?|instrucao(?: cvm)?)\s+(?:n(?:o|umero)?[.°]?\s*)?([0-9]+(?:\.[0-9]+)*)"
@@ -179,6 +180,8 @@ def retrieve(question, jurisdiction, store_dir, *, current_query=True):
         if article_num[2]:
             article += ", " + article_num[2].upper()
         return partial_observation(text, article, store_dir, jurisdiction)
+    table = TABLE_REFERENCE.search(text) if not article_num else None
+    table_number = f"tabela-{table[1]}" if table else None
     law_reference = LAW_REFERENCE.search(text)
     query = concepts(words)
     stated_scope = set(re.findall(r"\b(?:estadual|municipal|federal)\b", text))
@@ -227,6 +230,8 @@ def retrieve(question, jurisdiction, store_dir, *, current_query=True):
             continue
         number_match = number in re.findall(r"\d+", text.replace(".", ""))
         for article in articles(doc):
+            if table_number and article["number"].lower() != table_number:
+                continue
             if article_num:
                 target = article_num[1]
                 if article_num[2]:
@@ -336,7 +341,9 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
         detail, quote = evidence(doc, article, when, when != today)
         result["citations"].append(doc["id"])
         result["citation_details"].append(detail)
-        parts.append(f"{doc['title']}, art. {article['number']}.")
+        number = article["number"]
+        label = f"Tabela {number[7:].upper()}" if number.lower().startswith("tabela-") else f"art. {number}"
+        parts.append(f"{doc['title']}, {label}.")
         if quote:
             quotation = {"doc_id": doc["id"], "quote": quote}
             parts.append(quote)

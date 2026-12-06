@@ -158,3 +158,19 @@ def test_numbered_state_law_lookup_honors_registered_kind_and_year(tmp_path, mon
         assert answer(question, store_dir=tmp_path)["citations"] == [expected["id"]]
         assert answer(question.replace("2024", "2025"), store_dir=tmp_path)["citations"] == []
     assert answer("Qual a lei nº 100/2024?", store_dir=tmp_path)["citations"]
+
+
+def test_named_table_uses_the_schedule_even_when_an_article_mentions_it(tmp_path, monkeypatch):
+    record = json.loads((OVERLAY / "fixtures/raw/fixture_stub/sample.json").read_text())["records"][0]
+    record["articles"] = [
+        {"number": "1", "text": "Art. 1º Aplica-se a Tabela II."},
+        {"number": "tabela-ii", "text": "TABELA II\nTaxa judiciária"},
+    ]
+    record["text"] = "\n".join(a["text"] for a in record["articles"])
+    (tmp_path / "laws.jsonl").write_text(json.dumps(record))
+    monkeypatch.setenv("LIBREJUSTICE_STATE_DIR", str(tmp_path / "state"))
+    reply = answer("Qual a Tabela II da Lei nº 100?", store_dir=tmp_path)
+    assert reply["citation_details"][0]["article"] == "tabela-ii"
+    assert reply["text"].splitlines()[0].endswith(", Tabela II.")
+    assert reply["quotes"][0]["quote"] == record["articles"][1]["text"]
+    assert answer("Qual a Tabela III da Lei nº 100?", store_dir=tmp_path)["citations"] == []
