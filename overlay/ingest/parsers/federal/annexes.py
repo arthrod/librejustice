@@ -89,6 +89,27 @@ def _empty_printed_tables(text):
     return gaps
 
 
+def _missing_accompanying_document(split):
+    if len(split) != 2:
+        return []
+    act, closing = split
+    references = re.findall(
+        r"\b(?:estatutos?,?\s+que\s+acompanham?\s+este\s+decreto"
+        r"|apens[oa]\s+por\s+cópia\s+ao\s+presente\s+decreto)\b",
+        act, re.I,
+    )
+    if not references:
+        return []
+    # Only conclude omission at a bare decree closing. Appended statutes and
+    # treaty protocols can have translated titles, so do not require one title.
+    lines = [line.strip() for line in closing.splitlines() if line.strip()]
+    signature = r"[A-ZÀ-Ý][A-Za-zÀ-ÿ'-]+(?: (?:d[aeo]s? |e )?[A-ZÀ-Ý][A-Za-zÀ-ÿ'-]+){1,8}"
+    if (not 1 <= len(lines) <= 4 or not lines[0].isupper()
+            or any(not re.fullmatch(signature, line) for line in lines)):
+        return []
+    return [{"reason": "accompanying_document_absent", "label": label} for label in sorted(set(references))]
+
+
 def text_gaps(text):
     gaps = _empty_printed_tables(text)
     for match in sorted(set(re.findall(r"<<[^<>\n]{1,160}>>", text))):
@@ -99,6 +120,7 @@ def text_gaps(text):
     # An act may name its own annexes in an article yet stop at the signatures.
     # Count a printed heading or body after signature as evidence to inspect.
     split = re.split(r"(?im)^Brasília,?\s+[^\n]{1,150}(?:República|Republica)\.", text)
+    gaps.extend(_missing_accompanying_document(split))
     if (len(split) > 1 and len([line for line in split[-1].splitlines() if line.strip()]) <= 4
             and not re.search(r"(?im)^\s*ANEX[OA]\b", split[-1])):
         matches = re.findall(
