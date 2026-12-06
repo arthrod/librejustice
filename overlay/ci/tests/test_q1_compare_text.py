@@ -138,3 +138,44 @@ class FreshComparisonTests(unittest.TestCase):
             "Resolve criar o Setor de Assessoria às Câmaras Municipais no referido Gabinete.\n"
             "a) JACOB PEDRO CAROLO, Presidente"))
         self.assertFalse(historical_provisions("Artigo 1º\nRevogado pelo ato posterior."))
+
+    def test_editorial_judicial_notes_do_not_make_a_repeal_stub_an_act(self):
+        from overlay.ci.q1_compare_text import edition_views
+
+        # ALESP Lei 10.398/1971 (ficha 28760): the publisher marked the
+        # surviving STF and Senate notes as entire italicized paragraphs.
+        court = "- Lei declarada inconstitucional pelo Supremo Tribunal Federal, nos autos da Representação nº 902, julgada em 13/02/1974."
+        senate = "- Lei com execução suspensa, por inconstitucionalidade, pela Resolução do Senado Federal nº 62, de 16/10/1979."
+        repeal = "- Revogada por Consolidação pela Lei nº 12.498, de 26/12/2006."
+        operative = "Artigo 1º - A decisão do Supremo Tribunal Federal será comunicada aos professores."
+        notes = [court, senate, repeal]
+        for extra, notice_only in [("", True), (operative, False), (court, False)]:
+            with self.subTest(extra=extra):
+                text = "\n".join([*notes, extra])
+                raw = ("<html><body>" + "".join(f"<p><em>{line}</em></p>" for line in notes)
+                       + (f"<p>{extra}</p>" if extra else "") + "</body></html>").encode()
+                if notice_only:
+                    with self.assertRaisesRegex(ValueError, "publisher_repeal_notice_only"):
+                        edition_views({"text": text}, raw, URL, "", "original_text", True)
+                else:
+                    self.assertEqual(edition_views({"text": text}, raw, URL, "", "original_text", True)["fresh_text"], text)
+
+    def test_signed_single_article_in_divs_is_independent_of_catalogue_abstract(self):
+        url = "https://www.al.sp.gov.br/repositorio/legislacao/decreto.legislativo/1971/decreto.legislativo-49-30.04.1971.html"
+        title = "DECRETO LEGISLATIVO Nº 49, DE 30 DE ABRIL DE 1971"
+        article = "Artigo único - É aprovada a indicação do Doutor Adolfo Mantovani para Prefeito da Estância Hidromineral de Águas de Lindóia."
+        closing = "a) JACOB PEDRO CAROLO, Presidente"
+        source = f"""<html><body><div>{title}</div><div>
+            A MESA DA ASSEMBLÉIA LEGISLATIVA DO ESTADO DE SÃO PAULO, usando da atribuição que lhe confere o Regimento Interno, promulga o seguinte Decreto Legislativo:<br>
+            {article}<br>Assembléia Legislativa do Estado de São Paulo, aos 30 de abril de 1971.<br>
+            {closing}</div></body></html>"""
+        doc = dict(id="urn:jl:sp_estadual:decreto.legislativo:1971-04-30;49", id_norma="48305",
+                   doc_type="decreto.legislativo", number="49", date="1971-04-30",
+                   availability="metadata_only", text="Águas de Lindóia (Município); Nomeação; Prefeito")
+        result = compare_body(doc, source.encode(), url=url, content_type="text/html")
+        self.assertEqual(result["status"], "missing_frozen_text")
+        self.assertIn(article, result["fresh_text"])
+        for broken in (source.replace(closing, ""), source.replace(title, title.replace("49", "48")),
+                       source.replace(article, doc["text"])):
+            self.assertEqual(compare_body(doc, broken.encode(), url=url, content_type="text/html")["status"],
+                             "missing_fresh_text")
