@@ -955,3 +955,20 @@ def test_1982_budget_and_investments_require_their_printed_annexes():
         _, number, date, articles, label, body = extract(gzip.open(archive / (digest + ".gz")).read())
         assert (number, date, label) == (expected_number, "1981-11-12", "Revogado")
         assert articles == [] and body == ""
+
+
+def test_476_requires_readable_staffing_count_and_484_keeps_quoted_clause():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    staffing = "1710a765f45e8100366b1627c2c997a30c6043ca92332966d8b0e8d2baba808d"
+    amendment = "5308c223a447831937d6b375f553ae65a34db2b14bdf69c35056d2c7ad3bed72"
+    _, number, _, articles, _, body = extract(gzip.open(archive / (staffing + ".gz")).read())
+    assert number == "476" and articles == [] and body == ""
+
+    _, number, _, articles, _, _ = extract(gzip.open(archive / (amendment + ".gz")).read())
+    assert number == "484"
+    assert [a["number"] for a in articles] == ["1", "2"]
+    assert "Art. 11 - ..." in articles[0]["text"]
+    assert "fundações instituídas pelo Poder Público Estadual" in articles[0]["text"]
