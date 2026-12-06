@@ -54,3 +54,12 @@ def extract(body):
 
 def parse(raw_input, manifest):
     return parse_capture(raw_input, manifest, "www.legislacao.pr.gov.br", "parana", extract)
+
+
+def parse_inventory(raw_input, manifest):
+    from pathlib import Path
+    from overlay.ingest.core.runner import InventoryResult
+    from overlay.ingest.parsers.pr_estadual.catalog import parse_catalog
+    if isinstance(raw_input, (str, Path)) and str(raw_input).endswith(".tar.gz"):
+        return parse_catalog(raw_input, manifest, parse)
+    return InventoryResult(1, parse(raw_input, manifest), index_count=1)
