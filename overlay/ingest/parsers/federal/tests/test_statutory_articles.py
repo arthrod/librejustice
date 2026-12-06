@@ -110,3 +110,17 @@ def test_commencement_accepts_print_spacing_without_ignoring_qualifications(end,
 
     articles = [{"text": "Art. 2º Esta Lei entra em vigor na data de sua publicação" + end}]
     assert _act_commencement(articles, "1988-05-02", "lei") == expected
+
+
+@pytest.mark.parametrize(("closing", "numbers"), [('"', ["1", "2"]), ("", ["1", "7", "2"])])
+def test_only_closed_amendment_block_belongs_to_introducing_article(closing, numbers):
+    from overlay.ingest.parsers.federal.official_sources import extract_articles_from_html
+
+    lines = ["Art. 1° Passa a vigorar com a seguinte redação:",
+             '"Art. 5° Primeira mudança.', 'Art. 7° Outra mudança.' + closing,
+             "Art. 2° Este Decreto entra em vigor hoje."]
+    text, articles = extract_articles_from_html("".join(f"<p>{line}</p>" for line in lines))
+    assert [row["number"] for row in articles] == numbers
+    assert all(line in text for line in lines)
+    if closing:
+        assert lines[2] in articles[0]["text"]

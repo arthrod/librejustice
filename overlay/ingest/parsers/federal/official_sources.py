@@ -162,7 +162,24 @@ def _extract_articles_from_paragraphs(
     body_paragraphs: list[str] = []
     seen_first_article = False
 
-    for para in paragraphs:
+    amendment_end = -1
+    for index, para in enumerate(paragraphs):
+        if (current_art is not None and index > amendment_end and index > 0
+                and re.search(r"redação:\s*$", paragraphs[index - 1], re.I)
+                and re.match(r'^["“]Art(?:igo)?\.', para, re.I)):
+            # Only bind a demonstrably closed replacement. An unclosed quote
+            # must not consume the remaining operative articles of the act.
+            closing = '"' if para[0] == '"' else '”'
+            for end in range(index, len(paragraphs)):
+                segment = paragraphs[end][1:] if end == index else paragraphs[end]
+                if re.search(r'["“”]', segment):
+                    if re.fullmatch(r'[^"“”]*' + closing + r'[.;]?', segment):
+                        amendment_end = end
+                    break
+        if index <= amendment_end:
+            append_paragraph(current_art, para)
+            body_paragraphs.append(para)
+            continue
         art_num = _federal_article_number(para, allow_quoted)
         if art_num is not None:
             seen_first_article = True
