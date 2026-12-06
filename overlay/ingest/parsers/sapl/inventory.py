@@ -1,4 +1,4 @@
-"""Freeze and compare Acre and Rondônia SAPL inventory responses offline."""
+"""Freeze and compare official state SAPL inventory responses offline."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -7,13 +7,17 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import unicodedata
 import zlib
 from tempfile import NamedTemporaryFile
 
 
 
+SUPPORTED_UFS = ("ac", "al", "am", "ro")
+
+
 def origin(uf):
-    if uf not in ("ac", "ro"):
+    if uf not in SUPPORTED_UFS:
         raise ValueError("unsupported SAPL legislature")
     return f"https://sapl.al.{uf}.leg.br"
 
@@ -64,8 +68,33 @@ def parse_page(raw, number):
     return total, pages, start, end, rows
 
 
+def state_tier(row):
+    # SAPL's tipo IDs belong to each legislature. Its display title starts
+    # with the publisher's type name followed by the official number.
+    title = row.get("__str__")
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("missing SAPL type label")
+    kind = re.split(r"\s+n[º°]\s*|,\s+de\b", title.casefold(), maxsplit=1)[0]
+    kind = "".join(ch for ch in unicodedata.normalize("NFD", kind) if not unicodedata.combining(ch))
+    kind = " ".join(kind.split())
+    if kind in {
+        "constituicao", "constituicao estadual", "constituicao do estado",
+        "constituicao do estado do amazonas", "constituicao do estado de alagoas",
+        "emenda constitucional", "emenda a constituicao", "emenda a constituicao estadual",
+        "lei", "lei ordinaria", "lei complementar",
+    }:
+        return "A"
+    number = str(row.get("numero") or "").strip().replace(".", "")
+    if kind in {"decreto-lei", "decreto lei"} or (
+        kind == "decreto" and re.fullmatch(r"[1-9][0-9]*", number)
+    ):
+        return "B"
+    return "C"
+
+
 def inspect(uf, root, *, freeze=None):
     errors, receipts, records = [], {}, {}
+    tiers = Counter(A=0, B=0, C=0) if uf in ("am", "al") else None
     total = pages = None
     last_page = last_end = 0
     files = sorted((int(m[1]), p) for p in root.glob("*.json*")
@@ -81,7 +110,11 @@ def inspect(uf, root, *, freeze=None):
         manifest = {}
         total = pages = None
 
+    if manifest and (root / "acquisition-report.json").exists():
+        errors.append("acquisition has not completed revalidation")
     stored_hashes = manifest.get("sha256")
+    if manifest and uf in ("am", "al") and stored_hashes is None:
+        errors.append("final manifest missing page hashes")
     report_path = root / "report.json"
     if stored_hashes is None and report_path.exists():
         try:
@@ -108,6 +141,9 @@ def inspect(uf, root, *, freeze=None):
                 raise ValueError("conflicting page positions")
             if any(row["id"] in records for row in rows):
                 raise ValueError("duplicate id across pages")
+            if tiers is not None:
+                # Validate the whole page before adding any of its counts.
+                tiers.update([state_tier(row) for row in rows])
             for row in rows:
                 records[row["id"]] = row
             receipts[str(n)] = digest
@@ -135,6 +171,8 @@ def inspect(uf, root, *, freeze=None):
                   total_entries=total, total_pages=pages, unique_ids=len(records),
                   missing_pages=missing, errors=errors, by_year=years, by_tipo=types,
                   by_year_tipo=dict(cross), sha256=receipts)
+    if tiers is not None:
+        report["by_tier"] = tiers
     if freeze:
         conflicts = [error for error in errors if error not in ("incomplete coverage", "final manifest missing")]
         if conflicts:
@@ -153,7 +191,7 @@ def diff(before, after):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("acquire", "replay", "freeze", "diff"))
-    parser.add_argument("uf", choices=("ac", "ro"))
+    parser.add_argument("uf", choices=SUPPORTED_UFS)
     parser.add_argument("root", type=Path)
     parser.add_argument("other", nargs="?", type=Path)
     args = parser.parse_args()

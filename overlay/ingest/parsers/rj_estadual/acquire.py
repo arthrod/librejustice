@@ -2,9 +2,11 @@
 import argparse
 import gzip
 import json
+import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from overlay.ingest.parsers.state_act_capture import plain
 from overlay.ingest.core.publisher_archive import observe
 from overlay.ingest.core.publisher_http import PublisherClient
 from overlay.ingest.parsers.rj_estadual.inventory import DOC, Listing
@@ -51,13 +53,27 @@ def freeze(listings, root, client):
         temp.write("\n")
     Path(temp.name).replace(index)
     for key, entry in planned.items():
-        observe(root, key, entry["url"], None, validate_act, client)
+        def verify(body):
+            return validate_act(body, key, entry)
+        observe(root, key, entry["url"], None, verify, client)
 
 
-def validate_act(body):
+def validate_act(body, key, entry):
     page = body.decode("cp1252")
     if "<title>Lei Ordinária</title>" not in page or not page.rstrip().lower().endswith("</html>"):
         raise ValueError("unexpected ALERJ response")
+    sections = re.split(r'<a\s+name="_Section1"\s*>', page, maxsplit=1, flags=re.I)
+    if len(sections) != 2:
+        raise ValueError("ALERJ response missing document identity")
+    # The section toggle links back to this very document, including the Lotus Notes ID.
+    link = re.search(r'<a\s+href="([^"]+)"', sections[1], re.I)
+    if not link or link[1].split("?", 1)[0].rsplit("/", 1)[-1].lower() != key:
+        raise ValueError("ALERJ response identity differs from the requested publisher ID")
+    if entry["year"] is not None:
+        identity = re.search(r"Lei nº\s*(\d+)\s*/\s*(\d{4})", plain(sections[0]), re.I)
+        if not identity or (int(identity[1]), int(identity[2])) != (int(entry["number"]), entry["year"]):
+            raise ValueError("ALERJ response identity differs from the listing year or law number")
+
 
 
 if __name__ == "__main__":
