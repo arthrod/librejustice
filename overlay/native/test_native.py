@@ -65,3 +65,22 @@ def test_lexical_probe_uses_complete_hyphenated_native_token():
     from overlay.native.verify import lexical_probe
 
     assert lexical_probe("1\nDECRETO-LEI Nº 2.414") == "DECRETO-LEI"
+
+
+def test_cdc_original_is_discoverable_without_backdating_the_consolidation():
+    import yaml
+    from overlay.ingest.parsers.federal import parse
+    from overlay.native.export import native_document
+
+    manifest = yaml.safe_load((OVERLAY / "manifests/federal.yaml").read_text())
+    [record] = parse(OVERLAY / "fixtures/raw/federal/sample.json", manifest)
+    articles = native_document(record)["articles"]
+    archive = next(a for a in articles if a.get("num_key") == "jl-original-49")
+    [source] = archive["versions"]
+    assert source["date_debut"] == "1990-09-12" and source["status"] == "unknown"
+    assert "publicacaooriginal" in source["source_url"]
+    assert "direito de arrependimento" in source["texte"]
+    assert "Art. 50" not in source["texte"]
+    assert "1991-03-11" in archive["nota"] and "vigência" in archive["nota"]
+    current = next(a for a in articles if a["num"] == "49")
+    assert not any(v.get("date_debut", "") <= "2020-01-01" for v in current.get("versions", []))
