@@ -695,3 +695,17 @@ def test_school_enrollment_priority_keeps_the_publishers_replacement():
     assert "aos paraplégicos" not in first["text"] and "às pessoas deficientes" in first["text"]
     assert first["editorial_notes"] == ["Nova redação dada pela Lei nº 623/1982."]
     assert second["number"] == "2" and "data de sua publicação" in second["text"]
+
+
+def test_tax_settlement_edition_keeps_replacement_and_following_paragraphs():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law = next(doc for doc in docs if doc["number"] == "368")
+    assert law["consolidated"] and len(law["articles"]) == 13
+    first, third = law["articles"][0], law["articles"][2]
+    assert "bens móveis ou imóveis" in first["text"] and "§ 8º" in first["text"]
+    assert "até 31 de dezembro de 1980" not in first["text"]
+    assert third["text"].startswith("Art. 3º - O requerimento do interessado deverá")
+    assert "§ 3º" in third["text"] and "corrente exercício" not in third["text"]
+    assert first["editorial_notes"] == third["editorial_notes"] == ["Nova redação dada pela Lei nº 555/1982."]

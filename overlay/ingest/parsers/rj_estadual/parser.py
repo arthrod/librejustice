@@ -388,6 +388,23 @@ def parse(raw_input, manifest):
         wording, attribution = replacement.rsplit(" * ", 1)
         first.update(text="Art. 1º - " + wording, editorial_notes=[attribution])
         doc["consolidated"] = True
+    if digest == "40ae12d57966d86011b9ff717653b260e6e341124c98b9f081559b83a261d378":
+        doc.update(date_source="publisher_heading", printed_signature_date="1980-11-03",
+                   publisher_edition_note="O cabeçalho indica 31 de outubro de 1980. "
+                                          "Ao final, junto à assinatura, consta 3 de novembro de 1980.")
+    if digest == "b6d46c9f484f3364b881766ece26b682561395a5b88072f15336e11cb93185b7":
+        # ALERJ strikes the former §1º and article 3 caput. The subsequent
+        # paragraphs in both articles belong to the consolidated edition.
+        first, third = doc["articles"][0], doc["articles"][2]
+        opening, _, replacement = first["text"].split(" §1º - ")
+        first["text"] = opening + " §1º - " + replacement
+        third["text"] = third["text"].split(" * Art. 3º - ", 1)[1]
+        third["text"] = "Art. 3º - " + third["text"]
+        note = "Nova redação dada pela Lei nº 555/1982."
+        for article in (first, third):
+            article["text"] = article["text"].replace(" * " + note, "")
+            article["editorial_notes"] = [note]
+        doc["consolidated"] = True
     if digest == FUNARJ_291:
         doc["consolidated"] = True
         first = doc["articles"][0]
