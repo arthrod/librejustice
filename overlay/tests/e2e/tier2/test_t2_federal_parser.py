@@ -232,6 +232,7 @@ def test_t2_f3_failed_core_set_recorded_in_failed_bucket(
 
     manifest = _load_federal_manifest(repo_root)
     manifest["url"] = f"file://{tarball}"
+    manifest["index_count_query"]["hydrate_discovered"] = False  # Metadata-only archive fixture.
     manifest["core_set"] = [lgpd_urn, fail_urn]
     manifest["invalid_ratio_threshold"] = 0.5
     manifest_path = write_manifest_yaml(tmp_path, manifest, filename="federal_fail_bucket.yaml")

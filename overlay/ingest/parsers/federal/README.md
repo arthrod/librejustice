@@ -108,3 +108,18 @@ A fresh collection uses a new directory. Supply `--previous /data/senate/run-1` 
 Nine annual list responses from the December 2026 survey are archived in [the Senate sample](../../../inventories/federal/senate/summary.json). They contain 15,123 publisher rows for 15,076 distinct Senate IDs. The years are 1891, 1920, 1946, 1970, 1990, 2005, 2015, 2020 and 2025. Each ZIP member contains the original response bytes. The summary includes hashes, request URLs, the publisher's version string and per-year duplicate IDs. These are annual list counts. Complete detail retrieval and enumeration of the other years remain open.
 
 Use `--annual-sample` to reuse these historical annual lists during a freeze. Other missing captures, including each act’s detail, still require either the matching local receipt or identified network collection. Omit the flag to collect new lists.
+
+## Federal act status and history (F5)
+
+The normalized schema spells the plan's `not_verified` value `unknown`. A Senate detail contributes its incoming `vides` to `act_history` in publisher order, including the later act, edition, publication particulars and affected provisions. `status_evidence` identifies the Senate XML by URL and SHA-256, lists the publication records and gives zero-based indexes into that history. The separate document capture identifies the selected text. Discovery-only records retain the supplier's claim in `discovery_status`.
+
+A linked, permanent whole-act repeal or revival can establish status. Competing whole-act declarations are ordered by publication date. Incompatible declarations on the same date or competing declarations without dates leave status unknown. A publication date orders declarations only. The commencement field still requires a separate statutory clause. Original text, compilations and partial republications alone cannot establish present force.
+
+An offline check of 790 distinct Senate details and their paired text captures found 2,405 incoming links. An independent tally of publisher labels and publication order matched 588 revoked, 201 unknown and one explicitly revived act. These are pilot counts. The full Tier A census and the lawyer sample remain pending.
+
+| Act | Senate detail capture SHA-256 | Publisher evidence |
+| --- | --- | --- |
+| Decreto 96.007/1988, Senate 518647 | `e0a4861ce4cb325f006369b249becee8e132333e741b772917a0c6089f727f14` | Permanent whole-act repeal, later act 570701, edition 13836914, published 13 May 1991 |
+| Decreto 95.728/1988, Senate 518368 | `855740db51f7739b2eace318159d199f399ac3390be7e96b25f4e2d7a4ecf9e5` | Permanent repeal published 21 September 1994, followed by permanent revival published 5 November 1997 |
+
+Run `python -m overlay.ingest.parsers.federal.senate_inventory FROZEN_DIRECTORY --tier-a-status` to emit one JSONL row per Tier A act in a completed F1 generation. Replay checks the frozen manifest, annual list, detail receipt, original XML digest and act identity. Its output uses the plan vocabulary, including `not_verified`. The detail's publisher update date bounds the evidence in this offline report.

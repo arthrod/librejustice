@@ -82,7 +82,7 @@ def _sample_senado_xml(
     if revoked_whole:
         vide_block = (
             "<vides><vide>"
-            "<comentario>Declaração de Revogação Permanente da Norma no Todo</comentario>"
+            "<codnormaposterior>570701</codnormaposterior><edicao>13836914</edicao><comentario>Declaração de Revogação Permanente da Norma no Todo</comentario>"
             "</vide></vides>"
         )
     else:
@@ -153,7 +153,7 @@ def test_federal_sentinels() -> None:
     assert enacted["source_id"] == "federal"
     assert enacted["jurisdiction"] == "br.federal"
     assert enacted["consolidated"] is False
-    assert enacted["status"] == "in_force"
+    assert enacted["status"] == "unknown"
     assert list(validator.iter_errors(enacted)) == []
 
     # 2. CDC Lei 8.078/1990 official sample.json fixture
@@ -165,7 +165,7 @@ def test_federal_sentinels() -> None:
     assert cdc["number"] == "8078"
     assert cdc["date"] == "1990-09-11"
     assert cdc["consolidated"] is True
-    assert cdc["status"] == "in_force"
+    assert cdc["status"] == "unknown"
     assert list(validator.iter_errors(cdc)) == []
 
     # 3. CF/1988 sentinel via official Senado/Câmara payload
@@ -199,7 +199,7 @@ def test_federal_sentinels() -> None:
     assert cf["number"] == "1988"
     assert cf["date"] == "1988-10-05"
     assert cf["consolidated"] is True
-    assert cf["status"] == "in_force"
+    assert cf["status"] == "unknown"
     assert len(cf["articles"]) == 2
     assert list(validator.iter_errors(cf)) == []
 
@@ -352,7 +352,7 @@ def test_pre_1988_gap_fill_and_status_derivation(
     assert clt_doc["doc_type"] == "decreto.lei"
     assert clt_doc["date"] == "1943-05-01"
     assert clt_doc["consolidated"] is True
-    assert clt_doc["status"] == "in_force"
+    assert clt_doc["status"] == "unknown"
     assert len(clt_doc["articles"]) == 1
     assert list(validator.iter_errors(clt_doc)) == []
 
@@ -360,7 +360,7 @@ def test_pre_1988_gap_fill_and_status_derivation(
     cp_doc = official_sources.fetch_and_parse_urn(cp_urn, manifest, cache_dir=tmp_path)
     assert cp_doc["id"] == cp_urn
     assert cp_doc["consolidated"] is False
-    assert cp_doc["status"] == "in_force"
+    assert cp_doc["status"] == "unknown"
     assert list(validator.iter_errors(cp_doc)) == []
 
     # Whole-norm revocation in Senado XML must set status="revoked"
@@ -1124,3 +1124,69 @@ def test_heading_preambulo_popped_and_camara_chrome_consolidation() -> None:
         source_path=LGPD_REPUBLICACAO_PARCIAL,
     )
     assert rep_doc["consolidated"] is False
+
+
+def test_clt_status_history_is_bound_to_the_senate_record():
+    from overlay.ingest.parsers.federal import official_sources
+    xml = (FEDERAL_RAW_DIR / "eval-5452.xml").read_bytes()
+    html = (FEDERAL_RAW_DIR / "eval-5452.html").read_bytes()
+    doc = official_sources.parse_senado_document(
+        {"senado_xml": xml, "fetched_at": "2099-01-01T00:00:00Z"}, {},
+        html_override=html.decode(), capture_bytes=html,
+    )
+    assert doc["status"] == "unknown"
+    assert doc["status_evidence"]["sha256"] == hashlib.sha256(xml).hexdigest()
+    assert doc["capture"]["sha256"] == hashlib.sha256(html).hexdigest()
+    assert len(doc["act_history"]) == 474
+    first = doc["act_history"][0]
+    assert (first["codnormaposterior"], first["edicao"]) == ("531017", "34800867")
+    assert first["itens"]["item"]["dispositivo"].strip() == "Art. 330"
+    assert doc.get("commencement_date") != "2099-01-01"
+
+
+@pytest.mark.parametrize("label,linked,expected", [
+    ("Revogação Permanente", True, "revoked"),
+    ("Revogação Provisória", True, "unknown"),
+    ("Revogação Permanente", False, "unknown"),
+])
+def test_only_linked_permanent_whole_act_repeal_sets_status(label, linked, expected):
+    from overlay.ingest.parsers.federal import official_sources
+    identity = "<codnormaposterior>570701</codnormaposterior><edicao>13836914</edicao>" if linked else ""
+    xml = (f"<root><documento><vides><vide>{identity}<comentario>Declaração de {label} "
+           "da Norma no Todo</comentario></vide></vides></documento></root>")
+    doc = official_sources.parse_senado_document({"senado_xml": xml}, {})
+    assert doc["status"] == expected
+    assert "commencement_date" not in doc
+
+
+def test_repeal_observation_bounds_a_dated_article_lookup():
+    from overlay.ingest.parsers.federal import resolve_article_at
+
+    doc = {"id": "law", "status": "revoked", "fetched_at": "2025-04-01T10:00:00Z",
+           "status_observed_at": "2026-12-05T10:00:00Z", "status_evidence": {"vide_indexes": [0]},
+           "articles": [{"number": "1", "text": "Texto.", "history": "verified", "versions": [
+               {"text": "Texto.", "status": "in_force", "effective_from": "2020-01-01",
+                "effective_to": None, "evidence": "commencement_clause"}]}]}
+    assert resolve_article_at(doc, "1", "2026-12-04")["status"] == "unknown"
+    observed = resolve_article_at(doc, "1", "2026-12-05")
+    assert observed["status"] == "revoked"
+    assert observed["effective_from"] is None
+    assert observed["evidence"] == doc["status_evidence"]
+
+
+@pytest.mark.parametrize("revival_day, expected", [
+    ("05/11/1997", "in_force"), ("21/09/1994", "unknown"), ("", "unknown"),
+    ("01/01/2099", "unknown"),
+])
+def test_revival_order_ambiguity_and_future_publication(revival_day, expected):
+    from overlay.ingest.parsers.federal.official_sources import parse_senado_document
+
+    def link(action, day):
+        return (f"<vide><comentario>Declaração de {action} Permanente da Norma no Todo</comentario>"
+                f"<datapub>{day}</datapub><codnormaposterior>52</codnormaposterior>"
+                "<edicao>138</edicao><itens/></vide>")
+
+    xml = ("<root><documento><vides>" + link("Revigoração", revival_day)
+           + link("Revogação", "21/09/1994") + "</vides></documento></root>")
+    doc = parse_senado_document({"senado_xml": xml, "fetched_at": "2026-12-05T00:00:00Z"}, {})
+    assert doc["status"] == expected
