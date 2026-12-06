@@ -88,21 +88,45 @@ class JsonlStore:
     def dirty(self) -> bool:
         return self._dirty
 
+    def _migrate_alesp_sequence(self, doc_id, publisher_id):
+        prefix = "urn:jl:sp_estadual:"
+        sequence = f";seq-alesp-{publisher_id}"
+        if not publisher_id or not doc_id.startswith(prefix) or not doc_id.endswith(sequence):
+            return False
+        identity = doc_id[len(prefix):-len(sequence)]
+        old_prefix = "urn:lex:br;sao.paulo:estadual:" + identity
+        old_ids = (old_prefix + ";0", old_prefix + sequence, f"{prefix}{identity};{publisher_id}")
+        for old_id in old_ids:
+            old = self._records.get(old_id)
+            if old and str(old.get("id_norma")) == str(publisher_id):
+                if doc_id in self._records:
+                    raise ValueError(f"Ambiguous ALESP migration for {doc_id}")
+                migrated = dict(old, id=doc_id)
+                self._records[doc_id] = migrated
+                self._digests[doc_id] = content_digest(migrated)
+                del self._records[old_id], self._digests[old_id]
+                self._dirty = True
+                return True
+        return False
+
     def upsert(self, doc: dict[str, Any]) -> str:
         """Insert or update a validated normalized document.
 
         Returns one of: 'new', 'duplicate', or 'updated'.
         """
         doc_id = str(doc["id"])
+        migrated = self.source_id == "sp_estadual" and self._migrate_alesp_sequence(
+            doc_id, doc.get("id_norma")
+        )
         existing = self._records.get(doc_id)
         if (existing and existing.get("availability") == "full_text"
                 and doc.get("availability") == "metadata_only"):
-            return "duplicate"
+            return "updated" if migrated else "duplicate"
         digest = content_digest(doc)
         discovery = doc.get("discovery") or {}
         alias = discovery.get("id")
         original = self._records.get(alias)
-        replaced_alias = False
+        replaced_alias = migrated
         if (original and alias != doc_id and doc.get("availability") == "full_text"
                 and original.get("availability") == "metadata_only"
                 and (discovery.get("identity_lookup") or {}).get("sha256")
