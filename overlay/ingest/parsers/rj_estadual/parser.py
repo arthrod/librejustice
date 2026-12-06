@@ -48,6 +48,8 @@ JUDICIARY_REORGANIZATION_606 = "f53f3648959030a0a02a8c5d70d08af9d69d81d20bcfb24c
 DEVELOPMENT_PROGRAM_609 = "c55ee0bb3588fd5fad2fbbb0b5ae2fc9ea6ef8394cf1571a408536541d8b7875"
 ACCESSIBILITY_623 = "10f3189ecb55b656d22364a5463b4551ca3f48bf077a1a426eb3bc820e463614"
 AMENDMENT_SEQUENCES = {
+    # Law 693 quotes an unbolded Article 1 of Law 639 inside its own Article 1.
+    "8866b278612448fdde512c2f4be8bd0f67587e932b703902e4b528d34e5e1d8c": [1, 1, 2],
     ACCESSIBILITY_623: [1, 2, 1, 3, 146, 4],
     # Law 615 prints three amended Tax Code labels in regular weight.
     "c333e1b1ed8958590ec961cb76b69d84ce6f5010d0f2943e851adb5c18024501": [1, 83, 87, 99, 2, 3],
@@ -733,6 +735,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 692 repeats the Article 4 deadline under one of two Article 5 labels.
+    "9a1aa9a5d0f5aef37bcb40e2bf8233f80e35800027889d0929f660ba19e8ae2d": "duplicate_article_5_in_publisher_edition",
     # Law 675 opens with the promulgation formula and bill number of Law 673.
     "e9f145e1339959d6a484c70106d4b1f8f7e902c167073b2d64e3eafc8d55dfc7": "conflicting_promulgation_identity",
     # Law 674 Article 1 ends with a detached deadline fragment.
