@@ -1,0 +1,16 @@
+from overlay.ingest.core.runner import REPO_ROOT
+from overlay.ingest.parsers.rj_estadual.pagination import enumerate_pages
+
+
+def test_one_page_is_partial_and_cached_replay_has_same_ids(tmp_path):
+    import gzip
+    data = gzip.open(REPO_ROOT / "overlay/fixtures/raw/rj_estadual/ordinary_laws_page_1.html.gz").read()
+    calls = []
+    def serve(url, _):
+        calls.append(url)
+        return data
+    result = enumerate_pages(tmp_path, limit=1, client=serve)
+    assert result["complete"] is False and result["next_start"] == 15
+    assert result["count"] == 15 and result["counts_by_year"] == {"1975": 14, "unknown": 1}
+    assert len(calls) == 1
+    assert enumerate_pages(tmp_path, limit=1) == result
