@@ -4,16 +4,16 @@
 use std::sync::LazyLock;
 
 use regex::Regex;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 use unicode_normalization::UnicodeNormalization;
 
 use lj_core::decision::Decision;
 use lj_core::error::{CoreError, Result};
 
-use crate::ejo::{ejo_title_reference, EjoText};
+use crate::ejo::{EjoText, ejo_title_reference};
 use crate::entscheidsuche::language;
 use crate::juricaf::script_language;
-use crate::justice_lu::{small_number, year_in_words, SMALL};
+use crate::justice_lu::{SMALL, small_number, year_in_words};
 use crate::reflow_page_text;
 
 /// A court read from its own site, under the source its provenances carry.
@@ -26,7 +26,14 @@ pub struct SiteCourt {
     pub place: &'static str,
 }
 
-pub const SITE_COURTS: [SiteCourt; 19] = [
+pub const SITE_COURTS: [SiteCourt; 20] = [
+    SiteCourt {
+        source: "stj-br",
+        jurisdiction_type: "COUR_CASSATION",
+        code: "br_cour_cassation_stj",
+        label: "Superior Tribunal de Justiça",
+        place: "geo:BR",
+    },
     SiteCourt {
         source: "cc-bj",
         jurisdiction_type: "COUR_CONSTITUTIONNELLE",
@@ -1711,7 +1718,7 @@ pub fn parse_site_decision(
         court,
         format!("{source}/{}", entry.id),
         entry.id.clone(),
-        date,
+        Some(date),
         numbers,
         text,
     );
@@ -1726,7 +1733,7 @@ fn decision_of(
     court: &SiteCourt,
     source_uid: String,
     member_name: String,
-    date: String,
+    date: Option<String>,
     numbers: Vec<String>,
     text: String,
 ) -> Decision {
@@ -1743,7 +1750,7 @@ fn decision_of(
         numero_dossier: numbers.first().cloned(),
         numero_dossiers: (!numbers.is_empty()).then_some(numbers),
         numero_role: None,
-        date_lecture: Some(date),
+        date_lecture: date,
         date_audience: None,
         date_mise_jour: None,
         formation: None,
@@ -1775,8 +1782,12 @@ pub(crate) fn from_source_fields_site(
     let court = field("court")
         .and_then(|code| coded_court(source, code))
         .unwrap_or_else(|| panic!("stored site decision of no court ({source_uid})"));
-    let date = field("date").unwrap_or_else(|| {
-        panic!("source_fields of a site decision without a date ({source_uid})")
+    let date = (source != "stj-br").then(|| {
+        field("date")
+            .unwrap_or_else(|| {
+                panic!("source_fields of a site decision without a date ({source_uid})")
+            })
+            .to_string()
     });
     let numbers = source_fields
         .get("numbers")
@@ -1790,7 +1801,7 @@ pub(crate) fn from_source_fields_site(
         court,
         source_uid.to_string(),
         field("id").unwrap_or_default().to_string(),
-        date.to_string(),
+        date,
         numbers,
         full_text.to_string(),
     )
@@ -1890,10 +1901,12 @@ mod tests {
             .expect("a ruling");
         assert_eq!(parsed.court.code, "dj_cour_constitutionnelle");
         assert_eq!(parsed.decision.source_uid, "journalofficiel-dj/62654");
-        assert!(parsed
-            .decision
-            .texte_integral_clean
-            .starts_with("Décision n° 1/2018/CC du 19 Février 2018"));
+        assert!(
+            parsed
+                .decision
+                .texte_integral_clean
+                .starts_with("Décision n° 1/2018/CC du 19 Février 2018")
+        );
 
         let proclamation = ejo_ruling(&djibouti_ruling(
             "Proclamation n° des résultats des élections législatives du 22 février 2013.",
@@ -2853,10 +2866,12 @@ mod tests {
             parse_site_decision("cc-ma", &entry, &text, false).expect("an Arabic decision");
         assert_eq!(parsed.court.code, "ma_conseil_constitutionnel");
         assert_eq!(parsed.source_fields["lang"], "ara");
-        assert!(parsed
-            .decision
-            .texte_integral_clean
-            .starts_with("المجلس الدستوري، بعد"));
+        assert!(
+            parsed
+                .decision
+                .texte_integral_clean
+                .starts_with("المجلس الدستوري، بعد")
+        );
         assert!(parse_site_decision("cc-ma", &entry, BODY, false).is_err());
     }
 }

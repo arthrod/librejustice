@@ -2167,6 +2167,12 @@ enum Command {
         #[arg(long)]
         dry_run: bool,
     },
+    /// Import joined Brazilian STJ journal metadata and decision text from JSON Lines.
+    LoadStj {
+        file: std::path::PathBuf,
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// The newest rulings of Canadian courts from their Decisia sites, one request every 30 s through the egress gateway: each court's newest until a listing page holds none the base lacks, each page kept under `<cache>/decisia/{source}/`.
     SyncDecisia {
         /// The A2AJ datasets of the courts to read, `SCC`, `FCA`, `FC`, `TCC`, `CMAC`, `ONCA`; every one when absent.
@@ -2589,6 +2595,7 @@ impl Command {
             Command::SyncA2aj { .. } => "sync-a2aj",
             Command::SyncCourtSites { .. } => "sync-court-sites",
             Command::CourtSitePdfs { .. } => "court-site-pdfs",
+            Command::LoadStj { .. } => "load-stj",
             Command::SyncDecisia { .. } => "sync-decisia",
             Command::SyncLegalis { .. } => "sync-legalis",
             Command::JuricafProbe { .. } => "juricaf-probe",
@@ -2616,6 +2623,9 @@ impl Command {
 #[tokio::main]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
+    if matches!(cli.command, Command::LoadStj { .. }) && option_env!("JL_JUDICIARY") != Some("1") {
+        anyhow::bail!("load-stj requires a build with JL_JUDICIARY=1");
+    }
     let settings = Settings::from_env()?;
 
     let _telemetry_guard = init_telemetry(&cli.log_level, &settings)?;
@@ -3656,6 +3666,7 @@ async fn dispatch(command: Command) -> Result<()> {
             .await
         }
         Command::CourtSitePdfs { sites } => pipeline::keep_court_site_pdfs(&sites).await,
+        Command::LoadStj { file, dry_run } => pipeline::load_stj(&file, dry_run).await,
         Command::SyncDecisia {
             court,
             limit,
