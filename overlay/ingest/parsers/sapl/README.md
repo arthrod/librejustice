@@ -41,8 +41,8 @@ Acre act 2508 has a reviewed one-page transcription tied to the official PDF's S
 
 | Capture | Verified pages | Observed IDs / publisher total | Full text | Metadata only | Excluded bills | Failed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Acre, final manifest | 38 / 38 | 3,736 / 3,736 | 1 | 3,734 | 1 | 0 |
-| Rondônia, complete | 12,506 / 12,506 | 1 | 12,505 | 0 | 0 |
+| Acre, final manifest | 38 / 38 | 3,736 / 3,736 | 2 | 3,733 | 1 | 0 |
+| Rondônia, complete | 126 / 126 | 12,506 / 12,506 | 1 | 12,505 | 0 | 0 |
 
 The Acre exclusion was SAPL ID 3772 on page 3. The complete Rondônia freeze contains all 126 numbered pages. Its 12,506 distinct publisher IDs yield one verified full text and 12,505 metadata-only records with no exclusions or failures. Page 24 matches the separately frozen SAPL specimen. The complete inventory establishes catalogue coverage only. The individual gazette remains the source of the three verified articles.
 

@@ -145,10 +145,10 @@ def test_snapshot_invalid_record_cannot_publish_even_with_permissive_threshold(t
     before = path.read_bytes()
     normalize = parser.normalize_record
 
-    def invalid_first_row(uf, row, *args):
+    def invalid_first_row(uf, row, *args, **kwargs):
         if row["id"] == first_id:
             return {}
-        return normalize(uf, row, *args)
+        return normalize(uf, row, *args, **kwargs)
 
     first_id = json.loads((options["raw_input"] / "1.json").read_bytes())["results"][0]["id"]
     monkeypatch.setattr(parser, "normalize_record", invalid_first_row)
