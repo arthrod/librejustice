@@ -18,5 +18,17 @@
     "heading": "LEI N. º 36, DE 31 DE OUTUBRO DE 1958",
     "signature": "PALÁCIO DO GOVERNO DO ESTADO DO AMAZONAS, em Manaus, 31 de outubro de 1958.",
     "articles": 2
+  },
+  "1870": {
+    "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/1963/6/9663",
+    "sha256": "35f5969a9d170554d96845b38e884a9de5f592c8e0060692895d59b0323dee84",
+    "fetched_at": "2026-12-06T08:56:52.801804+00:00",
+    "number": "15",
+    "date": "1963-06-19",
+    "catalogue_date": "1963-06-20",
+    "publication_date": "1963-06-20",
+    "heading": "LEI N. º 15, DE 19 DE JUNHO DE 1963",
+    "signature": "PALÁCIO DO GOVERNO DO ESTADO DO AMAZONAS, em Manaus,19 de junho de 1963",
+    "articles": 2
   }
 }
