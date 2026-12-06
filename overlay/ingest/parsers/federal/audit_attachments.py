@@ -1,0 +1,184 @@
+"""Audit attachment evidence directly in the archived publisher document, offline."""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+WORDS = re.compile(
+    r"\b(anex[oa]s?|apêndices?|adendos?|tabelas?|quadros?|mapas?|figuras?|"
+    r"fac[ -]?s[íi]miles?|plantas?|croquis|formulários?|gráficos?|organogramas?|"
+    r"fotografias?|diagramas?|ilustrações|ilustração|em anexo|em separado|"
+    r"vide original|ver original|não reproduzid[oa]s?)\b", re.I,
+)
+NUMBER = r"(?:[IVXLCDM]+|\d+|[ÚU]NICO)"
+HEADING = re.compile(rf"(anexo|apêndice|tabela|quadro|mapa|figura)\s*({NUMBER})?[. :–-]*", re.I)
+ANNEX_IDS = re.compile(rf"\banex[oa]s?\s+({NUMBER}\b(?:\s*(?:,|e|a)\s*{NUMBER}\b)*)", re.I)
+PLACEHOLDER = re.compile(r"<<\s*[^<>\n]{1,180}>+")
+MEDIA = {"img": "src", "v:imagedata": "src", "image": "href", "object": "data",
+         "iframe": "src", "embed": "src", "source": "src"}
+BLOCK = {"p", "div", "td", "th", "tr", "li", "h1", "h2", "h3", "br", "a"}
+EXT = re.compile(r"\.(?:pdf|png|jpe?g|tiff?|bmp|gif|svg|webp|zip|docx?|xlsx?|ods)$", re.I)
+# Publication mastheads: two byte-identical representations of the Brazilian arms.
+ARMS = {"9c100ccc89a78f885e7a3509d583648c681106c08fba4a73038003492dc27424",
+        "3b55666043cb13efec43565bf2815ca8e64de431f96564f09ae4d6ec65eb43f2"}
+
+
+def _norm(s):
+    return " ".join(s.casefold().split())
+
+
+class _Publication(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.lines = []
+        self.media = []
+        self.anchor = None
+
+    def flush(self):
+        line = " ".join("".join(self.parts).split())
+        if line:
+            self.lines.append(line)
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+        if self.anchor is not None:
+            self.anchor[1].append(data)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in BLOCK:
+            self.flush()
+        if tag == "a":
+            self.anchor = (attrs.get("href", ""), [attrs.get("title") or ""])
+        if tag in MEDIA:
+            self.media.append((tag, attrs.get(MEDIA[tag]) or attrs.get("xlink:href") or "",
+                               attrs.get("alt") or attrs.get("title") or ""))
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.anchor:
+            href, parts = self.anchor
+            label = " ".join("".join(parts).split())
+            if (WORDS.search(label + " " + href) or EXT.search(urlsplit(href).path)
+                    or re.search(r"\b(?:original|fac.s.mile)\b", label, re.I)):
+                self.media.append(("link", href, label))
+            self.anchor = None
+        if tag in BLOCK:
+            self.flush()
+
+
+def _read_attachment(url, original, archive):
+    if url.lower().startswith("data:"):
+        scheme, data = url.split(",", 1)
+        if scheme.lower().endswith(";base64"):
+            return base64.b64decode("".join(data.split()), validate=True)
+        raise ValueError("unsupported embedded encoding")
+    if archive:
+        key = hashlib.sha256((original + "\n" + url).encode()).hexdigest()
+        ref = json.loads((archive / "references" / (key + ".json")).read_bytes())
+        sha = ref["sha256"]
+        if re.fullmatch("[a-f0-9]{64}", sha) and ref["source_url"] == url:
+            data = (archive / "blobs" / sha[:2] / sha).read_bytes()
+            if hashlib.sha256(data).hexdigest() == sha:
+                return data
+    raise ValueError("no authenticated linked asset")
+
+
+def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
+                      annex_root: Path | None = None) -> dict:
+    """Record each lexical reference and media element, including unresolved ones.
+
+    An ambiguous prose reference or a scan lacking independent reviewed text is
+    inconclusive. An absent line from a printed inline schedule is comparable.
+    """
+    source = html.decode("utf-8-sig")
+    # The Senate viewer embeds a second complete HTML document. Câmara's capture
+    # is a single document. Ignore external viewer navigation and stylesheet text.
+    roots = list(re.finditer(r"<html\b", source, re.I))
+    if roots:
+        source = re.split(r"</html\s*>", source[roots[-1].start():], maxsplit=1, flags=re.I)[0]
+    body = re.search(r"<body\b[^>]*>(.*?)(?:</body\s*>|$)", source, re.I | re.S)
+    if body:
+        source = body[1]
+    reader = _Publication()
+    reader.feed(source)
+    reader.close()
+    reader.flush()
+
+    refs, defects, gaps = [], [], []
+    body_text = _norm(candidate.get("text") or "")
+    headings = {}
+    for i, line in enumerate(reader.lines):
+        match = HEADING.fullmatch(line)
+        if match:
+            headings[i] = (match[1].casefold(), (match[2] or "").casefold())
+    for i, line in enumerate(reader.lines):
+        marks = list(WORDS.finditer(line))
+        placeholders = list(PLACEHOLDER.finditer(line))
+        if not marks and not placeholders:
+            continue
+        entry = {"line": i + 1, "text": line, "terms": [m[0] for m in marks]}
+        refs.append(entry)
+        if placeholders:
+            entry["kind"] = "publisher_placeholder"
+            gaps.append({"line": i + 1, "reason": "placeholder requires independently matched supplement"})
+        elif i in headings:
+            entry["kind"] = "printed_heading"
+            end = next((j for j in headings if j > i), len(reader.lines))
+            content = [v for v in reader.lines[i + 1:end] if not PLACEHOLDER.search(v)]
+            # A linked facsimile label by itself supplies no printed text.
+            link_labels = {label for _, _, label in reader.media if label}
+            content = [v for v in content if v not in link_labels]
+            if not content:
+                gaps.append({"line": i + 1, "reason": "empty printed annex"})
+            else:
+                missing = [v for v in content if _norm(v) not in body_text]
+                if missing:
+                    defects.append({"line": i + 1, "reason": "printed annex lines absent from body",
+                                    "missing": missing})
+        else:
+            entry["kind"] = "prose"
+            ids = [n.casefold() for m in ANNEX_IDS.finditer(line)
+                   for n in re.findall(rf"\b{NUMBER}\b", m[1], re.I)]
+            # Only an explicit one-to-one numbered reference can be closed by
+            # an inline heading. Ranges and other attachment terms need review.
+            if (not ids or any(("anexo", n) not in headings.values() for n in ids)
+                    or re.search(rf"\b{NUMBER}\s+a\s+{NUMBER}\b", line, re.I)
+                    or any(not m[0].casefold().startswith("anex") for m in marks)):
+                gaps.append({"line": i + 1, "reason": "unresolved prose reference"})
+    original = hashlib.sha256(html).hexdigest()
+    for tag, target, label in reader.media:
+        url = urljoin(source_url, target) if target else ""
+        embedded = url.lower().startswith("data:")
+        entry = {"kind": tag, "url": "embedded" if embedded else url, "label": label}
+        refs.append(entry)
+        try:
+            data = _read_attachment(url, original, annex_root)
+        except (ValueError, OSError, KeyError):
+            gaps.append({"reference": len(refs), "reason": "attachment bytes unavailable or invalid"})
+            continue
+        sha = hashlib.sha256(data).hexdigest()
+        entry["sha256"] = sha
+        if sha in ARMS:
+            entry["role"] = "masthead"
+            continue
+        # A matching blob alone says nothing about whether the candidate
+        # contains what was printed. Compare reviewed text for recognized scans.
+        reviewed = Path(__file__).with_name("reviewed")
+        files = json.loads((reviewed / "manifest.json").read_bytes())["assets"].get(sha, [])
+        if not files:
+            gaps.append({"reference": len(refs), "reason": "facsimile requires independent transcription"})
+            continue
+        for filename in files:
+            expected = _norm((reviewed / filename).read_text())
+            if not any(expected == _norm(a["text"]) for a in candidate["articles"]):
+                defects.append({"reference": len(refs), "reason": "reviewed facsimile passage missing",
+                                "transcription": filename})
+    return {"status": "defect" if defects else "unreviewable" if gaps else "reviewed",
+            "references": refs, "defects": defects, "gaps": gaps}

@@ -1,0 +1,38 @@
+from unittest import TestCase
+
+from ..audit_attachments import audit_attachments
+
+
+class AttachmentAuditTest(TestCase):
+    def audit(self, source, text=""):
+        return audit_attachments(source.encode(), {"text": text, "articles": []},
+                                 source_url="https://legis.senado.leg.br/norma/1/publicacao/2")
+
+    def test_missing_inline_annex_tail(self):
+        source = "<p>Art. 1º Conforme o anexo I.</p><p>ANEXO I</p><p>Limite 40.</p><p>Total 50.</p>"
+        result = self.audit(source, "Art. 1º Conforme o anexo I. ANEXO I Limite 40.")
+        self.assertEqual(result["status"], "defect")
+        self.assertIn("Total 50.", str(result["defects"]))
+
+    def test_keeps_each_image_link_and_absent_second_annex(self):
+        source = ('<p>Conforme os anexos I e II.</p><p>ANEXO I</p><p>Limite 40.</p>'
+                  '<a href="scan.pdf">Original</a><img src="figura.png">'
+                  '<object data="form.tif"></object><p>&lt;&lt;Anexo II&gt;</p>')
+        result = self.audit(source, "ANEXO I Limite 40.")
+        self.assertEqual(result["status"], "unreviewable")
+        for text in ["scan.pdf", "figura.png", "form.tif", "Anexo II"]:
+            self.assertIn(text, str(result["references"]))
+
+    def test_multiple_references_with_only_one_heading(self):
+        result = self.audit("<p>Aplicam-se os Anexos I e II.</p><p>ANEXO I</p><p>Cota 5.</p>",
+                            "Aplicam-se os Anexos I e II. ANEXO I Cota 5.")
+        self.assertEqual(result["status"], "unreviewable")
+
+    def test_intact_inline_annex(self):
+        result = self.audit("<p>Vide Anexo I.</p><p>ANEXO I</p><p>Limite 40.</p>",
+                            "Vide Anexo I. ANEXO I Limite 40.")
+        self.assertEqual(result["status"], "reviewed")
+
+    def test_decorative_wrapper_does_not_add_references(self):
+        source = '<html><body><img src="logo.png"><html><body><p>Art. 1º.</p></body></html></body></html>'
+        self.assertEqual(self.audit(source)["references"], [])
