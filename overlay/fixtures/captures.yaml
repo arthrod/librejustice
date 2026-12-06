@@ -7523,3 +7523,23 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/20342ef717c88cb903256586007b1c45.json
+
+  - path: overlay/fixtures/raw/sp_estadual/q2-37111/lei-3571.html.gz
+    sha256: 160a6e57332c3d76865b547cf57de7928482ef79f6105a0f6f30e6889763f63b
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3571-06.11.1956.html
+    fetched_at: "2026-12-06T15:28:48.170559+00:00"
+  - path: overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-1.jpg
+    sha256: 64078cf1f4900672302c524f26149ce69a7e442b548d49635bd6b2aad60dc868
+    media_type: image/jpeg
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei%20n.3.571,%20de%2006.11.1956_1.JPG
+    fetched_at: "2026-12-06T15:29:11.763609+00:00"
+  - path: overlay/fixtures/raw/sp_estadual/q2-37111/artigo-1-parte-2.jpg
+    sha256: 8e17c2b57003fb212920249ee30e63cc360b816ee5d416eff81a2a982998dd87
+    media_type: image/jpeg
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei%20n.3.571,%20de%2006.11.1956_2.JPG
+    fetched_at: "2026-12-06T15:29:12.615600+00:00"
