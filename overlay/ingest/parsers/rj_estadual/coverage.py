@@ -42,6 +42,10 @@ def reconcile(catalog, act_archive, manifest, pages):
         "next_publisher_offset": index["next_start"],
         "buckets": {b: sum(r["bucket"] == b for r in records.values())
                     for b in ("full_text", "metadata_only", "failed")},
+        "metadata_only_reasons": dict(sorted(Counter(
+            row.get("reason", "no_verified_original_in_import")
+            for row in records.values() if row["bucket"] == "metadata_only"
+        ).items())),
         "statuses": dict(sorted(Counter(r["status"] for r in records.values()).items())),
         "failed_records": [
             dict(publisher_id=key, number=row["number"], year=row["year"], reason=row["reason"],
