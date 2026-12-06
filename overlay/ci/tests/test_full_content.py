@@ -120,3 +120,35 @@ def test_store_cannot_supply_its_own_baseline(tmp_path):
     result = audit_source("federal", tmp_path, tmp_path, io.StringIO())
     assert not result["complete"]
     assert result["gaps"]["inventory_is_store"] == 1
+
+
+import pytest
+
+
+@pytest.mark.parametrize("swap", [False, True])
+def test_state_gate_checks_publisher_keys_even_when_store_and_baseline_agree(tmp_path, swap):
+    import gzip
+    from overlay.ingest.parsers.sp_estadual.freeze import summarize
+    source = "sp_estadual"
+    baseline = tmp_path / "baseline"
+    for directory in (baseline, tmp_path):
+        (directory / "reports").mkdir(parents=True)
+        (directory / "reports/sp_estadual.json").write_text(json.dumps(dict(
+            source_id=source, status="ok", inventory_count=1, store_count=1, full_text=1,
+            metadata_only=0, failed=0, invalid=0, missing_core_set=[])))
+        act = dict(law(), id="urn:lex:br;sao.paulo:estadual:lei:2020-01-01;1",
+                   source_id=source, id_norma="2" if swap else "1")
+        (directory / "sp_estadual.jsonl").write_text(json.dumps(act))
+    xml = ("<normas>" + "".join(f"<norma><idNorma>{i}</idNorma><idTipo>9</idTipo>"
+                               f"<data>2020-01-01</data><numero>{i}</numero></norma>"
+                               for i in (1, 2)) + "</normas>").encode()
+    frozen = tmp_path / "inventory"
+    frozen.mkdir()
+    (frozen / "normas.xml.gz").write_bytes(gzip.compress(xml))
+    (frozen / "summary.json").write_text(json.dumps(summarize(xml)))
+    gaps = io.StringIO()
+    result = audit_source(source, tmp_path, baseline, gaps, state_inventory=frozen)
+    expected = {"missing_publisher_id": 1}
+    if swap:
+        expected["mismatched_publisher_identity"] = 1
+    assert result["gaps"] == expected
