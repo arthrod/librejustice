@@ -1,0 +1,95 @@
+{
+  "inventory_sha256": "629718343b6ae7f13d4ae520b0798dde776b553e2f5186f9d08d9fbead61dedd",
+  "captures": [
+    {
+      "id_norma": "27722",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1984/lei.complementar-383-28.12.1984.html",
+      "sha256": "b9d90aaefe6904cec0856a3cc0c4787a24e7aa451fc4bba7308457ea37e878e5",
+      "text_sha256": "dd7935f4117125ffc2c850d2ef38b48c26f71ea871597ebe221a57c7d798d060",
+      "catalog_page": "listing/0071.json.gz",
+      "scope": "consolidated_text",
+      "review": "LC 383, 28 December 1984, concerns the Assistente Agropecuário career series. The consolidated text retains Articles 1 and 5, including all six class counts. The publisher explicitly marks Articles 2–4, 6–19 and Transitional Articles 1–12 repealed. All six historical pay-table images are enclosed in strike markup."
+    },
+    {
+      "id_norma": "59286",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2005/lei.complementar-979-08.12.2005.html",
+      "sha256": "496fa531f9fa0d876c1d284bfcaa88db2223acbe2a826a72fc01f5e799676e2f",
+      "text_sha256": "5933c91dc08162ce9d711f8c4ef32bde01de9028e01c541161b14b93b36835ae",
+      "catalog_page": "listing/0033.json.gz",
+      "scope": "consolidated_text",
+      "review": "LC 979, 8 December 2005, creates seven Tribunal de Contas auditor positions. The consolidated text contains Articles 1–8 and the signature. Article 1 references the single annex, which the publisher expressly identifies as repealed by LC 1.408/2024. Its historical image is struck."
+    },
+    {
+      "id_norma": "71564",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1925/lei-2083A-12.12.1925.html",
+      "sha256": "1d57ee19618ad3fc51f5cc851ab35cb2aa9c66c7eaad4101e8bde77ca946d156",
+      "text_sha256": "4af376b03266df6edc81222b94497901cf467c1d57be29ab239a728ef4bf49f8",
+      "catalog_page": "listing/0171.json.gz",
+      "scope": "original_text",
+      "review": "Law 2.083-A, 12 December 1925, establishes the Presidente Wenceslau district. The capture heading omits the A. The frozen inventory distinguishes three 2.083 laws on this date by suffix and subject. The publisher listing links ID 71564 to the suffixed URL and the text matches the district, its boundary, all three articles and signatures."
+    },
+    {
+      "id_norma": "139593",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1843/lei-4-03.02.1843.html",
+      "sha256": "f93f4f2ce0c4a05c353e41e71dd153bfa0ce3dfb4df1fdc44277addebc79ee16",
+      "text_sha256": "11de79681e8fea7b791b2667dcde52b50606d1011cae4ca418fae49dd1bef04e",
+      "catalog_page": "listing/0181.json.gz",
+      "scope": "original_text",
+      "review": "Approves Paranapanema to Xiririca road contract amendments. Final article authorizes payment from provincial balances."
+    },
+    {
+      "id_norma": "139597",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1843/lei-9-04.03.1843.html",
+      "sha256": "6f2bc0cb821f72226b08907d77700268f830fae107a0fe4fc3f4089f7337b921",
+      "text_sha256": "f1c2c3a17a2712496cf8d3b900753b739e43ce5613ed1afadcfa7411f1706533",
+      "catalog_page": "listing/0181.json.gz",
+      "scope": "original_text",
+      "review": "Police appropriation and monthly allowance. Preserve discrepant fiscal year and cited statute year exactly as printed in Article 1."
+    },
+    {
+      "id_norma": "139598",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1843/lei-10-04.03.1843.html",
+      "sha256": "b9732326a4838865ade222d0e026554a06559276ea39e092072dbd42a11a7fbc",
+      "text_sha256": "ccb0d623b1e1b12e699ea3b771a42ea3385792345e40a325c636b3ffd03f648b",
+      "catalog_page": "listing/0181.json.gz",
+      "scope": "original_text",
+      "review": "Thirteen consecutive provisions specify the Estrada da Maioridade, ending with shelter construction and repeal of contrary provisions."
+    },
+    {
+      "id_norma": "139600",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1843/lei-12-06.03.1843.html",
+      "sha256": "f5ddaffd23230ac87bf80daa65ca19d133c0f4a50521f562c4b7de38377ac869",
+      "text_sha256": "3624bf87dacca7f70b23266744df0ddf8adbed32855e9b7e787c15180862da3c",
+      "catalog_page": "listing/0181.json.gz",
+      "scope": "original_text",
+      "review": "Seven provisions for French-language instruction in Latin chairs, concluding with repeal."
+    },
+    {
+      "id_norma": "139688",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1847/lei-1-08.02.1847.html",
+      "sha256": "8a037ec7695064c8e1b301f1db2041f0f0ca052ee204d7d006a283c767c44132",
+      "text_sha256": "87f04b1627bb260e9beef0139800344a3a422d52e10d0294a61e6a9814376302",
+      "catalog_page": "listing/0181.json.gz",
+      "scope": "original_text",
+      "review": "Three provisions establish Nossa Senhora da Penha parish and describe its full boundary."
+    },
+    {
+      "id_norma": "139690",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1847/lei-4-13.02.1847.html",
+      "sha256": "bfc8ebd18341fa75e4767dc8f7e2c3f8eb3be595a6662b1d9f87866e7b2f8a37",
+      "text_sha256": "2b4b6e164b88c34df5aa1bd18f05c42598bc022a93fa55f5de70517ac05920fd",
+      "catalog_page": "listing/0181.json.gz",
+      "scope": "original_text",
+      "review": "Four articles implement Pindamonhangaba lotteries. The attached PLANO is printed inline through 5,000 tickets and the 30:000$000 total."
+    },
+    {
+      "id_norma": "198980",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2021/lei-17383-05.07.2021.html",
+      "sha256": "379c268fc229d5ed8e05fba156774fa2f15cdbbedf3051797ca8b437cb732a75",
+      "text_sha256": "06a20d38329441e9d976b15a679f409a396a1caab4aa9760dd54b8d4f2cb679a",
+      "catalog_page": "listing/0007.json.gz",
+      "scope": "consolidated_text",
+      "review": "Law 17.383, 5 July 2021, establishes regional sanitation units. The current text includes Articles 1–9 and 3-A. The publisher explicitly repeals Anexo Único, whose five images are struck. Replacement Annexes I and II appear inline, with complete consecutively numbered lists of 371 and 274 municipalities."
+    }
+  ]
+}
