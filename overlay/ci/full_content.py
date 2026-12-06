@@ -69,10 +69,10 @@ def alesp_inventory_ids(directory):
     }
 
 
-def audit_source(source, store, baseline, gaps, *, state_inventory=STATE_INVENTORY):
+def audit_source(source, store, baseline, gaps, *, state_inventory=None):
     from overlay.ingest.core.store import previous_alesp_ids
 
-    publisher_ids = alesp_inventory_ids(state_inventory) if source == "sp_estadual" else {}
+    publisher_ids = alesp_inventory_ids(state_inventory or STATE_INVENTORY) if source == "sp_estadual" else {}
     expected = set()
     for prior_doc in records(baseline, source):
         identifier = prior_doc["id"]
