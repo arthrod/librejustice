@@ -2,7 +2,7 @@
   "buckets": {
     "failed": 1,
     "full_text": 325,
-    "metadata_only": 4701
+    "metadata_only": 4799
   },
   "catalog_complete": false,
   "failed_records": [
@@ -14,7 +14,7 @@
       "year": null
     }
   ],
-  "inventory_count": 5027,
+  "inventory_count": 5125,
   "metadata_only_reasons": {
     "amended_text_and_annex_tables_require_review": 1,
     "approved_development_plan_not_in_capture": 1,
@@ -26,15 +26,15 @@
     "missing_investment_budget_annexes": 1,
     "missing_pay_tables_i_and_ii": 1,
     "missing_table_ii": 1,
-    "no_verified_original_in_import": 4684,
+    "no_verified_original_in_import": 4782,
     "pension_amendment_versions_require_review": 2,
     "police_gratuity_versions_require_review": 1,
     "tax_amendment_target_requires_review": 1
   },
-  "next_publisher_offset": 5027,
+  "next_publisher_offset": 5125,
   "statuses": {
-    "in_force": 4344,
-    "revoked": 552,
-    "unknown": 131
+    "in_force": 4437,
+    "revoked": 556,
+    "unknown": 132
   }
 }
