@@ -503,3 +503,17 @@ def test_assembly_public_utility_editions_across_the_1979_year_boundary():
     assert by_number["293"]["date"] == "1979-12-28"
     assert "WOMEN’S CLUBE" in by_number["293"]["articles"][0]["text"]
     assert by_number["294"]["date"] == "1980-01-07"
+
+
+def test_1980_pay_tables_and_distinct_metro_authorizations():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    laws = {doc["number"]: doc for doc in docs}
+    pay, credit, shares = (laws[n]["articles"] for n in ("307", "308", "309"))
+    assert [a["number"] for a in pay] == list(map(str, range(1, 14)))
+    assert "serão publicadas" in pay[8]["text"]
+    assert "US$110 milhões" in credit[0]["text"]
+    assert "integralização do Capital Social" in credit[1]["text"]
+    assert "as ações de sua propriedade" in shares[0]["text"]
+    assert "operação do sistema metroviário" in shares[1]["text"]
