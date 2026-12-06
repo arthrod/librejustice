@@ -554,6 +554,12 @@ def extract(body):
                 article.update(text=" ".join(GAZETTE_CORRECTION.sub("", text).split()),
                                editorial_notes=notes)
         articles.append(article)
+    if digest == "9e05333d28f034c7e153a22ffb48e7b10c51701929dacb259ff5fbe02e6e86d5":
+        for article in articles[:2]:
+            wording, separator, note = article["text"].rpartition(" * ")
+            if not separator or note != "ver: Lei nº 790/1984." or wording.count("*") != 1:
+                raise ValueError("missing deadline cross-reference in ALERJ Law 690")
+            article.update(text=wording.replace("*", "", 1), editorial_notes=[note])
     if digest == PAYROLL_LEVELING_680:
         sixth = articles[5]
         wording, marker, note = sixth["text"].partition(" *Lei 711/83")
