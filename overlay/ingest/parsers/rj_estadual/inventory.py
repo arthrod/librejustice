@@ -4,6 +4,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 
 
+ORIGIN = "https://alerjln1.alerj.rj.gov.br"
 DOC = re.compile(r"/contlei\.nsf/[a-f0-9]{32}/([a-f0-9]{32})\?OpenDocument", re.I)
 
 
@@ -25,6 +26,7 @@ class Listing(HTMLParser):
             self.cell = []
         elif tag == "a" and (match := DOC.fullmatch(target)):
             self.act = match.group(1).lower()
+            self.act_url = ORIGIN + target
         elif tag == "area" and urlsplit(target).path.lower() == "/contlei.nsf/leiordint":
             params = parse_qs(urlsplit(target).query)
             if params.get("Start"):
@@ -43,7 +45,7 @@ class Listing(HTMLParser):
                 raise ValueError(f"invalid or duplicate publisher row for {self.act}")
             number, year, _, status, summary, source = self.cells
             self.records[self.act] = {
-                "number": number, "publisher_year": year,
+                "url": self.act_url, "number": number, "publisher_year": year,
                 "year": int(year) if re.fullmatch(r"[1-9]\d{3}", year) else None,
                 "publisher_status": status, "summary": summary, "authorship": source,
             }
