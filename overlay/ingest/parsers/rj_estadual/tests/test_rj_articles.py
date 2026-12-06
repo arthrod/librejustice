@@ -772,3 +772,20 @@ def test_tax_fee_schedule_and_quoted_tax_code_provisions():
     assert "SERVIÇOS GERAIS" in schedule["text"]
     assert "Art. 112" in amendments["text"] and "Art. 136" in amendments["text"]
     assert "entrará em vigor" in commencement["text"]
+
+
+def test_laws_386_and_454_keep_quoted_provisions_inside_article_one():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    editions = [
+        ("dd3f769d6840bc2ea70061251d37314ecefe3126cdbc3b8beba78ec5445995e0", "386", "Mesmo que seja outra a autoria"),
+        ("94e72b83515494749a1f4dc3e7294f60f3a81467edca74a34b267849872db50c", "454", "Fica o Poder Executivo autorizado a permutar"),
+    ]
+    for digest, expected_number, quotation in editions:
+        _, number, _, articles, _, _ = extract(gzip.open(archive / (digest + ".gz")).read())
+        assert number == expected_number
+        assert [article["number"] for article in articles] == ["1", "2"]
+        assert quotation in articles[0]["text"]
+        assert "CHAGAS FREITAS" not in articles[1]["text"]
