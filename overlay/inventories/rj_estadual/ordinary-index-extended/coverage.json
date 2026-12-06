@@ -2,7 +2,7 @@
   "buckets": {
     "failed": 1,
     "full_text": 398,
-    "metadata_only": 5846
+    "metadata_only": 5860
   },
   "catalog_complete": false,
   "failed_records": [
@@ -14,7 +14,7 @@
       "year": null
     }
   ],
-  "inventory_count": 6245,
+  "inventory_count": 6259,
   "metadata_only_reasons": {
     "amended_fire_services_table_requires_review": 1,
     "amended_text_and_annex_tables_require_review": 1,
@@ -30,14 +30,14 @@
     "missing_pay_tables_i_and_ii": 1,
     "missing_penitentiary_pay_annex_i": 1,
     "missing_table_ii": 1,
-    "no_verified_original_in_import": 5823,
+    "no_verified_original_in_import": 5837,
     "pension_amendment_versions_require_review": 2,
     "police_gratuity_versions_require_review": 1,
     "tax_amendment_target_requires_review": 1
   },
-  "next_publisher_offset": 6245,
+  "next_publisher_offset": 6259,
   "statuses": {
-    "in_force": 5507,
+    "in_force": 5521,
     "revoked": 591,
     "unknown": 147
   }
