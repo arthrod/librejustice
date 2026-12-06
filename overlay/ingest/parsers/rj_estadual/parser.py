@@ -9,6 +9,16 @@ from overlay.ingest.parsers.rj_estadual.status import evidence, verified
 from overlay.ingest.parsers.statutory_articles import start_article
 
 
+AMENDMENT_SEQUENCES = {
+    # Laws 144, 149, 150, 153 and 175 of 1977, respectively.
+    "7317348a52ec322713b67a16679bbc3d787dc8fd09f80c1163db9597654f929a": [1, 3, 2, 3, 3],
+    "ec7d0b43ceb1679e8ebb35855d4ed9e1b0d9342e708b7d439544d286d6db55bc": [1, 204, 216, 230, 2, 209, 3, 216, 217, 4, 5],
+    "c6fc64219ce71b03a07b1bf9d26e474b3ab99c8b2bb73b2d84e8410997f2d8ac": [1, 20, 2],
+    "dea5ab3ae484acd7c67375aa2a33dfeaf0ddbe143a0545ffc46c50d0686e8e58": [1, 5, 2, 5, 3, 4],
+    "a1cebcc8493c9150a0f9580db2994938bf4c7890356f784a26908ae8a82de65c": [1, *range(5, 37), 2, 3, 4, 6, 5],
+}
+
+
 def noise_law_articles(content):
     """Read the reviewed consolidated edition, including its inserted article 9-A."""
     content = re.sub(r"<s>.*?</s>", "", content, flags=re.I | re.S)
@@ -87,11 +97,11 @@ def extract(body):
             re.split(r"</b>", current_section, maxsplit=1, flags=re.I)[-1])
     content = article_section[0]
     # Some originals print the ordinal in the same regular-weight font as its text.
-    # Lei 175/1977 prints its five operative labels in bold. Its long
-    # replacement texts use regular-weight labels within the amending provisions.
+    # In these editions bold marks the amending law's own articles.
+    # Verify the independent visible sequence including every quoted article.
     digest = hashlib.sha256(body).hexdigest()
-    reviewed_175 = digest == "a1cebcc8493c9150a0f9580db2994938bf4c7890356f784a26908ae8a82de65c"
-    if not reviewed_175:
+    reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
+    if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
                          r'\1<b>\2</b>', content, flags=re.I)
     markers = []
@@ -115,7 +125,7 @@ def extract(body):
     replacement_articles = []
     for line in filter(None, lines):
         lead = re.match(r"^Art\.\s*(\d+)", line, re.I) or re.match(r"^At (\d+)\.º\s*[-–—]", line)
-        if reviewed_175:
+        if reviewed_sequence:
             lead = re.match(r'^"?Art\.\s*(\d+)', line, re.I)
             if lead:
                 visible.append(int(lead[1]))
@@ -138,7 +148,7 @@ def extract(body):
     expected = list(range(1, len(markers) + 1))
     if replacement_articles:
         raise ValueError("incomplete quoted ALERJ amendment")
-    visible_expected = [1, *range(5, 37), 2, 3, 4, 6, 5] if reviewed_175 else expected
+    visible_expected = reviewed_sequence or expected
     if visible != visible_expected or [n for _, n in markers] != [str(n) for n in expected]:
         raise ValueError("ambiguous ALERJ article boundaries")
     articles = []
@@ -149,12 +159,12 @@ def extract(body):
         previous = plain(content[:match.start()])
         # Law 141 opens a quotation in the commemorative name and never closes it.
         reviewed_name = digest == "6a72d3c8e4c084b5807a4081a02c7a6458360eb28b4f103dc1bc35304d852434" and number == "2"
-        if not (reviewed_175 or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
+        if not (reviewed_sequence or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
             raise ValueError("quoted ALERJ article boundary requires review")
         fragment = content[match.start():end]
         chapter = re.search(r'<div\b[^>]*>\s*<b>\s*(?:<font\b[^>]*>)?\s*(?:CAPÍTULO|TÍTULO|SEÇÃO|LIVRO)\b',
                             fragment, re.I)
-        if chapter and not reviewed_175:
+        if chapter and not reviewed_sequence:
             fragment = fragment[:chapter.start()]
         articles.append(start_article(number, legal_text(fragment), []))
     return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(re.split(r"</b>", section, maxsplit=1, flags=re.I)[-1])

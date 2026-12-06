@@ -231,3 +231,22 @@ def test_assembly_dateline_variants_end_the_final_provision():
         assert [a["number"] for a in law["articles"]] == ["1", "2"]
         assert law["articles"][-1]["text"].endswith("revogadas as disposições em contrário.")
         assert "MOACYR" in law["text"]
+
+
+def test_amending_laws_keep_replacement_articles_inside_the_parent_provisions():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    by_number = {doc["number"]: doc for doc in docs}
+    for number, targets in {
+        "144": [(3,), (3,), ()],
+        "149": [(204, 216, 230), (209,), (216, 217), (), ()],
+        "150": [(20,), ()],
+        "153": [(5,), (5,), (), ()],
+    }.items():
+        doc = by_number[number]
+        for i, (article, nested) in enumerate(zip(doc["articles"], targets, strict=True), 1):
+            assert article["number"] == str(i)
+            for target in nested:
+                assert f"Art. {target}" in article["text"]
+        assert " ".join(a["text"] for a in doc["articles"]) in doc["text"]

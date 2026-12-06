@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 145,
-    "metadata_only": 2193
+    "full_text": 150,
+    "metadata_only": 2188
   },
   "catalog_complete": false,
   "failed_records": [
@@ -17,7 +17,7 @@
   "inventory_count": 2339,
   "metadata_only_reasons": {
     "missing_detailed_budget_annexes": 3,
-    "no_verified_original_in_import": 2190
+    "no_verified_original_in_import": 2185
   },
   "next_publisher_offset": 2339,
   "statuses": {
