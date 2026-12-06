@@ -1,0 +1,53 @@
+{
+  "inventory_sha256": "629718343b6ae7f13d4ae520b0798dde776b553e2f5186f9d08d9fbead61dedd",
+  "store_sha256": "4141571c3ab6f5c54d23606e19b9fbf013d92c34e8859c31c0048ccedb522c83",
+  "tiers": {
+    "A": {
+      "failed": 0,
+      "full_text": 32706,
+      "inventory": 36781,
+      "metadata_only": 4075,
+      "reasons": {
+        "gazette_page_only": 1,
+        "html_heading_conflicts_with_inventory": 8,
+        "html_identity_or_completeness_unverified": 2225,
+        "linked_content_requires_extraction": 1716,
+        "linked_document_scope_unverified": 6,
+        "nonarticle_body_unverified": 68,
+        "pdf_awaiting_transcription": 49,
+        "pdf_identity_unverified": 2
+      }
+    },
+    "B": {
+      "failed": 0,
+      "full_text": 83676,
+      "inventory": 126857,
+      "metadata_only": 43181,
+      "reasons": {
+        "html_heading_conflicts_with_inventory": 43,
+        "html_identity_or_completeness_unverified": 3285,
+        "linked_content_requires_extraction": 39473,
+        "linked_document_scope_unverified": 6,
+        "nonarticle_body_unverified": 349,
+        "pdf_awaiting_transcription": 25
+      }
+    },
+    "C": {
+      "failed": 0,
+      "full_text": 12305,
+      "inventory": 17722,
+      "metadata_only": 5417,
+      "reasons": {
+        "archival_register_only": 1,
+        "gazette_page_candidates": 240,
+        "gazette_page_only": 474,
+        "gazette_temporary_server_error": 1,
+        "html_heading_conflicts_with_inventory": 15,
+        "html_identity_or_completeness_unverified": 2927,
+        "linked_content_requires_extraction": 1520,
+        "linked_document_scope_unverified": 1,
+        "nonarticle_body_unverified": 238
+      }
+    }
+  }
+}
