@@ -290,6 +290,8 @@ def evidence(doc, article, when, historical):
         ):
             for key in ("effective_from", "effective_to", "status"):
                 detail[key] = version.get(key)
+            if amended_by := version.get("amended_by"):
+                detail["amended_by"] = amended_by
             if observed := version.get("status_observed_at"):
                 detail.update(status_observed_at=observed, effective_from=None)
             if detail["status"] == "unknown":

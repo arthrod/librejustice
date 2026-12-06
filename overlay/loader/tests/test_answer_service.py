@@ -70,3 +70,28 @@ def test_historical_answer_distinguishes_signed_date_from_missing_history(tmp_pa
         assert reply["quotes"] == []
         assert when in reply["text"] and "hoje" not in reply["text"]
         assert ("anterior à data do ato" in reply["text"]) == (when == "1975-02-01")
+
+
+def test_funarj_transfer_answer_at_the_publication_boundary(tmp_path):
+    from overlay.ingest.core.runner import MANIFESTS_DIR, resolve_parser
+    import yaml
+
+    manifest = yaml.safe_load((MANIFESTS_DIR / "rj_estadual.yaml").read_bytes())
+    archive = MANIFESTS_DIR.parent / "fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    source = [doc for doc in docs if doc["number"] in {"291", "310"}]
+    assert len(source) == 2
+    (tmp_path / "rj_estadual.jsonl").write_text("".join(json.dumps(doc) + "\n" for doc in source))
+    def lookup(day):
+        return answer("Qual era a redação do art. 3º da Lei nº 291?", jurisdiction="br.rj.estadual",
+                      as_of=day, store_dir=tmp_path)
+
+    assert not lookup("1979-12-10")["quotes"]
+    before = lookup("1980-03-26")
+    after = lookup("1980-03-27")
+    assert before["citations"] == after["citations"] == ["urn:lex:br;rio.de.janeiro:estadual:lei:1979-12-10;291"]
+    assert "Museu de Artes e Tradições Populares" in before["quotes"][0]["quote"]
+    assert "Fica excluído da transferência" not in before["quotes"][0]["quote"]
+    assert "Fica excluído da transferência" in after["quotes"][0]["quote"]
+    assert "amended_by" not in before["citation_details"][0]
+    assert after["citation_details"][0]["amended_by"] == "urn:lex:br;rio.de.janeiro:estadual:lei:1980-03-26;310"
