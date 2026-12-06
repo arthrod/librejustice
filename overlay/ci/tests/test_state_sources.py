@@ -1,4 +1,5 @@
 """Offline checks against publisher bytes and the independent UF roster."""
+from datetime import date, datetime
 import gzip
 import hashlib
 import json
@@ -45,3 +46,20 @@ class StateSources(unittest.TestCase):
         self.assertEqual(sample["record_url"], law.findtext("urlFicha"))
         self.assertEqual(sample["sha256"], "c3921b4f0ca53ce003d3100744100868ad9babf0232a88433ac710fd39a12de0")
         self.assertIn(b"Artigo 1&#176;", (ROOT / sample["path"]).read_bytes())
+
+    def test_survey_evidence(self):
+        for row in self.rows:
+            if "legislation_publisher" not in row:
+                continue
+            with self.subTest(uf=row["uf"]):
+                self.assertTrue(row["enumeration"])
+                self.assertTrue(row["scope"])
+                if row["sample"]:
+                    sample = row["sample"]
+                    self.assertLessEqual(date.fromisoformat(sample["law_date"]),
+                                         datetime.fromisoformat(sample["fetched_at"].replace("Z", "+00:00")).date())
+                    self.assertTrue(sample["url"].startswith("https://"))
+                else:
+                    obstacle = row["access_obstacle"]
+                    response = (ROOT / obstacle["response_path"]).read_bytes()
+                    self.assertEqual(hashlib.sha256(response).hexdigest(), obstacle["sha256"])

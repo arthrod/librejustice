@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+    <html>
+
+    <head id="Head1"><meta content="IE=Edge" http-equiv="X-UA-Compatible"/><meta content="pt-br" http-equiv="Content-Language"/><meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/><title>
+	
+            Lei 7586 de 28/11/2024
+        
+</title><meta name="keywords" content="Lei 7586 de 28/11/2024,sinj,distrito,federal,df"/><meta name="description" content="Estabelece normas gerais para realização de concurso público pela administração direta, autárquica e fundacional do Distrito Federal."/><meta content="index,follow" name="robots"/><meta content="index,follow" name="googlebot"/><script type="text/javascript" language="javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/jquery-1.11.0.min.js"></script>
+        <script type="text/javascript" language="javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/platform.js"></script>
+        <script type="text/javascript" language="javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/liblight.js"></script>
+
+        <script type="text/javascript" language="javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/funcoes_norma.js?4.4.00172"></script>
+        <script type="text/javascript" language="javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/ckeditor/ckeditor.js"></script>
+        <script type="text/javascript" language="javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/ckeditor/adapters/jquery.js"></script>
+
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/jquery-1.11.0.min.js"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/jquery.form.min.js"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/jquery.cookie.js"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/on_error.js"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Jquery-ui/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/liblight.js?3.2.00001"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/stacktrace.js"></script>
+        <script type="text/javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/jquery.ajaxLight.js?3.2.00001"></script>
+        <script type="text/javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/jquery.autocompleteLight.js?3.2.00001"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/jMenu.jquery.min.js"></script>
+        <script type="text/javascript"
+            src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/jquery.modalLight.js?3.2.00001"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/login.js?3.2.00001"></script>
+
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/funcoes_sinj.js?3.2.00001"
+            charset="utf-8"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/sessao_sinj.js?3.2.00001"></script>
+
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/stacktable.js"></script>
+
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/platform.js"></script>
+        <script type="text/javascript" src="https://www.sinj.df.gov.br/sinjpadrao/Scripts/tooltip.js"></script>
+
+        <script type="text/javascript" language="javascript">
+            function Print() {
+                $('div.control').hide();
+                window.print();
+                $('div.control').show();
+            }
+            function exibirAlteracoes(el) {
+                if (el.getAttribute('refresh')) {
+                    location.reload();
+                }
+                else {
+
+                    // NOTE: Essa funcionalidade faz com o que o texto alterado "se transforme" 
+                    // em compilado (basicamente remove informações de vide), mas define 
+                    // um comportamento diferenciado para para os parágrafos que contiverem 
+                    // vides com os seguintes textos no link "revogado pelo(a)" ou 
+                    // "declarado(a) inconstitucional pelo(a)". By Questor
+                    
+                    var regex = undefined;
+                    regex = new RegExp(/Revogado.*?pelo\(a\)/);
+                    $('p[replaced_by]:contains("Revogado")').each(function (k, p) {
+                        if (regex.test($(p).text())) {
+                            var aLinkVide = $('a.link_vide', $(p));
+                            if (aLinkVide.length > 0) {
+                                var aTexto = $(aLinkVide[aLinkVide.length - 1]).text();
+                                if (regex.test(aTexto)) {
+                                    var ds = generateDescriptionToParagraph($(p).text());
+                                    $(p).text(ds + ' ');
+                                    $(aLinkVide[aLinkVide.length - 1]).appendTo($(p));
+                                    $(p).removeAttr('replaced_by');
+                                }
+                            }
+                        }
+                    });
+                    regex = new RegExp(/Inconstitucional.*?pelo\(a\)/);
+                    $('p[replaced_by]:contains("Inconstitucional")').each(function (k, p) {
+                        if (regex.test($(p).text())) {
+                            var aLinkVide = $('a.link_vide', $(p));
+                            if (aLinkVide.length > 0) {
+                                var aTexto = $(aLinkVide[aLinkVide.length - 1]).text();
+                                if (regex.test(aTexto)) {
+                                    var ds = generateDescriptionToParagraph($(p).text());
+                                    $(p).text(ds + ' ');
+                                    $(aLinkVide[aLinkVide.length - 1]).appendTo($(p));
+                                    $(p).removeAttr('replaced_by');
+                                }
+                            }
+                        }
+                    });
+                    $('p[replaced_by]').remove();
+                    $(el).attr('refresh', '1');
+                    $(el).text('Exibir Alterações');
+                }
+            }
+
+            //Verifica os links de LECO, ordena e insere o link 'exibir mais...' e 'exibir menos...' caso exista mais de 3 links de LECO
+            function verificarLinks() {
+                var aP = $('#div_texto > p');
+                var i = 0;
+                var length = aP.length;
+                var pAfter = null;
+                var aOrder = [];
+                for (; i < length; i++) {
+                    if ($('a[href]', aP[i]).length == 1 && $('a[href]', aP[i]).text().toLowerCase().indexOf('legislação correlata') == 0) {
+                        $('a[href]', aP[i]).attr('show', '1').attr('leco', 'leco');
+                        aOrder.push({ 'text': $('a[href]', aP[i]).text(), 'href': $('a[href]', aP[i]).attr('href') });
+                        if (i >= 3) {
+                            $('a[href]', aP[i]).attr('show', '0');
+                            pAfter = aP[i];
+                        }
+                    }
+                    else {
+                        break;
+                    }
+                }
+                aOrder.sort(function (a1, a2) {
+                    return a1.text > a2.text ? 1 : a1.text < a2.text ? -1 : 0;
+                });
+                $('#div_texto a[leco="leco"]').each(function (i, o) {
+                    o.innerText = aOrder[i].text;
+                    o.href = aOrder[i].href;
+                });
+                if (pAfter != null && $('a[show="0"]').length > 3) {
+                    $('a[show="0"]').closest('p').hide();
+                    $('<p id="p_show"><a href="javascript:void(0);" onclick="exibirLinks()">Exibir mais...</a></p>').insertAfter($(pAfter));
+                    $('<p id="p_hide" style="display:none"><a href="javascript:void(0);" onclick="esconderLinks()">Exibir menos...</a></p>').insertAfter($(pAfter));
+                }
+            }
+            function exibirLinks() {
+                $('a[show="0"]').closest('p').show();
+                $('#p_hide').show();
+                $('#p_show').hide();
+            }
+            function esconderLinks() {
+                $('a[show="0"]').closest('p').hide();
+                $('#p_hide').hide();
+                $('#p_show').show();
+            }
+
+            function generateDescriptionToParagraph(text) {
+                var ds = '';
+                text = $.trim(text);
+                if (text != "") {
+                    var palavras = text.split(' ');
+                    if (palavras[0] == 'ANEXO' || palavras[0] == 'TÍTULO' || palavras[0] == 'CAPÍTULO' || palavras[0] == 'Art.' || (palavras[0] == 'Parágrafo' && palavras[1] == 'Único') || palavras[0] == '§') {
+                        ds = palavras[0] + ' ' + palavras[1];
+                    }
+                    else if (ehInciso(palavras[0]) || ehAlinea(palavras[0]) || ehNum(palavras[0])) {
+                        ds = palavras[0];
+                    }
+                    else {
+                        ds = "...";
+                    }
+                }
+                return ds;
+            }
+
+            function ehInciso(termo) {
+                var lastIndex = termo.indexOf("-");
+                if (lastIndex > 0) {
+                    termo = termo.substring(0, lastIndex);
+                }
+                return termo.match(/^[IVXLCDM]+$/i);
+            }
+
+            function ehAlinea(termo) {
+                var lastIndex = termo.indexOf(")");
+                if (lastIndex < 0) {
+                    return false;
+                }
+                if (termo.length == (lastIndex + 1)) {
+                    termo = termo.substring(0, lastIndex);
+                    return termo.match(/[a-z]/i);
+                }
+                return false;
+            }
+
+            function ehNum(termo) {
+                var lastIndex = termo.indexOf(".");
+                if (lastIndex < 0) {
+                    return false;
+                }
+                if (termo.length == (lastIndex + 1)) {
+                    termo = termo.substring(0, lastIndex);
+                    return isInt(termo);
+                }
+                return false;
+            }
+
+            $(document).ready(function () {
+                //A epígrafe do texto da norma deverá ser um link que direciona, para uma nova aba, os detalhes daquela norma; tarefa 378
+
+
+
+                var urlPath = window.location.pathname;
+                var urlSplited = urlPath.split("/");
+                var numeroNorma = urlSplited[3];
+
+                //Pegar o texto do h1
+                var elementoh1 = $('#div_texto > h1')[0].textContent;
+                //Adicionar a tag 'a'
+                $('#div_texto > h1')[0].innerHTML = '<a>' + elementoh1 + '</a>';
+
+                //Adicionar o link
+                $("#div_texto h1 a").attr('href', '/' + urlSplited[1] + '/DetalhesDeNorma.aspx?id_norma=' + numeroNorma).attr("target", '_blank');
+                //--------------------------------------------------------------------------------------
+
+
+
+
+                // var paragrafo = $('p');
+                // for (var i = 0; i < paragrafo.length; i++) {
+                //     if (paragrafo[i].innerText.match(/Os anexos constam no DODF/g)) {
+    
+                //         var spanParagrafo = paragrafo[i].textContent;
+                //         var form_consultar_diario = "\"form_consultar_diario\"";
+                //         var _form = "<form id='form_consultar_diario' name='form_consultar_diario' method='post' onsubmit='javascript: return consultarDiarioHTML(" + form_consultar_diario + ")\'>";
+                //         var _button = "<a href='javascript: void(0)' onclick='javascript: consultarDiarioHTML(" + form_consultar_diario + ")\'>";
+    
+                //         $(paragrafo)[i].innerHTML = _form + _button + "<span>" + spanParagrafo + "<span>" + "</a></form>";
+    
+                //     }
+
+                //     if (paragrafo[i].innerText.match(/Este texto não substitui o publicado no DODF/g)) {
+                //         var span = paragrafo[i].textContent;
+                //         var form_consultar_diario = "\"form_consultar_diario\"";
+                //         var _form = "<form id='form_consultar_diario' name='form_consultar_diario' method='post' onsubmit='javascript: return consultarDiarioHTML(" + form_consultar_diario + ")\'>";
+                //         var _button = "<a href='javascript: void(0)' onclick='javascript: consultarDiarioHTML(" + form_consultar_diario + ")\'>";
+                //         var arraySpan = $("p > span");
+                //         $(paragrafo)[i].innerHTML = _form + _button + "<span style='text-decoration: underline red; color: red;' >" + span + "<span>" + "</a></form>";
+                //     }
+                // }
+                // if (!paragrafo[i - 1].innerText.match(/Este texto não substitui o publicado no DODF/g)) {
+                //     $('#paginaEColuna').hide();
+                // }
+                //--------------------------------------------------------------------------------------
+
+
+
+                if ($('#div_erro').length > 0) {
+                    $('#div_norma').hide();
+                }
+                else {
+                    if ($('p[replaced_by]').length <= 0 || $('p').length == $('p[replaced_by]').length) {
+                        $('.compilado').hide();
+                    }
+                    verificarLinks();
+                }
+            });
+
+
+            var normaOVEmFunction = new normaOVEmFunction();
+            
+                //A epígrafe do texto da norma deverá ser um link que direciona, para uma nova aba, os detalhes daquela norma; tarefa 378
+
+
+            if (normaOVEmFunction != true) {
+
+                    var urlPath = window.location.pathname;
+                    var urlSplited = urlPath.split("/");
+                    var numeroNorma = urlSplited[3];
+
+                    //Pegar o texto do h1
+                    var elementoh1 = $('#div_texto > h1')[0].textContent;
+                    //Adicionar a tag 'a'
+                    $('#div_texto > h1')[0].innerHTML = '<a>' + elementoh1 + '</a>';
+
+                    //Adicionar o link
+                    $("#div_texto h1").attr('href', '/' + urlSplited[1] + '/DetalhesDeNorma.aspx?id_norma=' + numeroNorma).attr("target", '_blank');
+                    //--------------------------------------------------------------------------------------
+
+                //consultarDiarioAspErro
+                    var paragrafo = $('p');
+
+                    for (var i = 0; i < paragrafo.length; i++) {
+
+                        if (paragrafo[i].innerText.match(/Este texto não substitui o publicado no DODF/g)) {
+                            var span = paragrafo[i].textContent;
+                            var form_consultar_diario = "\"form_consultar_diario\"";
+                            var _form = "<form id='form_consultar_diario' name='form_consultar_diario' method='post' onsubmit='javascript: return consultarDiarioHTML(" + form_consultar_diario + ")\'>";
+                            var _button = "<a href='javascript: void(0)' onclick='javascript: consultarDiarioAspErro(" + form_consultar_diario + ")\'>";
+                            var arraySpan = $("p > span");
+                            $(paragrafo)[i].innerHTML = _form + _button + "<span style='text-decoration: underline red; color: red;' >" + span + "<span>" + "</a></form>";
+                        }
+                    }
+                    if (!paragrafo[i - 1].innerText.match(/Este texto não substitui o publicado no DODF/g)) {
+                        $('#paginaEColuna').hide();
+                    }
+                    //--------------------------------------------------------------------------------------
+
+                    if ($('#div_erro').length > 0) {
+                        $('#div_norma').hide();
+                    }
+                    else {
+                        if ($('p[replaced_by]').length <= 0 || $('p').length == $('p[replaced_by]').length) {
+                            $('.compilado').hide();
+                        }
+                        verificarLinks();
+                    }
+             }
+        </script>
+        <style type="text/css">
+            .control {
+                width: 100%;
+                float: left;
+            }
+
+            .print {
+                float: right;
+            }
+
+            .compilado {
+                float: left;
+            }
+
+            div.strike {
+                text-decoration: line-through;
+            }
+
+            body,
+            p,
+            h1 {
+                font-family: Tahoma;
+                font-size: 14px;
+            }
+
+            p[nota=nota] {
+                font-size: 12px;
+                border: 1px solid #777;
+                padding: 5px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="div_norma">
+            <!-- A epígrafe do texto da norma deverá ser um link que direciona, para uma nova aba, os detalhes daquela norma; tarefa 378-->
+            
+            <!-- corpo dela epigrafe-->
+
+            <a href="/sinj/ ~/" title="Visitar o SINJ-DF - Sistema Integrado de Normas Jurídicas do
+                DF"><img src="https://www.sinj.df.gov.br/sinjpadrao/Imagens/logo_sinj.png" alt="SINJ-DF" /></a>
+
+            <div class="control">
+                <div class="compilado">
+                    <a href="javascript:void(0)" onclick="javascript:exibirAlteracoes(this);">
+                        Texto Compilado
+                    </a>
+                </div>
+                <div class="print">
+                    <a href="javascript:void(0);" onclick="javascript:Print();" title="Imprimir">
+                        <img alt="print" src="https://www.sinj.df.gov.br/sinjpadrao/Imagens/ico_print_p.png" />
+                    </a>
+                </div>
+            </div>
+            <div id="div_texto"><h1 epigrafe="epigrafe" noindex="" nota="" style="font-weight:bold; text-align:center">LEI Nº 7.586, DE 28 DE NOVEMBRO DE 2024 (*)</h1>
+
+<p linkname="txt_df07118a388240193b0a291999b41111" style="margin-top:1px; text-align:center"><a class="linkname" id="txt_df07118a388240193b0a291999b41111" name="txt_df07118a388240193b0a291999b41111"></a>(Autoria: Poder Executivo)
+
+<p linkname="txt_74eec274155c40bb021529032a009ff1" style="margin-left:50%; text-align:justify"><a class="linkname" id="txt_74eec274155c40bb021529032a009ff1" name="txt_74eec274155c40bb021529032a009ff1"></a>Estabelece normas gerais para realização de <a href="http:///sinj/Norma/72625/Lei_4949.html#capIII_art10_incII" onclick="window.open(this.href, '', 'resizable=no,status=no,location=no,toolbar=no,menubar=no,fullscreen=no,scrollbars=no,dependent=no,width=800,height=600'); return false;">concurso público</a> pela administração direta, autárquica e fundacional do Distrito Federal.
+
+<p linkname="txt_f0382cdb271d40ce1f17afa38cbdbbef"><a class="linkname" id="txt_f0382cdb271d40ce1f17afa38cbdbbef" name="txt_f0382cdb271d40ce1f17afa38cbdbbef"></a>O GOVERNADOR DO DISTRITO FEDERAL, FAÇO SABER QUE A CÂMARA LEGISLATIVA DO DISTRITO FEDERAL DECRETA E EU SANCIONO A SEGUINTE LEI:
+
+<p linkname="art1"><a class="linkname" id="art1" name="art1"></a>Art. 1º A <a href="/sinj/Norma/72625/Lei_4949.html#capI_art4_par_art4A_add">Lei nº 4.949, de 15 de outubro de 2012</a>, passa a vigorar com as seguintes alterações:
+
+<p linkname="art1_incI"><a class="linkname" id="art1_incI" name="art1_incI"></a>I – fica acrescido o art. 4º-A com a seguinte redação:
+
+<p linkname="txt_e9e17db336f948161b9fbbfb1e3d72ab"><a class="linkname" id="txt_e9e17db336f948161b9fbbfb1e3d72ab" name="txt_e9e17db336f948161b9fbbfb1e3d72ab"></a>“Art. 4º-A. Além do edital normativo, as bancas devem observar as normas de regência e o termo de referência.”
+
+<p linkname="art1_incII"><a class="linkname" id="art1_incII" name="art1_incII"></a>II – o Capítulo II passa a vigorar com a seguinte redação:
+
+<p linkname="txt_2af9d984b15748d28b34d9aaaad3099f" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_2af9d984b15748d28b34d9aaaad3099f" name="txt_2af9d984b15748d28b34d9aaaad3099f"></a>“CAPÍTULO II
+
+<p linkname="txt_c180dcff13254f47045ddb8de2d5b333" style="font-weight:bold; margin-top:0px; text-align:center"><a class="linkname" id="txt_c180dcff13254f47045ddb8de2d5b333" name="txt_c180dcff13254f47045ddb8de2d5b333"></a>DA RESERVA DE VAGAS
+
+<p linkname="txt_1186b7542a3b46a7e257c57b0d60480a" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_1186b7542a3b46a7e257c57b0d60480a" name="txt_1186b7542a3b46a7e257c57b0d60480a"></a>Seção I
+
+<p linkname="txt_ee7c753f6fc141d52f837095de17fdac" style="font-weight:bold; margin-top:0px; text-align:center"><a class="linkname" id="txt_ee7c753f6fc141d52f837095de17fdac" name="txt_ee7c753f6fc141d52f837095de17fdac"></a>Das Disposições Iniciais
+
+<p linkname="txt_a904a67ef40744cc36ad9a25ac887b93"><a class="linkname" id="txt_a904a67ef40744cc36ad9a25ac887b93" name="txt_a904a67ef40744cc36ad9a25ac887b93"></a>"Art. 8º É assegurada a reserva de vagas para pessoas com deficiência, negras e hipossuficientes.
+
+<p linkname="txt_b4c2bbb634c0473e2ebab4582e0525b1" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_b4c2bbb634c0473e2ebab4582e0525b1" name="txt_b4c2bbb634c0473e2ebab4582e0525b1"></a>Seção II
+
+<p linkname="txt_5ce693fc7d7b4ccf8bce1d86135803dc" style="font-weight:bold; margin-top:0px; text-align:center"><a class="linkname" id="txt_5ce693fc7d7b4ccf8bce1d86135803dc" name="txt_5ce693fc7d7b4ccf8bce1d86135803dc"></a>Das Pessoas com Deficiência
+
+<p linkname="txt_9dcf13491292426fb1a1a0167887beb2"><a class="linkname" id="txt_9dcf13491292426fb1a1a0167887beb2" name="txt_9dcf13491292426fb1a1a0167887beb2"></a>"Art. 8º-A Ficam reservados às pessoas com deficiência 20% das vagas oferecidas em concursos públicos.
+
+<p linkname="art1_par1"><a class="linkname" id="art1_par1" name="art1_par1"></a>§ 1º Quando o percentual indicado no caput resultar em número fracionado, este deve ser elevado ao primeiro número inteiro subsequente, sempre que o total de vagas oferecidas for igual ou superior a 2.
+
+<p linkname="art1_par2"><a class="linkname" id="art1_par2" name="art1_par2"></a>§ 2º Para concorrer às vagas reservadas às pessoas com deficiência, o candidato deve se autodeclarar pessoa com deficiência, no momento da inscrição, nos termos do edital normativo.
+
+<p linkname="art1_par3"><a class="linkname" id="art1_par3" name="art1_par3"></a>§ 3º A autodeclaração de pessoa com deficiência é confirmada mediante avaliação biopsicossocial, realizada por comissão multiprofissional e interdisciplinar composta por 3 profissionais com formação em curso superior e registro no conselho de classe correspondente, dentre os quais 1 médico do trabalho com registro de qualificação de especialidade – RQE no Conselho Regional de Medicina e 2 integrantes da respectiva carreira.
+
+<p linkname="art1_par4"><a class="linkname" id="art1_par4" name="art1_par4"></a>§ 4º A comissão de avaliação biopsicossocial, a ser presidida pelo médico do trabalho, deve considerar:
+
+<p linkname="art1_par4_incI"><a class="linkname" id="art1_par4_incI" name="art1_par4_incI"></a>I – os impedimentos nas funções e nas estruturas do corpo;
+
+<p linkname="art1_par4_incII"><a class="linkname" id="art1_par4_incII" name="art1_par4_incII"></a>II – os fatores socioambientais, psicológicos e pessoais;
+
+<p linkname="art1_par4_incIII"><a class="linkname" id="art1_par4_incIII" name="art1_par4_incIII"></a>III – a limitação no desempenho de atividades;
+
+<p linkname="art1_par4_incIV"><a class="linkname" id="art1_par4_incIV" name="art1_par4_incIV"></a>IV – a restrição de participação.
+
+<p linkname="art1_par5"><a class="linkname" id="art1_par5" name="art1_par5"></a>§ 5º Da decisão que não reconheça a deficiência cabe recurso administrativo.
+
+<p linkname="art1_par6"><a class="linkname" id="art1_par6" name="art1_par6"></a>§ 6º A carteira da pessoa com deficiência ou outro documento público ou privado que ateste a deficiência não afasta a necessidade de realização da avaliação biopsicossocial.
+
+<p linkname="art1_par7"><a class="linkname" id="art1_par7" name="art1_par7"></a>§ 7º A avaliação biopsicossocial realizada durante o desenvolvimento do concurso pela banca examinadora do certame ou comissão equivalente que tenha reconhecido o enquadramento da pessoa com deficiência de candidato, prevalece sobre ulterior avaliação administrativa médica, caso tenha se operado a posse até a data de publicação desta Lei, ainda que na condição de sub judice, desde que não tenha se formado coisa julgada em sentido contrário.
+
+<p linkname="txt_2f7140c8fcbe48adb66022a47ba77153"><a class="linkname" id="txt_2f7140c8fcbe48adb66022a47ba77153" name="txt_2f7140c8fcbe48adb66022a47ba77153"></a>"Art. 8º-B Desde que solicitado no prazo determinado em edital, fica assegurado ao candidato com deficiência o acesso aos seguintes meios assistivos, sem prejuízo de adaptações razoáveis que se façam necessárias:
+
+<p linkname="art1_par7_incI"><a class="linkname" id="art1_par7_incI" name="art1_par7_incI"></a>I – ao candidato com deficiência visual:
+
+<p linkname="art1_par7_incI_alia"><a class="linkname" id="art1_par7_incI_alia" name="art1_par7_incI_alia"></a>a) prova impressa em braile;
+
+<p linkname="art1_par7_incI_alib"><a class="linkname" id="art1_par7_incI_alib" name="art1_par7_incI_alib"></a>b) prova impressa e folha de respostas em caracteres ampliados, mediante a indicação do tamanho da fonte;
+
+<p linkname="art1_par7_incI_alic"><a class="linkname" id="art1_par7_incI_alic" name="art1_par7_incI_alic"></a>c) prova gravada em áudio por fiscal ledor, com leitura fluente;
+
+<p linkname="art1_par7_incI_alid"><a class="linkname" id="art1_par7_incI_alid" name="art1_par7_incI_alid"></a>d) prova em formato digital para utilização de computador com software de leitura de tela ou de ampliação de tela;
+
+<p linkname="art1_par7_incI_alie"><a class="linkname" id="art1_par7_incI_alie" name="art1_par7_incI_alie"></a>e) designação de fiscal para auxiliar na transcrição das respostas;
+
+<p linkname="art1_par7_incII"><a class="linkname" id="art1_par7_incII" name="art1_par7_incII"></a>II – ao candidato com deficiência auditiva:
+
+<p linkname="art1_par7_incII_alia"><a class="linkname" id="art1_par7_incII_alia" name="art1_par7_incII_alia"></a>a) prova gravada em vídeo por fiscal intérprete da Língua Brasileira de Sinais – Libras, preferencialmente com habilitação no exame de proficiência do Programa Nacional para a Certificação de Proficiência no Uso e Ensino da Libras e para a Certificação de Proficiência em Tradução e Interpretação da Libras/Língua Portuguesa – Prolibras;
+
+<p linkname="art1_par7_incII_alib"><a class="linkname" id="art1_par7_incII_alib" name="art1_par7_incII_alib"></a>b) autorização para utilização de aparelho auricular, sujeito à inspeção e à aprovação da autoridade responsável, com a finalidade de garantir a integridade do certame;
+
+<p linkname="art1_par7_incII_alic"><a class="linkname" id="art1_par7_incII_alic" name="art1_par7_incII_alic"></a>c) presença de fiscal intérprete da Libras, independentemente de as provas serem aplicadas por meio de videoprova;
+
+<p linkname="art1_par7_incIII"><a class="linkname" id="art1_par7_incIII" name="art1_par7_incIII"></a>III – ao candidato com deficiência física:
+
+<p linkname="art1_par7_incIII_alia"><a class="linkname" id="art1_par7_incIII_alia" name="art1_par7_incIII_alia"></a>a) mobiliário adaptado e espaços adequados para a realização da prova;
+
+<p linkname="art1_par7_incIII_alib"><a class="linkname" id="art1_par7_incIII_alib" name="art1_par7_incIII_alib"></a>b) designação de fiscal para auxiliar no manuseio da prova e na transcrição das respostas, quando necessário;
+
+<p linkname="art1_par7_incIII_alic"><a class="linkname" id="art1_par7_incIII_alic" name="art1_par7_incIII_alic"></a>c) facilidade de acesso às salas de realização da prova e às demais instalações de uso coletivo;
+
+<p linkname="art1_par7_incIV"><a class="linkname" id="art1_par7_incIV" name="art1_par7_incIV"></a>IV – (VETADO)
+
+<p linkname="art1_par1_85c9c5da3a064937c5b7b5a948b86edc"><a class="linkname" id="art1_par1_85c9c5da3a064937c5b7b5a948b86edc" name="art1_par1_85c9c5da3a064937c5b7b5a948b86edc"></a>§ 1º A avaliação das provas discursivas deve ser feita por comissão composta de pelo menos 1 profissional com capacitação na área da deficiência que acarrete especificidades na escrita da língua.
+
+<p linkname="art1_par2_a36315d107f3407462bdfef3f937e675"><a class="linkname" id="art1_par2_a36315d107f3407462bdfef3f937e675" name="art1_par2_a36315d107f3407462bdfef3f937e675"></a>§ 2º Deve ser assegurado aos candidatos tempo adicional para a realização das provas, inclusive para o preenchimento do cartão-resposta, quando for o caso, conforme as características da deficiência.
+
+<p linkname="art1_par3_0590a4825f7f4b04f7e127089a284689"><a class="linkname" id="art1_par3_0590a4825f7f4b04f7e127089a284689" name="art1_par3_0590a4825f7f4b04f7e127089a284689"></a>§ 3º Quando houver necessidade de assistência de terceiros para a transcrição de respostas, a realização das provas deve ser gravada em áudio e vídeo e disponibilizada ao candidato dentro dos prazos recursais previstos no edital.
+
+<p linkname="txt_883f5a31b82944ea61d9a397e167cb14" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_883f5a31b82944ea61d9a397e167cb14" name="txt_883f5a31b82944ea61d9a397e167cb14"></a>Seção III
+
+<p linkname="txt_b900b989ae914db318783046252bbeeb" style="font-weight:bold; margin-top:0px; text-align:center"><a class="linkname" id="txt_b900b989ae914db318783046252bbeeb" name="txt_b900b989ae914db318783046252bbeeb"></a>Das Pessoas Negras
+
+<p linkname="txt_8bc7f2aff55d4ce8b72d4e1a54ee6547"><a class="linkname" id="txt_8bc7f2aff55d4ce8b72d4e1a54ee6547" name="txt_8bc7f2aff55d4ce8b72d4e1a54ee6547"></a>"Art. 8º-C Ficam reservados às pessoas negras 20% das vagas oferecidas em concursos públicos, sempre que estas forem iguais ou superiores a 3.
+
+<p linkname="art1_par1_e701fa713d9340f542215aea0b963466"><a class="linkname" id="art1_par1_e701fa713d9340f542215aea0b963466" name="art1_par1_e701fa713d9340f542215aea0b963466"></a>§ 1º Quando a aplicação do percentual indicado no caput resultar em número fracionado, este é aumentado para o primeiro número inteiro subsequente, em caso de fração igual ou superior a 0,5; ou reduzido ao primeiro número inteiro antecedente, em caso de fração inferior.
+
+<p linkname="art1_par2_3c6ed4b542924a0f2771a5f27b9cb919"><a class="linkname" id="art1_par2_3c6ed4b542924a0f2771a5f27b9cb919" name="art1_par2_3c6ed4b542924a0f2771a5f27b9cb919"></a>§ 2º Concorre às vagas reservadas às pessoas negras o candidato que se autodeclare preto ou pardo no ato de inscrição do concurso, conforme quesito cor ou raça utilizado pelo Instituto Brasileiro de Geografia e Estatística – IBGE.
+
+<p linkname="art1_par3_c5b5b62cef7c4c18158153f3f3369906"><a class="linkname" id="art1_par3_c5b5b62cef7c4c18158153f3f3369906" name="art1_par3_c5b5b62cef7c4c18158153f3f3369906"></a>§ 3º A autodeclaração do candidato goza de presunção relativa de veracidade e deve ser confirmada mediante procedimento de heteroidentificação étnico-racial, na forma estabelecida em regulamento, cujas regras devem constar do edital normativo do certame.
+
+<p linkname="txt_a71e74fca03d4d551012cdd9d33c799b"><a class="linkname" id="txt_a71e74fca03d4d551012cdd9d33c799b" name="txt_a71e74fca03d4d551012cdd9d33c799b"></a>"Art. 8º-D O procedimento de heteroidentificação, complementar à autodeclaração, de que trata o art. 8º-C, § 3º, é realizado por comissão criada especificamente para esse fim.
+
+<p linkname="art1_par1_9eff14944cfe4437255eaacdc4039062"><a class="linkname" id="art1_par1_9eff14944cfe4437255eaacdc4039062" name="art1_par1_9eff14944cfe4437255eaacdc4039062"></a>§ 1º A comissão de heteroidentificação é constituída por pessoas:
+
+<p linkname="art1_par1_incI"><a class="linkname" id="art1_par1_incI" name="art1_par1_incI"></a>I – de reputação ilibada;
+
+<p linkname="art1_par1_incII"><a class="linkname" id="art1_par1_incII" name="art1_par1_incII"></a>II – residentes no Distrito Federal ou na Região Integrada de Desenvolvimento do Distrito Federal e Entorno – RIDE;
+
+<p linkname="art1_par1_incIII"><a class="linkname" id="art1_par1_incIII" name="art1_par1_incIII"></a>III – que tenham participado de oficina ou curso sobre a temática da promoção da igualdade racial e do enfrentamento ao racismo com foco em procedimento de heteroidentificação étnico-racial;
+
+<p linkname="art1_par1_incIV"><a class="linkname" id="art1_par1_incIV" name="art1_par1_incIV"></a>IV – experientes na temática da promoção da igualdade racial e do enfrentamento ao racismo.
+
+<p linkname="art1_par2_814539850f1547098adf70cdbc9346c5"><a class="linkname" id="art1_par2_814539850f1547098adf70cdbc9346c5" name="art1_par2_814539850f1547098adf70cdbc9346c5"></a>§ 2º A comissão de heteroidentificação é composta por 5 membros e seus suplentes.
+
+<p linkname="art1_par3_d9f5b15a5ad244e3ef81f1961ebda928"><a class="linkname" id="art1_par3_d9f5b15a5ad244e3ef81f1961ebda928" name="art1_par3_d9f5b15a5ad244e3ef81f1961ebda928"></a>§ 3º Em caso de impedimento ou suspeição, nos termos dos <a href="/sinj/Norma/8262cc806d684f859f8aacaf1452810b/Lei_federal_9784.html#capVII_art18">arts. 18 a 21 da Lei federal nº 9.784, de 29 de janeiro de 1999</a>, recepcionada pela <a href="/sinj/Norma/50790/Lei_2834.html">Lei nº 2.834, de 7 de dezembro de 2001</a>, a pessoa integrante da comissão de heteroidentificação é substituída por suplente.
+
+<p linkname="art1_par4_145028dfa3df4e43dc4c56927c8316f5"><a class="linkname" id="art1_par4_145028dfa3df4e43dc4c56927c8316f5" name="art1_par4_145028dfa3df4e43dc4c56927c8316f5"></a>§ 4º A composição da comissão de heteroidentificação deve garantir a diversidade das pessoas que a integram quanto ao gênero, à cor e, sempre que possível, à origem regional.
+
+<p linkname="art1_par5_7707834362d346e2ad568c8326c80ce0"><a class="linkname" id="art1_par5_7707834362d346e2ad568c8326c80ce0" name="art1_par5_7707834362d346e2ad568c8326c80ce0"></a>§ 5º As formas e os critérios de verificação da autenticidade da autodeclaração devem considerar tão somente os aspectos fenotípicos, os quais são verificados obrigatoriamente com a presença do candidato, não sendo admitida prova baseada em ancestralidade.
+
+<p linkname="art1_par6_a1f5fcbdd01e4e9cdcc804abe4d51489"><a class="linkname" id="art1_par6_a1f5fcbdd01e4e9cdcc804abe4d51489" name="art1_par6_a1f5fcbdd01e4e9cdcc804abe4d51489"></a>§ 6º Não são considerados, para os fins do caput, quaisquer registros ou documentos pretéritos eventualmente apresentados, inclusive imagem e certidões referentes a confirmação em procedimentos de heteroidentificação realizados em certames federais, estaduais, distritais e municipais ou em processos seletivos de qualquer natureza.
+
+<p linkname="art1_par7_259ac3538b2840a7468374ff97956f51"><a class="linkname" id="art1_par7_259ac3538b2840a7468374ff97956f51" name="art1_par7_259ac3538b2840a7468374ff97956f51"></a>§ 7º O edital normativo deve trazer informações a respeito do procedimento de heteroidentificação, tais como o local, a data e o horário prováveis para a sua realização.
+
+<p linkname="art1_par8"><a class="linkname" id="art1_par8" name="art1_par8"></a>§ 8º Os candidatos que optem por concorrer às vagas reservadas às pessoas negras, ainda que tenham obtido nota suficiente para aprovação na ampla concorrência e satisfaçam as condições de habilitação estabelecidas em edital, devem submeter-se ao procedimento de heteroidentificação.
+
+<p linkname="art1_par9"><a class="linkname" id="art1_par9" name="art1_par9"></a>§ 9º O procedimento de heteroidentificação é filmado e seus registros utilizados na análise de eventuais recursos interpostos pelos candidatos.
+
+<p linkname="art1_par10"><a class="linkname" id="art1_par10" name="art1_par10"></a>§ 10. Fica eliminado da lista de classificação das vagas reservadas às pessoas negras o candidato:
+
+<p linkname="art1_par10_incI"><a class="linkname" id="art1_par10_incI" name="art1_par10_incI"></a>I – que não comparecer ao procedimento de heteroidentificação;
+
+<p linkname="art1_par10_incII"><a class="linkname" id="art1_par10_incII" name="art1_par10_incII"></a>II – que recusar a realização da filmagem no procedimento de heteroidentificação;
+
+<p linkname="art1_par10_incIII"><a class="linkname" id="art1_par10_incIII" name="art1_par10_incIII"></a>III – cuja autodeclaração não for confirmada em procedimento de heteroidentificação.
+
+<p linkname="art1_par11"><a class="linkname" id="art1_par11" name="art1_par11"></a>§ 11. A eliminação de candidato nas hipóteses estabelecidas no § 10 não enseja o dever de convocar suplementarmente candidatos não convocados para o procedimento de heteroidentificação anteriormente.
+
+<p linkname="art1_par12"><a class="linkname" id="art1_par12" name="art1_par12"></a>§ 12. A comissão de heteroidentificação é composta por pelo menos 3 membros autodeclarados negros.
+
+<p linkname="txt_cd204b16ce7540bf7a206bc2be8658d6"><a class="linkname" id="txt_cd204b16ce7540bf7a206bc2be8658d6" name="txt_cd204b16ce7540bf7a206bc2be8658d6"></a>"Art. 8º-E O resultado provisório do procedimento de heteroidentificação é publicado em sítio eletrônico da entidade responsável pela realização do certame, que deve indicar:
+
+<p linkname="art1_par12_incI"><a class="linkname" id="art1_par12_incI" name="art1_par12_incI"></a>I – os dados de identificação da pessoa candidata;
+
+<p linkname="art1_par12_incII"><a class="linkname" id="art1_par12_incII" name="art1_par12_incII"></a>II – a conclusão do parecer da comissão de heteroidentificação a respeito da confirmação da autodeclaração;
+
+<p linkname="art1_par12_incIII"><a class="linkname" id="art1_par12_incIII" name="art1_par12_incIII"></a>III – as condições para exercício do direito de recurso pelas pessoas interessadas.
+
+<p linkname="txt_9a03fcd1717a44dd49c5ffb0d8676b7f"><a class="linkname" id="txt_9a03fcd1717a44dd49c5ffb0d8676b7f" name="txt_9a03fcd1717a44dd49c5ffb0d8676b7f"></a>"Art. 8º-F Na hipótese de indeferimento da autodeclaração no procedimento de heteroidentificação, a pessoa pode participar do certame pela ampla concorrência, desde que possua, em cada fase anterior do certame, nota ou pontuação suficiente para prosseguir nas demais fases.
+
+<p linkname="txt_52f48bfaa498452db4c6a64c5e28d652"><a class="linkname" id="txt_52f48bfaa498452db4c6a64c5e28d652" name="txt_52f48bfaa498452db4c6a64c5e28d652"></a>"Art. 8º-G Os editais devem prever comissão recursal.
+
+<p linkname="art1_par1_5ff07280a3f0489b5d3bc15fb711f84b"><a class="linkname" id="art1_par1_5ff07280a3f0489b5d3bc15fb711f84b" name="art1_par1_5ff07280a3f0489b5d3bc15fb711f84b"></a>§ 1º A comissão recursal é composta por 3 integrantes distintos das pessoas que compõem a comissão de heteroidentificação.
+
+<p linkname="art1_par2_8bbc657a61724b6a728d3438394d3d9e"><a class="linkname" id="art1_par2_8bbc657a61724b6a728d3438394d3d9e" name="art1_par2_8bbc657a61724b6a728d3438394d3d9e"></a>§ 2º A comissão recursal é constituída por pessoas:
+
+<p linkname="art1_par2_incI"><a class="linkname" id="art1_par2_incI" name="art1_par2_incI"></a>I – de reputação ilibada;
+
+<p linkname="art1_par2_incII"><a class="linkname" id="art1_par2_incII" name="art1_par2_incII"></a>II – residentes no Distrito Federal ou na RIDE;
+
+<p linkname="art1_par2_incIII"><a class="linkname" id="art1_par2_incIII" name="art1_par2_incIII"></a>III – que tenham participado de oficina ou curso sobre a temática da promoção da igualdade racial e do enfrentamento ao racismo com foco em procedimento de heteroidentificação étnico-racial;
+
+<p linkname="art1_par2_incIV"><a class="linkname" id="art1_par2_incIV" name="art1_par2_incIV"></a>IV – experientes na temática da promoção da igualdade racial e do enfrentamento ao racismo.
+
+<p linkname="art1_par3_0548302d5e874e3d6d534f34931661ee"><a class="linkname" id="art1_par3_0548302d5e874e3d6d534f34931661ee" name="art1_par3_0548302d5e874e3d6d534f34931661ee"></a>§ 3º A comissão recursal é composta por pelo menos 2 membros autodeclarados negros.
+
+<p linkname="txt_ddf33e1de12940662b0b548b7f7b33ed"><a class="linkname" id="txt_ddf33e1de12940662b0b548b7f7b33ed" name="txt_ddf33e1de12940662b0b548b7f7b33ed"></a>"Art. 8º-H Das decisões da comissão de heteroidentificação cabe recurso dirigido à comissão recursal, nos termos do edital.
+
+<p linkname="art1_par"><a class="linkname" id="art1_par" name="art1_par"></a>Parágrafo único. Em face de decisão que não confirme a autodeclaração, tem interesse recursal a pessoa prejudicada.
+
+<p linkname="txt_f1ec1827a48c44e31e647c436d05a12d"><a class="linkname" id="txt_f1ec1827a48c44e31e647c436d05a12d" name="txt_f1ec1827a48c44e31e647c436d05a12d"></a>"Art. 8º-I Em suas decisões, a comissão recursal deve considerar a filmagem do procedimento para fins de heteroidentificação, o parecer emitido pela comissão e o conteúdo do recurso elaborado pela pessoa prejudicada.
+
+<p linkname="art1_par1_5f5552e1cb484060ef9a8c7e834c6bf4"><a class="linkname" id="art1_par1_5f5552e1cb484060ef9a8c7e834c6bf4" name="art1_par1_5f5552e1cb484060ef9a8c7e834c6bf4"></a>§ 1º Das decisões da comissão recursal não cabe recurso.
+
+<p linkname="art1_par2_5e2083ed2803438cc757d8f5df7cbb60"><a class="linkname" id="art1_par2_5e2083ed2803438cc757d8f5df7cbb60" name="art1_par2_5e2083ed2803438cc757d8f5df7cbb60"></a>§ 2º O resultado definitivo do procedimento de heteroidentificação é publicado em sítio eletrônico da entidade responsável pela realização do certame, que deve indicar:
+
+<p linkname="art1_par2_incI_ee9b23a1d0c3478415f3b1527d86f07d"><a class="linkname" id="art1_par2_incI_ee9b23a1d0c3478415f3b1527d86f07d" name="art1_par2_incI_ee9b23a1d0c3478415f3b1527d86f07d"></a>I – os dados de identificação do recorrente;
+
+<p linkname="art1_par2_incII_7143c20e52ff4c2c24a4d391078a21af"><a class="linkname" id="art1_par2_incII_7143c20e52ff4c2c24a4d391078a21af" name="art1_par2_incII_7143c20e52ff4c2c24a4d391078a21af"></a>II – a conclusão final a respeito da confirmação da autodeclaração da pessoa.
+
+<p linkname="txt_78ec8933ec5140315205d6a4e1fa3489"><a class="linkname" id="txt_78ec8933ec5140315205d6a4e1fa3489" name="txt_78ec8933ec5140315205d6a4e1fa3489"></a>"Art. 8º-J A comissão de heteroidentificação delibera pela maioria dos seus membros, em parecer motivado.
+
+<p linkname="art1_par1_bcbe387bb8a149c2c826d37786f2217f"><a class="linkname" id="art1_par1_bcbe387bb8a149c2c826d37786f2217f" name="art1_par1_bcbe387bb8a149c2c826d37786f2217f"></a>§ 1º As deliberações da comissão de heteroidentificação têm validade apenas para o certame para o qual foi designada, não servindo para outras finalidades.
+
+<p linkname="art1_par2_61aa059dae47420a6ea8846f54039e5b"><a class="linkname" id="art1_par2_61aa059dae47420a6ea8846f54039e5b" name="art1_par2_61aa059dae47420a6ea8846f54039e5b"></a>§ 2º É vedado à comissão de heteroidentificação deliberar na presença de quaisquer pessoas candidatas no certame.
+
+<p linkname="art1_par3_ed31fae7b2ad45eb157d35df7f724e4f"><a class="linkname" id="art1_par3_ed31fae7b2ad45eb157d35df7f724e4f" name="art1_par3_ed31fae7b2ad45eb157d35df7f724e4f"></a>§ 3º O teor do parecer motivado é de acesso restrito, nos termos do <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm" onclick="window.open(this.href, '', 'resizable=no,status=no,location=no,toolbar=no,menubar=no,fullscreen=no,scrollbars=no,dependent=no,width=800,height=600'); return false;">art. 31 da Lei federal nº 12.527,de 18 de novembro de 2011</a>.
+
+<p linkname="txt_3333b115d54f48657bc78e67f853a125"><a class="linkname" id="txt_3333b115d54f48657bc78e67f853a125" name="txt_3333b115d54f48657bc78e67f853a125"></a>"Art. 8º-K Na hipótese de indícios ou denúncias de fraude ou má-fé no procedimento de heteroidentificação, o caso é encaminhado aos órgãos competentes para as providências cabíveis.
+
+<p linkname="art1_par_136dc1935ae34c77ef182c54b2d306c9"><a class="linkname" id="art1_par_136dc1935ae34c77ef182c54b2d306c9" name="art1_par_136dc1935ae34c77ef182c54b2d306c9"></a>Parágrafo único. Na hipótese de constatação pelos órgãos competentes de fraude ou má-fé no procedimento de heteroidentificação, respeitados o contraditório e a ampla defesa:
+
+<p linkname="art1_par_incI"><a class="linkname" id="art1_par_incI" name="art1_par_incI"></a>I – caso o certame ainda esteja em andamento, a pessoa é eliminada;
+
+<p linkname="art1_par_incII"><a class="linkname" id="art1_par_incII" name="art1_par_incII"></a>II – caso a pessoa já tenha sido nomeada, fica sujeita à anulação da sua admissão ao serviço ou emprego público, sem prejuízo de outras sanções cabíveis.
+
+<p linkname="txt_21cbd955508847f7f0e32e9e6740009a" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_21cbd955508847f7f0e32e9e6740009a" name="txt_21cbd955508847f7f0e32e9e6740009a"></a>Seção IV
+
+<p linkname="txt_8de1bf77d38346969bca312032a0bc34" style="font-weight:bold; margin-top:0px; text-align:center"><a class="linkname" id="txt_8de1bf77d38346969bca312032a0bc34" name="txt_8de1bf77d38346969bca312032a0bc34"></a>Das Pessoas Hipossuficientes
+
+<p linkname="txt_3dadac7ce4ca43b7e6bc535791c0abf3"><a class="linkname" id="txt_3dadac7ce4ca43b7e6bc535791c0abf3" name="txt_3dadac7ce4ca43b7e6bc535791c0abf3"></a>"Art. 8º-L Ficam reservados aos comprovadamente hipossuficientes 10% do total de vagas oferecidas em concursos públicos, sempre que este total for igual ou superior a 10.
+
+<p linkname="art1_par1_c5bbce65c561483b7a11741318c3c7b7"><a class="linkname" id="art1_par1_c5bbce65c561483b7a11741318c3c7b7" name="art1_par1_c5bbce65c561483b7a11741318c3c7b7"></a>§ 1º Quando a aplicação do percentual indicado no caput resultar em número fracionado, este é aumentado para o primeiro número inteiro subsequente, em caso de fração igual ou superior a 0,5; ou diminuído para o primeiro número inteiro antecedente, em caso de fração inferior.
+
+<p linkname="art1_par2_64b90abb9ecf4afcc952e660b676518f"><a class="linkname" id="art1_par2_64b90abb9ecf4afcc952e660b676518f" name="art1_par2_64b90abb9ecf4afcc952e660b676518f"></a>§ 2º Para os efeitos deste artigo, são hipossuficientes aqueles:
+
+<p linkname="art1_par2_incI_dd8850da06924b82333deac723acaebd"><a class="linkname" id="art1_par2_incI_dd8850da06924b82333deac723acaebd" name="art1_par2_incI_dd8850da06924b82333deac723acaebd"></a>I – cuja renda familiar mensal per capita não exceda o valor de até 1,5 salário mínimo; e
+
+<p linkname="art1_par2_incII_1087937d534840d2a3e9567416ffdcd7"><a class="linkname" id="art1_par2_incII_1087937d534840d2a3e9567416ffdcd7" name="art1_par2_incII_1087937d534840d2a3e9567416ffdcd7"></a>II – que tenham cursado o ensino médio completo em escola da rede pública ou em instituições privadas na condição de bolsista integral.
+
+<p linkname="art1_par3_d4f3a84b824546f070522b662fa73cce"><a class="linkname" id="art1_par3_d4f3a84b824546f070522b662fa73cce" name="art1_par3_d4f3a84b824546f070522b662fa73cce"></a>§ 3º A comprovação documental da hipossuficiência deve ser feita no momento da inscrição, nos termos do edital normativo do certame.
+
+<p linkname="txt_61c7ca0825c64e0d5c10a6d89b3e7ed4" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_61c7ca0825c64e0d5c10a6d89b3e7ed4" name="txt_61c7ca0825c64e0d5c10a6d89b3e7ed4"></a>Seção V
+
+<p linkname="txt_c1efd8897d19413520fc085f60d4e385" style="font-weight:bold; margin-top:0px; text-align:center"><a class="linkname" id="txt_c1efd8897d19413520fc085f60d4e385" name="txt_c1efd8897d19413520fc085f60d4e385"></a>Das Disposições Gerais
+
+<p linkname="txt_daf40411fb594de8da0196ba90a38ee9"><a class="linkname" id="txt_daf40411fb594de8da0196ba90a38ee9" name="txt_daf40411fb594de8da0196ba90a38ee9"></a>"Art. 8º-M Os candidatos concorrentes às vagas reservadas, observado o disposto no art. 8º-B, participam do concurso em igualdade de condições com os demais candidatos no que diz respeito:
+
+<p linkname="art1_par3_incI"><a class="linkname" id="art1_par3_incI" name="art1_par3_incI"></a>I – ao conteúdo das provas;
+
+<p linkname="art1_par3_incII"><a class="linkname" id="art1_par3_incII" name="art1_par3_incII"></a>II – à avaliação e aos critérios de aprovação;
+
+<p linkname="art1_par3_incIII"><a class="linkname" id="art1_par3_incIII" name="art1_par3_incIII"></a>III – à data e ao local de aplicação das provas;
+
+<p linkname="art1_par3_incIV"><a class="linkname" id="art1_par3_incIV" name="art1_par3_incIV"></a>IV – à nota mínima exigida para os demais candidatos.
+
+<p linkname="art1_par1_23d78929edb34438aab391b2eeae9912"><a class="linkname" id="art1_par1_23d78929edb34438aab391b2eeae9912" name="art1_par1_23d78929edb34438aab391b2eeae9912"></a>§ 1º Até o final do período de inscrição do certame, é facultado ao candidato desistir de concorrer pelo sistema de reserva de vagas.
+
+<p linkname="art1_par2_0115380178ed4ec1861020d5a39e2874"><a class="linkname" id="art1_par2_0115380178ed4ec1861020d5a39e2874" name="art1_par2_0115380178ed4ec1861020d5a39e2874"></a>§ 2º Os candidatos podem concorrer a todas as vagas, reservadas ou não, desde que atendidos os requisitos legais previstos.
+
+<p linkname="art1_par3_be89f287468f426215fcc00cef4ba624"><a class="linkname" id="art1_par3_be89f287468f426215fcc00cef4ba624" name="art1_par3_be89f287468f426215fcc00cef4ba624"></a>§ 3º Na hipótese de constatação de declaração falsa, nas hipóteses definidas no regulamento, o candidato deve ser eliminado do concurso e, se houver entrado em exercício, fica sujeito à anulação da sua admissão, após procedimento administrativo em que lhe sejam assegurados o contraditório e a ampla defesa, sem prejuízo de responsabilização nas esferas cível e penal.
+
+<p linkname="txt_4999497d11304c67292c012d1e7602a5"><a class="linkname" id="txt_4999497d11304c67292c012d1e7602a5" name="txt_4999497d11304c67292c012d1e7602a5"></a>"Art. 8º-N Os procedimentos de avaliação biopsicossocial e de heteroidentificação devem ser realizados antes da homologação do resultado final, após resultado da prova objetiva.
+
+<p linkname="art1_par_1fc00aa4728a4e92241fe23eb0122001"><a class="linkname" id="art1_par_1fc00aa4728a4e92241fe23eb0122001" name="art1_par_1fc00aa4728a4e92241fe23eb0122001"></a>Parágrafo único. Fica assegurada a convocação de candidatos para a realização dos procedimentos de avaliação biopsicossocial e de heteroidentificação em quantidade equivalente a no mínimo 3 vezes o número de vagas reservadas, observado o mínimo de 10 candidatos, desde que tenham sido aprovados.
+
+<p linkname="txt_6b8baffca8a2495740e7957a3756ea2c"><a class="linkname" id="txt_6b8baffca8a2495740e7957a3756ea2c" name="txt_6b8baffca8a2495740e7957a3756ea2c"></a>"Art. 8º-O Em todas as fases do certame, bem como na homologação, os candidatos devem constar em todas as listas de vagas a que estiverem concorrendo, desde que alcançados os critérios de aprovação.
+
+<p linkname="art1_par1_3468b71cfd5045a335c50feb1b45a02c"><a class="linkname" id="art1_par1_3468b71cfd5045a335c50feb1b45a02c" name="art1_par1_3468b71cfd5045a335c50feb1b45a02c"></a>§ 1º Os candidatos que preencham os requisitos previstos no edital para prosseguirem nas demais fases pela ampla concorrência não devem ser contabilizados nas listas de vagas reservadas a que estejam concorrendo.
+
+<p linkname="art1_par2_f044aec8c2014a8cfb3db9e2948df43a"><a class="linkname" id="art1_par2_f044aec8c2014a8cfb3db9e2948df43a" name="art1_par2_f044aec8c2014a8cfb3db9e2948df43a"></a>§ 2º Quando o candidato figurar, concomitantemente, em mais de 1 lista de vagas reservadas e na de ampla concorrência, será nomeado na que o favorecer primeiramente.
+
+<p linkname="art1_par3_71e1c97e4f7741316826965e0ab566a2"><a class="linkname" id="art1_par3_71e1c97e4f7741316826965e0ab566a2" name="art1_par3_71e1c97e4f7741316826965e0ab566a2"></a>§ 3º Nas hipóteses dos §§ 1º e 2º, a vaga não preenchida é oferecida ao próximo candidato da respectiva lista de classificação.
+
+<p linkname="txt_8fe4e070d1a7437eac8c4d6ba22d27ae"><a class="linkname" id="txt_8fe4e070d1a7437eac8c4d6ba22d27ae" name="txt_8fe4e070d1a7437eac8c4d6ba22d27ae"></a>"Art. 8º-P Em todas as fases, bem como na homologação do resultado final do concurso público, as vagas inicialmente reservadas que não tenham sido preenchidas em virtude da não aprovação de candidatos em número suficiente, nos termos do edital, revertem aos candidatos da ampla concorrência.
+
+<p linkname="txt_81b1a4ab00904f312a12d98fdcc7b1bc"><a class="linkname" id="txt_81b1a4ab00904f312a12d98fdcc7b1bc" name="txt_81b1a4ab00904f312a12d98fdcc7b1bc"></a>"Art. 8º-Q Quando o candidato nomeado desistir da posse ou pedir reposicionamento para o final de fila, nos termos desta Lei, a vaga deve ser preenchida pelo próximo candidato da respectiva lista de classificação.
+
+<p linkname="art1_par_8b81e257bb0d4450ed89ad43878ad5c3"><a class="linkname" id="art1_par_8b81e257bb0d4450ed89ad43878ad5c3" name="art1_par_8b81e257bb0d4450ed89ad43878ad5c3"></a>Parágrafo único. O candidato nomeado em qualquer das listas de classificação fica excluído das demais, salvo se não tomar posse.
+
+<p linkname="txt_9361285c4528414568c241d9bab494b3"><a class="linkname" id="txt_9361285c4528414568c241d9bab494b3" name="txt_9361285c4528414568c241d9bab494b3"></a>"Art. 8º-R A compatibilidade entre a deficiência e o desempenho das atribuições-fim do cargo é avaliada ao longo do estágio probatório, por equipe multidisciplinar, na forma da regulamentação por ato do Poder Executivo."
+
+<p linkname="art1_par_incIII"><a class="linkname" id="art1_par_incIII" name="art1_par_incIII"></a>III – o art. 10 passa a vigorar com a seguinte alteração:
+
+<p linkname="txt_52c30ed12bcc40ff97428a4c8d3da5a4"><a class="linkname" id="txt_52c30ed12bcc40ff97428a4c8d3da5a4" name="txt_52c30ed12bcc40ff97428a4c8d3da5a4"></a>"Art. 10. (...)
+
+<p linkname="art1_par_incII_55bf7e808c0a4d17027e7096c0c5f034"><a class="linkname" id="art1_par_incII_55bf7e808c0a4d17027e7096c0c5f034" name="art1_par_incII_55bf7e808c0a4d17027e7096c0c5f034"></a>II – identificação do cargo, requisitos para investidura, atribuições sumárias, área de interesse, jornada de trabalho, legislação aplicável, vencimentos e quantidade de vagas a serem providas, com a especificação daquelas reservadas, quando houver, bem como o cronograma para as nomeações;"
+
+<p linkname="art1_par_incIV"><a class="linkname" id="art1_par_incIV" name="art1_par_incIV"></a>IV – ficam acrescidos os incisos III, IV, V e VI ao art. 27, com a seguinte redação:
+
+<p linkname="txt_4a7dd6d0585e425301bd115e98585184"><a class="linkname" id="txt_4a7dd6d0585e425301bd115e98585184" name="txt_4a7dd6d0585e425301bd115e98585184"></a>"Art. 27. (...)
+
+<p linkname="art1_par_incIII_da8940c5ab13446b2be23627c41329a0"><a class="linkname" id="art1_par_incIII_da8940c5ab13446b2be23627c41329a0" name="art1_par_incIII_da8940c5ab13446b2be23627c41329a0"></a>III – a pessoa que se declare carente, desde que apresente comprovante atualizado de inscrição no Cadastro Único – CadÚnico para programas sociais do governo federal ou distrital;
+
+<p linkname="art1_par_incIV_6bfe3df46ff246a932b8b65892e17b4c"><a class="linkname" id="art1_par_incIV_6bfe3df46ff246a932b8b65892e17b4c" name="art1_par_incIV_6bfe3df46ff246a932b8b65892e17b4c"></a>IV – os candidatos hipossuficientes, nos termos do art. 8º-L, § 2º;
+
+<p linkname="art1_par_incV"><a class="linkname" id="art1_par_incV" name="art1_par_incV"></a>V – os candidatos de que trata a <a href="/sinj/Norma/4f94d1191f8b47f5be1abf842366c056/Lei_5818.html">Lei nº 5.818, de 6 de abril de 2017</a>;
+
+<p linkname="art1_par_incVI"><a class="linkname" id="art1_par_incVI" name="art1_par_incVI"></a>VI – os candidatos cadastrados no banco de dados como possíveis doadores de medula óssea."
+
+<p linkname="art1_par_incV_44442cc7008940e5b6af1fd23f2af4d9"><a class="linkname" id="art1_par_incV_44442cc7008940e5b6af1fd23f2af4d9" name="art1_par_incV_44442cc7008940e5b6af1fd23f2af4d9"></a>V – o art. 59 passa a vigorar com a seguinte redação:
+
+<p linkname="txt_f9f3d38c8fa64eb7d36239f87f80ae25"><a class="linkname" id="txt_f9f3d38c8fa64eb7d36239f87f80ae25" name="txt_f9f3d38c8fa64eb7d36239f87f80ae25"></a>"Art. 59. A anulação de questão ou item da prova objetiva resulta na atribuição da pontuação correspondente a todos os candidatos."
+
+<p linkname="art1_par_incVI_3670519872734ad06a12e080e5be0c17"><a class="linkname" id="art1_par_incVI_3670519872734ad06a12e080e5be0c17" name="art1_par_incVI_3670519872734ad06a12e080e5be0c17"></a>VI – fica acrescido o art. 68-A, com a seguinte redação:
+
+<p linkname="txt_2c80ba7570964c43c7438d4acfb5e7e6"><a class="linkname" id="txt_2c80ba7570964c43c7438d4acfb5e7e6" name="txt_2c80ba7570964c43c7438d4acfb5e7e6"></a>"Art. 68-A. O candidato aprovado em concurso público pode, antes da nomeação, ou no prazo de que trata o art. 17, § 1º, da Lei Complementar nº 840, de 23 de dezembro de 2011, contado da publicação do ato, solicitar reposicionamento em final de fila, por até 2 vezes, com caráter irretratável.
+
+<p linkname="art1_par_5e56050d332340bbe31cfc2331ba7232"><a class="linkname" id="art1_par_5e56050d332340bbe31cfc2331ba7232" name="art1_par_5e56050d332340bbe31cfc2331ba7232"></a>Parágrafo único. Na hipótese do caput, o candidato fica reposicionado no final da respectiva lista, observada a sua classificação."
+
+<p linkname="art1_par_incVII"><a class="linkname" id="art1_par_incVII" name="art1_par_incVII"></a>VII – fica acrescido o art. 68-B, com a seguinte redação:
+
+<p linkname="txt_cf557bf50b4f41456c6bdf1305a02598"><a class="linkname" id="txt_cf557bf50b4f41456c6bdf1305a02598" name="txt_cf557bf50b4f41456c6bdf1305a02598"></a>"Art. 68-B. O prazo para a posse, nas hipóteses de inaptidão temporária e exigência de outros exames ou laudos necessários para conclusão acerca da aptidão para o exercício do cargo, pode ser postergado por até 180 dias, devendo o candidato submeter-se a avaliação, em data a ser fixada pela perícia médica oficial, a seu critério, ou mediante requerimento do interessado."
+
+<p linkname="art1_par_incVIII"><a class="linkname" id="art1_par_incVIII" name="art1_par_incVIII"></a>VIII – (VETADO)
+
+<p linkname="art1_par_incIX"><a class="linkname" id="art1_par_incIX" name="art1_par_incIX"></a>IX – (VETADO)
+
+<p linkname="art1_par_incX"><a class="linkname" id="art1_par_incX" name="art1_par_incX"></a>X – fica acrescido o art. 41-A e os §§ 5º e 6º ao art. 55, com as seguintes redações:
+
+<p linkname="txt_ecd6fae0b32946dd2e966e08085a4725"><a class="linkname" id="txt_ecd6fae0b32946dd2e966e08085a4725" name="txt_ecd6fae0b32946dd2e966e08085a4725"></a>“Art. 41-A. O desempenho do candidato na prova física deve ser julgado por especialista, por escrito e fundamentadamente.
+
+<p linkname="txt_9a67c1e9c6d24bcbf4b13b8189a35e77"><a class="linkname" id="txt_9a67c1e9c6d24bcbf4b13b8189a35e77" name="txt_9a67c1e9c6d24bcbf4b13b8189a35e77"></a>(...)
+
+<p linkname="txt_0275df1cc5874e8c9fc27f085ca0beb1"><a class="linkname" id="txt_0275df1cc5874e8c9fc27f085ca0beb1" name="txt_0275df1cc5874e8c9fc27f085ca0beb1"></a>"Art. 55. (...)
+
+<p linkname="art1_par5_25550fd69aa04c5847085de1074301e1"><a class="linkname" id="art1_par5_25550fd69aa04c5847085de1074301e1" name="art1_par5_25550fd69aa04c5847085de1074301e1"></a>§ 5º O candidato deve ter acesso, antes do início do prazo para eventual recurso de sua avaliação, ao relatório fundamentado de que tratam os arts. 41-A, 44, 46 e 65.
+
+<p linkname="art1_par6_62908aea6d9944f0ac077f95e809682e"><a class="linkname" id="art1_par6_62908aea6d9944f0ac077f95e809682e" name="art1_par6_62908aea6d9944f0ac077f95e809682e"></a>§ 6º O relatório de que trata o § 5º deve indicar de forma expressa a norma que rege os procedimentos adotados nas avaliações, bem como o método utilizado para aferição da nota.”
+
+<p linkname="art2_replaced" replaced_by="c9adc20f17a04aba8bc67660bc0b2028"><s><a class="linkname" id="art2" name="art2_replaced"></a>Art. 2º Fica assegurado abono de ponto anual de 5 dias aos servidores ocupantes de cargos efetivos integrantes das carreiras da Polícia Civil do Distrito Federal.</s>&nbsp;<a class="link_vide" href="/sinj/DetalhesDeNorma.aspx?id_norma=c9adc20f17a04aba8bc67660bc0b2028">(Artigo Suspenso(a) pelo(a) ADI 0729829-42.2025.8.07.0000 de 22/07/2025)</a>
+
+<p linkname="art2_par1_replaced" replaced_by="c9adc20f17a04aba8bc67660bc0b2028"><s><a class="linkname" id="art2_par1" name="art2_par1_replaced"></a>§ 1º O abono de ponto anual assegura ao servidor o afastamento por 5 dias, concedido àquele que não tenha falta injustificada ao serviço no ano anterior.</s>&nbsp;<a class="link_vide" href="/sinj/DetalhesDeNorma.aspx?id_norma=c9adc20f17a04aba8bc67660bc0b2028">(Parágrafo Suspenso(a) pelo(a) ADI 0729829-42.2025.8.07.0000 de 22/07/2025)</a>
+
+<p linkname="art2_par2_replaced" replaced_by="c9adc20f17a04aba8bc67660bc0b2028"><s><a class="linkname" id="art2_par2" name="art2_par2_replaced"></a>§ 2º O gozo do abono de ponto pode se dar em dias intercalados.</s>&nbsp;<a class="link_vide" href="/sinj/DetalhesDeNorma.aspx?id_norma=c9adc20f17a04aba8bc67660bc0b2028">(Parágrafo Suspenso(a) pelo(a) ADI 0729829-42.2025.8.07.0000 de 22/07/2025)</a>
+
+<p linkname="art2_par3_replaced" replaced_by="c9adc20f17a04aba8bc67660bc0b2028"><s><a class="linkname" id="art2_par3" name="art2_par3_replaced"></a>§ 3º Ato do Delegado-geral da Polícia Civil do Distrito Federal disporá sobre a concessão do abono de ponto anual de que trata este artigo.</s>&nbsp;<a class="link_vide" href="/sinj/DetalhesDeNorma.aspx?id_norma=c9adc20f17a04aba8bc67660bc0b2028">(Parágrafo Suspenso(a) pelo(a) ADI 0729829-42.2025.8.07.0000 de 22/07/2025)</a>
+
+<p linkname="art3"><a class="linkname" id="art3" name="art3"></a>Art. 3º Esta Lei entra em vigor na data de sua publicação, aplicando-se somente aos concursos vindouros, ressalvadas as hipóteses previstas nesta Lei.
+
+<p linkname="art4"><a class="linkname" id="art4" name="art4"></a>Art. 4º Revogam-se as disposições em contrário, em especial os <a href="/sinj/Norma/72625/Lei_4949.html#capIII_art10_par4_replaced">§§ 4º e 5º do art. 10 e o art. 16-A da Lei nº 4.949, de 2012</a>.
+
+<p linkname="txt_c1d6a10a75a74dd400269ceddaddd427" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_c1d6a10a75a74dd400269ceddaddd427" name="txt_c1d6a10a75a74dd400269ceddaddd427"></a>Brasília, 28 de novembro de 2024
+
+<p linkname="txt_ea76a28f89ba4417792778dc0d6501f5" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_ea76a28f89ba4417792778dc0d6501f5" name="txt_ea76a28f89ba4417792778dc0d6501f5"></a>136º da República e 65º de Brasília
+
+<p linkname="txt_b1d0748f48864b2b99f377ca07bcda3b" style="font-weight:bold; margin-bottom:0px; text-align:center"><a class="linkname" id="txt_b1d0748f48864b2b99f377ca07bcda3b" name="txt_b1d0748f48864b2b99f377ca07bcda3b"></a>IBANEIS ROCHA
+
+<p linkname="txt_1cac1be0e1e543210dfcebc3073d86ec" style="color:#ff0000; text-align:right"><a class="linkname" id="txt_1cac1be0e1e543210dfcebc3073d86ec" name="txt_1cac1be0e1e543210dfcebc3073d86ec"></a>(*) Republicada em razão da correção da redação final, decorrente da inobservância de destaque do texto com objetivo de constituir projeto em separado aprovado pelo Plenário da Câmara Legislativa do Distrito Federal, conforme solicitação prevista na Mensagem Nº 175/2026-GP, da Presidência da CLDF, de 19 de agosto de 2026.
+
+
+<p style="text-align:right"><span style="color:#FF0000"><a href=https://www.sinj.df.gov.br/sinj/BaixarArquivoDiario.aspx?id_file=3867a7a1-fe12-3a9f-9950-a2b616c914c0 target='_blank'>Este texto não substitui o publicado no DODF nº 228, seção 1, 2 e 3 de 29/11/2024<span id='paginaEColuna'> p. 1, col. 1<a/></span><p style="text-align:right"><span style="color:#FF0000"><a href=https://www.sinj.df.gov.br/sinj/BaixarArquivoDiario.aspx?id_file=a4969467-f6a0-3198-a01e-d0ee71c3b023 target='_blank'>Este texto não substitui o publicado no DODF nº 217, seção 1, 2 e 3 de 24/11/2026<span id='paginaEColuna'> p. 1, col. 2<a/></span></div>
+        </div>
+
+        <script type="text/javascript">
+            (function (i, s, o, g, r, a, m) {
+                i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                    (i[r].q = i[r].q || []).push(arguments)
+                }, i[r].l = 1 * new Date(); a = s.createElement(o),
+                    m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+            })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+            ga('create', 'UA-20776101-1', 'auto');
+            ga('create', 'UA-90051523-1', 'auto', 'brlightTracker');
+            ga('send', 'pageview');
+            ga('brlightTracker.send', 'pageview');
+        </script>
+    </body>
+
+    </html>
