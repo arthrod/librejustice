@@ -1190,3 +1190,25 @@ def test_law_547_keeps_amended_tax_code_provisions_inside_article_1():
     assert re.findall(r"Art\. (\d+)", articles[0]["text"]) == [
         "1", "255", "256", "260", "263", "265", "266", "267", "268", "271",
     ]
+
+
+def test_law_550_keeps_both_annexes_and_the_later_attribution():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    digest = "cfbb64f96b6dc8d144ced5af608fc3b2c8e2e10d358669fe202964dea3ee9d27"
+    with gzip.open(archive / f"{digest}.gz", "rb") as capture:
+        _, number, date, articles, _, _ = extract(capture.read())
+
+    assert (number, date) == ("550", "1982-06-30")
+    assert [article["number"] for article in articles] == [
+        *map(str, range(1, 13)), "anexo-i", "anexo-ii",
+    ]
+    assert "Lei 699/83" not in articles[0]["text"]
+    assert articles[0]["editorial_notes"] == [
+        "Cargos serão extintos à medida que vagarem, de acordo com o art. 3º da Lei 699/83",
+    ]
+    assert "ANEXO I" not in articles[11]["text"]
+    assert "Perito Criminal Auxiliar | Categoria Única | 79.442,00 | 51" in articles[12]["text"]
+    assert "investigações necessárias à complementação dos exames periciais" in articles[13]["text"]
