@@ -3157,7 +3157,7 @@ captures:
     fetched_at: "2026-12-06T08:55:50.862401+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/legisla.json
-    sha256: ccd477be5b5edc6450fc88fdb4ed2b7122153d29a21fa14dbd113b2da45e8e63
+    sha256: 681014375be11ed6eff472a41d87879ae023b7087b320e6e6ce916498789feb4
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/sapl/am/legisla.json
@@ -3182,3 +3182,10 @@ captures:
     role: original_text
     url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/1965/10/10079
     fetched_at: "2026-12-06T09:02:06.892358+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/1692-legisla.html
+    sha256: 86d89c46d277ee99660d85aa4dbb708834af611768458e13187941cb2a2b7732
+    media_type: text/html
+    role: original_text
+    url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/1959/1/12179
+    fetched_at: "2026-12-06T09:03:08.077144+00:00"

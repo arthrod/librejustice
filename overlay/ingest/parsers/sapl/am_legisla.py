@@ -27,7 +27,7 @@ def _read_edition(uid, entry):
     end = paragraphs.index(entry["signature"], start)
     articles = []
     for paragraph in paragraphs[start:end]:
-        marker = re.match(r"Art\. (\d+)(?:º|\.) ", paragraph)
+        marker = re.match(r"Art\. (\d+)[º°.] ", paragraph)
         if marker:
             articles.append(start_article(marker[1], paragraph, []))
         else:
@@ -63,8 +63,9 @@ def apply_reviewed_edition(doc):
     articles, note = _read_edition(row["id"], entry)
     if "catalogue_date" in entry:
         doc.update(catalogue_date=row["data"], date=entry["date"], date_source="signed_original",
-                   publication_date=entry["publication_date"],
                    title=entry["heading"])
+    if "publication_date" in entry:
+        doc["publication_date"] = entry["publication_date"]
     doc.pop("metadata_only_reason")
     doc.update(articles=articles, text="\n".join(a["text"] for a in articles),
                availability="full_text", source_url=entry["url"], fetched_at=entry["fetched_at"],

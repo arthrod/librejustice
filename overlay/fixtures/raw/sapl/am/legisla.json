@@ -51,5 +51,16 @@
     "heading": "LEI N. º 295, DE 6 DE OUTUBRO DE 1965",
     "signature": "PALÁCIO DO GOVERNO DO ESTADO DO AMAZONAS, em Manaus, 6 de outubro de 1965.",
     "articles": 2
+  },
+  "1692": {
+    "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/1959/1/12179",
+    "sha256": "86d89c46d277ee99660d85aa4dbb708834af611768458e13187941cb2a2b7732",
+    "fetched_at": "2026-12-06T09:03:08.077144+00:00",
+    "number": "4",
+    "date": "1959-01-28",
+    "heading": "LEI N. º 4, DE 28 DE JANEIRO DE 1959",
+    "signature": "PALÁCIO DO GOVERNO DO ESTADO DO AMAZONAS, em Manaus,28 de janeiro de 1959.",
+    "articles": 4,
+    "publication_date": "1959-01-30"
   }
 }
