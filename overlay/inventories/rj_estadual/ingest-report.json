@@ -1,7 +1,7 @@
 {
   "source_id": "rj_estadual",
   "status": "partial",
-  "generated_at": "2026-12-06T17:31:22Z",
+  "generated_at": "2026-12-06T17:32:30Z",
   "total": 8218,
   "valid": 8218,
   "invalid": 0,
@@ -9,13 +9,13 @@
   "new": 8218,
   "updated": 0,
   "inventory_count": 8218,
-  "full_text": 539,
-  "metadata_only": 7679,
+  "full_text": 540,
+  "metadata_only": 7678,
   "failed": 0,
   "failed_records": [],
   "store_count": 8218,
-  "non_consolidated_count": 8201,
-  "non_consolidated": 8201,
+  "non_consolidated_count": 8200,
+  "non_consolidated": 8200,
   "core_set_total": 1,
   "core_set_present": 1,
   "missing_core_set": [],
@@ -43,10 +43,10 @@
         "canonical_id": "urn:lex:br;rio.de.janeiro:estadual:lei:1982-03-23;535"
       }
     ],
-    "records_sha256": "0060bb8c78b770f351cd40df8b44811e292dd982025dc6094c25deef675ebece",
+    "records_sha256": "289466c5e5fbe940de097caafcb14eb519c4770325c27ffbe3e3fd080411e064",
     "eligible_observed": 8218,
     "next_start": 8219
   },
-  "store_path": "/private/tmp/lj-rj-test-1154/test_normal_source_replays_cur0/partial/rj_estadual.jsonl",
+  "store_path": "/tmp/lj-rj-batch-1155/partial/rj_estadual.jsonl",
   "inventory_scope": "Numbered ordinary laws on the frozen ALERJ catalogue pages and verified individual originals. Pagination is incomplete. Excludes the unnumbered, undated placeholder."
 }
