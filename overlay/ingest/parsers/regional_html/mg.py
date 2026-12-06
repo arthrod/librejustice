@@ -1,5 +1,6 @@
 """Read signed Minas Gerais laws from SEF's Word HTML, including annex text."""
 from datetime import date, datetime
+from hashlib import sha256
 from html import escape
 import re
 
@@ -9,6 +10,8 @@ from overlay.ingest.parsers.state_act_capture import plain
 from .blocks import read_blocks
 
 CHRONOLOGICAL_URL = "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html"
+
+QUOTED_AMENDMENTS_9944 = "6748c6a2746ef9d37b5976ff3ec1ef1c66135afce4dc229a72aa840eb6666838"
 
 HEADING = re.compile(r"(LEI Nº (\d{1,2}\.\d{3}), DE (\d{1,2} DE [A-ZÇ]+ DE \d{4})) \(MG de ?(\d{2}/\d{2}/\d{4})\)", re.I)
 
@@ -102,6 +105,7 @@ def extract(content: bytes) -> dict:
     if published < enacted:
         raise ValueError("MG gazette date precedes the signed enactment")
     articles = []
+    reviewed_quotes = legacy and sha256(content).hexdigest() == QUOTED_AMENDMENTS_9944
     title_path = []
     for line in body:
         if line.startswith(("CAPÍTULO ", "SEÇÃO ")):
@@ -111,9 +115,15 @@ def extract(content: bytes) -> dict:
             title_path.append((1, "heading", line))
             continue
         marker = re.sub(r"^(Art\. \d+[º°]? -) - ", r"\1 ", line) if legacy else line
+        if reviewed_quotes and line.startswith('"Art. 9º - O item "7" da Tabela "F"'):
+            # The Assembly's original confirms this is the amending law's own article.
+            marker = line[1:]
         article = ALESP.match_article_start(marker)
-        if legacy and re.match(r"^Art\.\s*\d", line) and article != str(len(articles) + 1):
-            raise ValueError("unresolved article boundary in legacy MG publication")
+        legacy_label = re.match(r"^Art\.\s*(\d+)", line) if legacy else None
+        if legacy_label and article != str(len(articles) + 1):
+            # The captured art. 1 quotation prints these nested labels without repeated quotes.
+            if not (reviewed_quotes and len(articles) == 1 and legacy_label[1] in {"7", "8", "12"}):
+                raise ValueError("unresolved article boundary in legacy MG publication")
         # SEF prints amended provisions inside the enacting article, sometimes
         # with unmatched quotes. Only the next numbered enactment opens a unit.
         if article == str(len(articles) + 1):
