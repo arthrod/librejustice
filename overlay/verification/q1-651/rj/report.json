@@ -1,0 +1,157 @@
+{
+  "tiers": {
+    "A": {
+      "population": 225,
+      "selected": 225,
+      "statuses": {
+        "both_missing": 211,
+        "missing_fresh_text": 14
+      },
+      "compared": 0,
+      "with_historical_text": 14,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    },
+    "B": {
+      "population": 0,
+      "selected": 0,
+      "statuses": {},
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    },
+    "C": {
+      "population": 0,
+      "selected": 0,
+      "statuses": {},
+      "compared": 0,
+      "with_historical_text": 0,
+      "with_fresh_text": 0,
+      "mismatch_fraction_of_compared": null
+    }
+  },
+  "strata": [
+    {
+      "tier": "A",
+      "decade": 0,
+      "kind": "lei",
+      "population": 1,
+      "selected": 1,
+      "statuses": {
+        "both_missing": 1
+      }
+    },
+    {
+      "tier": "A",
+      "decade": 1970,
+      "kind": "lei",
+      "population": 224,
+      "selected": 224,
+      "statuses": {
+        "both_missing": 210,
+        "missing_fresh_text": 14
+      }
+    },
+    {
+      "tier": "B",
+      "decade": 0,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "B",
+      "decade": 1970,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 0,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    },
+    {
+      "tier": "C",
+      "decade": 1970,
+      "kind": "lei",
+      "population": 0,
+      "selected": 0,
+      "statuses": {}
+    }
+  ],
+  "draw_sha256": "5c8624f31e7db842e57805acd0f699ce1f55533bf24cbc7150eb69e9dd30f902",
+  "frame_sha256": "8003c88ab86d241656c25add9a78ea3930cbaf891932092930d26b32238ec429",
+  "historical_input_sha256": {
+    "rj_estadual.yaml": "3e842dc9c803a6a88ebd43052d924c493f0a34ad441bd91d639c1d78a2f2ff08"
+  },
+  "source": "rj",
+  "inventory_scope": {
+    "complete": false,
+    "next_start": 225,
+    "pages": [
+      1,
+      15,
+      29,
+      43,
+      57,
+      71,
+      85,
+      99,
+      113,
+      127,
+      141,
+      155,
+      169,
+      183,
+      197,
+      211
+    ],
+    "count": 225,
+    "overlapping_rows": 15,
+    "counts_by_year": {
+      "1975": 18,
+      "1976": 92,
+      "1977": 72,
+      "1978": 42,
+      "unknown": 1
+    },
+    "scope": "Captured ALERJ ordinary-law index pages in ascending publisher order.",
+    "inventory_count": 225,
+    "page_sha256": {
+      "1": "11b61cb5fec1d8202f9e53f3de73e0c5ed190d15cd57d3d7b22ccaed469658a3",
+      "15": "de9aecd794f8b57da7e4d12b8bd6e70899ee83cf26b00f802661343ca376440a",
+      "29": "25b038fd5524ce9e381c22e91aa382187f2ff9a6732bd6cacbb4f50de2c707a8",
+      "43": "ebe707f5531d99831b85fedef013fba71dfe5a6e0fb825261dbecbc108deb94b",
+      "57": "d5ce75599c4dfeaff58d1ebad1a102ada062a35964dc4ebff6c5da68d1c6351f",
+      "71": "549abf2511557304b703e49954ba5c4611930ea6c8fcf381f74689de1768c732",
+      "85": "eae93aa04e0ce447015d3d2d9b99f545ceb7752306de6e14de9ee2f8387ab1f1",
+      "99": "220e848229216f43584b96b3e582113d8cdda6c79dd32363ace6937d87c318a4",
+      "113": "7e2e2e9ef5fda2c94e09d56900f83143d3c024fd4cc176d8bc7ff688b5a41ca8",
+      "127": "d9fd3e7948487a318d7177b7b32ee16622fb03f929a514eb5fd9492112757174",
+      "141": "82489167a31d857950c83e8cabb53812cd7aa5a51dafa9989ae6eef8439ff5c2",
+      "155": "df2b3a69aecc5c36a3d0886ba2295f7220cbf70c6f4580615dd976200d3af9c9",
+      "169": "6931d67c8892dd5a5c07c9d036e81a8717240ed9513bfcad1981e2e4d77b74d8",
+      "183": "04215162842022a13488dcd57fde4bcd42ee626bd4ad1ccf892836ec1e369c16",
+      "197": "5ff17108d478551c0e77dcf550f743eaee5cbf8bc3e173de32fa5a367a54bd05",
+      "211": "2427e5df858bce615f198094dceb129a60d8d16fb9fe96c46028e30ed7a488a4"
+    },
+    "summary_sha256": "00522b8fd965cff77917c0336f8852f87f3a1f86f984d4ebd75ffc9a44bc4939"
+  },
+  "seed": "librejustice-q1-651-v1",
+  "size_per_tier": 400,
+  "algorithm": "alesp_sample.sample",
+  "schema_version": 1,
+  "sample_sha256": "02c1dabc876baef6c094135970a3c4840a8a2f4211ab15643c1f1d5db8e2759b",
+  "inventory_count": 225,
+  "historical_baseline": "repository frozen publisher replay",
+  "observations_supplied": false,
+  "since": null,
+  "until": null
+}

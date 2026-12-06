@@ -1,0 +1,60 @@
+{
+  "request": {
+    "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1973/1513/1513_texto_integral.doc",
+    "started": 1796534452.20122,
+    "finished": 1796534453.1581178,
+    "http_status": 200
+  },
+  "receipt": {
+    "bytes": 23040,
+    "content_type": "application/msword",
+    "fetched_at": "2026-12-06T05:20:53.155717+00:00",
+    "finished": 1796534453.1557171,
+    "http_status": 200,
+    "id": 1513,
+    "sha256": "b4adc73fe688899c444863e513744578eb82a64bfb39ff773a2d1f662b9bb201",
+    "started": 1796534452.20122,
+    "status": "captured",
+    "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1973/1513/1513_texto_integral.doc"
+  },
+  "response": {
+    "bytes": 23040,
+    "content_type": "application/msword",
+    "fetched_at": "2026-12-06T05:20:53.155717+00:00",
+    "finished": 1796534453.1557171,
+    "http_status": 200,
+    "sha256": "b4adc73fe688899c444863e513744578eb82a64bfb39ff773a2d1f662b9bb201",
+    "started": 1796534452.20122,
+    "url": "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1973/1513/1513_texto_integral.doc"
+  },
+  "text": "LEI N. 502, DE 3 DE SETEMBRO 1973\n\n\n                                                    “Autoriza o Poder Executivo a abrir no corrente\n                                                    exercício, ao orçamento         vigente, o crédito\n                                                    especial de Cr$ 3.762.000,00.”\n\n\n             O GOVERNADOR DO ESTADO DO ACRE\n\n\n             FAÇO SABER que o Poder Legislativo decreta e eu sanciono a seguinte Lei:\n\n\n             Art. 1º Fica o Poder Executivo autorizado a abrir, no corrente exercício, ao Orçamento\nvigente o crédito especial de Cr$ 3.762.000,00 (três milhões, setecentos e sessenta e dois mil cruzeiros),\ndestinado à execução das obras especificadas no anexo único à presente Lei.\n\n\n             Art. 2º Os recursos necessários à execução desta Lei serão obtidos na conformidade do art.\n43, § 1º da Lei n. 4.320, de 17 de março de 1964.\n\n\n             Art. 3º Esta Lei entrará em vigor na data de sua publicação, revogadas as disposições em\ncontrário.\n\n\n             Rio Branco, 3 de setembro de 1973, 85º da República, 71º do Tratado de Petrópolis\ne 12º do Estado do Acre.\n\n\n                                 FRANCISCO WANDERLEY DANTAS\n                                    Governador do Estado do Acre\n\n\n\n\n                                             ANEXO ÚNICO\n\n\n                                                                                                         1\n\f           2.14 - SECRETARIA DE OBRAS E SERVIÇOS PÚBLICOS\n           2.14.03 - DEPARTAMENTO DE OBRAS\n           2.14.03.01. 06.1. 49 - Conclusão do Fórum Barão de Rio Branco\n\n\n                                                                                                     Cr$ 1,00\n           4.0.0.0 - DESPESAS DE CAPITAL\n           4.1.0.0 - INVESTIMENTOS\n           4.1.1.0 - Obras Públicas\n           4.1.1.3 - Prosseguimento e conclusão de obras....................... 60.000\n\n\n           2.14.03.01.07.1.50 - Construção do Posto fiscal de Sena Madureira\n\n\n           4.0.0.0 - DESPESAS DE CAPITAL\n           4.1.0.0 - INVESTIMENTOS\n           4.1.1.0 - Obras Públicas\n           4.1.1.2 - Início de Obras ...................................................... 50.000\n\n\n           2.14.03.08.04.1.51 - Melhoria e Ampliação de Prédio Escolares em Rio Branco e\nSena Madureira.\n\n\n           4.0.0.0 - DESPESAS DE CAPITAL\n           4.1.0.0 - INVESTIMENTOS\n           4.1.1.0 - Obras Públicas\n           4.1.1. 2 - Início de Obras................................................... 240.000\n\n\n           2.14.03.11.12.1.52 - Conclusão do Motel de Xapuri.\n\n\n           4.0.0. 0 - DESPESAS DE CAPITAL\n           4.1.0.0 - INVESTIMENTOS\n           4.1.1.0 - Obras Públicas\n           4.1.1.3 - Prosseguimento e conclusão de Obras................... 100.000\n\n\n           2.14.03.12.05.1.53 - Conclusão do Hospital de Sena Madureira.\n\n\n\n\n           4.0.0.0 - DESPESAS DE CAPITAL\n           4.1.0.0 - INVESTIMENTOS\n           4.1.1.0 - Obras Públicas\n\n\n                                                                                                                2\n\f             4.1.1.3 - Prosseguimento e conclusão de Obras.............................200.000\n             2.14.03.13.07.1.54 - Execução de Obras de melhoria nas Pistas de Pouso de Tarauacá e Feijó.\n\n\n             4.0.0.0 - DESPESAS DE CAPITAL\n             4.1.0.0 - INVESTIMENTOS\n             4.1.1.0 - Obras Públicas\n             4.1.1.2 - Início de Obras\n                            a) para a pista de pouso de Tarauacá...............................360.000\n                            b) para a pista de pouso de Feijó.....................................100.000\n\n\n             2.14.03.013.07.1.55 - Conclusão da Estação de Passageiros do Aeroporto Internacional, de\nRio Branco\n\n\n             4.0.0.0 - DESPESAS DE CAPITAL\n             4.1.0.0 - INVESTIMENTOS\n             4.1.1.0 - Obras Públicas\n             4.1.1.3 - Prosseguimento e conclusão de Obras.....................1.052.000\n\n\n             2.14.03.13.04.1.48 - Execução de Obras de Melhoramento da Ponte sobre o Rio Acre\n\n\n             4.0.0.0 - DESPESAS DE CAPITAL\n             4.1.0.0 - INVESTIMENTOS\n             4.1.1.0 - Obras Públicas\n             4.1.1.3 - Prosseguimento e conclusão de Obras.......... ......... 1.600.000\n             TOTAL ............................................................................ 3.762.000\n\n\n\n\n                                                                                                            3\n\f",
+  "page_sha256": "b9fb6993139bb8a5219548cc74ce142c8190bac5ef3356411cfd9f53609e0e8e",
+  "page": 33,
+  "visual_review": {
+    "method": "visual comparison of all rendered original pages and extracted text",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "heading": "LEI N. 502, DE 3 DE SETEMBRO 1973",
+    "issuer": "O GOVERNADOR DO ESTADO DO ACRE",
+    "closing": "FRANCISCO WANDERLEY DANTAS",
+    "article_count": 3,
+    "annex": "ANEXO ÚNICO",
+    "budget_items_cruzeiros": [
+      60000,
+      50000,
+      240000,
+      100000,
+      200000,
+      360000,
+      100000,
+      1052000,
+      1600000
+    ],
+    "total_cruzeiros": 3762000,
+    "render_sha256": "c18f2a224d1f670514c8c748e59336885c99c670a257e89027e448e30d9497b9",
+    "text_sha256": "1dfd3cff0b482ef4a929fb77d5ab67dd9bd4aa676cd89ac94b5281db3e89a6de"
+  }
+}

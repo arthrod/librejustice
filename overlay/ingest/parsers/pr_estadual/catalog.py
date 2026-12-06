@@ -13,15 +13,20 @@ from overlay.ingest.parsers.federal.official_sources import _parse_pt_date_parts
 from overlay.ingest.parsers.pr_estadual.inventory import annual_records
 
 
-def metadata(aid, row, receipt, manifest):
+def law_identity(title):
     heading = re.fullmatch(r"Lei\s+([\d.]+)\s*-\s*(\d{1,2})[º°]?\s+de\s+(\w+)\s+de\s+(\d{4})[./]?(?:\s*-\s*REPUBLICADA)?",
-                           row["title"], re.I)
+                           title, re.I)
     if not heading:
         raise ValueError("unrecognized published law heading")
     date = _parse_pt_date_parts(heading[2], heading[3], heading[4])
     if date is None:
         raise ValueError("invalid published law date")
     number = heading[1].replace(".", "")
+    return date, number
+
+
+def metadata(aid, row, receipt, manifest):
+    date, number = law_identity(row["title"])
     doc = {
         "id": f"urn:lex:br;parana:estadual:lei:{date};{number}",
         "source_id": manifest["source_id"], "jurisdiction": manifest["jurisdiction"],
@@ -41,12 +46,7 @@ def metadata(aid, row, receipt, manifest):
     return doc
 
 
-def parse_catalog(archive, manifest, parse_act):
-    query = manifest["index_count_query"]
-    ledger = (REPO_ROOT / query["receipt_path"]).read_bytes()
-    if hashlib.sha256(ledger).hexdigest() != query["receipt_sha256"]:
-        raise ValueError("Paraná annual receipt ledger digest mismatch")
-    ledger = json.loads(ledger)
+def read_annual_catalog(archive, ledger):
     expected = {year + ".html" for year in ledger["years"]}
     rows = {}
     conflicts = set()
@@ -71,6 +71,16 @@ def parse_catalog(archive, manifest, parse_act):
     if len(rows) != ledger["unique_portal_ids"]:
         raise ValueError("Paraná distinct portal count disagrees with source ledger")
 
+    return rows, conflicts
+
+
+def parse_catalog(archive, manifest, parse_act):
+    query = manifest["index_count_query"]
+    ledger = (REPO_ROOT / query["receipt_path"]).read_bytes()
+    if hashlib.sha256(ledger).hexdigest() != query["receipt_sha256"]:
+        raise ValueError("Paraná annual receipt ledger digest mismatch")
+    ledger = json.loads(ledger)
+    rows, conflicts = read_annual_catalog(archive, ledger)
     act, = parse_act(REPO_ROOT / query["capture"]["path"], manifest)
     act_id = parse_qs(urlsplit(act["source_url"]).query)["codAto"][0]
     if act_id not in rows:
