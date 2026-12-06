@@ -74,7 +74,16 @@ class Host:
             if (base / "DENIED.json").exists():
                 raise PermissionError(f"publisher stop recorded in {base}/DENIED.json")
         if self.pending.exists():
-            raise RuntimeError(f"unresolved attempt: inspect {self.pending} before restart")
+            attempt = load(self.pending)
+            path = self.evidence / "responses" / (digest(attempt["url"].encode()) + ".json")
+            receipt = load(path) if path.exists() else {}
+            if any(receipt.get(k) != attempt[k] for k in ("url", "started")):
+                raise RuntimeError(f"unresolved attempt: inspect {self.pending} before restart")
+            # The atomic response commit proves that the server finished. A crash
+            # between that commit and the clock update must not reset the delay.
+            save(self.clock_path, dict(finished=receipt["finished"],
+                                       interval=max(60, attempt["interval"])))
+            self.pending.unlink()
 
     def request(self, url, *, max_bytes=MAX_BYTES):
         self.available()
@@ -90,7 +99,7 @@ class Host:
             deadline = max(deadline, finished + max(self.interval, interval))
         time.sleep(max(0, deadline - time.time()))
         started = time.time()
-        save(self.pending, dict(url=url, started=started))
+        save(self.pending, dict(url=url, started=started, interval=self.interval))
         try:
             try:
                 response = self.open(Request(url, headers={"User-Agent": STATE_USER_AGENT}), timeout=90)
@@ -310,7 +319,7 @@ def main():
         parser.error("limit must be between 1 and 2366")
     root = args.root.resolve()
     if not root.is_relative_to(DATA.resolve() / "ac-tier-a"):
-        parser.error("generation must be under ~/ _data/librejustice/ac-tier-a".replace("~/ ", "~/"))
+        parser.error("generation must be under ~/_data/librejustice/ac-tier-a")
     acquire(root, args.limit, policy_only=args.policy_only, approve=args.approve_policy)
 
 
