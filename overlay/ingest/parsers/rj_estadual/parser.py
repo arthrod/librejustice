@@ -365,6 +365,12 @@ def extract(body):
             '<b>Art. 1º</b><font color="#0000FF" face="Arial"> Fica instituído', 1,
         ).replace('<b><font face="Arial">Art. 3</font></b><font face="Arial">º -',
                   '<b><font face="Arial">Art. 3º</font></b><font face="Arial"> -', 1)
+    if digest == PAYROLL_LEVELING_680:
+        # The leading asterisk labels the editorial note, not the article.
+        content = content.replace(
+            '<b><font color="#FF0000" face="Arial">*</font></b><b><font face="Arial">Art. 6º -',
+            '<b><font face="Arial">Art. 6º -', 1,
+        )
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -547,6 +553,12 @@ def extract(body):
                 article.update(text=" ".join(GAZETTE_CORRECTION.sub("", text).split()),
                                editorial_notes=notes)
         articles.append(article)
+    if digest == PAYROLL_LEVELING_680:
+        sixth = articles[5]
+        wording, marker, note = sixth["text"].partition(" *Lei 711/83")
+        if not marker:
+            raise ValueError("missing source note in ALERJ Law 680")
+        sixth.update(text=wording, editorial_notes=[marker.strip() + note])
     if digest == POLICE_MEDALS_455:
         # ALERJ prints both additions and their attributions outside bold article markers.
         third = articles[2]
@@ -676,7 +688,10 @@ BUDGET_1980_CAPTURE = "fe87b291852f1e9203dc9f006d2ec2444f71bcd2f1c8868f9ef0c0283
 OPTICAL_RETAIL_652 = "207bc767192dc90208257e9ea8ac1223181f83454a54f1c93b4a085708be250c"
 RED_MANTLES_654 = "88324e42e2201181728a9d060c2ec7963c51c536d29a657adadeca709868bf1b"
 CIVIL_SERVICE_PAY_657 = "f90b48107fa27098b0db35dd82c4c76b5d0be57f42e908a7fb18285c94075237"
+PAYROLL_LEVELING_680 = "f04560468cf7103477ab21d7a4f9429793c466b3590b1053bc19375fb296e536"
+
 SIGNED_DATES = {
+    PAYROLL_LEVELING_680: "1983-11-08",
     "bb665fb90811911de400d468dbce586dd611bd0facfb2a49245a9e5748ae1ec6": "1983-07-21",
     "9c28bbc7fbe86a5f37a39e47cc749baa9608020e820c964cb3b564608e74a6af": "1983-05-23",
     "69ebe9a077a6f260dd9969fbdbf7fcd8cde72c543b35924f6fcbf63adb472bbe": "1983-06-15",
@@ -1176,6 +1191,9 @@ def parse(raw_input, manifest):
         if digest == CIVIL_SERVICE_PAY_657:
             clause = doc["articles"][-1]["text"].partition(", independentemente de qualquer apostila")[0]
             doc.update(publication_clause([{"text": clause.replace("a partir de", "a contar de", 1)}], publication))
+        if digest == PAYROLL_LEVELING_680:
+            opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas")
+            doc.update(publication_clause([{"text": opening}], publication))
         if digest == PROSECUTOR_FINANCE_624:
             # Article 7 follows the fixed commencement date with a separate repeal.
             opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas as disposições em contrário")
