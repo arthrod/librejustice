@@ -1034,7 +1034,10 @@ def parse(raw_input, manifest):
                 "O fecho indica 21 de dezembro de 1982."
             ),
         )
-    if digest == "47d0e1afb9003c4c4fec0a0a2a20ab190459e9741fce8cf016b5a823ddac4bc6":
+    if digest in {
+        "47d0e1afb9003c4c4fec0a0a2a20ab190459e9741fce8cf016b5a823ddac4bc6",
+        "03db617a430d8462520c2f4b042633950cb982d662c79a13ff05d2473a901403",
+    }:
         doc.update(
             date_source="publisher_heading", printed_signature_date="1982-12-27",
             publisher_edition_note=(
