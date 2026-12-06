@@ -3,6 +3,11 @@
     "publisher_id": "c7e51f4c4d1436460325658300705989",
     "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/c7e51f4c4d1436460325658300705989?OpenDocument",
     "sha256": "53de98c49faac0db4db06aa050bd9d9e20572ecb8fd6ef149ca3d5430ebc5727",
-    "reason": "ambiguous ALERJ article boundaries"
+    "reason": "ambiguous ALERJ article boundaries",
+    "publication_date": "1982-05-31",
+    "capture_path": "unresolved-blobs/53de98c49faac0db4db06aa050bd9d9e20572ecb8fd6ef149ca3d5430ebc5727.gz",
+    "missing_text": "Article 1 announces replacement wording for Article 2 § 2 of Law 508/1981. The ALERJ edition gives the Article 2 caput, then a dot leader, with no separate § 2 wording.",
+    "recovery_source": "Diário Oficial do Estado do Rio de Janeiro, edição de 31 de maio de 1982 (data da ficha técnica da ALERJ).",
+    "archive_contact_url": "https://portal.ioerj.com.br/atendimento/"
   }
 ]
