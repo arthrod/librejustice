@@ -1,0 +1,16 @@
+source_id: es_constitutions
+url: fixture://overlay/inventories/constitutions/ES
+inventory_scope: Retained constitutional edition observations in ES. The publisher's total inventory is unknown.
+format: edition_receipts
+parser: constitutional_editions
+jurisdiction: br.es.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms for the edition remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:es_constitutions:constituicao_estadual:1989-10-05;39212295e585602282aff0cea59673f0b094cded2198ce3436a2bd34853bb677
+index_count_query:
+  receipts:
+    receipt.json: cea6bf70186d3217cdbdab7355b5f722b516f305cdf6f6df6872902ac1ca3c8a
+schema_version: "1.1.0"

@@ -1,0 +1,16 @@
+source_id: sc_constitutions
+url: fixture://overlay/inventories/constitutions/SC
+inventory_scope: Retained constitutional edition observations in SC. The publisher's total inventory is unknown.
+format: edition_receipts
+parser: constitutional_editions
+jurisdiction: br.sc.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms for the edition remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:sc_constitutions:constituicao_estadual:1989-10-05;b0fb4d96e635b2c3dbdb51f4b5169748eadfca02f585b27190d217339b9c7dd8
+index_count_query:
+  receipts:
+    receipt.json: 5660dcf922381bf0d2a4f41f8b02ff7eac24a942445776eff1a69a37fdf2214f
+schema_version: "1.1.0"
