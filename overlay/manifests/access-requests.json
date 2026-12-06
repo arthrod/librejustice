@@ -1,0 +1,35 @@
+[
+  {
+    "id": "lexml",
+    "jurisdiction": "BR",
+    "publisher": "Senado Federal — Projeto LexML",
+    "contact": "lexml@senado.gov.br",
+    "contact_source": "https://github.com/lexml",
+    "subject": "Consulta sobre acesso em lote aos metadados de legislação do LexML",
+    "sent_date_utc": "2026-12-06",
+    "status": "sent",
+    "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7451543365"
+  },
+  {
+    "id": "ales",
+    "jurisdiction": "ES",
+    "publisher": "Assembleia Legislativa do Espírito Santo — Diretoria de Documentação e Informação",
+    "contact": "ddi@al.es.gov.br",
+    "contact_source": "https://cartadeservicos.al.es.gov.br/carta-de-servico/servico/16/consulta-a-legislacao-estadual",
+    "subject": "Acesso ao acervo de legislação estadual do Espírito Santo",
+    "sent_date_utc": "2026-12-06",
+    "status": "sent",
+    "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7451543365"
+  },
+  {
+    "id": "casa-civil-rs",
+    "jurisdiction": "RS",
+    "publisher": "Casa Civil do Rio Grande do Sul — Departamento de Informações Oficiais",
+    "contact": "informacoes-oficiais@casacivil.rs.gov.br",
+    "contact_source": "https://rs.gov.br/carta-de-servicos/servicos?servico=2603",
+    "subject": "Consulta sobre o acervo de atos oficiais do Rio Grande do Sul",
+    "sent_date_utc": "2026-12-06",
+    "status": "sent",
+    "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7451543365"
+  }
+]
