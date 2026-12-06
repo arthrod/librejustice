@@ -69,7 +69,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
     cli("docker", "network", "create", "--internal", edge)
     edge_override = root / "edge.json"
     edge_override.write_text(json.dumps({"networks": {"default": {"external": True, "name": edge}}}))
-    model = ["docker", "compose", "-p", prefix + "-model", "-f", str(repository / "overlay/release/proxy.yml"),
+    model = ["docker", "compose", "--profile", "embed", "-p", prefix + "-model", "-f", str(repository / "overlay/release/proxy.yml"),
              "-f", str(edge_override)]
     generations = []
     try:
