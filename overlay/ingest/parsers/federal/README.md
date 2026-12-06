@@ -92,3 +92,19 @@ catalogue, HTML, PDF and OCR. Reviewed passages identify individual annex pages
 and preserve a separately published correction as a separate source. The
 snapshot reports how many archived PDFs have OCR and how many unresolved acts
 already have a Presidency facsimile.
+
+### Senate annual inventory (Plan 2)
+
+To freeze official annual lists and each listed act's publication and amendment references, run from the repository root:
+
+```sh
+python -m overlay.ingest.parsers.federal.senate_inventory /data/senate/run-1 --start 1889 --end 2026 --contact "$JL_PUBLISHER_CONTACT"
+```
+
+Supply the project's monitored contact email for collection. The client checks the publisher's robots rules, spaces requests at least one second apart, and stops on denial or an HTTP failure. Repeat the command with the same directory to resume. A completed generation replays without network access and verifies original response hashes, output bytes and counts. Offline replay also works by omitting `--contact`.
+
+A fresh collection uses a new directory. Supply `--previous /data/senate/run-1` with the same year range for a JSONL diff of added, removed, changed and recaptured act IDs. The manifest `inventory.json` appears after every requested year and its details succeed. Annual totals count distinct Senate IDs. The raw count and duplicate ID counts are retained alongside type and tier totals. Evidence for each annual response and act detail is retained under `captures/` and `blobs/`.
+
+Nine annual list responses from the December 2026 survey are archived in [the Senate sample](../../../inventories/federal/senate/summary.json). They contain 15,123 publisher rows for 15,076 distinct Senate IDs. The years are 1891, 1920, 1946, 1970, 1990, 2005, 2015, 2020 and 2025. Each ZIP member contains the original response bytes. The summary includes hashes, request URLs, the publisher's version string and per-year duplicate IDs. These are annual list counts. Complete detail retrieval and enumeration of the other years remain open.
+
+Use `--annual-sample` to reuse these historical annual lists during a freeze. Other missing captures, including each act’s detail, still require either the matching local receipt or identified network collection. Omit the flag to collect new lists.

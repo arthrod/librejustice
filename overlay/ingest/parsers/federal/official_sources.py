@@ -537,6 +537,35 @@ def _extract_senado_publication_date(doc_el: ET.Element | None) -> str | None:
     return None
 
 
+def _act_commencement(articles, publication_date, doc_type):
+    """Read a standalone, unqualified act-wide clause from a numbered article."""
+    if not publication_date:
+        return None
+    clauses = []
+    for article in articles:
+        if re.search(r"\b(?:anexo|regulamento|apêndice)\b", article.get("title_path", ""), re.I):
+            continue
+        text = article["text"]
+        if re.search(r"\bentra(?:rá)? em vigor\b", text, re.I):
+            clauses.append(" ".join(text.split()).lower())
+    if len(clauses) != 1:
+        return None
+    clause = re.fullmatch(
+        r"art\.\s*\d+[º°o]?\s*[.\-]?\s*(?:esta lei|este (?:código|decreto)) "
+        r"entra(?:rá)? em vigor (?:na data de sua publicação|"
+        r"(?:dentro de |após )(\d{1,3}|cento e oitenta) dias a contar de sua publicação)\.",
+        clauses[0],
+    )
+    if not clause:
+        return None
+    is_decree = "este decreto" in clauses[0]
+    if (is_decree and doc_type != "decreto") or (not is_decree and doc_type not in {"lei", "lei.complementar"}):
+        return None
+    days = clause[1] or "0"
+    offset = 180 if days == "cento e oitenta" else int(days)
+    return (date.fromisoformat(publication_date) + timedelta(days=offset)).isoformat()
+
+
 def _extract_dou_publication_date(html_or_text: str) -> str | None:
     plain = re.sub(r"<[^>]+>", " ", html_lib.unescape(html_or_text))
     plain = re.sub(r"\s+", " ", plain)
@@ -940,6 +969,14 @@ def parse_senado_document(
     }
     if pub_date is not None:
         doc["publication_date"] = pub_date
+    if doc_el is not None:
+        original_date = next((
+            _parse_ddmmyyyy(pub.findtext("data"))
+            for pub in doc_el.findall(".//publicacao")
+            if (pub.findtext("tipo") or "").strip() == "PUB"
+        ), None)
+        if commencement := _act_commencement(articles, original_date, doc_type):
+            doc["commencement_date"] = commencement
     return doc
 
 

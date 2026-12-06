@@ -19,12 +19,15 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+from overlay.ingest.core.state_adapter import STATE_USER_AGENT
 from overlay.ingest.core.runner import (
     FailedRecord,
     IncompleteInventoryError,
     InventoryResult,
     now_iso_utc,
 )
+
+from .strike import StrikeMarkup
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
@@ -103,7 +106,13 @@ _CLOSING_RE = re.compile(
     re.IGNORECASE,
 )
 
-_STRIKE_TAGS = frozenset({"s", "strike", "del"})
+_REPEALED_ARTICLE = re.compile(
+    r"^(?:Artigo|Art\.?)\s*\d+(?:\.?[º°o])?(?:-[A-Z]+)?\s*[.–—-]?\s*"
+    r"(?:\(?Revogad[oa](?:\s+pel[ao]\s+[^)]+)?[.)]*|"
+    r"[^§\n]+?\s*\(Revogad[oa]\s+pel[ao]\s+[^)]+\)\.?)$",
+    re.I,
+)
+_ANNEX_LABEL = re.compile(r"^(ANEXO(?:\s+(?:[IVXLCDM]+|[0-9]+|[ÚU]NICO))?)(?:\n|$)", re.I)
 _EM_TAGS = frozenset({"em", "i"})
 _BLOCK_TAGS = frozenset({"p", "div", "dir", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr"})
 _SKIP_TAGS = frozenset({"script", "style", "noscript", "nav", "header", "footer"})
@@ -229,8 +238,10 @@ def _build_urn(
 
     clean_dt = re.sub(r"[^a-z0-9._-]", "", doc_type.lower()) or "norma"
     clean_num = re.sub(r"[^a-z0-9._-]", "", number.replace(".", "").lower())
+    if id_norma and clean_num in {"", "0", f"seq-alesp-{id_norma}"}:
+        return f"urn:jl:sp_estadual:{clean_dt}:{date_str};seq-alesp-{id_norma}"
     if not clean_num:
-        clean_num = f"seq-alesp-{id_norma}" if id_norma else "0"
+        clean_num = "0"
     candidate = f"urn:lex:br;sao.paulo:estadual:{clean_dt}:{date_str};{clean_num}"
     if LEXML_URN_RE.fullmatch(candidate):
         return candidate
@@ -284,7 +295,7 @@ def fetch_bytes_with_retry(url: str, *, retries: int = 3, timeout: int = 25) -> 
             req = urllib.request.Request(
                 url,
                 headers={
-                    "User-Agent": "Mozilla/5.0 (compatible; JusticaLivre/1.0)",
+                    "User-Agent": STATE_USER_AGENT,
                     "Accept": "*/*",
                 },
             )
@@ -400,7 +411,7 @@ class _AlespHTMLParser(HTMLParser):
         self._capture_meta_buf: list[str] = []
 
         self._skip_stack: list[str] = []
-        self._strike_depth = 0
+        self.strikes = StrikeMarkup()
         self._em_depth = 0
         self._cur_tag: str | None = None
         self._op_buf: list[str] = []
@@ -418,6 +429,7 @@ class _AlespHTMLParser(HTMLParser):
         t = tag.lower()
         attr_map = {k.lower(): (v or "") for k, v in attrs}
         elem_id = attr_map.get("id", "")
+        self.strikes.start(t, attr_map)
 
         if self._scope_id is not None:
             if self._scope_depth is not None:
@@ -474,10 +486,7 @@ class _AlespHTMLParser(HTMLParser):
         if not self._in_scope():
             return
 
-        if t in _STRIKE_TAGS:
-            self._strike_depth += 1
-            self.has_strike_tags = True
-            return
+        self.has_strike_tags |= self.strikes.struck
         if t in _EM_TAGS:
             self._em_depth += 1
             return
@@ -485,12 +494,14 @@ class _AlespHTMLParser(HTMLParser):
         if t in _BLOCK_TAGS:
             self._flush()
             self._cur_tag = t
+        elif t in {"td", "th"}:
+            self.handle_data(" ")
         elif t == "br":
             if self.paragraph_breaks:
                 self._flush()
                 self._cur_tag = "p"
                 return
-            if self._strike_depth > 0:
+            if self.strikes.struck:
                 self._struck_buf.append("\uE000")
             else:
                 self._op_buf.append("\uE000")
@@ -525,15 +536,13 @@ class _AlespHTMLParser(HTMLParser):
                 idx = len(self._skip_stack) - 1 - self._skip_stack[::-1].index(t)
                 del self._skip_stack[idx:]
         elif self._in_scope():
-            if t in _STRIKE_TAGS:
-                if self._strike_depth > 0:
-                    self._strike_depth -= 1
-            elif t in _EM_TAGS:
+            if t in _EM_TAGS:
                 if self._em_depth > 0:
                     self._em_depth -= 1
             elif t in _BLOCK_TAGS:
                 self._flush()
 
+        self.strikes.end(t)
         if self._scope_id is not None and self._scope_depth is not None:
             self._scope_depth -= 1
             if self._scope_depth <= 0:
@@ -545,9 +554,11 @@ class _AlespHTMLParser(HTMLParser):
             self._title_buf.append(data)
         if self._capture_meta_id is not None:
             self._capture_meta_buf.append(data)
+        if self._skip_stack and self._skip_stack[-1] == "style":
+            self.strikes.stylesheet(data)
         if self._skip_stack or not self._in_scope():
             return
-        if self._strike_depth > 0:
+        if self.strikes.struck:
             self._struck_buf.append(data)
         else:
             self._op_buf.append(data)
@@ -783,10 +794,27 @@ def _extract_sp_articles(
             pending_struck.clear()
             continue
 
+        annex = _ANNEX_LABEL.match(op.strip())
+        if annex and blk.tag in {"h1", "h2", "h3", "h4", "h5", "h6", "p"}:
+            if current_art is not None:
+                articles.append(current_art)
+                article_segments.append(current_segs)
+            label = annex[1].upper()
+            in_closing = False
+            seen_first_article = True
+            heading_stack = [(0, "ANEXO", label)]
+            current_art = {"number": label, "text": op.strip(), "title_path": label, "history": "unavailable"}
+            current_segs = [_ParaSegment(text=op.strip())]
+            pending_struck.clear()
+            body_paragraphs.append(op.strip())
+            continue
+
         if in_closing:
             continue
 
-        if blk.is_editorial:
+        # Annex forms carry operative italic captions and parenthesized fields.
+        form_text = heading_stack and heading_stack[0][1] == "ANEXO"
+        if blk.is_editorial and (not form_text or _INLINE_EM_EDITORIAL_RE.match(op_single)):
             note_clean = re.sub(r"^\s*-\s*", "", op_single).strip()
             if current_art is not None and note_clean:
                 notes = current_art.setdefault("editorial_notes", [])
@@ -825,6 +853,8 @@ def _extract_sp_articles(
                 "text": art_text,
                 "history": "unavailable",
             }
+            if _REPEALED_ARTICLE.fullmatch(op_single):
+                current_art["status"] = "revoked"
             if heading_stack:
                 current_art["title_path"] = " > ".join(t for _, _, t in heading_stack)
             seg = _ParaSegment(
@@ -855,6 +885,13 @@ def _extract_sp_articles(
 
         if current_art is not None:
             para_text = op if "\n" in op else op_single
+            # A repealed caput can have paragraphs that still operate. Never
+            # apply the caput observation to surviving provisions.
+            if current_art.get("status") == "revoked" and not re.fullmatch(
+                r"(?:§\s*\d+\s*[º°o]?|Parágrafo único|[IVXLCDM]+)\s*[-.–—]?\s*Revogad[oa]\.?",
+                para_text, re.I,
+            ):
+                current_art.pop("status")
             current_art["text"] = f"{current_art['text']}\n{para_text}"
             if blk.inline_editorial_notes:
                 current_art.setdefault("editorial_notes", []).extend(blk.inline_editorial_notes)
@@ -1104,7 +1141,7 @@ def _reconstruct_article_versions(
                 "text": art["text"],
                 "effective_from": amending_act.effective_from,
                 "effective_to": None,
-                "status": "in_force",
+                "status": art.get("status", "in_force"),
                 "amended_by": amending_act.urn,
                 "evidence": amending_act.evidence,
             },
@@ -1500,7 +1537,10 @@ def parse_alesp_normas_xml(
     manifest: dict[str, Any],
     *,
     source_url: str | None = None,
+    inventory_only: bool = False,
 ) -> InventoryResult:
+    from .adapter import StateAdapter
+
     root = _parse_normas_root(raw_bytes)
     tag = root.tag.split("}")[-1].lower()
     if tag == "crossqueryresult":
@@ -1536,8 +1576,8 @@ def parse_alesp_normas_xml(
     inventory_count = 0
 
     full_text_acts = query.get("full_text_acts", {}) if isinstance(query, dict) and source_url else {}
-    amending_index = {}
-    if full_text_acts:
+    adapter = StateAdapter(manifest, selected_urls=full_text_acts)
+    if full_text_acts and not inventory_only:
         priority = {key: idx for idx, key in enumerate(full_text_acts)}
         normas.sort(key=lambda row: priority.get(row.findtext("idNorma"), len(priority)))
 
@@ -1560,7 +1600,7 @@ def parse_alesp_normas_xml(
         url_ficha = (norma.findtext("urlFicha") or "").strip()
         if doc_date is None:
             fallback_id = (
-                f"urn:lex:br;sao.paulo:estadual:{doc_type}:1900-01-01;seq-alesp-{id_norma}"
+                f"urn:jl:sp_estadual:{doc_type}:1900-01-01;seq-alesp-{id_norma}"
                 if id_norma
                 else None
             )
@@ -1593,84 +1633,8 @@ def parse_alesp_normas_xml(
         situacao = (norma.findtext("situacao") or "").strip()
         propositura = re.sub(r"\s+", " ", (norma.findtext("propositura") or "")).strip()
 
-        if situacao == "1":
-            status = (
-                "revoked"
-                if re.search(r"\(\s*revogad[ao]\s*\)|^\s*revogad[ao]\b", title, re.IGNORECASE)
-                else "in_force"
-            )
-        elif situacao == "5":
-            status = "revoked"
-        else:
-            status = "unknown"
-
         act_url = url_ficha or source_url or str(manifest.get("url") or "")
 
-        if fetch_acts or id_norma in full_text_acts:
-            cand_urls = _candidate_act_urls(
-                doc_type=doc_type,
-                date_str=doc_date,
-                number=number,
-                url_ficha=url_ficha,
-                id_norma=id_norma,
-            )
-            if id_norma in full_text_acts:
-                cand_urls = [full_text_acts[id_norma]]
-            fetched_html: bytes | None = None
-            used_url: str = cand_urls[0] if cand_urls else act_url
-            last_exc: Exception | None = None
-            for curl in cand_urls:
-                try:
-                    fetched_html = _fetch_cached_or_remote(curl, kind="html", manifest=manifest)
-                    used_url = curl
-                    break
-                except Exception as exc:  # noqa: BLE001 — per-act failure bucket
-                    last_exc = exc
-                    used_url = curl
-
-            if fetched_html is None:
-                failures.append(
-                    FailedRecord(
-                        id=urn,
-                        error=str(last_exc or "Failed to fetch ALESP act HTML"),
-                        source_url=used_url,
-                    )
-                )
-                continue
-
-            try:
-                doc = parse_act_html(
-                    fetched_html,
-                    manifest,
-                    source_url=used_url,
-                    fetched_at=now_iso_utc(),
-                    urn_override=None if id_norma in full_text_acts else urn,
-                    doc_type_override=None if id_norma in full_text_acts else doc_type,
-                    number_override=None if id_norma in full_text_acts else number,
-                    date_override=None if id_norma in full_text_acts else doc_date,
-                    publication_date_override=pub_date,
-                    discover_siblings=False,
-                    amending_acts=amending_index,
-                )
-                if id_norma in full_text_acts:
-                    if doc["id"] != urn or not doc["articles"]:
-                        raise ValueError(f"Official text does not identify or contain articles for {urn}")
-                    info = _build_amending_info_from_doc(doc)
-                    amending_index[(doc_type, number, doc_date)] = info
-                doc["source_situation"] = situacao
-                doc["status"] = status
-                if propositura:
-                    doc["propositura"] = propositura
-                if id_norma:
-                    doc["id_norma"] = id_norma
-                documents.append(doc)
-            except Exception as exc:  # noqa: BLE001 — per-act parse failure bucket
-                failures.append(
-                    FailedRecord(id=urn, error=str(exc), source_url=used_url)
-                )
-            continue
-
-        # Offline inventory-only mode: emit metadata_only record without network fetch
         doc_rec: dict[str, Any] = {
             "id": urn,
             "source_id": str(manifest.get("source_id") or "sp_estadual"),
@@ -1683,7 +1647,6 @@ def parse_alesp_normas_xml(
             "articles": [],
             "consolidated": False,
             "availability": "metadata_only",
-            "status": status,
             "source_situation": situacao,
             "licence": licence,
             "source_url": act_url,
@@ -1702,6 +1665,18 @@ def parse_alesp_normas_xml(
             doc_rec["propositura"] = propositura
         if id_norma:
             doc_rec["id_norma"] = id_norma
+        doc_rec["status"] = adapter.status(doc_rec)
+        if not inventory_only and (fetch_acts or id_norma in full_text_acts):
+            try:
+                capture = adapter.fetch(doc_rec)
+            except Exception as exc:
+                failures.append(FailedRecord(id=urn, error=str(exc), source_url=getattr(exc, "url", act_url), fatal=True))
+                continue
+            try:
+                doc_rec = adapter.parse(capture)
+            except Exception as exc:
+                failures.append(FailedRecord(id=urn, error=str(exc), source_url=capture.url, fatal=True))
+                continue
         documents.append(doc_rec)
 
     # Separate official records that share a type, signature date and number.
@@ -1714,7 +1689,7 @@ def parse_alesp_normas_xml(
             )
 
     capture_root = os.environ.get("JL_ALESP_ACQUISITION_DIR")
-    if capture_root:
+    if capture_root and not inventory_only:
         from .normalize import enriched
         return InventoryResult(inventory_count=inventory_count,
                                documents=(doc for doc, _ in enriched(Path(capture_root), documents)),
@@ -1841,6 +1816,14 @@ def resolve_article_at(
             "evidence": None,
             "effective_from": None,
             "effective_to": None,
+            "amended_by": None,
+        }
+
+    if matched_art.get("status") == "revoked" and as_of == (doc.get("fetched_at") or "")[:10]:
+        return {
+            "doc_id": doc.get("id"), "article": matched_art["number"], "as_of": as_of,
+            "text": matched_art["text"], "status": "revoked", "history": "unavailable",
+            "evidence": "publisher_note", "effective_from": None, "effective_to": None,
             "amended_by": None,
         }
 

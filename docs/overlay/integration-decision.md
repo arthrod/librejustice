@@ -25,8 +25,11 @@ allowed_core_files:
   - packages/lj-web/Cargo.toml
   - packages/lj-web/build.rs
   - packages/lj-web/src/i18n/mod.rs
+  - packages/lj-web/src/components/search/hero_search.rs
+  - packages/lj-web/src/components/top_bar.rs
   - packages/lj-web/src/jurisdiction.rs
   - packages/lj-web/src/app.rs
+  - packages/lj-web/src/pages/law_page.rs
   - apps/lj-server/src/main.rs
   - apps/lj-ingest/src/pipeline/slugs.rs
   - mcp/lj_mcp.py
@@ -40,6 +43,10 @@ allowed_core_files:
 ## Landing route amendment (2026-12-03, #73)
 
 The approved sixteenth path is limited to the reader landing redirect and its tests. The server chooses a jurisdiction before calling the web application. An overlay build must default to Brazil for an anonymous first visit and preserve supported reader preferences and country selections. Ordinary builds retain their French fallback.
+
+## Brazilian first search (Plan 2 P0.2, #379)
+
+The approved hero search and top bar paths select laws for a first search in Brazil and expose decision search controls when the corpus has decisions.
 
 ## Native import amendment (2026-12-03)
 
@@ -93,3 +100,7 @@ Upstream already provides clean boundaries for almost the entire system:
 2. **Additive-only revision window**: Until each source (`federal`, `sp_estadual`, `sp_municipal`, `cvm`) completes its first real-data parse in S3–S6, contract amendments are **additive only** (new optional fields, extended metadata, never breaking existing required fields or removing enum values).
 3. **Single merge gate**: Any proposed contract amendment or threshold tuning must land via an explicit PR against the S1 contracts branch (or `overlay/contracts/` after S1 merges) with updated schema tests in `overlay/contracts/tests/` passing `make -C overlay test`.
 4. **Core-file escalation**: No session may edit a core file outside `allowed_core_files` above without first amending this `allowed_core_files` list via PR review and re-running the S9 core-diff guard.
+
+## Brazilian article validity (Plan 2 R1–R3)
+
+The approved article-page hook renders Brazilian version status in the headline and timeline. It distinguishes an observed copy from a version with verified commencement.

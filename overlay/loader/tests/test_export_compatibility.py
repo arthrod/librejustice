@@ -123,3 +123,74 @@ def test_unreviewed_gazette_schedules_identify_only_their_source_pages(tmp_path)
     assert "OCR" not in first["nota"]
     assert "OCR" in second["nota"] and "page/65" in second["nota"] and "page/64" not in second["nota"]
     assert all(f"page/{n}" in body["nota"] for n in (64, 65))
+
+
+def test_cdc_reader_carries_source_commencement_separately_from_capture_date():
+    from overlay.ingest.parsers.federal.official_sources import parse_senado_document
+    from overlay.native.export import native_document
+
+    capture = json.loads((OVERLAY / "fixtures/raw/federal/sample.json").read_bytes())
+    record = parse_senado_document(capture, {})
+    article = next(a for a in native_document(record)["articles"] if a["num"] == "49")
+    assert "Início de vigência do ato: 1991-03-11." in article["nota"]
+    assert record["fetched_at"][:10] in article["nota"]
+    assert "histórico" in article["nota"]
+
+
+def test_revoked_act_with_open_article_version_reaches_index_and_dated_answer(tmp_path):
+    original = {
+        "text": "Art. 1º Antiga redação.", "effective_from": "2000-01-01",
+        "effective_to": "2004-12-31", "status": "superseded", "amended_by": None,
+        "evidence": "publication",
+    }
+    later = dict(original, text="Art. 1º Nova redação.", effective_from="2005-01-01",
+                 effective_to=None, status="in_force")
+    seed(tmp_path, status="revoked", articles=[{
+        "number": "1", "text": later["text"], "history": "verified",
+        "versions": [original, later],
+    }])
+    [path] = export_corpus(tmp_path, tmp_path / "state")
+    versions = json.loads(path.read_text())["articles"][0]["versions"]
+    assert versions[-1]["status"] == "revoked"
+    assert versions[0]["status"] == "superseded"
+    for day, expected in [("2002-02-02", "superseded"), ("2010-01-01", "unknown"),
+                          ("2026-12-02", "revoked"), ("2026-12-05", "revoked")]:
+        reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path, as_of=day)
+        assert reply["citation_details"][0]["status"] == expected
+        assert bool(reply["quotes"]) == (expected == "superseded")
+
+
+def test_annex_cannot_establish_commencement_for_enclosing_law():
+    from overlay.ingest.parsers.federal.official_sources import _act_commencement
+
+    article = {"number": "4", "title_path": "ANEXO II",
+               "text": "Art. 4º Este decreto entra em vigor na data de sua publicação."}
+    assert _act_commencement([article], "2020-01-01", "decreto") is None
+
+
+def test_act_revocation_preserves_verified_earlier_vacatio(tmp_path):
+    version = {
+        "text": "Art. 1º Aplicação futura.", "effective_from": "2026-11-01",
+        "effective_to": "2026-12-03", "status": "not_yet_in_force", "amended_by": None,
+        "evidence": "commencement_clause",
+    }
+    seed(tmp_path, status="revoked", articles=[{
+        "number": "1", "text": version["text"], "history": "verified", "versions": [version],
+    }])
+    reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path, as_of="2026-12-01")
+    assert reply["citation_details"][0]["status"] == "not_yet_in_force"
+
+
+def test_article_repeal_notice_is_honored_when_parent_act_is_current(tmp_path):
+    article = {"number": "1", "text": "Art. 1º (Revogado pela Lei 200).", "status": "revoked"}
+    seed(tmp_path, status="in_force", articles=[article])
+    [path] = export_corpus(tmp_path, tmp_path / "state")
+    item = json.loads(path.read_text())["articles"][0]
+    assert "versions" in item
+    assert item["versions"][0]["status"] == "revoked"
+    assert "dispositivo" in item["nota"].lower()
+    reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path, as_of="2026-12-02")
+    assert reply["citation_details"][0]["status"] == "revoked"
+    assert reply["quotes"] == []
+    assert "dispositivo" in reply["text"].lower()
+    assert "norma foi revogada" not in reply["text"]

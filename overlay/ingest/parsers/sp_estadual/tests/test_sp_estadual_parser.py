@@ -439,7 +439,8 @@ def test_three_bucket_accounting_and_failed_act_fetch(
     mpath = tmp_path / "tol.yaml"
     mpath.write_text(yaml.safe_dump(tol_manifest), encoding="utf-8")
     exit_code, rep = run_ingest(manifest_path=mpath, store_dir=store_dir)
-    assert exit_code == 0
+    assert exit_code != 0
+    assert rep["store_count"] == 0
     assert rep["inventory_count"] == 2
     assert rep["full_text"] == 1
     assert rep["metadata_only"] == 0
@@ -704,3 +705,38 @@ def test_official_situation_values_do_not_conflate_suspension_and_revocation():
     assert {d["source_situation"]: d["status"] for d in result.documents} == {
         "2": "unknown", "3": "unknown", "4": "unknown", "5": "revoked", "6": "unknown"
     }
+
+
+def test_unofficial_alesp_sequence_is_a_project_identifier():
+    from overlay.ingest.parsers.sp_estadual.alesp import _build_urn
+    assert _build_urn(doc_type="decreto", date_str="1991-01-02", number="0", id_norma="42") == (
+        "urn:jl:sp_estadual:decreto:1991-01-02;seq-alesp-42"
+    )
+
+
+@pytest.mark.parametrize("fetch_error", [True, False])
+def test_official_act_failure_below_threshold(tmp_path, monkeypatch, fetch_error):
+    from overlay.ingest.core.runner import run_ingest
+    from overlay.ingest.parsers.sp_estadual import alesp
+
+    manifest = _load_manifest()
+    selected = manifest["index_count_query"]["full_text_acts"]
+    manifest["index_count_query"]["full_text_acts"] = {"155101": selected["155101"]}
+    manifest["invalid_ratio_threshold"] = 0.5
+    path = tmp_path / "manifest.yaml"
+    path.write_text(yaml.safe_dump(manifest))
+
+    def fetch(url, **kwargs):
+        if url == manifest["url"]:
+            return ALESP_EXCERPT_XML.read_bytes()
+        assert url == selected["155101"]
+        if fetch_error:
+            raise OSError("offline")
+        return b"<html><body>Wrong act</body></html>"
+
+    monkeypatch.setattr(alesp, "_fetch_cached_or_remote", fetch)
+    code, report = run_ingest(manifest_path=path, store_dir=tmp_path)
+    assert report["failed"] == 1
+    assert report["invalid_ratio"] < report["invalid_ratio_threshold"]
+    assert code != 0
+    assert report["store_count"] == 0

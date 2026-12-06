@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 import sqlite3
@@ -65,6 +66,14 @@ def test_facsimile_needs_matching_publisher_bytes(tmp_path):
 
 
 def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path, monkeypatch):
+    from overlay.ci import full_content
+
+    frozen = tmp_path / "frozen"
+    frozen.mkdir()
+    xml = b"<normas><norma><idNorma>12</idNorma><idTipo>9</idTipo><data>2000-01-01</data><numero>1</numero></norma></normas>"
+    (frozen / "normas.xml.gz").write_bytes(gzip.compress(xml))
+    (frozen / "summary.json").write_text(json.dumps({"inventory_count": 1, "sha256": hashlib.sha256(xml).hexdigest()}))
+    monkeypatch.setattr(full_content, "STATE_INVENTORY", frozen)
     manifests = tmp_path / "manifests"
     manifests.mkdir()
     monkeypatch.setattr(update, "MANIFESTS", manifests)
@@ -76,6 +85,8 @@ def test_incomplete_snapshot_retains_prior_complete_pointer_and_census(tmp_path,
         (manifests / f"{source}.yaml").write_text("core_set: []\n")
         doc = dict(id=f"urn:{source}", source_id=source, availability="full_text", text="Art. 1º",
                    source_url="https://example.org/law", capture={"role": "original_text", "sha256": "a" * 64})
+        if source == "sp_estadual":
+            doc.update(id_norma="12", id="urn:lex:br;sao.paulo:estadual:lei:2000-01-01;1")
         report = dict(source_id=source, status="ok", inventory_count=1)
         for directory in (census, accepted):
             (directory / f"{source}.jsonl").write_text(json.dumps(doc) + "\n")

@@ -8,6 +8,7 @@ import re
 import unicodedata
 import tempfile
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -58,6 +59,31 @@ def source_articles(doc):
         yield {"number": "body", "text": "\n".join(paragraphs) or doc["text"]}
 
 
+def revoked_article(doc, article):
+    """Reconcile article windows with the publisher's observed act revocation."""
+    observed = doc["fetched_at"][:10]
+    versions = []
+    for version in sorted(article.get("versions", []), key=lambda item: item["effective_from"] or ""):
+        start, end = version["effective_from"], version["effective_to"]
+        if end and end < observed:
+            versions.append(version)
+        elif (not start or start <= observed) and version["status"] == "revoked":
+            # The publisher already supplies a more precise start of revocation.
+            versions.append({**version, "effective_to": None})
+            return {**article, "versions": versions}
+        elif not start or start < observed:
+            # With no repeal date, the open wording cannot establish when the
+            # revocation occurred. Keep the text available for inspection.
+            before = date.fromisoformat(observed) - timedelta(days=1)
+            status = "unknown" if version["status"] in {"in_force", "superseded"} else version["status"]
+            versions.append({**version, "status": status, "effective_to": before.isoformat()})
+    versions.append({
+        "text": article["text"], "effective_from": observed, "effective_to": None,
+        "status": "revoked",
+    })
+    return {**article, "versions": versions}
+
+
 def articles(doc):
     # The upstream index key is local to the document. As in its multi-piece
     # corpora, a bare number denotes the first (principal) provision. Annexes
@@ -65,6 +91,8 @@ def articles(doc):
     used = set()
     repeats = Counter()
     for article in source_articles(doc):
+        if doc.get("status") == "revoked" or article.get("status") == "revoked":
+            article = revoked_article(doc, article)
         number = (
             unicodedata.normalize("NFKD", article["number"])
             .encode("ascii", "ignore")
@@ -118,6 +146,7 @@ def gazette_table_note(doc, article):
 
 
 def corpus_document(doc):
+    commencement = doc.get("commencement_date")
     output = []
     for article in articles(doc):
         entry = {"num": article["number"], "title_path": article.get("title_path", "")}
@@ -145,6 +174,13 @@ def corpus_document(doc):
             )
             if topic := observed_topic(article):
                 entry["nota"] += f" A cópia consultada menciona {topic}."
+        if doc["status"] == "revoked" or article.get("status") == "revoked":
+            subject = "ato" if doc["status"] == "revoked" else "dispositivo"
+            entry["nota"] = f"Na consulta de {doc['fetched_at'][:10]}, o {subject} constava como revogado."
+        if commencement:
+            entry["nota"] = "\n".join(filter(None, (
+                entry.get("nota"), f"Início de vigência do ato: {commencement}."
+            )))
         if note := gazette_table_note(doc, article):
             entry["nota"] = "\n".join(filter(None, (entry.get("nota"), note)))
         output.append(entry)

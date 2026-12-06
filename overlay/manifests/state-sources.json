@@ -1,0 +1,489 @@
+[
+  {
+    "uf": "AC",
+    "publisher": "Assembleia Legislativa do Acre",
+    "legislature_host": "www.al.ac.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "AL",
+    "publisher": "Assembleia Legislativa de Alagoas",
+    "legislature_host": "www.al.al.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "AM",
+    "publisher": "Assembleia Legislativa do Amazonas",
+    "legislature_host": "www.aleam.gov.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "AP",
+    "publisher": "Assembleia Legislativa do Amapá",
+    "legislature_host": "al.ap.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "BA",
+    "publisher": "Assembleia Legislativa da Bahia",
+    "legislature_host": "www.al.ba.gov.br",
+    "status": "unverified",
+    "probe": [
+      {
+        "url": "https://www.legislabahia.ba.gov.br/",
+        "http_status": 200,
+        "bytes": 32519
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "CE",
+    "publisher": "Assembleia Legislativa do Ceará",
+    "legislature_host": "www.al.ce.gov.br",
+    "status": "unverified",
+    "probe": [
+      {
+        "url": "https://www.al.ce.gov.br/",
+        "http_status": 200,
+        "bytes": 209121
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "DF",
+    "publisher": "Câmara Legislativa do Distrito Federal",
+    "legislature_host": "www.cl.df.gov.br",
+    "status": "unverified",
+    "probe": [
+      {
+        "url": "https://www.sinj.df.gov.br/sinj/",
+        "http_status": 200,
+        "bytes": 75406
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "ES",
+    "publisher": "Assembleia Legislativa do Espírito Santo",
+    "legislature_host": "www.al.es.gov.br",
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://www3.al.es.gov.br/legislacao/",
+        "http_status": null,
+        "bytes": 0
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null,
+    "access_request_id": "ales"
+  },
+  {
+    "uf": "GO",
+    "publisher": "Assembleia Legislativa de Goiás",
+    "legislature_host": "portal.al.go.leg.br",
+    "status": "unverified",
+    "probe": [
+      {
+        "url": "https://legisla.casacivil.go.gov.br/",
+        "http_status": 200,
+        "bytes": 1164
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "MA",
+    "publisher": "Assembleia Legislativa do Maranhão",
+    "legislature_host": "www.al.ma.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "MG",
+    "publisher": "Assembleia Legislativa de Minas Gerais",
+    "legislature_host": "www.almg.gov.br",
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://dadosabertos.almg.gov.br/api/v2/legislacao/mineira?tipo=LEI&ano=2020&formato=json",
+        "http_status": null,
+        "bytes": 0
+      },
+      {
+        "url": "https://dadosabertos.almg.gov.br/",
+        "http_status": null,
+        "bytes": 0
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null,
+    "enumeration_documentation": "https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira"
+  },
+  {
+    "uf": "MS",
+    "publisher": "Assembleia Legislativa de Mato Grosso do Sul",
+    "legislature_host": "www.al.ms.gov.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "MT",
+    "publisher": "Assembleia Legislativa de Mato Grosso",
+    "legislature_host": "www.al.mt.gov.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "PA",
+    "publisher": "Assembleia Legislativa do Pará",
+    "legislature_host": "alepa.pa.gov.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "PB",
+    "publisher": "Assembleia Legislativa da Paraíba",
+    "legislature_host": "www.al.pb.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "PE",
+    "publisher": "Assembleia Legislativa de Pernambuco",
+    "legislature_host": "www.alepe.pe.gov.br",
+    "status": "unverified",
+    "probe": [
+      {
+        "url": "https://legis.alepe.pe.gov.br/",
+        "http_status": 200,
+        "bytes": 140051
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "PI",
+    "publisher": "Assembleia Legislativa do Piauí",
+    "legislature_host": "www.al.pi.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "PR",
+    "publisher": "Assembleia Legislativa do Paraná",
+    "legislature_host": "www.assembleia.pr.leg.br",
+    "status": "unverified",
+    "probe": [
+      {
+        "url": "https://www.legislacao.pr.gov.br/",
+        "http_status": 200,
+        "bytes": 14384
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "RJ",
+    "publisher": "Assembleia Legislativa do Rio de Janeiro",
+    "legislature_host": "www.alerj.rj.gov.br",
+    "status": "unverified",
+    "probe": [
+      {
+        "url": "https://www.alerj.rj.gov.br/",
+        "http_status": 200,
+        "bytes": 97263
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "RN",
+    "publisher": "Assembleia Legislativa do Rio Grande do Norte",
+    "legislature_host": "www.al.rn.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "RO",
+    "publisher": "Assembleia Legislativa de Rondônia",
+    "legislature_host": "www.al.ro.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "RR",
+    "publisher": "Assembleia Legislativa de Roraima",
+    "legislature_host": "al.rr.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "RS",
+    "publisher": "Assembleia Legislativa do Rio Grande do Sul",
+    "legislature_host": "www.al.rs.gov.br",
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://www.al.rs.gov.br/legislativo/legislacaoestadual.aspx",
+        "http_status": null,
+        "bytes": 0
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null,
+    "access_request_id": "casa-civil-rs"
+  },
+  {
+    "uf": "SC",
+    "publisher": "Assembleia Legislativa de Santa Catarina",
+    "legislature_host": "www.alesc.sc.gov.br",
+    "status": "unverified",
+    "probe": [
+      {
+        "url": "https://leis.alesc.sc.gov.br/",
+        "http_status": 200,
+        "bytes": 82818
+      }
+    ],
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "SE",
+    "publisher": "Assembleia Legislativa de Sergipe",
+    "legislature_host": "al.se.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  },
+  {
+    "uf": "SP",
+    "publisher": "Assembleia Legislativa de São Paulo",
+    "legislature_host": "www.al.sp.gov.br",
+    "status": "sampled",
+    "probe": null,
+    "enumeration": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/normas.xml",
+    "text_format": "text/html",
+    "compiled_text": "overlay/fixtures/raw/sp_estadual/lc863_1999_versioned.html",
+    "revocation_evidence": "normas.xml contains situacao codes; legal effect requires interpretation.",
+    "access_terms": null,
+    "count": 181360,
+    "count_source": "overlay/inventories/sp_estadual/summary.json",
+    "sample": {
+      "title": "Lei Complementar nº 863, de 29 de dezembro de 1999",
+      "record_url": "https://www.al.sp.gov.br/norma/8716",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1999/original-lei.complementar-863-29.12.1999.html",
+      "path": "overlay/fixtures/raw/sp_estadual/lc863_1999_original.html",
+      "fetched_at": "2026-12-02T23:50:31Z",
+      "sha256": "c3921b4f0ca53ce003d3100744100868ad9babf0232a88433ac710fd39a12de0"
+    },
+    "inventory_fixture": "overlay/inventories/sp_estadual/normas.xml.gz"
+  },
+  {
+    "uf": "TO",
+    "publisher": "Assembleia Legislativa do Tocantins",
+    "legislature_host": "www.al.to.leg.br",
+    "status": "unverified",
+    "probe": null,
+    "enumeration": null,
+    "text_format": null,
+    "compiled_text": null,
+    "revocation_evidence": null,
+    "access_terms": null,
+    "count": null,
+    "count_source": null,
+    "sample": null
+  }
+]
