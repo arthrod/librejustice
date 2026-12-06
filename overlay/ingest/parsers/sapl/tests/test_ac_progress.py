@@ -33,7 +33,8 @@ def test_progress_reconciles_missing_file_and_pending_ids_offline(tmp_path):
         ac_progress.progress(tmp_path)
 
 
-def test_normal_parser_replays_bound_acquisition_read_only(tmp_path, monkeypatch):
+@pytest.mark.parametrize("has_publication", [True, False])
+def test_normal_parser_replays_bound_acquisition_read_only(tmp_path, monkeypatch, has_publication):
     from overlay.ingest.parsers.sapl.ac_queue import FREEZE
     from overlay.ingest.parsers.sapl.parser import parse_snapshot
 
@@ -44,7 +45,9 @@ def test_normal_parser_replays_bound_acquisition_read_only(tmp_path, monkeypatch
     queue, binding = draw()
     (root / "queue.json").write_bytes(queue)
     save(root / "draw.json", binding)
-    row = json.loads(queue)[0]["row"]
+    row = next(item["row"] for item in json.loads(queue)
+               if item["row"].get("texto_integral") and item["row"].get("data")
+               and bool(item["row"].get("data_publicacao")) == has_publication)
     url = source_url(row)
     data = b"captured original"
     digest = sha256(data).hexdigest()
@@ -83,6 +86,11 @@ def test_normal_parser_replays_bound_acquisition_read_only(tmp_path, monkeypatch
     ]
     assert all(article["history"] == "unavailable" for article in document["articles"])
     assert document["status"] == "unknown"
+    if has_publication:
+        assert document["commencement_date"] == document["publication_date"] == row["data_publicacao"]
+        assert document["publication_source"] == document["inventory_page"]["url"]
+    else:
+        assert "commencement_date" not in document
     assert not (root / "progress.json").exists()
 
     (root / "blobs" / digest).write_bytes(b"tampered original")
