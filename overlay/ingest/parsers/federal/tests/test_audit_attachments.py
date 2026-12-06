@@ -94,3 +94,10 @@ class AttachmentAuditTest(TestCase):
         self.assertEqual(self.audit(decree)["status"], "defect")
         complete = decree + "<p>REGULAMENTO</p><p>Art. 1º Regras gerais.</p>"
         self.assertEqual(self.audit(complete, "REGULAMENTO Art. 1º Regras gerais.")["status"], "reviewed")
+
+    def test_staff_membership_does_not_hide_an_attachment_on_the_same_line(self):
+        source = "<p>Pessoas estranhas aos quadros da Superintendência.</p>"
+        result = self.audit(source)
+        self.assertEqual(result["references"][0]["kind"], "staff_membership")
+        mixed = self.audit(source.replace("Superintendência.", "Superintendência, conforme tabela."))
+        self.assertTrue(mixed["gaps"])
