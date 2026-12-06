@@ -34,12 +34,9 @@ def sample(rows, size, seed):
     return selected
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inventory", type=Path, default=STATE_INVENTORY)
-    args = parser.parse_args()
-    summary = json.loads((args.inventory / "summary.json").read_text())
-    with gzip.open(args.inventory / "normas.xml.gz", "rb") as capture:
+def inventory_rows(directory):
+    summary = json.loads((directory / "summary.json").read_text())
+    with gzip.open(directory / "normas.xml.gz", "rb") as capture:
         if hashlib.file_digest(capture, "sha256").hexdigest() != summary["sha256"]:
             raise ValueError("Frozen inventory hash mismatch")
         capture.seek(0)
@@ -52,6 +49,14 @@ def main():
                 tier = classify_tier(kind, row.findtext("numero"))
                 rows.append((row.findtext("idNorma"), tier, decade, kind))
                 row.clear()
+    return summary, rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", type=Path, default=STATE_INVENTORY)
+    args = parser.parse_args()
+    summary, rows = inventory_rows(args.inventory)
     for identifier, tier, decade, kind in sample(rows, 400, summary["sha256"]):
         print(json.dumps(dict(id_norma=identifier, tier=tier, decade=decade, id_tipo=kind)))
 
