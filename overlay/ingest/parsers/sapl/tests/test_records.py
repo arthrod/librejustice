@@ -217,3 +217,15 @@ def test_amazonas_fee_tables_keep_page_ranges_and_express_commencement():
     changed = dict(publisher_record={**row, "texto_integral": URL + ".old"})
     apply_fee_facsimile(changed)
     assert "commencement_date" not in changed and "facsimile" not in changed
+
+
+def test_tax_amendment_has_known_effects_and_undated_publication():
+    from overlay.ingest.parsers.sapl.am_fees import apply_tax_code_facsimile
+    url = "http://sapl.al.am.leg.br/media/sapl/public/normajuridica/2004/828/828_texto_integral.pdf"
+    row = dict(id=828, tipo=2, numero="37", ano=2004, data="2004-09-28", texto_integral=url)
+    doc = dict(publisher_record=row, availability="metadata_only")
+    apply_tax_code_facsimile(doc)
+    assert doc["effects_from"] == "2005-01-01" and "commencement_date" not in doc
+    assert doc["commencement_evidence"]["page"] == doc["facsimile"]["pages"] == 13
+    assert "alínea “c”" in doc["commencement_evidence"]["text"]
+    assert doc["availability"] == "metadata_only"

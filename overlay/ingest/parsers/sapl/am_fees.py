@@ -31,3 +31,30 @@ def apply_fee_facsimile(doc):
                                for label, start, end in (("I", 10, 11), ("II", 11, 11), ("III", 11, 12),
                                                          ("IV", 12, 13), ("V", 13, 15))]),
     )
+
+
+def apply_tax_code_facsimile(doc):
+    """Retain the original tax schedules and distinguish effects from commencement."""
+    row = doc["publisher_record"]
+    if (row.get("id"), row.get("tipo"), row.get("numero"), row.get("ano"), row.get("data")) != (
+            828, 2, "37", 2004, "2004-09-28"):
+        return
+    url = "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2004/828/828_texto_integral.pdf"
+    if row.get("texto_integral") not in (url, url.replace("https:", "http:", 1)):
+        return
+    pdf = Path("overlay/fixtures/raw/sapl/am/828.pdf")
+    digest = "81b44705dacb1e7b9ffb64431ddeea111922c844f7870e9940312989d6493b4c"
+    if sha256((ROOT / pdf).read_bytes()).hexdigest() != digest:
+        raise ValueError("Amazonas tax code amendment differs from the reviewed publication")
+    fetched = "2026-12-06T08:13:55.833036+00:00"
+    doc.update(
+        source_url=url, fetched_at=fetched,
+        capture=dict(sha256=digest, media_type="application/pdf", role="original_text", retrieved_at=fetched),
+        facsimile=dict(capture_path=str(pdf), source_url=url, pages=13),
+        commencement_evidence=dict(article="2", page=13, source_url=url + "#page=13",
+            text="Respeitado o disposto no artigo 150, inciso III, alínea “c” da Constituição Federal, "
+                 "esta Lei Complementar entra em vigor na data de sua publicação, operando seus efeitos "
+                 "a partir de 1.º de janeiro de 2005."),
+        effects_from="2005-01-01",
+        metadata_only_reason="Tax schedule rows and amounts await verification against the archived original.",
+    )
