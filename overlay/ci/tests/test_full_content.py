@@ -107,3 +107,16 @@ def test_municipal_drawing_reference_survives_empty_publisher_indexes(tmp_path):
     assert result["with_text"] == 1 and not result["complete"]
     assert result["gaps"] == {"annex_reference_requires_verification": 1}
     assert json.loads(gaps.getvalue())["id"] == doc["id"]
+
+
+def test_extra_store_act_requires_inventory_refresh(tmp_path):
+    result, gaps = check(tmp_path, [law(), dict(law(), id="law-2")])
+    assert not result["complete"]
+    assert "unexpected_store_id" in gaps
+
+
+def test_store_cannot_supply_its_own_baseline(tmp_path):
+    check(tmp_path, [law()])
+    result = audit_source("federal", tmp_path, tmp_path, io.StringIO())
+    assert not result["complete"]
+    assert result["gaps"]["inventory_is_store"] == 1

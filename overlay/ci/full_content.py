@@ -44,6 +44,9 @@ def audit_source(source, store, baseline, gaps):
         print(json.dumps(dict(source=source, reason=reason, id=identifier, url=url),
                          ensure_ascii=False), file=gaps)
 
+    if (baseline / f"{source}.jsonl").samefile(store / f"{source}.jsonl"):
+        gap("inventory_is_store")
+
     prior = json.loads((baseline / "reports" / f"{source}.json").read_text())
     report = json.loads((store / "reports" / f"{source}.json").read_text())
     for doc in records(store, source):
@@ -86,6 +89,8 @@ def audit_source(source, store, baseline, gaps):
         gap("duplicate_discovery_id", identifier)
     for identifier in sorted(expected - seen - aliases.keys()):
         gap("missing_inventory_id", identifier)
+    for identifier in sorted(seen - expected - set(aliases.values())):
+        gap("unexpected_store_id", identifier)
     if not expected or not seen:
         gap("empty_inventory")
     if source in {"federal", "cvm"}:
