@@ -12,7 +12,7 @@ def folded(text):
 MONTHS = "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split()
 PUBLICATION = re.compile(
     r"(?:artigo|art\.?)\s*\d+(?:\.?[º°o])?\s*[.\-–—]?\s*"
-    r"(?:esta|este)\s+(?:lei(?: complementar)?|decreto(?:-lei)?|resolucao)\s+"
+    r"(?:esta|este|[ao] presente)\s+(?:lei(?: complementar)?|decreto(?:-lei)?|resolucao)\s+"
     r"entra(?:ra)? em vigor (?:na data (?:de sua|da) publicacao"
     r"|(?:em|a partir de) (?P<day>\d{1,2})(?:\.?[º°o])? de (?P<month>[a-z]+) de (?P<year>\d{4}))"
     r"(?:,?\s+retroagindo (?:os )?seus efeitos a\s+"
