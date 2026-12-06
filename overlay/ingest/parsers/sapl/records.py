@@ -1,5 +1,6 @@
 """Normalize publisher inventory rows and replay reviewed official facsimiles."""
 from datetime import date
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -18,6 +19,11 @@ ACRE_PDF = ROOT / "overlay/fixtures/raw/sapl/ac/sample.pdf"
 ACRE_TRANSCRIPT = Path(__file__).with_name("ac-2508.txt")
 ACRE_PDF_SHA256 = "875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d"
 ACRE_TEXT_SHA256 = "5cebb54022768a06a655767f4c5a0185a8beb4d3d97081f0633ae7982fd1cd2e"
+
+
+@lru_cache(maxsize=1)
+def amazonas_transcriptions():
+    return json.loads((ROOT / "overlay/fixtures/raw/sapl/am/transcriptions.json").read_bytes())
 
 
 def is_bill(row):
@@ -163,9 +169,8 @@ def normalize_record(uf, row, page, page_sha256, manifest, *, include_acquisitio
             raise ValueError(f"{uf.upper()} inventory conflicts with the verified law")
         doc.update(original)
         doc.pop("metadata_only_reason", None)
-    if uf == "am" and identity in (6631, 6815) and include_acquisition:
+    if uf == "am" and include_acquisition and (entry := amazonas_transcriptions().get(str(identity))):
         root = ROOT / "overlay/fixtures/raw/sapl/am"
-        entry = json.loads((root / "transcriptions.json").read_bytes())[str(identity)]
         pdf = root / f"{identity}.pdf"
         url = entry["url"]
         publisher_url = row.get("texto_integral")
