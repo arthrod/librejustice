@@ -15,6 +15,7 @@ JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea
 
 PAY_CEILING_374 = "e028b4a4277c1646b36707b24cc92c9fb91d0192fdbb33066895756e025fafa2"
 POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
+CIVIL_PROMOTION_423 = "ea3a5a1ef567ac0fc073d4eea03ce53428a6439cba85d12a76048b593b0f6797"
 CRAFT_WEEK_403 = "573e1691f86ad68cfe863915d1f2a4ba02bafcbfc8fee89daccd3bc32695279c"
 TAX_FEES_383 = "0bb666936f4812db6952d15feaa4fdd90b5f2a69d6a5fa70cae7b8091deaa82e"
 ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0243b13ef"
@@ -185,6 +186,8 @@ def extract(body):
         content = re.sub(r"<s>.*?</s>", "", content, flags=re.I | re.S)
         content = re.sub(r'(face="Arial">)\* *(Art\. \dº </font></b>)', r"\1\2", content)
         content = content.split("* Ementa - Nova redação", 1)[0]
+    if digest == CIVIL_PROMOTION_423:
+        content = content.replace('<b><font color="#0000FF" face="Arial">* </font></b><b><s>', '<b><s>', 1)
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -289,7 +292,7 @@ def extract(body):
                 "6a72d3c8e4c084b5807a4081a02c7a6458360eb28b4f103dc1bc35304d852434",
                 "4eed7dfd2bc32b9daf3f5f14132f06ce8ef9efcf93b3e616db5ec102c4542166",
             }
-        ) or digest == "995274d1a4953b697d8a4c492ac5a072ad54ae190fb876e3cddd2b1a0674b495"
+        ) or digest in {CIVIL_PROMOTION_423, "995274d1a4953b697d8a4c492ac5a072ad54ae190fb876e3cddd2b1a0674b495"}
         # Law 293 has an unmatched quote in its title and two closing quotes in article 1.
         if not (reviewed_sequence or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
             raise ValueError("quoted ALERJ article boundary requires review")
@@ -502,6 +505,15 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1981-04-03",
                    publisher_edition_note="O cabeçalho indica 9 de abril de 1981. "
                                           "O fecho datado junto à assinatura indica 3 de abril de 1981.")
+    if digest == CIVIL_PROMOTION_423:
+        seventh, eighth = doc["articles"][6:8]
+        _, repeal = seventh["text"].split(" * Revogado expressamente", 1)
+        seventh["text"] = "Art. 7º - Revogado expressamente" + repeal
+        opening, amended = eighth["text"].split(" § 2º - ", 1)
+        _, amended = amended.split(" * § 2º - ", 1)
+        wording, attribution = amended.rsplit(" *( ", 1)
+        eighth.update(text=opening + " § 2º - " + wording, editorial_notes=[attribution.rstrip(" )")])
+        doc["consolidated"] = True
     if digest == INVESTMENT_BUDGET_376:
         doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
                    publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
