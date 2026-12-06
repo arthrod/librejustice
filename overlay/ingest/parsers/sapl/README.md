@@ -19,3 +19,27 @@ python -m overlay.ingest.parsers.sapl.inventory diff am overlay/inventories/sapl
 Resume by repeating the acquisition command against the same directory. Use one writer per cache and one acquisition per host. The client verifies URL-bound receipts, applies robots delays and request rates, rejects redirects, and identifies the project in its User-Agent. HTTP denials, including 429, stop the acquisition. Selected transient transport and server errors allow at most three attempts. An interrupted request leaves an acquisition report with the failing page. The final manifest binds inventory origin, totals and page hashes.
 
 Freeze accepts numbered JSON files and the bulk collector's final manifest. The destination must be empty. An unfinished collection can be frozen as partial evidence. Probe fixtures are the original default-size responses, independent of the numbered bulk pages. The diff reports sorted IDs added, removed, or changed across the complete publisher rows. For partial inputs, it compares only the observed rows and exits 1.
+
+## Normalized Acre and Rondônia records
+
+Run from the repository root with a state directory containing numbered collector pages or their frozen gzip equivalents. Omitting `--raw-input` uses the checked-in inventory. Both paths work offline.
+
+```sh
+python -m overlay.ingest.core --source ac_estadual --raw-input /tmp/lj-plan2-sapl-bulk/ac --store-dir /tmp/sapl-store
+python -m overlay.ingest.core --source ro_estadual --raw-input /tmp/lj-plan2-sapl-bulk/ro --store-dir /tmp/sapl-store
+```
+
+A successful partial run writes `partial/<source_id>.jsonl` and its report under `partial/reports/`. A verified final manifest and complete page sequence publish directly under the store directory. The JSON report distinguishes these cases even when every numbered page arrived before the final manifest. Both successful cases exit zero. Use `--resume` after interrupting a run on the same snapshot. When the page set changes, rerun without that flag.
+
+`index_count` is the publisher's total. `inventory.unique_ids` counts verified rows on observed pages, including bills listed in `inventory.excluded`. The eligible observed rows form the denominator for `full_text`, `metadata_only` and `failed`. Each normalized row retains the publisher fields, record URL, inventory page URL and uncompressed page digest. The SAPL ID remains stable when the publisher corrects an act's year or date.
+
+Acre act 2508 has a reviewed one-page transcription tied to the official PDF's SHA-256. Remaining bodies and Rondônia annex references stay metadata until verified bytes are available. Legal status is unknown throughout.
+
+### Offline replay on 2026-12-06
+
+| Capture | Verified pages | Observed IDs / publisher total | Full text | Metadata only | Excluded bills | Failed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Acre, final manifest | 38 / 38 | 3,736 / 3,736 | 1 | 3,734 | 1 | 0 |
+| Rondônia, partial | 39 / 126 | 3,900 / 12,506 | 0 | 3,900 | 0 | 0 |
+
+The Acre exclusion was SAPL ID 3772 on page 3. The 67 Rondônia summaries mentioning annexes in this capture contributed zero verified attachments. Counts describe these local freezes of the collector, which include more pages than the checked-in samples.
