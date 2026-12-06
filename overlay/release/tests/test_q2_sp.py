@@ -66,3 +66,49 @@ class LocalPacket(unittest.TestCase):
             self.assertTrue((out / "caderno.html").is_file())
             self.assertTrue((out / "respostas-pendentes.md").is_file())
             self.assertFalse(list(out.glob("*.review.json")))
+
+    def test_commit_bound_workbook_matches_formal_gate_rows(self):
+        import gzip
+        import json
+
+        from overlay.release import gate
+        from overlay.release.q2_sp import generate
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inventory = root / "s1"
+            inventory.mkdir()
+            ids = range(1, 66)
+            raw = ("<normas>" + "".join(
+                f"<norma><idNorma>{i}</idNorma><idTipo>9</idTipo><numero>{i}</numero></norma>"
+                for i in ids) + "</normas>").encode()
+            (inventory / "normas.xml.gz").write_bytes(gzip.compress(raw))
+            (inventory / "summary.json").write_text(json.dumps(dict(
+                sha256=hashlib.sha256(raw).hexdigest(), inventory_count=65,
+                tiers={"A": 65}, source_url="https://www.al.sp.gov.br/normas.xml")))
+            candidate = root / "sp_estadual.jsonl"
+            candidate.write_text("".join(json.dumps({
+                "source_id": "sp_estadual", "jurisdiction": "br.sp.estadual",
+                "id_norma": str(i), "id": f"urn:law:{i}", "doc_type": "lei",
+                "availability": "metadata_only",
+            }) + "\n" for i in ids))
+            commit = "a" * 40
+            expected = gate.packet(candidate, commit)
+            out = root / "packet"
+            generate(inventory, candidate, root, out, commit=commit)
+            self.assertEqual(json.loads((out / "sorteio-publicacao.json").read_bytes()), expected)
+            link = json.loads((out / "vinculo-q2.json").read_bytes())
+            self.assertEqual(link["candidate_commit"], commit)
+            self.assertEqual(link["purpose"], "publication_gate_sample")
+            self.assertEqual(link["official_sample_ids"], [a["id"].split(":")[-1] for a in expected["acts"]])
+            self.assertFalse(list(out.glob("*.review.json")))
+
+            from overlay.release.q2_inputs import load_inputs
+
+            drawn_lines = {act["line"] for act in expected["acts"]}
+            other = next(i for i in ids if i not in drawn_lines)
+            lines = candidate.read_text().splitlines()
+            lines[other - 1] = json.dumps({**json.loads(lines[other - 1]), "title": "Changed"})
+            candidate.write_text("\n".join(lines) + "\n")
+            with self.assertRaisesRegex(ValueError, "bytes do candidato"):
+                load_inputs(inventory, candidate, root / "changed-packet", root, formal=expected)

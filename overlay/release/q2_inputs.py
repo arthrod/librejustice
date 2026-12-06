@@ -1,4 +1,4 @@
-"""Draw Q2 from the frozen S1 ALESP inventory before opening the candidate."""
+"""Load frozen ALESP inventory, source captures and exact rows for Q2."""
 from __future__ import annotations
 
 import gzip
@@ -25,7 +25,7 @@ GAPS = {
 }
 
 
-def official_draw(directory: Path):
+def official_inventory(directory: Path):
     summary = json.loads((directory / "summary.json").read_bytes())
     official = {}
     seen = set()
@@ -51,14 +51,22 @@ def official_draw(directory: Path):
     if len(official) < SAMPLE_SIZE:
         raise ValueError("O inventário oficial contém menos de 60 atos de nível A")
 
+    return dict(inventory_sha256=sha, inventory_count=len(seen), tier_a_count=len(official),
+                source_url=summary["source_url"], sample_size=SAMPLE_SIZE), official
+
+
+def official_draw(directory: Path):
+    binding, official = official_inventory(directory)
+    sha = binding["inventory_sha256"]
+
     def rank(uid):
         return hashlib.sha256(f"Q2-SP-v1/{sha}/{uid}".encode("ascii")).digest(), uid
 
-    binding = dict(inventory_sha256=sha, inventory_count=len(seen), tier_a_count=len(official),
-                   source_url=summary["source_url"], sample_size=SAMPLE_SIZE,
-                   sampling_method="Primeiros 60 idNorma do nível A em ordem crescente do SHA-256 "
-                                   "dos bytes ASCII de Q2-SP-v1/{sha256_xml}/{idNorma}. "
-                                   "Desempate por idNorma em ordem lexicográfica.")
+    binding["sampling_method"] = (
+        "Primeiros 60 idNorma do nível A em ordem crescente do SHA-256 "
+        "dos bytes ASCII de Q2-SP-v1/{sha256_xml}/{idNorma}. "
+        "Desempate por idNorma em ordem lexicográfica."
+    )
     return binding, {uid: official[uid] for uid in sorted(official, key=rank)[:SAMPLE_SIZE]}
 
 
@@ -97,9 +105,19 @@ def capture_copy(capture, archive, output, unresolved, *, label, inventory, xml_
     return name
 
 
-def load_inputs(inventory_dir: Path, candidate: Path, output_dir: Path, archive: Path | None = None):
+def load_inputs(inventory_dir: Path, candidate: Path, output_dir: Path, archive: Path | None = None,
+                *, formal=None):
     """Return binding and ordered review records, storing exact evidence below output_dir."""
-    binding, official = official_draw(inventory_dir)
+    if formal is None:
+        binding, official = official_draw(inventory_dir)
+    else:
+        binding, official = official_inventory(inventory_dir)
+        if formal["inventory_count"] != binding["tier_a_count"]:
+            raise ValueError("A contagem do universo de publicação diverge do inventário oficial S1")
+        binding["sampling_method"] = "Amostra formal do validador de publicação para o candidato e o commit informados."
+        binding["candidate_commit"] = formal["commit"]
+    formal_lines = {} if formal is None else {act["line"]: act for act in formal["acts"]}
+    selected = {}
     corpus = hashlib.sha256()
     matches = {}
     with candidate.open("rb") as stream:
@@ -109,10 +127,24 @@ def load_inputs(inventory_dir: Path, candidate: Path, output_dir: Path, archive:
             if row.get("source_id") != "sp_estadual" or row.get("jurisdiction") != "br.sp.estadual":
                 raise ValueError(f"Fonte ou jurisdição incompatível na linha {number}")
             uid = str(row.get("id_norma", ""))
+            if formal is not None:
+                if number not in formal_lines:
+                    continue
+                expected = formal_lines[number]
+                if (uid not in official or row["id"] != expected["id"]
+                        or official[uid]["doc_type"] != row["doc_type"]
+                        or hashlib.sha256(raw).hexdigest() != expected["row_sha256"]):
+                    raise ValueError("Linha do sorteio formal incompatível com o candidato ou com o S1")
+                selected[number] = uid
             if uid in official:
                 if uid in matches:
                     raise ValueError(f"idNorma duplicado no candidato: {uid}")
                 matches[uid] = number, raw, row
+    if formal is not None:
+        if (corpus.hexdigest() != formal["corpus_sha256"]
+                or len(selected) != SAMPLE_SIZE or len(set(selected.values())) != SAMPLE_SIZE):
+            raise ValueError("O sorteio formal não corresponde aos bytes do candidato")
+        official = {selected[act["line"]]: official[selected[act["line"]]] for act in formal["acts"]}
     (output_dir / "candidatos").mkdir()
     (output_dir / "fontes").mkdir()
     acts = []

@@ -6,6 +6,9 @@ The release manifest is the human-completed [prior lawyer gate](../eval/RELEASE_
 
 Generate a pending Q2 packet with `python3 -m overlay.release.gate SOURCE.jsonl FULL_SHA`. Use `--inventory SOURCE.tier-a.json` to check a frozen inventory. The reviewer records the per-act text, dates and status checks, decision, name, OAB and review date in `SOURCE.review.json`. Production recomputes the sample from private copies and checks its binding before loading. Existing separate inventory, reviewer registry, answer-review summary and decision digest files are checked when supplied.
 
+For São Paulo, add `--commit FULL_SHA` to `python3 -m overlay.release.q2_sp --inventory INVENTORY --candidate SP_JSONL --archive ARCHIVE --output DIRECTORY` to render the formal sample in the evidence workbook. The workbook includes the candidate-row hashes and the pending formal draw in `sorteio-publicacao.json`. Omitting the commit produces the independent S1 diagnostic sample.
+
+
 Run `overlay/release/deploy start` for initial publication or `overlay/release/deploy refresh` for another candidate. Both create a unique Compose project, PostgreSQL volume and disk-backed snapshot. Allow disk space for both generations and the import working set. Only the stable proxy publishes localhost port 8300. It checks the candidate's HTTP health and version across the routing network before Caddy atomically loads and saves the new route. Existing connections can drain against the prior reader.
 
 The stable edge runs the pinned local Qwen3 query model across cutovers. The deploy command verifies or installs the model in `$LIBREJUSTICE_STATE_DIR/models`, using `$XDG_DATA_HOME/librejustice` or `$HOME/.local/share/librejustice` by default. A deployment with a dedicated query service can set `JL_QUERY_EMBED_URL` to its OpenAI-compatible embeddings endpoint.
