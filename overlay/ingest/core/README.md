@@ -38,6 +38,16 @@ make -C overlay ingest SOURCE=federal
 3. For `fixture_stub`, falls back to `overlay.ingest.core.testdata.fixture_stub_parser`.
 4. Unknown parsers fail immediately with a non-zero exit code and clear error message.
 
+A local snapshot parser can expose `parse_snapshot(raw_input, manifest)`. It returns an
+`InventoryResult` and a JSON evidence object with `status` equal to `partial` or
+`complete`. The runner reports that object under `inventory` and identifies the JSONL
+output in `store_path`. Complete snapshots replace the source's exact set of IDs.
+Successful partial replays write to `<store-dir>/partial/` and return exit code zero
+with report status `partial`. Inventory, schema, and identity errors return a failure
+and preserve the last successful snapshot and report. Snapshot checkpoints bind both
+the manifest and the inventory evidence. To resume an interrupted run, supply the same
+capture with `--resume`. Start a changed capture without that flag.
+
 ## Store Format, Accounting & Atomic Refresh
 
 - **Location**: `<store_dir>/<source_id>.jsonl` (default `overlay/data/store/<source_id>.jsonl`, overridable via `JL_OVERLAY_STORE_DIR` or `--store-dir`).
@@ -66,7 +76,7 @@ make -C overlay ingest SOURCE=federal
 Printed to `stdout` on every run:
 
 - `source_id` (str | null)
-- `status` (`"ok"` | `"error"`)
+- `status` (`"ok"` | `"partial"` | `"error"`)
 - `generated_at` (str, UTC ISO-8601; honors `JL_FIXED_NOW`)
 - `total`, `valid`, `invalid`, `duplicate`, `new`, `updated` (int)
 - `inventory_count`, `full_text`, `metadata_only`, `failed` (int)
