@@ -115,7 +115,7 @@ def extract(body):
     if date.year != int(identity[2]):
         raise ValueError("conflicting ALERJ identity years")
     heading = next((tag for tag in re.finditer(r"<b>(.*?)</b>", section, re.I | re.S)
-                    if re.match(r"^LEI\s+N[º°]", plain(tag[1]), re.I)), None)
+                    if re.match(r"^LEI\s+N\s*[º°]", plain(tag[1]), re.I)), None)
     title = plain(heading[1]) if heading else ""
     heading_number = re.search(r"\d[\d.]*", title)
     if not heading_number or int(identity[1]) != int(heading_number[0].replace(".", "")):
