@@ -961,7 +961,6 @@ fn diffuser_name(article: &LawArticleResponse) -> String {
         "legifrance" | "kali" | "jorf" => Some("Légifrance"),
         "bofip" | "bofip-retired" => Some("BOFiP-Impôts"),
         "eur-lex" | "eu-law" => Some("EUR-Lex"),
-        id if lj_dtos::BRAZIL_OVERLAY => lj_dtos::brazilian_sources::label(id),
         _ => None,
     };
     named.map(str::to_string).unwrap_or_else(|| {
