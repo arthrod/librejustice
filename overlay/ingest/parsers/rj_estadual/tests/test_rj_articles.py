@@ -489,3 +489,17 @@ def test_funarj_consolidation_preserves_the_museum_property_exception():
     ]
     third = law["articles"][2]["text"]
     assert "Fica excluído da transferência" in third and "Parágrafo Único" in third
+
+
+def test_assembly_public_utility_editions_across_the_1979_year_boundary():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    by_number = {doc["number"]: doc for doc in docs}
+    for number in range(292, 298):
+        doc = by_number[str(number)]
+        assert [article["number"] for article in doc["articles"]] == ["1", "2"]
+        assert "PASCHOAL CITTADINO" not in doc["articles"][1]["text"]
+    assert by_number["293"]["date"] == "1979-12-28"
+    assert "WOMEN’S CLUBE" in by_number["293"]["articles"][0]["text"]
+    assert by_number["294"]["date"] == "1980-01-07"

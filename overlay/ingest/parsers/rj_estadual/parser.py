@@ -119,7 +119,7 @@ def extract(body):
     publisher_status = situation[1].strip() if situation else None
     # The dateline precedes the governor's signature after the last provision.
     dateline = (r'(?:(?:<div\b[^>]*>|<b>|<font\b[^>]*>)\s*)+'
-                r'(?:Rio\s+de\s+Janeiro,\s*(?:(?:em|de)\s+)?\d|Assembl[eé]ia Legi{1,2}slativa do Estado do Rio de Janeiro,?\s+(?:em\s+)?\d)')
+                r'(?:Rio\s+de\s+Janeiro,\s*(?:(?:em|de)\s+)?\d|Assembl[eé]ia\s+Legi{1,2}slativa do Estado do Rio de Janeiro,?\s+(?:em\s+)?\d)')
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
@@ -209,7 +209,10 @@ def extract(body):
         end = markers[i + 1][0].start() if i + 1 < len(markers) else len(content)
         previous = plain(content[:match.start()])
         # Law 141 opens a quotation in the commemorative name and never closes it.
-        reviewed_name = digest == "6a72d3c8e4c084b5807a4081a02c7a6458360eb28b4f103dc1bc35304d852434" and number == "2"
+        reviewed_name = (
+            digest == "6a72d3c8e4c084b5807a4081a02c7a6458360eb28b4f103dc1bc35304d852434" and number == "2"
+        ) or digest == "995274d1a4953b697d8a4c492ac5a072ad54ae190fb876e3cddd2b1a0674b495"
+        # Law 293 has an unmatched quote in its title and two closing quotes in article 1.
         if not (reviewed_sequence or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
             raise ValueError("quoted ALERJ article boundary requires review")
         fragment = content[match.start():end]
