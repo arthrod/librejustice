@@ -70,3 +70,15 @@ def test_restarted_state_ingestion_accounts_for_every_fixture_and_identifies_its
     old, new = article["versions"]
     assert (old["status"], old["effective_to"], new["effective_from"]) == ("superseded", "2003-07-26", "2003-07-27")
     assert "Parágrafo único" not in old["text"] and "Parágrafo único" in new["text"]
+
+
+def test_wrong_publisher_text_fails_even_outside_manifest_selection(monkeypatch):
+    import pytest
+
+    manifest = yaml.safe_load((OVERLAY / "manifests/sp_estadual.yaml").read_text())
+    adapter = sp_estadual.StateAdapter(manifest, inventory_bytes=(RAW / "alesp_normas_excerpt.xml").read_bytes())
+    act = next(row for row in adapter.inventory().documents if row["number"] == "18515")
+    monkeypatch.setattr(sp_estadual.alesp, "_fetch_cached_or_remote",
+                        lambda *a, **kw: (RAW / "lc944_2003.html").read_bytes())
+    with pytest.raises(ValueError, match="does not identify"):
+        adapter.parse(adapter.fetch(act))
