@@ -75,5 +75,16 @@
     "sent_date_utc": "2026-12-06",
     "status": "sent",
     "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7460791760"
+  },
+  {
+    "id": "alrr",
+    "jurisdiction": "RR",
+    "publisher": "Assembleia Legislativa de Roraima — Ouvidoria-Geral",
+    "contact": "ouvidoria@al.rr.leg.br",
+    "contact_source": "https://al.rr.leg.br/2026/03/17/no-caxambu-ouvidoria-geral-da-alerr-realiza-panfletagem-e-fortalece-relacionamento-com-a-populacao/",
+    "subject": "Consulta sobre acesso em lote ao catálogo de legislação de Roraima",
+    "sent_date_utc": "2026-12-06",
+    "status": "sent",
+    "record": "https://github.com/arthrod/librejustice/issues/453#issuecomment-7460806975"
   }
 ]
