@@ -1,0 +1,19 @@
+source_id: pa_estadual
+url: fixture://overlay/fixtures/raw/pa_estadual_e1/lei_11797_2026.pdf
+text_source: https://bancodeleis.alepa.pa.gov.br/arquivos/lei_20261125155843_efb3258a.pdf
+inventory_scope: "Lei Ordinária nº 11.797. Single frozen E1 survey act."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.pa.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  API instructions permit automated filtered queries, discourage rapid repeats and
+  request minimal local storage. Footer reserves rights. Bulk redistribution terms
+  unresolved.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:pa_estadual:lei:2026-11-24;11797
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"

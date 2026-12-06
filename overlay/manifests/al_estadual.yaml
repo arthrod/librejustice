@@ -1,0 +1,18 @@
+source_id: al_estadual
+url: fixture://overlay/fixtures/raw/al_e1/lei_8971_2023.pdf
+text_source: https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2023/2651/lei_no_8.971_de_20_de_setembro_de_2023.pdf
+inventory_scope: "Lei nº 8.971 de 2023-09-20. Single frozen E1 survey act."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.al.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  SAPL footer describes attribution and share-alike but links CC BY 4.0.
+  Attachment licensing and bulk access remain unresolved.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:al_estadual:lei:2023-09-20;8971
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"
