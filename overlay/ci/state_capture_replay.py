@@ -40,6 +40,16 @@ def require_provisions(row):
     raise ValueError("no_verified_operative_provision")
 
 
+# The 1925 register distinguishes three laws numbered 2.083 on the same day.
+# This print omits the register suffix -A. Its district of Presidente Wenceslau
+# (not the Brasital concession or the assessors' posts) identifies record 71564.
+_REVIEWED_CAPTION = (
+    "71564", "lei", "1925-12-12", "2083",
+    "https://www.al.sp.gov.br/repositorio/legislacao/lei/1925/lei-2083A-12.12.1925.html",
+    "1d57ee19618ad3fc51f5cc851ab35cb2aa9c66c7eaad4101e8bde77ca946d156",
+)
+
+
 class CaptureVerifier:
     """All reads are local. Reconstruct the law independently of edition text."""
 
@@ -167,6 +177,9 @@ class CaptureVerifier:
                     and base["number"] != "0" and re.fullmatch("[A-Za-z]+", suffix)):
                 catalog_number = base["number"] + "-" + suffix
                 break
+        if ((identifier, base["doc_type"], base["date"], base["number"], url, digest) == _REVIEWED_CAPTION
+                and linked and "presidente wenceslau" in fold(base["text"])):
+            catalog_number = base["number"]
         try:
             supplement, sources = self.supplements(expected, edition.get("attachment_captures"))
             row = normalize(base, raw, url, digest, stamp, catalog_number=catalog_number,
