@@ -146,6 +146,7 @@ LAND_DISCRIMINATION_508 = "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3
 HAZARD_PAY_581 = "6112e16f529921aba9153f1491b2148ce5141222a41ef92feada67c926968c17"
 PUBLIC_SERVICE_RETURN_595 = "f897ac99d819638f3897d984126b97dd0dcc879a7cb190239330cc2c207107b6"
 DRIVER_PAY_593 = "530fd33fd401351a45c784b6ccb7bbb6031a8923977170ecc4faf42a73b88fcb"
+POLICE_FUND_600 = "1364e8ffc520c12b9cfd54570417ab618431761ce5982f7df93ce4b5d2edd8fd"
 TRAFFIC_FINES_591 = "0541b3ac609d080c63c9caf6ee2e72058f01e8ec4d03f5078b6d257edcee8aa0"
 FULL_TIME_589 = "eaa0a650c14075c68731a041e0b6330c1fcc7768876c59b7e49f72740b11ab52"
 SPECIAL_PENSION_588 = "add29e323dc0d97b2116378f839182e20a5e2e88936f00690d5272229050a2dc"
@@ -328,6 +329,13 @@ def extract(body):
             '<b><font color="#000080" face="Arial">* </font></b><b><s><font face="Arial">Art. 3º',
             '<b><s><font face="Arial">Art. 3º', 1,
         )
+    if digest == POLICE_FUND_600:
+        content = re.sub(r"<s>.*?</s>", "", content, flags=re.I | re.S)
+        content = content.replace(
+            '<font color="#0000FF" face="Arial">Art. 1º Fica instituído',
+            '<b>Art. 1º</b><font color="#0000FF" face="Arial"> Fica instituído', 1,
+        ).replace('<b><font face="Arial">Art. 3</font></b><font face="Arial">º -',
+                  '<b><font face="Arial">Art. 3º</font></b><font face="Arial"> -', 1)
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -354,7 +362,7 @@ def extract(body):
     if digest in {
         LAND_DISCRIMINATION_508, MILITARY_STAFFING_544, PENSION_REVIEW_579,
         HAZARD_PAY_581, SPECIAL_PENSION_588, FULL_TIME_589, TRAFFIC_FINES_591, DRIVER_PAY_593,
-        PUBLIC_SERVICE_RETURN_595, ADMIN_APPEALS_598,
+        PUBLIC_SERVICE_RETURN_595, ADMIN_APPEALS_598, POLICE_FUND_600,
     }:
         paragraph_tags += "|p"
     parts = re.split(rf"(</ul\s*>|<(?:{paragraph_tags})\b[^>]*>)", content, flags=re.I)
@@ -548,6 +556,14 @@ def extract(body):
         if not third["text"].endswith(note):
             raise ValueError("missing repeal attribution in ALERJ Law 588")
         third.update(text="Art. 3º - (Revogado)", editorial_notes=[note])
+    if digest == POLICE_FUND_600:
+        annotation = re.compile(r" \(([^()]*Lei 10167/2023)\)")
+        for article, count in ((articles[0], 1), (articles[2], 3)):
+            notes = annotation.findall(article["text"])
+            if len(notes) != count:
+                raise ValueError("missing amendment attributions in ALERJ Law 600")
+            wording = annotation.sub("", article["text"]).replace(" - §1º", " §1º")
+            article.update(text=wording, editorial_notes=notes)
     if digest == MUNICIPAL_SEATS_541:
         second = articles[1]
         note = "Artigo revogado pelo artigo 1º da Lei 561"
@@ -900,7 +916,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
