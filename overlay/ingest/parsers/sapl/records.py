@@ -72,8 +72,16 @@ def _ro_body(doc, proof):
     )
 
 
+def al_survey_document(manifest, raw_input=None):
+    from overlay.ingest.parsers.regional_facsimile.parser import parse_inventory
+
+    survey = dict(manifest, url="fixture://overlay/fixtures/raw/al_e1/lei_8971_2023.pdf")
+    path = ROOT / survey["url"].removeprefix("fixture://")
+    return parse_inventory(raw_input or path, survey).documents[0]
+
+
 def normalize_record(uf, row, page, page_sha256, manifest):
-    if (uf not in ("ac", "ro") or manifest["source_id"] != f"{uf}_estadual"
+    if (uf not in ("ac", "al", "ro") or manifest["source_id"] != f"{uf}_estadual"
             or manifest["jurisdiction"] != f"br.{uf}.estadual"):
         raise ValueError("SAPL record and manifest jurisdiction differ")
     identity, year = integer(row["id"]), integer(row["ano"])
@@ -107,6 +115,13 @@ def normalize_record(uf, row, page, page_sha256, manifest):
     }
     if published := _iso(row.get("data_publicacao")):
         doc["publication_date"] = published
+    if uf == "al" and identity == 2651:
+        original = al_survey_document(manifest)
+        if (str(number) != original["number"] or act_date != original["date"]
+                or row["texto_integral"].replace("http://", "https://", 1) != original["source_url"]):
+            raise ValueError("Alagoas inventory conflicts with the verified law")
+        doc.update(original)
+        doc.pop("metadata_only_reason", None)
     if uf == "ac" and identity == 2508:
         verified = _acre_body(row, record_url)
         if verified is None:
