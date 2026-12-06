@@ -52,6 +52,8 @@ def test_compressed_alesp_index_hydrates_only_matching_publisher_records(tmp_pat
             assert ("main", "297") in sections and ("transitional", "62") in sections
 
     full = docs[1]
+    prior_id = f"urn:jl:sp_estadual:constituicao:{full['date']};seq-alesp-{full['id_norma']}"
+    assert with_constitution(dict(full, id=prior_id))["id"] == prior_id
     independently_versioned = dict(full, articles=[{"versions": [{"status": "superseded"}]}])
     assert with_constitution(independently_versioned)["articles"] == independently_versioned["articles"]
     newer = dict(full, capture=dict(full["capture"], sha256="a" * 64))
