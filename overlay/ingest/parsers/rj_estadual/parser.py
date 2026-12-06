@@ -9,6 +9,7 @@ from overlay.ingest.parsers.rj_estadual.status import evidence, verified
 from overlay.ingest.parsers.statutory_articles import start_article
 
 
+FUNARJ_291 = "adcaeb7e996bae57f51affddd55d3ff4beb58e39104f8700801767a3b737b09f"
 TAX_CONTEST_283 = "3a80d9e4d78de77cab53db9387abbd96017c758fa4c9332378361a16b7d8616e"
 JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea56ce57"
 
@@ -90,6 +91,12 @@ def extract(body):
         section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
         section = re.sub(r'<font color="#0000FF" face="Arial">\*\s*</font>', "", section)
 
+    if hashlib.sha256(body).hexdigest() == FUNARJ_291:
+        section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
+        # The publisher bolds the entire replacement caput, including its label.
+        section = section.replace('*Art. 1º - ', 'Art. 1º -</font></b> <font face="Arial">', 1)
+        section = section.replace("museu.</font></b>", "museu.</font>", 1)
+        section = section.replace("*a) -", "a) -")
     if hashlib.sha256(body).hexdigest() == TAX_CONTEST_283:
         section = section.replace('<b><font color="#0000FF" face="Arial">*</font></b>', "")
         section = section.replace("*Parágrafo único", "Parágrafo único")
@@ -302,6 +309,13 @@ def parse(raw_input, manifest):
             "O cabeçalho e a assinatura indicam 24 de novembro de 1979. "
             "A ficha técnica informa publicação em 25 de setembro de 1979."
         )
+    if digest == FUNARJ_291:
+        doc["consolidated"] = True
+        first = doc["articles"][0]
+        first["editorial_notes"] = re.findall(r"\*\( ([^)]*Lei 310/80)\)", first["text"])
+        first["text"] = re.sub(r" \*\( [^)]*Lei 310/80\)", "", first["text"])
+        # Keep the exception attached to the museum item in article 3 so that
+        # consumers displaying article text also see the limit on the transfer.
     if digest == TAX_CONTEST_283:
         first = doc["articles"][0]
         wording, note = first["text"].split("*(Parágrafo acrescentado pelo ")
