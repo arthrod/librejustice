@@ -151,6 +151,13 @@ def observed_topic(article):
     return None
 
 
+def dated_history_warning(when, act_date):
+    if act_date and when < act_date:
+        return (f"A consulta de {when} é anterior à data do ato ({act_date}). "
+                "O histórico disponível não comprova a aplicação desta regra nessa data.")
+    return f"O histórico disponível não permite confirmar a redação vigente em {when}."
+
+
 def transcription_note(doc, article):
     if (doc["source_id"] == "ac_estadual" and doc.get("facsimile", {}).get("transcription_sha256")
             and article["number"].startswith("anexo-")):

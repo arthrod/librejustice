@@ -135,7 +135,11 @@ def inspect_answer(response, docs, jl, expect_refusal, case=None, as_of=None):
             errors.append("temporal_status")
         qualifier = "history_unavailable" if history == "unavailable" else status
         if qualifier in ("superseded", "not_yet_in_force", "history_unavailable"):
-            if jl["temporal"][qualifier] not in text:
+            warnings = [jl["temporal"][qualifier]]
+            if qualifier == "history_unavailable":
+                from overlay.loader.corpus import dated_history_warning
+                warnings.append(dated_history_warning(when, docs.get(case["doc_id"], {}).get("date")))
+            if not any(warning in text for warning in warnings):
                 errors.append("missing_temporal_warning")
         combined = "\n".join([text, *quoted]).casefold()
         if case["expected_text_contains"].casefold() not in combined or (
