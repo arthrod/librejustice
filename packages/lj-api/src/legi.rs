@@ -2997,7 +2997,7 @@ async fn search_textes_uncached(
         identified.texts = matching;
     }
     let named = named_text(state, &repo_hits, q).await?;
-    let designation = match cites && cited.is_empty() {
+    let mut designation = match cites && cited.is_empty() {
         true => {
             let filters = lj_store::repository::ArticleBrowseFilters {
                 home: &home,
@@ -3014,6 +3014,9 @@ async fn search_textes_uncached(
         }
         false => None,
     };
+    if let (Some(source), Some(designation)) = (source, designation.as_mut()) {
+        designation.articles.retain(|row| row.source == source);
+    }
     let (pinned, pinned_more) = match route_articles(mode, cited, designation, identified) {
         ArticleRoute::Reference(rows) => {
             let read_from = match answers_place {
