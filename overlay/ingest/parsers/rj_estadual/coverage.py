@@ -24,7 +24,7 @@ def reconcile(catalog, act_archive, manifest, pages):
     for failure in acts.failures:
         if failure.id not in records:
             raise ValueError("captured act is outside the frozen catalog")
-        records[failure.id].update(bucket="failed", reason=failure.error)
+        records[failure.id].update(bucket="failed", reason=failure.error, act_url=failure.source_url)
     for doc in acts.documents:
         key = urlsplit(doc["source_url"]).path.rsplit("/", 1)[-1].lower()
         if key not in records or not doc["articles"]:
@@ -41,6 +41,11 @@ def reconcile(catalog, act_archive, manifest, pages):
         "buckets": {b: sum(r["bucket"] == b for r in records.values())
                     for b in ("full_text", "metadata_only", "failed")},
         "statuses": dict(sorted(Counter(r["status"] for r in records.values()).items())),
+        "failed_records": [
+            dict(publisher_id=key, number=row["number"], year=row["year"], reason=row["reason"],
+                 source_url=row.get("act_url") or index["records"][key]["url"])
+            for key, row in records.items() if row["bucket"] == "failed"
+        ],
         "records": records,
     }
 
