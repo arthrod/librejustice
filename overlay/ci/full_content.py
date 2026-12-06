@@ -70,9 +70,18 @@ def alesp_inventory_ids(directory):
 
 
 def audit_source(source, store, baseline, gaps, *, state_inventory=STATE_INVENTORY):
-    expected = {d["id"] for d in records(baseline, source)}
+    from overlay.ingest.core.store import previous_alesp_ids
+
+    publisher_ids = alesp_inventory_ids(state_inventory) if source == "sp_estadual" else {}
+    expected = set()
+    for prior_doc in records(baseline, source):
+        identifier = prior_doc["id"]
+        publisher_id = str(prior_doc.get("id_norma", ""))
+        current = publisher_ids.get(publisher_id)
+        if current and identifier in previous_alesp_ids(current, publisher_id):
+            identifier = current
+        expected.add(identifier)
     seen = set()
-    publisher_ids = alesp_inventory_ids(state_inventory) if source == "sp_estadual" else set()
     aliases = {}
     publications = {}
     problems = Counter()
