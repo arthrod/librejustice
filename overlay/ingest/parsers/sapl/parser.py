@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from overlay.ingest.core.runner import InventoryResult
+from overlay.ingest.parsers.commencement import publication_clause
 from overlay.ingest.parsers.statutory_articles import start_article
 from overlay.verification.ro_publication import verified_publication
 from .inventory import state_tier
@@ -41,6 +42,11 @@ def _apply_acre_original(document, original):
         capture=dict(sha256=receipt["sha256"], media_type=media_type,
                      role="original_text", retrieved_at=receipt["fetched_at"]),
     )
+    act_date, published = document.get("date"), document.get("publication_date")
+    if act_date and published and published >= act_date:
+        dates = publication_clause(articles, published)
+        if dates:
+            document.update(dates, publication_source=document["inventory_page"]["url"])
 
 def parse_snapshot(raw_input, manifest, *, include_acquisition=True):
     uf = manifest["source_id"].removesuffix("_estadual")
