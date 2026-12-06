@@ -19,6 +19,7 @@ class StateCapture:
     url: str
     content: bytes
     fetched_at: str
+    dependencies: tuple[StateCapture, ...] = ()
 
     @property
     def sha256(self) -> str:
