@@ -219,3 +219,18 @@ def test_attachment_ocr_does_not_relabel_ordinary_statutory_articles(tmp_path):
     assert "reconhecimento óptico" not in first["nota"]
     assert "reconhecimento óptico" in table["nota"]
     assert "reconhecimento óptico" in body["nota"]
+
+
+def test_native_original_language_provenance_follows_publisher(tmp_path):
+    from overlay.loader.corpus import corpus_document
+
+    record = seed(tmp_path)
+    for source, url in (
+        ("federal", "https://legis.senado.leg.br/norma/549954"),
+        ("sp_estadual", "https://www.al.sp.gov.br/norma/6374"),
+    ):
+        doc = dict(record, source_id=source, source_url=url)
+        assert corpus_document(doc)["translation"] == "officiel"
+        assert corpus_document(dict(doc, translation="automatique"))["translation"] == "automatique"
+    doc = dict(record, source_id="federal", source_url="https://example.org/senado.leg.br")
+    assert corpus_document(doc).get("translation") != "officiel"
