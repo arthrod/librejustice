@@ -1,0 +1,14 @@
+source_id: ba_estadual
+url: https://www.ba.gov.br/sedur/lei-estadual-no-148002024-2
+inventory_scope: One verified official HTML law from the frozen state survey.
+format: html
+parser: regional_html
+jurisdiction: br.ba.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms were unverified in the frozen survey.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:ba_estadual:lei:2024-12-17;14800
+index_count_query: Frozen verified sample
+schema_version: "1.1.0"
