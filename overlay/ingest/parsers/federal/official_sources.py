@@ -169,7 +169,7 @@ def _extract_articles_from_paragraphs(
                 and re.match(r'^["“]Art(?:igo)?\.', para, re.I)):
             # Only bind a demonstrably closed replacement. An unclosed quote
             # must not consume the remaining operative articles of the act.
-            closing = '"' if para[0] == '"' else '”'
+            closing = '"' if para[0] == '"' else '[”"]'
             for end in range(index, len(paragraphs)):
                 segment = paragraphs[end][1:] if end == index else paragraphs[end]
                 if re.search(r'["“”]', segment):
