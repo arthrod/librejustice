@@ -93,7 +93,15 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert code == 0, report
     assert report["full_text"] >= 5
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
-    docs = [json.loads(line) for line in (tmp_path / "rj_estadual.jsonl").read_text().splitlines()]
+    docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
+    assert report["inventory"]["status"] == "partial"
+    assert report["inventory"]["catalogue_records"] == 2339
+    year_only = [d for d in docs if d["date"] is None]
+    assert len(year_only) > 2000
+    assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
+               and d["articles"] == [] and d["availability"] == "metadata_only" for d in year_only)
+    assert len({(d["number"], d["year"]) for d in year_only}) < len(year_only)
+    assert len({d["source_url"].lower() for d in docs}) == len(docs)
     assert {"10387", "1", "2", "8", "9"} <= {doc["number"] for doc in docs}
 
 

@@ -9,8 +9,10 @@ licence_status: unverified
 invalid_ratio_threshold: 0
 core_set:
 - urn:lex:br;rio.de.janeiro:estadual:lei:2024-05-23;10387
-inventory_scope: Verified numbered ALERJ ordinary-law act captures from the historic archive and separately captured 2006 and 2024 acts; excludes the unnumbered, undated catalog placeholder. Separate catalog coverage is computed for the 225-ID historical frame and the expanded catalogue.
+inventory_scope: Numbered ordinary laws on the frozen ALERJ catalogue pages and verified individual originals. Pagination is incomplete. Excludes the unnumbered, undated placeholder.
 index_count_query:
+  catalogue_archive: overlay/inventories/rj_estadual/ordinary-index-extended
+  catalogue_pages: 167
   additional_captures:
     - filename: lei_4826_2006.html.gz
       url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/f685e7fff40f410d832571d3006306af?OpenDocument
