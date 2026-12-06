@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 9143
-    assert report["inventory_count"] == 9142
+    assert report["inventory"]["catalogue_records"] == 9157
+    assert report["inventory_count"] == 9156
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -275,7 +275,7 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
         law, = [d for d in docs if d["number"] == number and d["date"] == "1982-12-20"]
         assert law["printed_signature_date"] == "1982-12-21"
         assert law["publication_date"] == law["commencement_date"] == "1982-12-22"
-    for number in ("636", "638", "639"):
+    for number in ("636", "638", "639", "640"):
         law, = [d for d in docs if d["number"] == number and d["date"] == "1982-12-23"]
         assert law["printed_signature_date"] == "1982-12-27"
         assert law["publication_date"] == law["commencement_date"] == "1982-12-29"
