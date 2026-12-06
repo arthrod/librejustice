@@ -36,6 +36,13 @@ def audit(root):
     expected = [(entry["row"]["id"], source_url(entry["row"])) for entry in json.loads(queue)]
     expected = [(uid, url) for uid, url in expected if url]
     source_urls = {url for _, url in expected}
+    policy_urls = {ORIGIN + "/", ORIGIN + "/robots.txt"}
+    current = root / "policy" / "current.json"
+    if current.exists():
+        policy_urls.update(json.loads(current.read_bytes())["links"])
+    unexpected = {e["url"] for e in events} - source_urls - policy_urls
+    if unexpected:
+        raise ValueError(f"unrecognized publisher requests: {sorted(unexpected)}")
     observed = [event["url"] for event in events if event["url"] in source_urls]
     if observed != [url for _, url in expected[:len(observed)]]:
         raise ValueError("request trace differs from frozen Q2-first order")
