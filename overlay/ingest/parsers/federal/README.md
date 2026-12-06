@@ -108,3 +108,38 @@ A fresh collection uses a new directory. Supply `--previous /data/senate/run-1` 
 Nine annual list responses from the December 2026 survey are archived in [the Senate sample](../../../inventories/federal/senate/summary.json). They contain 15,123 publisher rows for 15,076 distinct Senate IDs. The years are 1891, 1920, 1946, 1970, 1990, 2005, 2015, 2020 and 2025. Each ZIP member contains the original response bytes. The summary includes hashes, request URLs, the publisher's version string and per-year duplicate IDs. These are annual list counts. Complete detail retrieval and enumeration of the other years remain open.
 
 Use `--annual-sample` to reuse these historical annual lists during a freeze. Other missing captures, including each act’s detail, still require either the matching local receipt or identified network collection. Omit the flag to collect new lists.
+
+### Offline Senate acquisition (F3, F6, F7)
+
+Run from the checkout root with the overlay Python dependencies installed.
+
+```sh
+python -m overlay.ingest.parsers.federal.senate_acquisition /tmp/senate-acquisition
+cmp /tmp/senate-acquisition/summary.json overlay/inventories/federal/senate/acquisition-summary.json
+```
+
+The default denominator is the nine frozen F1 annual lists. Supply
+`--generation DIR` for a completed F1 detail freeze and repeat `--cache DIR` for
+additional official publication and URN captures in the existing collector's
+filename format. The command works entirely offline. The prior identified
+collector received HTTP 403 at the Senate robots endpoint.
+
+The ledger contains one row per Senate ID. Each acquired version has a role,
+publisher URL, raw SHA-256, text and parsed articles. The bundled captures
+include the three matching Senate URN responses and their Câmara compilations
+distributed by the Senate. The CDC also has a Câmara original linked from its
+official landing page in the federal sample fixture. No matching Senate original
+was available. The complete sequence of base article numbers was checked for
+each of these four bodies. Scan references remain metadata. Missing local detail
+is an acquisition gap and provides no evidence about what the publisher holds.
+The ledger preserves publication references and vides where captured for the
+separate status and refresh work.
+
+| Frozen tier | Full text | Metadata only | Failed |
+| --- | ---: | ---: | ---: |
+| A | 3 | 2,898 | 0 |
+| B | 0 | 8,244 | 0 |
+| C | 0 | 3,931 | 0 |
+
+All 15,076 distinct IDs reconcile. The 99% A and 98% B text targets remain
+open. The other years since 1889 and their nationwide denominator remain unknown.
