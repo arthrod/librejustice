@@ -35,8 +35,8 @@ def test_schema_extract_matches_rust_and_base_schema() -> None:
     assert summary["modules_with_fields"] == 26
     assert summary["zero_field_modules"] == ["places"]
     assert summary["total_structs"] == 34
-    assert summary["total_pub_fields"] == 1260
-    assert summary["part_counts"] == {"1": 405, "2": 523, "3": 332}
+    assert summary["total_pub_fields"] == 1274
+    assert summary["part_counts"] == {"1": 405, "2": 536, "3": 333}
 
 
 def test_schema_extract_unions_match_keys_across_fr_de_nl() -> None:

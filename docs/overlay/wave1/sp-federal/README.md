@@ -13,7 +13,7 @@ From the repository root, set `snapshots` to the local frozen snapshot parent
 and run the following commands. The SQLite build needs FTS5 and dbstat.
 
 ```sh
-tool=docs/benchmarks/wave1/sp-federal
+tool=docs/overlay/wave1/sp-federal
 older="$snapshots/20261204T124042Z-13d77e6796a2"
 newer="$snapshots/20261204T140218Z-db99040b0b9f"
 PYTHONPATH=. uv run --no-project --python 3.13 --with jsonschema==4.26.0 --with pyyaml==6.0.4 \

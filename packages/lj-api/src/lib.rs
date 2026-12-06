@@ -22,7 +22,9 @@ pub mod error;
 pub mod host_metrics;
 pub mod hosts;
 pub mod inpi;
+mod instrument_filters;
 pub mod journals;
+pub mod journals_actes;
 pub mod journals_bodacc;
 mod journals_gazette;
 pub mod journals_jo;
@@ -30,7 +32,14 @@ pub mod journals_joafe;
 pub mod journals_raa;
 pub mod jurisdiction_hubs;
 pub mod jurisdictions;
+#[cfg(not(brazil_overlay))]
 pub mod legi;
+#[cfg(brazil_overlay)]
+#[path = "../../../overlay/config/legi.rs"]
+pub mod legi;
+#[cfg(brazil_overlay)]
+#[path = "legi.rs"]
+mod upstream_legi;
 pub mod locale;
 pub mod mail;
 pub mod mcp;
@@ -45,6 +54,7 @@ pub mod oidc_auth;
 pub mod oidc_keys;
 pub mod open_source;
 pub mod page_gates;
+pub mod parliament;
 pub mod pdf_export;
 pub mod pg_metrics;
 pub mod quantum;

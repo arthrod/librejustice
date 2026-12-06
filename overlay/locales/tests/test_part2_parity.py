@@ -22,13 +22,13 @@ from overlay.locales import (
 EXPECTED_PART_2_FIELD_COUNTS = {
     "legal": 9,
     "mcp_guide": 39,
-    "norm": 168,
+    "norm": 175,
     "notices": 77,
     "numbers": 4,
     "open_source": 15,
     "profile": 35,
     "provenance": 12,
-    "quantum": 72,
+    "quantum": 78,
     "redact": 92,
 }
 
@@ -80,9 +80,9 @@ def test_part2_field_and_struct_counts() -> None:
         total_fields += mod_info["pub_field_count"]
         total_structs += len(mod_info["structs"])
 
-    assert total_fields == 523
+    assert total_fields == 536
     assert total_structs == 14
-    assert schema["summary"]["part_counts"]["2"] == 523
+    assert schema["summary"]["part_counts"]["2"] == 536
 
 
 @pytest.mark.parametrize("module", PART_2_MODULES)

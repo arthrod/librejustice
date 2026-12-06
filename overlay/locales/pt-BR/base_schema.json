@@ -301,7 +301,7 @@
     "norm": {
       "json_file": "norm.json",
       "part": 2,
-      "pub_field_count": 168,
+      "pub_field_count": 175,
       "root_struct": "NormUi",
       "rust_file": "norm.rs",
       "structs": [
@@ -361,7 +361,7 @@
     "quantum": {
       "json_file": "quantum.json",
       "part": 2,
-      "pub_field_count": 72,
+      "pub_field_count": 78,
       "root_struct": "QuantumUi",
       "rust_file": "quantum.rs",
       "structs": [
@@ -424,7 +424,7 @@
     "sources": {
       "json_file": "sources.json",
       "part": 3,
-      "pub_field_count": 98,
+      "pub_field_count": 99,
       "root_struct": "SourcesUi",
       "rust_file": "sources.rs",
       "structs": [
@@ -835,7 +835,7 @@
         },
         "routes": {
           "kind": "tuple2_list",
-          "length": 7,
+          "length": 8,
           "rust_type": "&'static [(&'static str, &'static str)]"
         },
         "served_heading": {
@@ -4421,7 +4421,31 @@
           "kind": "str",
           "rust_type": "&'static str"
         },
+        "dossier_documents": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
         "end_computed": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "fact_articles": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "fact_authors": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "fact_dossier": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "fact_fate": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "fact_filed": {
           "kind": "str",
           "rust_type": "&'static str"
         },
@@ -4429,11 +4453,27 @@
           "kind": "str",
           "rust_type": "&'static str"
         },
+        "fact_last_modified": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "fact_law": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
         "fact_nature": {
           "kind": "str",
           "rust_type": "&'static str"
         },
+        "fact_period": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
         "fact_published": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "fact_state": {
           "kind": "str",
           "rust_type": "&'static str"
         },
@@ -4621,10 +4661,6 @@
           "kind": "str",
           "rust_type": "&'static str"
         },
-        "jo_text": {
-          "kind": "str",
-          "rust_type": "&'static str"
-        },
         "journal_name": {
           "has_default": true,
           "kind": "match",
@@ -4651,22 +4687,13 @@
           "returns_option": false,
           "rust_type": "fn(&str) -> &str"
         },
-        "last_modified_on": {
-          "allowed_placeholders": [
-            "day"
-          ],
-          "kind": "fn",
-          "params": [
-            {
-              "name": "day",
-              "rust_type": "&str"
-            }
-          ],
-          "required_placeholders": [
-            "day"
-          ],
-          "return_type": "String",
-          "rust_type": "fn(&str) -> String"
+        "law_dossier": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "law_of_dossier": {
+          "kind": "str",
+          "rust_type": "&'static str"
         },
         "loading": {
           "kind": "str",
@@ -4693,23 +4720,6 @@
           "rust_type": "&'static str"
         },
         "n_art": {
-          "allowed_placeholders": [
-            "n"
-          ],
-          "kind": "fn",
-          "params": [
-            {
-              "name": "n",
-              "rust_type": "&str"
-            }
-          ],
-          "required_placeholders": [
-            "n"
-          ],
-          "return_type": "String",
-          "rust_type": "fn(&str) -> String"
-        },
-        "n_articles": {
           "allowed_placeholders": [
             "n"
           ],
@@ -4818,23 +4828,6 @@
           ],
           "required_placeholders": [
             "day"
-          ],
-          "return_type": "String",
-          "rust_type": "fn(&str) -> String"
-        },
-        "nor": {
-          "allowed_placeholders": [
-            "nor"
-          ],
-          "kind": "fn",
-          "params": [
-            {
-              "name": "nor",
-              "rust_type": "&str"
-            }
-          ],
-          "required_placeholders": [
-            "nor"
           ],
           "return_type": "String",
           "rust_type": "fn(&str) -> String"
@@ -5133,23 +5126,6 @@
           "kind": "str",
           "rust_type": "&'static str"
         },
-        "published_in": {
-          "allowed_placeholders": [
-            "issue"
-          ],
-          "kind": "fn",
-          "params": [
-            {
-              "name": "issue",
-              "rust_type": "&str"
-            }
-          ],
-          "required_placeholders": [
-            "issue"
-          ],
-          "return_type": "String",
-          "rust_type": "fn(&str) -> String"
-        },
         "read": {
           "kind": "str",
           "rust_type": "&'static str"
@@ -5339,23 +5315,6 @@
           "kind": "str",
           "rust_type": "&'static str"
         },
-        "signed_on": {
-          "allowed_placeholders": [
-            "day"
-          ],
-          "kind": "fn",
-          "params": [
-            {
-              "name": "day",
-              "rust_type": "&str"
-            }
-          ],
-          "required_placeholders": [
-            "day"
-          ],
-          "return_type": "String",
-          "rust_type": "fn(&str) -> String"
-        },
         "since": {
           "allowed_placeholders": [
             "day"
@@ -5401,6 +5360,29 @@
         "start_undated": {
           "kind": "str",
           "rust_type": "&'static str"
+        },
+        "state_on": {
+          "allowed_placeholders": [
+            "state",
+            "day"
+          ],
+          "kind": "fn",
+          "params": [
+            {
+              "name": "state",
+              "rust_type": "&str"
+            },
+            {
+              "name": "day",
+              "rust_type": "&str"
+            }
+          ],
+          "required_placeholders": [
+            "state",
+            "day"
+          ],
+          "return_type": "String",
+          "rust_type": "fn(&str, &str) -> String"
         },
         "stops_on": {
           "allowed_placeholders": [
@@ -5578,7 +5560,7 @@
         }
       },
       "module": "norm",
-      "pub_field_count": 168
+      "pub_field_count": 175
     },
     "NoticesUi": {
       "fields": {
@@ -6685,6 +6667,11 @@
           "rust_type": "AxisCopy",
           "struct": "AxisCopy"
         },
+        "age_bands": {
+          "kind": "str_array",
+          "length": 4,
+          "rust_type": "[&'static str; 4]"
+        },
         "age_years": {
           "allowed_placeholders": [
             "age"
@@ -6727,6 +6714,11 @@
           "kind": "struct",
           "rust_type": "AxisCopy",
           "struct": "AxisCopy"
+        },
+        "cotation_bands": {
+          "kind": "str_array",
+          "length": 4,
+          "rust_type": "[&'static str; 4]"
         },
         "courts": {
           "kind": "str",
@@ -6930,7 +6922,7 @@
           "rust_type": "fn(&str) -> (&'static str, &'static str)",
           "value_kind": "tuple2"
         },
-        "level_colour": {
+        "level_label": {
           "kind": "str",
           "rust_type": "&'static str"
         },
@@ -6960,7 +6952,7 @@
           "kind": "str",
           "rust_type": "&'static str"
         },
-        "order_colour": {
+        "order_label": {
           "kind": "str",
           "rust_type": "&'static str"
         },
@@ -6995,10 +6987,6 @@
           "rust_type": "AxisCopy",
           "struct": "AxisCopy"
         },
-        "rate_band_colour": {
-          "kind": "str",
-          "rust_type": "&'static str"
-        },
         "rate_bands": {
           "kind": "str_array",
           "length": 4,
@@ -7021,15 +7009,15 @@
           "returns_option": false,
           "rust_type": "fn(i16) -> &'static str"
         },
-        "reading_colour": {
-          "kind": "str",
-          "rust_type": "&'static str"
-        },
         "regime": {
           "kind": "str",
           "rust_type": "&'static str"
         },
-        "regime_colour": {
+        "regime_label": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "regime_missing": {
           "kind": "str",
           "rust_type": "&'static str"
         },
@@ -7058,11 +7046,28 @@
           "returns_option": false,
           "rust_type": "fn(&str) -> &'static str"
         },
+        "regime_named": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "regime_short": {
+          "kind": "str_array",
+          "length": 4,
+          "rust_type": "[&'static str; 4]"
+        },
         "sex": {
           "kind": "str",
           "rust_type": "&'static str"
         },
-        "sex_colour": {
+        "sex_label": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "sex_missing": {
+          "kind": "str",
+          "rust_type": "&'static str"
+        },
+        "sex_named": {
           "kind": "str",
           "rust_type": "&'static str"
         },
@@ -7150,6 +7155,23 @@
           "kind": "str",
           "rust_type": "&'static str"
         },
+        "up_to_year": {
+          "allowed_placeholders": [
+            "year"
+          ],
+          "kind": "fn",
+          "params": [
+            {
+              "name": "year",
+              "rust_type": "i16"
+            }
+          ],
+          "required_placeholders": [
+            "year"
+          ],
+          "return_type": "String",
+          "rust_type": "fn(i16) -> String"
+        },
         "whole_selection": {
           "kind": "str",
           "rust_type": "&'static str"
@@ -7177,7 +7199,7 @@
         }
       },
       "module": "quantum",
-      "pub_field_count": 64
+      "pub_field_count": 70
     },
     "RedactUi": {
       "fields": {
@@ -8026,6 +8048,7 @@
           "match_keys": [
             "",
             "ACCORD",
+            "ACCORD_ENTREPRISE",
             "ACCORD_FONCTION_PUBLIQUE",
             "ACPR",
             "ACT",
@@ -8160,6 +8183,7 @@
           "has_default": true,
           "kind": "match",
           "match_keys": [
+            "accords_entreprise",
             "codes",
             "constitution",
             "conventions_collectives",
@@ -10189,6 +10213,11 @@
           "rust_type": "SourceCopy",
           "struct": "SourceCopy"
         },
+        "ctn": {
+          "kind": "struct",
+          "rust_type": "SourceCopy",
+          "struct": "SourceCopy"
+        },
         "curia": {
           "kind": "struct",
           "rust_type": "SourceCopy",
@@ -10464,7 +10493,7 @@
         }
       },
       "module": "sources",
-      "pub_field_count": 95
+      "pub_field_count": 96
     },
     "ToolCopy": {
       "fields": {
@@ -10841,11 +10870,11 @@
     "modules_with_fields": 26,
     "part_counts": {
       "1": 405,
-      "2": 523,
-      "3": 332
+      "2": 536,
+      "3": 333
     },
     "top_level_files": 27,
-    "total_pub_fields": 1260,
+    "total_pub_fields": 1274,
     "total_structs": 34,
     "zero_field_modules": [
       "places"

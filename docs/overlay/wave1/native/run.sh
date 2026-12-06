@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage from repo root: bash docs/benchmarks/wave1/native/run.sh SNAPSHOT_DIR NEW_RESULT
+# Usage from repo root: bash docs/overlay/wave1/native/run.sh SNAPSHOT_DIR NEW_RESULT
 set -euo pipefail
 umask 077
 snapshot=$(cd "${1:?snapshot directory}" && pwd -P)
