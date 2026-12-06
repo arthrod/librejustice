@@ -247,6 +247,9 @@ def corpus_document(doc):
             )))
         if disclosure := transcription_note(doc, article):
             entry["nota"] = "\n".join(filter(None, (entry.get("nota"), disclosure)))
+        if effects := doc.get("retroactive_effects_from"):
+            entry["nota"] = "\n".join(filter(None, (entry.get("nota"),
+                f"Efeitos retroativos declarados pelo ato: {effects}.")))
         if note := gazette_table_note(doc, article):
             entry["nota"] = "\n".join(filter(None, (entry.get("nota"), note)))
         output.append(entry)
