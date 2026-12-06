@@ -26,3 +26,47 @@ def test_state_contract_replays_the_publisher_inventory_and_article(monkeypatch)
     assert (doc["id"], doc["status"]) == (act["id"], adapter.status(act))
     assert doc["availability"] == "full_text"
     assert doc["publication_date"] == act["publication_date"]
+
+
+def test_restarted_state_ingestion_accounts_for_every_fixture_and_identifies_itself(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from io import BytesIO
+    from urllib.error import HTTPError
+    from urllib import request
+
+    manifest = yaml.safe_load((OVERLAY / "manifests/sp_estadual.yaml").read_text())
+    selected = manifest["index_count_query"]["full_text_acts"]
+    files = {manifest["url"]: RAW / "alesp_normas_excerpt.xml",
+             selected["8716"]: RAW / "lc863_1999_versioned.html",
+             selected["2035"]: RAW / "lc944_2003.html"}
+    requests = []
+    def observe(req, **kwargs):
+        requests.append((req.full_url, req.get_header("User-agent")))
+        if req.full_url not in files:
+            raise HTTPError(req.full_url, 404, "Unpublished fixture", {}, None)
+        return BytesIO(files[req.full_url].read_bytes())
+
+    monkeypatch.setattr(request, "urlopen", observe)
+    monkeypatch.setenv("JL_CACHE_DIR", str(tmp_path))
+    first = sp_estadual.parse_inventory(None, manifest)
+    assert requests and all("Mozilla" not in ua and "https://" in ua for _, ua in requests)
+
+    from overlay.ingest.core.tests.state_conformance import check_snapshot
+    prefix = "urn:lex:br;sao.paulo:estadual:"
+    older = prefix + "lei.complementar:1999-12-29;863"
+    newer = prefix + "lei.complementar:2003-06-26;944"
+    ages = {older: sha256(files[selected["8716"]].read_bytes()).hexdigest(),
+            newer: sha256(files[selected["2035"]].read_bytes()).hexdigest()}
+    missing = {prefix + "constituicao:1989-10-05;seq-alesp-155101"}
+    metadata = {prefix + "lei:2026-11-27;18515", prefix + "lei:2026-11-27;18516"}
+    index_digest = sha256(files[manifest["url"]].read_bytes()).hexdigest()
+    before = check_snapshot(first, full=ages, metadata=metadata, failed=missing, index_digest=index_digest)
+    requests.clear()
+    replay = check_snapshot(sp_estadual.parse_inventory(None, manifest), full=ages,
+                            metadata=metadata, failed=missing, index_digest=index_digest)
+    assert [url for url, _ in requests] == [selected["155101"]]
+    assert replay.keys() == before.keys()
+    article = next(a for a in replay[older]["articles"] if a["number"] == "6")
+    old, new = article["versions"]
+    assert (old["status"], old["effective_to"], new["effective_from"]) == ("superseded", "2003-07-26", "2003-07-27")
+    assert "Parágrafo único" not in old["text"] and "Parágrafo único" in new["text"]
