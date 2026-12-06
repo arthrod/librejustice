@@ -63,19 +63,17 @@ def source_articles(doc):
         yield {"number": "body", "text": "\n".join(paragraphs) or doc["text"]}
 
 
-def revocation_observed(doc):
-    if doc.get("source_id") == "sp_estadual" and doc.get("status") == "revoked":
-        from overlay.ingest.parsers.sp_estadual.alesp import status_observation_date
+def revocation_observed(doc, article):
+    if doc.get("source_id") == "sp_estadual":
+        from overlay.ingest.parsers.sp_estadual.alesp import provision_repeal_observation
 
-        return status_observation_date(doc)
+        return provision_repeal_observation(doc, article)
     return doc.get("status_observed_at", doc["fetched_at"])[:10]
 
 
 def revoked_article(doc, article):
     """Reconcile article windows with the publisher's observed act revocation."""
-    observed = revocation_observed(doc)
-
-    observed = revocation_observed(doc)
+    observed = revocation_observed(doc, article)
     versions = []
     for version in sorted(article.get("versions", []), key=lambda item: item["effective_from"] or ""):
         start, end = version["effective_from"], version["effective_to"]
@@ -222,7 +220,12 @@ def corpus_document(doc):
                 entry["nota"] += f" A cópia consultada menciona {topic}."
         if doc["status"] == "revoked" or article.get("status") == "revoked":
             subject = "ato" if doc["status"] == "revoked" else "dispositivo"
-            entry["nota"] = f"Na consulta de {revocation_observed(doc)}, o {subject} constava como revogado."
+            observed = revocation_observed(doc, article)
+            if doc["source_id"] == "sp_estadual" and subject == "ato":
+                from overlay.ingest.parsers.sp_estadual.alesp import status_observation_date
+                if observed < status_observation_date(doc):
+                    subject = "dispositivo"
+            entry["nota"] = f"Na consulta de {observed}, o {subject} constava como revogado."
         if doc["source_id"] == "federal":
             for i in doc.get("status_evidence", {}).get("vide_indexes", []):
                 link = doc["act_history"][i]

@@ -841,7 +841,7 @@
       "scope_pt": "Leis ordinárias no filtro de 2024 do Sistema Estadual de Legislação"
     },
     "verified_ingest": {
-      "scope": "58 ordinary-law annual catalog pages from 1968–2026 except 2020. Other years and act types remain outstanding.",
+      "scope": "Casa Civil source only: 58 ordinary-law annual catalog pages from 1968–2026 except 2020. Other years and act types remain outstanding in this authority.",
       "capture_ledger": "overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.json",
       "report": "overlay/inventories/pr_estadual/ingest-report.json",
       "partial_inventory_count": 17724,
@@ -858,7 +858,19 @@
       "transport": "HTTP as published by ALEP. Exact received bytes are pinned.",
       "summary": "overlay/inventories/pr_estadual/alep/summary.json",
       "receipts": "overlay/inventories/pr_estadual/alep/receipts.json",
-      "known_limits": "Twelve ordinary-law rows have a recorded year before 1800 or after the 2026 capture. Movement outcomes such as Sancionada do not establish current legal force."
+      "known_limits": "Twelve ordinary-law rows have a recorded year before 1800 or after the 2026 capture. Movement outcomes such as Sancionada do not establish current legal force.",
+      "repeat_receipts": "overlay/inventories/pr_estadual/alep/repeat-receipts.json"
+    },
+    "combined_ingest": {
+      "report": "overlay/inventories/pr_estadual/combined-ingest-report.json",
+      "casa_civil_ids": 17724,
+      "alep_ids": 25434,
+      "unambiguous_cross_publisher_matches": 16154,
+      "partial_inventory_count": 27004,
+      "full_text": 1,
+      "metadata_only": 26990,
+      "failed": 13,
+      "scope": "Combined observations for three ALEP categories and the Casa Civil ordinary-law snapshot. Ambiguous cross-authority candidate matches stay separate. The constitution, current legal status and complete official article coverage are outstanding."
     }
   },
   {
