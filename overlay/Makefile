@@ -1,6 +1,6 @@
 UV_PY := uv run --python 3.12 --with pytest --with pyyaml --with jsonschema
 
-test: UV_PY += --with pypdf
+test: UV_PY += --with pypdf --with lxml
 ifneq ($(filter cvm sp_estadual,$(SOURCE)),)
 ingest: UV_PY += --with pypdf
 endif

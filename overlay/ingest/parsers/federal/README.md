@@ -120,7 +120,9 @@ digests and page bounds still apply. The federal manifest's 12 core URNs select
 records for acquisition and coverage accounting. All records use the same body
 parser and availability rules.
 
-The offline sample is the first 400 distinct URNs ordered by SHA-256 of the
+The [independent F4 audit for issue 673](../../../inventories/federal/pilot/f4/README.md) compares the frozen and corrected candidates with the archived publications and records missing evidence per act.
+
+The earlier offline sample below used the first 400 distinct URNs ordered by SHA-256 of the
 UTF-8 URN in the 790-record local acquisition store. Reproduce from the root:
 
 ```sh
