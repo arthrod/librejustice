@@ -163,6 +163,11 @@ class StateSources(unittest.TestCase):
                 self.assertEqual(row["survey_fixture"], str(path.relative_to(ROOT)))
                 for probe in evidence["requests"]:
                     self.assertTrue(datetime.fromisoformat(probe["at"]).tzinfo)
+                latest = max(evidence["requests"], key=lambda request: datetime.fromisoformat(request["at"]))
+                self.assertTrue(any(
+                    probe["url"] == latest["url"] and probe.get("observed_at") == latest["at"]
+                    for probe in row["probe"] or []
+                ), "latest survey observation missing from registry")
                 if row["sample"]:
                     sample = row["sample"]
                     capture = ROOT / sample["path"]
