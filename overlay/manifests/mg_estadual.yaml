@@ -1,8 +1,8 @@
 source_id: mg_estadual
-url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25087_2024.html
-inventory_scope: One verified official HTML law from the frozen state survey.
+url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/leis_ordinarias_2024.html
+inventory_scope: All nine laws in the 2024 SEF tax-law directory. Statewide denominator unknown.
 format: html
-parser: regional_html
+parser: mg_sef
 jurisdiction: br.mg.estadual
 update_cadence: frozen
 licence_note: Official legislative text. Publisher access terms were unverified in the frozen survey.
@@ -10,5 +10,5 @@ licence_status: unverified
 invalid_ratio_threshold: 0
 core_set:
   - urn:jl:mg_estadual:lei:2024-12-23;25087
-index_count_query: Frozen verified sample
+index_count_query: Verified SEF 2024 directory count
 schema_version: "1.1.0"

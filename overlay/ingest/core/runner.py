@@ -764,6 +764,8 @@ def _ingest_records(manifest, parser_mod, resolved_raw, resolved_store_dir, repo
         }
     )
 
+    if "inventory_scope" in manifest:
+        report["inventory_scope"] = manifest["inventory_scope"]
     report["status"] = "ok" if exit_code == 0 else "error"
     if snapshot is not None and exit_code == 0 and report["inventory"]["status"] == "partial":
         report["status"] = "partial"
