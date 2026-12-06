@@ -278,6 +278,9 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # The financial code interleaves earlier provisions with amendments by
+    # Laws 3506/2000 and 6072/2011, including the inserted article 169-A.
+    "41119049973375e38bb7eb6fa769282169859c8fafab4c3eabd90585e876fa5a": "financial_code_amendment_versions_require_review",
     # Law 346, article 3: the Table II fire-services item ends in a colon
     # followed only by dots. Its scope requires comparison with the gazette.
     "40dd834ae112213fa43fac7c134899631a2b0931babf94898bb81b94350bdc1a": "amended_fire_services_table_requires_review",
