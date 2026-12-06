@@ -1,0 +1,28 @@
+{
+  "uf": "PB",
+  "user_agent": "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues)",
+  "requests": [
+    {
+      "at": "2026-12-06T04:37:56.208843+00:00",
+      "url": "https://sefaz.pb.gov.br/robots.txt",
+      "http_status": 200,
+      "bytes": 327
+    },
+    {
+      "at": "2026-12-06T04:37:59.832081+00:00",
+      "url": "https://sefaz.pb.gov.br/legislacao/34-leis/66-itcd/17952-lei-n-14-679-de-16-de-setembro-de-2026",
+      "http_status": 200,
+      "bytes": 103801
+    },
+    {
+      "at": "2026-12-06T04:39:16.729614+00:00",
+      "url": "https://sefaz.pb.gov.br/termosuso",
+      "http_status": 200,
+      "bytes": 98793
+    }
+  ],
+  "scope_sources": [
+    "https://sefaz.pb.gov.br/legislacao/34-leis/66-itcd"
+  ],
+  "verification": "Assembly president promulgates conversion of MP 363. SEFAZ publishes the five articles, signature and DOE date."
+}

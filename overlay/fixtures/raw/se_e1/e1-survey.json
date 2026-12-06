@@ -1,0 +1,37 @@
+{
+  "uf": "SE",
+  "user_agent": "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues)",
+  "requests": [
+    {
+      "at": "2026-12-06T04:37:56.439159+00:00",
+      "url": "https://api.legislacao.se.gov.br/robots.txt",
+      "http_status": null,
+      "bytes": 0,
+      "error": "curl: (28) Connection timed out after 25007 milliseconds"
+    },
+    {
+      "at": "2026-12-06T04:38:34.682059+00:00",
+      "url": "https://al.se.leg.br/robots.txt",
+      "http_status": 200,
+      "bytes": 170
+    },
+    {
+      "at": "2026-12-06T04:38:39.448193+00:00",
+      "url": "https://al.se.leg.br/portal-da-transparencia/iplese/legislacoes/",
+      "http_status": 200,
+      "bytes": 174681
+    },
+    {
+      "at": "2026-12-06T04:38:55.526897+00:00",
+      "url": "https://al.se.leg.br/download/lei-no-8-173-de-21-de-dezembro-de-2016/?wpdmdl=154192&refresh=6b12c51b12dbf1796392219",
+      "http_status": 200,
+      "bytes": 347316
+    }
+  ],
+  "scope_sources": [
+    "https://al.se.leg.br/portal-da-transparencia/iplese/legislacoes/",
+    "https://www.se.gov.br/servicos/174",
+    "https://legislacao.se.gov.br/"
+  ],
+  "verification": "Visually verified one-page gazette scan, issue 27607, p. 3. Art. 1 amends the pension rule and art. 2 specifies effects from 1 January 2017."
+}

@@ -1,0 +1,36 @@
+{
+  "uf": "MA",
+  "user_agent": "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues)",
+  "requests": [
+    {
+      "at": "2026-12-06T04:37:56.157906+00:00",
+      "url": "https://portal.sei.ma.gov.br/robots.txt",
+      "http_status": null,
+      "bytes": 0,
+      "error": "curl: (28) Connection timed out after 25010 milliseconds"
+    },
+    {
+      "at": "2026-12-06T04:38:34.593469+00:00",
+      "url": "https://seplan.ma.gov.br/robots.txt",
+      "http_status": 200,
+      "bytes": 166
+    },
+    {
+      "at": "2026-12-06T04:38:37.461832+00:00",
+      "url": "https://seplan.ma.gov.br/legislacao-seplan",
+      "http_status": 200,
+      "bytes": 80730
+    },
+    {
+      "at": "2026-12-06T04:38:55.521066+00:00",
+      "url": "https://seplan.ma.gov.br/uploads/seplan/docs/Lei_Ordinaria_n__12.265__de_08_de_maio_de_2024___Criacao_SEGERF_.pdf",
+      "http_status": 200,
+      "bytes": 268212
+    }
+  ],
+  "scope_sources": [
+    "https://seplan.ma.gov.br/legislacao-seplan",
+    "https://stc.ma.gov.br/servicos/acessar-coletanea-de-legislacao"
+  ],
+  "verification": "Executive gazette pp. 36–37 reproduce promulgation by the Assembly president, creation of SEGERF, arts. 1–10 and the annex."
+}
