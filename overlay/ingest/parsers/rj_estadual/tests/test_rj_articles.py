@@ -329,7 +329,8 @@ def test_law_245_retains_all_commissioned_posts_after_the_signature():
     archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
     docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
     law, = [doc for doc in docs if doc["number"] == "245"]
-    assert [article["number"] for article in law["articles"]] == ["1", "2", "3"]
+    assert [article["number"] for article in law["articles"]] == ["1", "2", "3", "anexo"]
+    assert law["text"].endswith(law["articles"][-1]["text"])
     assert law["text"].endswith(
         "ANEXO SÍMBOLO | DENOMINAÇÃO | NÚMERO DE CARGOS "
         "DAS-9 | Chefe de Gabinete | 1 DAS-7 | Assessor | 1 DAS-6 | Assistente | 2"
