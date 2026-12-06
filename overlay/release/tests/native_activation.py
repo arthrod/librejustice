@@ -72,7 +72,9 @@ def exercise(image, pg_image, root, *, repository=ROOT):
             "caddy:2.11.4-alpine", "caddy", "run", "--resume", "--config", "/etc/caddy/Caddyfile")
         address = "http://127.0.0.1:8300"
         def search(term):
-            url = address + "/internal/search-textes?" + urlencode({"query": term})
+            # Exact unique fixture spellings identify bytes in the routed generation.
+            # activate() separately exercises the default hybrid query over this network.
+            url = address + "/internal/search-textes?" + urlencode({"query": term, "mode": "lexical"})
             return bool(json.loads(cli("docker", "exec", edge, "wget", "-SO-", url))["hits"])
 
         def start(label, terms, approvals, *, wait=True):
