@@ -1,0 +1,107 @@
+"""Replay the pinned Rondônia publication offline with Poppler (pdftotext).
+
+Run `python3 -m overlay.verification.ro_publication` to verify the proof.
+"""
+from datetime import date
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import urljoin
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PROOF = Path(__file__).with_suffix(".json")
+DATE = r"(\d{1,2}) DE JUNHO DE (\d{4})"
+HEADING = re.compile(r"LEI COMPLEMENTAR N[°º] ([\d.]+), DE\s*" + DATE + r"\.")
+ARTICLE = re.compile(r"Art\. (\d+)[°º]\s*(.*)")
+
+
+def june_date(day, year):
+    return date(int(year), 6, int(day)).isoformat()
+
+
+def capture(root, receipt):
+    data = (root / receipt["path"]).read_bytes()
+    if sha256(data).hexdigest() != receipt["sha256"]:
+        raise ValueError(f"Capture hash mismatch for {receipt['path']}")
+    return data
+
+
+def extract(page_text, record):
+    lines = [" ".join(line.split()) for line in page_text.splitlines() if line.strip()]
+    masthead, = [m for line in lines if (m := re.fullmatch(
+        r"PORTO VELHO, " + DATE + r" EDIÇÃO (\d+)", line.upper()))]
+    published = june_date(*masthead.groups()[:2])
+    issue = int(masthead[3])
+    if published != record["data_publicacao"] or record["veiculo_publicacao"] != f"D.O.E nº {issue}":
+        raise ValueError("Gazette masthead differs from the SAPL publication reference")
+
+    start, heading = next((i, m) for i, line in enumerate(lines)
+                          if (m := HEADING.fullmatch(line)) and m[1].replace(".", "") == record["numero"])
+    law_date = june_date(heading[2], heading[3])
+    if law_date != record["data"] or record["tipo"] != 2:
+        raise ValueError("Gazette heading differs from the SAPL law type or date")
+    # The next act on the very same page is the outer boundary, including any annex.
+    end = next(i for i in range(start + 1, len(lines)) if HEADING.fullmatch(lines[i]))
+    act = lines[start:end]
+    protocol = re.fullmatch(r"Protocolo (\d+)", act[-1])
+    if not protocol or f"/sei_{protocol[1]}_" not in record["texto_integral"]:
+        raise ValueError("Gazette signing protocol differs from the SAPL original text reference")
+
+    preamble = act.index("O GOVERNADOR DO ESTADO DE RONDÔNIA:")
+    summary = " ".join(act[1:preamble])
+    if summary.replace("n°", "nº") != record["ementa"]:
+        raise ValueError("Gazette summary differs from the SAPL ementa")
+    signature = next(i for i, line in enumerate(act) if line.startswith("Palácio do Governo "))
+    if act[signature + 1:-1] != ["MARCOS JOSÉ ROCHA DOS SANTOS", "Governador"]:
+        raise ValueError("Unreviewed material between signature and signing protocol")
+    if any(re.search(r"\banex[oa]s?\b", line, re.I) for line in act):
+        raise ValueError("Unreviewed annex in the selected act")
+
+    articles = []
+    for line in act[preamble:signature]:
+        if match := ARTICLE.fullmatch(line):
+            articles.append({"number": int(match[1]), "text": match[2]})
+        elif articles:
+            articles[-1]["text"] += " " + line
+    if [article["number"] for article in articles] != [1, 2, 3]:
+        raise ValueError("Expected three consecutive articles before signature")
+    return {
+        "sapl_id": record["id"], "law_number": heading[1].replace(".", ""),
+        "law_date": law_date, "publication_date": published, "gazette_issue": issue,
+        "gazette_page": 1, "protocol": protocol[1], "act_text": "\n".join(act),
+        "articles": articles, "annexes": [],
+    }
+
+
+def replay(root):
+    registry = json.loads((root / "overlay/manifests/state-sources.json").read_bytes())
+    row, = [entry for entry in registry if entry["uf"] == "RO"]
+    sample, inventory = row["sample"], row["sapl_page"]
+    records = json.loads(capture(root, inventory))["results"]
+    record, = [item for item in records if item["id"] == sample["id"]]
+    if (sample["record_url"] != urljoin(inventory["url"], record["link_detail_backend"])
+            or sample["original_text_url"] != record["texto_integral"]
+            or sample["title"].strip() != record["__str__"].strip()):
+        raise ValueError("Registry sample differs from the captured SAPL identity")
+    page = subprocess.run(
+        ["pdftotext", "-f", "1", "-l", "1", "-layout", "-enc", "UTF-8", "-", "-"],
+        input=capture(root, sample), capture_output=True, check=True, timeout=60,
+    ).stdout.decode()
+    result = extract(page, record)
+    if (result["publication_date"] != sample["published_on"]
+            or result["law_date"] != sample["law_date"]):
+        raise ValueError("Registry dates differ from the gazette")
+    result["sources"] = {
+        kind: {field: receipt[field] for field in ("url", "path", "sha256")}
+        for kind, receipt in (("gazette", sample), ("sapl_page", inventory))
+    }
+    return result
+
+
+if __name__ == "__main__":
+    if replay(ROOT) != json.loads(PROOF.read_bytes()):
+        raise SystemExit("Stored RO publication proof differs from replay")
+    print("Verified RO LC 1.233, DOE 100, page 1, articles 1–3.")
