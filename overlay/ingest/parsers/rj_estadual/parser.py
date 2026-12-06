@@ -73,6 +73,11 @@ def extract(body):
         section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
         section = re.sub(r'<b><font[^>]*>\*</font></b>(?=<b><font)', "", section, flags=re.I)
 
+    # In Law 238 the publisher marks the fifth article and strikes only §§ 1–4.
+    if hashlib.sha256(body).hexdigest() == "cd81f1234992f8dd5bf608a535185fe7437b990831208979b6d4fb890ce412c0":
+        section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
+        section = re.sub(r'<font color="#0000FF" face="Arial">\*\s*</font>', "", section)
+
     identity = re.search(r"Lei nº\s*(\d+)\s*/\s*(\d{4})", plain(header), re.I)
     act_date = re.search(r"Data da Lei\s*(\d{2}/\d{2}/\d{4})", plain(header), re.I)
     if not identity or not act_date:
