@@ -5,6 +5,7 @@ import json
 
 from overlay.ingest.core.runner import FailedRecord, InventoryResult
 from overlay.ingest.parsers.pr_estadual.alep import validate_result, verified_response
+from overlay.ingest.parsers.pr_estadual.status import mark_unverified, repeal_evidence
 
 
 KINDS = {1: ("lei", "Lei"), 2: ("lei.complementar", "Lei Complementar"),
@@ -42,6 +43,8 @@ def assembly_document(code, aid, rows, receipt, manifest):
 def parse_assembly(root, manifest):
     ledger = json.loads((root / "receipts.json").read_bytes())
     documents, failures = [], []
+    repeal_root = root / "repeals"
+    receipts = json.loads((repeal_root / "receipts.json").read_bytes())
     seen = set()
     for code in KINDS:
         key = "all-1" if code == 1 else f"type-{code}"
@@ -61,7 +64,13 @@ def parse_assembly(root, manifest):
         seen.update(groups)
         for aid, rows in groups.items():
             try:
-                documents.append(assembly_document(code, aid, rows, ledger[key], manifest))
+                doc = assembly_document(code, aid, rows, ledger[key], manifest)
+                if str(aid) in receipts:
+                    if "Revogada" not in doc["alep_evidence"]["legislative_outcomes"]:
+                        raise ValueError("ALEP detail and list disagree about repeal")
+                    doc["status_evidence"] = repeal_evidence(repeal_root, aid, doc, receipts[str(aid)])
+                    doc["status"] = "revoked"
+                documents.append(doc)
             except (TypeError, ValueError) as exc:
                 failures.append(FailedRecord(f"alep-{aid}", str(exc), ledger[key]["url"]))
     return InventoryResult(len(seen), documents, failures, index_count=len(seen))
@@ -79,12 +88,16 @@ def combine(casa, assembly):
         candidates = indexed.get(identity, [])
         if len(candidates) == 1 and occurrences[identity] == 1:
             candidates[0]["alep_evidence"] = doc["alep_evidence"]
+            if "status_evidence" in doc:
+                candidates[0].update(status=doc["status"], status_evidence=doc["status_evidence"])
             linked += 1
             continue
         if candidates or occurrences[identity] > 1:
             doc["publisher_law_reference"] = identity
             doc["id"] = f"urn:jl:pr_estadual:{doc['doc_type']}:{doc['date']};alep-{doc['alep_evidence']['publisher_id']}"
         documents.append(doc)
+    for doc in documents:
+        mark_unverified(doc)
     total = casa.inventory_count + assembly.inventory_count - linked
     failures = [*casa.failures, *assembly.failures]
     if len(documents) + len(failures) != total:
