@@ -172,7 +172,9 @@ def test_adapter_conformance_on_signed_annex_table_and_repeal():
         receipt = receipts[name]
         info = {"id": f"urn:lex:br;sao.paulo:estadual:{kind}:{date};{number}",
                 "doc_type": kind, "date": date, "number": number, "id_norma": publisher_id,
-                "title": "", "text": "Ficha legislativa", "source_situation": "1"}
+                "title": "", "text": "Ficha legislativa", "source_situation": "1",
+                "source_url": receipt["source_url"], "status": "in_force",
+                "capture": {"sha256": receipt["sha256"]}}
         raw = gzip.decompress((RAW / "s2" / name).read_bytes())
         return StateCapture(info, receipt["source_url"], raw, "2026-12-05T00:00:00Z")
     decree = captured("decreto-65846.html.gz", "decreto", "65846", "2021-07-02", "decreto")
@@ -189,4 +191,4 @@ def test_adapter_conformance_on_signed_annex_table_and_repeal():
     raw = (RAW / "eval-6374.html").read_bytes()
     citation = StateCapture(info, "https://www.al.sp.gov.br/repositorio/legislacao/lei/1989/lei-6374-01.03.1989.html",
                             raw, decree.fetched_at)
-    check_publisher_capture(adapter, citation, digest=citation.sha256, revoked=("29",), surviving=("19", "2"))
+    check_publisher_capture(adapter, citation, digest="5a55d47c42b8dff5368b47869e6ad7ba533e2a0b89a62e07c75e61063c37c2ea", revoked=("29",), surviving=("19", "2"))
