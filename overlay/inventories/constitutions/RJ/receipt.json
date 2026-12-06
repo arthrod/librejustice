@@ -1,0 +1,45 @@
+{
+  "uf": "RJ",
+  "publisher": "Tribunal de Justiça do Estado do Rio de Janeiro",
+  "source_url": "https://www.tjrj.jus.br/documents/1017893/1038413/constituicao-estado-rj.pdf",
+  "source_sha256": "87db6ec9c2b36dc1414ce930d5f37a6c03b245382b3374e1768385d434613de0",
+  "source_bytes": 335361,
+  "captured_http_date": "2026-12-06T05:21:16+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "pdf_pages": 135,
+  "pdf_digital_signatures": 0,
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "ce4570fddbd576474503b368877be0ea27c2966636d0afb6180b3a7591b30264",
+  "extracted_sha256": "08a367f732cc3cca134389686f09115762273e89fa9c8bfb774f07d04954eb61",
+  "extraction": "Poppler 26.11.0 pdftotext -layout, complete UTF-8 output with form feeds, gzip.",
+  "edition": "ALERJ-attributed annotated compilation, PDF metadata dated 3 September 2002. ADCT annotations cite EC 27 of 26 April 2002. Exact amendment cutoff unstated.",
+  "promulgated": "1989-10-05",
+  "amendment_cutoff": null,
+  "amendment_date": null,
+  "coverage": "The first page identifies the Assembleia Legislativa and the 1989 constitution. ADCT articles 63 and 64 carry EC 27 annotations. Historical notes include court rulings and earlier wording. The PDF creation date identifies the file version only. All integer article headings occur in sequence within each section. This verifies numbering only; suffixed articles, illustrations and clause-level integrity have not been exhaustively compared.",
+  "article_sections": {
+    "main": {
+      "first": 1,
+      "last": 369,
+      "from_line": 40,
+      "through_line": 5402
+    },
+    "transitional": {
+      "first": 1,
+      "last": 92,
+      "from_line": 5403,
+      "through_line": 6157
+    }
+  },
+  "observed_amendment": 27,
+  "observed_amendment_date": "2002-04-26",
+  "edition_file_date": "2002-09-03",
+  "unsuccessful_source": {
+    "url": "https://portal2.fazenda.rj.gov.br/wp-content/uploads/2022/09/constituicao-do-estado-do-rio-de-janeiro.pdf",
+    "http_status": 200,
+    "bytes": 1605,
+    "sha256": "7cc063a3353ec87fab91c3b09839013efbd3ff6edbc084c3d5762690b98cb600",
+    "result": "HTML network restriction notice; no PDF. Stopped."
+  }
+}
