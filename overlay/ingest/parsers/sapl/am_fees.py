@@ -11,6 +11,13 @@ DIGEST = "f6dbd9809c70add57fa36156f4e9395c36eea08b3960974649405606b4e9702f"
 FETCHED = "2026-12-06T08:22:55.714195+00:00"
 
 
+def _provisions(filename, digest):
+    data = (ROOT / "overlay/inventories/sapl/am" / filename).read_bytes()
+    if sha256(data).hexdigest() != digest:
+        raise ValueError(f"unexpected Amazonas transcription: {filename}")
+    return [dict(article, history="unavailable") for article in json.loads(data)]
+
+
 def apply_fee_facsimile(doc):
     row = doc["publisher_record"]
     if (row.get("id"), row.get("tipo"), row.get("numero"), row.get("ano"), row.get("data")) != (
@@ -23,10 +30,7 @@ def apply_fee_facsimile(doc):
     schedules = (ROOT / "overlay/inventories/sapl/am/6646-schedules.json").read_bytes()
     if sha256(schedules).hexdigest() != "ac1f5979581f90283cd41d47a4f4285fa2c2b6cfe47515bf0f3dd8ddc2fe1629":
         raise ValueError("unexpected Amazonas fee schedule transcription")
-    provisions = (ROOT / "overlay/inventories/sapl/am/6646-provisions.json").read_bytes()
-    if sha256(provisions).hexdigest() != "c378126206ff81587fc55c17e113150fdaa05eae6ebb9d02229b2e580e29a9ba":
-        raise ValueError("unexpected Amazonas fee law transcription")
-    articles = [dict(article, history="unavailable") for article in json.loads(provisions)]
+    articles = _provisions("6646-provisions.json", "c378126206ff81587fc55c17e113150fdaa05eae6ebb9d02229b2e580e29a9ba")
     doc.pop("metadata_only_reason", None)
     doc.update(
         availability="full_text", articles=articles, text="\n".join(article["text"] for article in articles),
@@ -56,8 +60,11 @@ def apply_tax_code_facsimile(doc):
     if sha256((ROOT / pdf).read_bytes()).hexdigest() != digest:
         raise ValueError("Amazonas tax code amendment differs from the reviewed publication")
     fetched = "2026-12-06T08:13:55.833036+00:00"
+    articles = _provisions("37-2004-provisions.json", "3852a3595fcc45fda862d7d65e4d3f324594bd7c975e29ef10b8c7bfe0b347c2")
+    doc.pop("metadata_only_reason", None)
     doc.update(
-        source_url=url, fetched_at=fetched,
+        availability="full_text", articles=articles, text="\n".join(article["text"] for article in articles),
+        date_source="original_text", source_url=url, fetched_at=fetched,
         capture=dict(sha256=digest, media_type="application/pdf", role="original_text", retrieved_at=fetched),
         facsimile=dict(capture_path=str(pdf), source_url=url, pages=13),
         commencement_evidence=dict(article="2", page=13, source_url=url + "#page=13",
@@ -65,5 +72,4 @@ def apply_tax_code_facsimile(doc):
                  "esta Lei Complementar entra em vigor na data de sua publicação, operando seus efeitos "
                  "a partir de 1.º de janeiro de 2005."),
         effects_from="2005-01-01",
-        metadata_only_reason="Tax schedule rows and amounts await verification against the archived original.",
     )
