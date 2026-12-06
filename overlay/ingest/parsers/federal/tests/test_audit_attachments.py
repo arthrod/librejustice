@@ -107,3 +107,10 @@ class AttachmentAuditTest(TestCase):
         self.assertEqual(self.audit(source)["references"][0]["kind"], "external_reference")
         self.assertTrue(self.audit(source.replace(", aprovada", ". Outra planta aprovada"))["gaps"])
         self.assertTrue(self.audit(source.replace(", aprovada", ", anexa a este decreto, aprovada"))["gaps"])
+
+    def test_survey_plan_in_identified_agency_docket(self):
+        reference = "planta constante do Processo PRONI N° 43000.101104/87-50"
+        self.assertEqual(self.audit(f"<p>{reference}.</p>")["references"][0]["kind"], "external_reference")
+        for text in (reference.replace("43000.101104/87-50", "a identificar"),
+                     reference + " e tabela anexa a este decreto"):
+            self.assertTrue(self.audit(f"<p>{text}.</p>")["gaps"])
