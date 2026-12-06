@@ -114,3 +114,9 @@ class AttachmentAuditTest(TestCase):
         for text in (reference.replace("43000.101104/87-50", "a identificar"),
                      reference + " e tabela anexa a este decreto"):
             self.assertTrue(self.audit(f"<p>{text}.</p>")["gaps"])
+
+    def test_clauses_accompany_a_numbered_ministerial_order(self):
+        clause = "cláusulas que acompanham a mencionada Portaria MC n° 231/84"
+        self.assertEqual(self.audit(f"<p>{clause}.</p>")["references"][0]["kind"], "external_reference")
+        for unresolved in (clause.replace("231/84", "a identificar"), clause + " e tabela deste decreto"):
+            self.assertTrue(self.audit(f"<p>{unresolved}.</p>")["gaps"])

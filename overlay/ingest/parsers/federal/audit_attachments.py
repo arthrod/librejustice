@@ -96,6 +96,7 @@ def _read_attachment(url, original, archive):
 def _external(line, marks):
     """Close only references with an explicit external instrument or custodian."""
     patterns = (
+        r"^acompanham? a mencionada portaria [A-Z]{2,6} n[º°]\s*\d+/\d{2,4}\b",
         rf"^anex[oa]s?(?:\s+{NUMBER})?\s+(?:(?:da|do|ao)\s+(?:lei|decreto(?:-lei)?)\s+n[º°o.]|ao orçamento geral da união)",
         r"^planta(?: [A-Z]{2}-[0-9]+(?:[.-][0-9]+)+-[A-Z]+ [0-9]+)? constante do processo "
         r"(?:MME|PRONI) n[°º]\s*\d{5}\.\d{6}/\d{2}-\d{2}\b",
