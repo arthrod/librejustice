@@ -94,8 +94,14 @@ def extract(content: bytes) -> dict:
             raise ValueError("MG signature date disagrees with heading")
         if signer[2]:
             lines[signature:signature + 1] = [signer[1], signer[2].strip()]
-        if signature + 1 < len(lines) and not lines[signature + 1].startswith("ANEXO"):
-            raise ValueError("unexpected text after MG signature")
+        footer = lines[signature + 1:]
+        if footer and not footer[0].startswith("ANEXO"):
+            # Preserve SEF's cross-references in the rendition, outside the enactment.
+            if footer[0] != "Vide:" or len(footer) < 2 or not all(
+                re.fullmatch(rf"{index} - Decreto nº \d{{1,2}}\.\d{{3}}, de \d{{1,2}} de [a-zç]+ de \d{{4}}\.", line)
+                for index, line in enumerate(footer[1:], 1)
+            ):
+                raise ValueError("unexpected text after MG signature")
         body = lines[1:signature - 1]
     else:
         tables = re.findall(r"<table\b[^>]*>", html, re.I)
