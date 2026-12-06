@@ -1,5 +1,5 @@
 """Offline checks against publisher bytes and the independent UF roster."""
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 import gzip
 import hashlib
 import json
@@ -26,6 +26,12 @@ class StateSources(unittest.TestCase):
                 self.assertIn(row["status"], {"unverified", "blocked", "sampled"})
                 self.assertEqual(row["status"] == "sampled", bool(row["sample"]))
                 self.assertEqual(row["count"] is None, row["count_source"] is None)
+                dates = [p.get("observed_at") or p.get("at") for p in row["probe"] or []]
+                # A date-only receipt has day precision. Prefer a timed receipt on that day.
+                dated = [datetime.fromisoformat(d) for d in dates if d]
+                instants = [d if d.tzinfo else d.replace(tzinfo=timezone.utc) for d in dated]
+                if instants:
+                    self.assertEqual(instants[-1], max(instants))
                 if row["status"] == "blocked":
                     self.assertTrue(row["probe"])
                 if row["sample"]:
@@ -163,6 +169,11 @@ class StateSources(unittest.TestCase):
                 self.assertEqual(row["survey_fixture"], str(path.relative_to(ROOT)))
                 for probe in evidence["requests"]:
                     self.assertTrue(datetime.fromisoformat(probe["at"]).tzinfo)
+                latest = max(evidence["requests"], key=lambda request: datetime.fromisoformat(request["at"]))
+                self.assertTrue(any(
+                    probe["url"] == latest["url"] and probe.get("observed_at") == latest["at"]
+                    for probe in row["probe"] or []
+                ), "latest survey observation missing from registry")
                 if row["sample"]:
                     sample = row["sample"]
                     capture = ROOT / sample["path"]

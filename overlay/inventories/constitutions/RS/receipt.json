@@ -1,0 +1,23 @@
+{
+  "uf": "RS",
+  "publisher": "Instituto Rio Grandense do Arroz (IRGA), Governo do Estado do Rio Grande do Sul; compilation credited to the Assembleia Legislativa do Estado do Rio Grande do Sul on page 1",
+  "edition": "Constitution of 3 October 1989 consolidated through EC 78 of 3 February 2020",
+  "edition_date": "2020-02-03",
+  "promulgated_on": "1989-10-03",
+  "amendment": "EC 78",
+  "coverage": "All integer article headings 1–268 in the permanent text and 1–67 in the separately numbered ADCT occur before the constituent signature block, followed by amendment texts and an index through EC 78. Heading continuity does not certify each subdivision, amendment or legal effect. The edition predates the retrieval year.",
+  "pdf_pages": 169,
+  "source_notice": "The title page reserves commercial reproduction to prior written authorization from ALERGS and directs readers to the Diário Oficial for official publication.",
+  "source_url": "https://irga.rs.gov.br/upload/arquivos/202004/27151822-constituicao-estadual-rs-atualizada-ec-78.pdf",
+  "source_sha256": "087199f2f0d3029251239e86963a8220ac0620205e7d752f7e2d30d26b64a590",
+  "source_bytes": 928820,
+  "http_status": 200,
+  "media_type": "application/pdf",
+  "current_status": "unverified",
+  "response_date": "2026-12-06T05:20:48+00:00",
+  "derivation": "Poppler pdftotext -layout, no OCR correction. Form feeds delimit source PDF pages.",
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "d9f17884419b58ccf821e13b08d4b78732a92277ad93eb887816f0b80100d9b5",
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
+}

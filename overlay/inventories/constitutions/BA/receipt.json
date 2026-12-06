@@ -1,0 +1,38 @@
+{
+  "uf": "BA",
+  "publisher": "Assembleia Legislativa da Bahia, Diretoria Parlamentar",
+  "source_url": "https://www.al.ba.gov.br/fserver/:imagensAlbanet:upload:Constituicao_EC_37.pdf",
+  "source_sha256": "97a474c0c83f5a93c5762605f0d549ad653732b40ff29c1cff7a9b84f4b505f3",
+  "source_bytes": 4719219,
+  "captured_http_date": "2026-12-06T05:22:27+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "pdf_pages": 249,
+  "pdf_digital_signatures": 0,
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "da2114c47827755e64f1e51405f089df3634221303b0d8b82f98e77cb08af3a2",
+  "extracted_sha256": "44835ba78db24536861f201a436a79d14eb7bb5236c2fb5d33eb3a3f7e6c58c7",
+  "extraction": "Poppler 26.11.0 pdftotext -layout, complete UTF-8 output with form feeds, gzip.",
+  "edition": "Constituição do Estado da Bahia, compilation through EC 37 of 26 May 2026.",
+  "promulgated": "1989-10-05",
+  "amendment_cutoff": 37,
+  "amendment_date": "2026-05-26",
+  "coverage": "Title page names the edition and editorial office. EC 37 appears in full and its change of inauguration to 6 January appears in main art. 100 § 3. Includes amended text, original-wording appendices and index. Later amendments have not been independently reconciled. All integer article headings occur in sequence within each section. This verifies numbering only; suffixed articles, illustrations and clause-level integrity have not been exhaustively compared.",
+  "article_sections": {
+    "main": {
+      "first": 1,
+      "last": 291,
+      "from_line": 336,
+      "through_line": 4439
+    },
+    "transitional": {
+      "first": 1,
+      "last": 66,
+      "from_line": 4440,
+      "through_line": 4843
+    }
+  },
+  "publisher_listing": "https://www.al.ba.gov.br/atividade-legislativa/legislacao/constituicao-estadual",
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
+}

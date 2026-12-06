@@ -1,0 +1,32 @@
+{
+  "uf": "DF",
+  "publisher": "Casa Civil do Distrito Federal, Governo do Distrito Federal (DFLegis)",
+  "edition": "DFLegis compilation of the Lei Orgânica of 8 June 1993, observed with Emenda à Lei Orgânica 135 of 11 November 2026 incorporated into art. 66",
+  "promulgated_on": "1993-06-08",
+  "amendment": "Emenda à Lei Orgânica 135",
+  "coverage": "All integer article headings 1–366 in the principal text and 1–60 in the Ato das Disposições Transitórias are represented. Both earlier and amended wording appear in the compilation. Plain text loses visual status indicators. The compressed HTML preserves original markup. The latest amendment identified in the captured text establishes a lower bound on updates; current legal effect and a definitive amendment ceiling remain unverified.",
+  "source_url": "https://dflegis.df.gov.br/ato.php?p=lei-org%C3%A2nica-do-distrito-federal",
+  "source_sha256": "32b99b809deeb10228157c13facf34181c627345dc9eba75f3b34d82fc1a6c70",
+  "source_bytes": 3401052,
+  "http_status": 200,
+  "media_type": "text/html",
+  "current_status": "unverified",
+  "response_date": "2026-12-06T05:23:15+00:00",
+  "source_archive": {
+    "artifact": "dflegis.html.gz",
+    "artifact_sha256": "a19b2899b3ee33b61b7ef5d55212ee7cbfee2845ee9f9a20cf87e4db535a4112"
+  },
+  "amendment_source": {
+    "source_url": "https://dflegis.df.gov.br/ato.php?p=emenda-%C3%A0-lei-org%C3%A2nica-135-de-2026",
+    "source_sha256": "4f1abe81f399dd876d6b7aa69b3d2daaa32ef3b2fa4ad27b661e274e08f66f08",
+    "artifact": "emenda-135.html.gz",
+    "artifact_sha256": "9ddd1eb847d17a1cd63e098bc6dfc7e8dbc700028059c761fdad06f3eca6de08"
+  },
+  "derivation": "UTF-8 HTMLParser nonempty handle_data nodes, stripped and newline joined, bounded by the Casa Civil header and the Brasília signature date before the feedback widget.",
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "f1b8a9709384fcfc7a82dc67e9859c435f23e86347efd31e4cbdd19f7ba70c02",
+  "representation": "html_text",
+  "retained_scope": "organic_law_body",
+  "observed_amendment_date": "2026-11-11",
+  "amendment_cutoff": null
+}
