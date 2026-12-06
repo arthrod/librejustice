@@ -134,3 +134,14 @@ def test_lei_73_preserves_printed_second_article_heading():
     assert [article["number"] for article in articles] == ["1", "2", "3"]
     assert articles[1]["text"].startswith("At 2.º")
     assert "art. 43" in articles[1]["text"]
+
+
+def test_conflicting_catalogue_dates_follow_the_heading_and_signature():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    root = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(root, manifest).documents
+    expected = {"1": "1975-11-13", "3": "1975-11-24", "203": "1978-10-03"}
+    for doc in docs:
+        if doc["number"] in expected:
+            assert doc["date"] == expected[doc["number"]]
+            assert doc["id"].endswith(f':{doc["date"]};{doc["number"]}')

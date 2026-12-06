@@ -157,6 +157,13 @@ class JsonlStore:
         migrated = self.source_id == "sp_estadual" and self._migrate_alesp_sequence(
             doc_id, doc.get("id_norma")
         )
+        if self.source_id == "rj_estadual" and doc.get("date_source") == "signed_original":
+            alias = f"urn:lex:br;rio.de.janeiro:estadual:lei:{doc['catalogue_date']};{doc['number']}"
+            old = self._records.get(alias)
+            if (alias != doc_id and old and old.get("source_url") == doc.get("source_url")
+                    and old.get("capture", {}).get("sha256") == doc["capture"]["sha256"]):
+                del self._records[alias]
+                migrated = True
         if self.source_id == "pr_estadual":
             migrated = self._migrate_alep_metadata(doc)
         existing = self._records.get(doc_id)

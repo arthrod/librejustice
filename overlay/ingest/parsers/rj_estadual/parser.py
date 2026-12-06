@@ -100,8 +100,22 @@ def extract(body):
     return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(re.split(r"</b>", section, maxsplit=1, flags=re.I)[-1])
 
 
+# These archived headings and signature datelines agree against the catalogue field.
+SIGNED_DATES = {
+    "aa778fc28ea2b7ebcd402f82e009ac9f541f9076face76fce00241f24c602329": "1975-11-13",
+    "2867818f34f6ab9b7901502fb90446e38a31dd2f8f8c6ac1262a2b99f68e0dac": "1975-11-24",
+    "c697ee68c55c2fadb0b8a31dfef03ec98ff450f1253d070375183ff882697a82": "1978-10-03",
+}
+
+
 def parse(raw_input, manifest):
     doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract)
+    signed = SIGNED_DATES.get(doc["capture"]["sha256"])
+    if signed and signed != doc["date"]:
+        doc["catalogue_date"] = doc["date"]
+        doc["date_source"] = "signed_original"
+        doc["id"] = f"urn:lex:br;rio.de.janeiro:estadual:lei:{signed};{doc['number']}"
+        doc["date"] = signed
     label = doc["status"]
     doc["status"] = verified(label)
     if label:
