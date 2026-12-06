@@ -23,7 +23,7 @@ class TransportTests(unittest.TestCase):
         url = page_url("ac", 1)
         client.open = Mock(side_effect=[
             response(b"User-agent: *\nDisallow: /private\nCrawl-delay: 60"),
-            HTTPError(url, 429, "busy", {"Retry-After": "75"}, None), response(b"page")])
+            HTTPError(url, 503, "busy", {"Retry-After": "75"}, None), response(b"page")])
         self.assertEqual(client.read(url), b"page")
         self.assertEqual(client.interval, 60)
         sleep.assert_any_call(75)
@@ -34,6 +34,30 @@ class TransportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 client.read(target)
         self.assertEqual(client.open.call_count, 3)
+
+    @patch("overlay.ingest.parsers.sapl.transport.time.sleep")
+    def test_identified_robots_delay_and_explicit_denials(self, sleep):
+        url = page_url("ac", 1)
+        for code in (401, 403, 429, 451):
+            with self.subTest(code=code):
+                client = Client("ac")
+                client.open = Mock(side_effect=[
+                    response(b"User-agent: *\nCrawl-delay: 2.5"),
+                    HTTPError(url, code, "denied", {}, None),
+                ])
+                with self.assertRaises(HTTPError):
+                    client.read(url)
+                self.assertEqual(client.open.call_count, 2)
+                self.assertGreaterEqual(client.interval, 2.5)
+                for call in client.open.call_args_list:
+                    self.assertIn("https://librejustice.org", call.args[0].get_header("User-agent"))
+
+    def test_plain_text_denial_is_not_an_empty_robots_policy(self):
+        client = Client("ac")
+        client.open = Mock(side_effect=[response(b"Access denied")])
+        with self.assertRaisesRegex(ValueError, "robots"):
+            client.read(page_url("ac", 1))
+        self.assertEqual(client.open.call_count, 1)
 
     @patch("overlay.ingest.parsers.sapl.transport.Client.read")
     def test_resume_and_verify_receipts(self, read):

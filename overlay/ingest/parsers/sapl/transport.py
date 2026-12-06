@@ -1,16 +1,43 @@
 """Serial identified acquisition with resumable, URL-bound page receipts."""
 
+from decimal import Decimal
 from hashlib import sha256
+from math import ceil
 import json
+import re
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener
 from urllib.robotparser import RobotFileParser
 
-from ...core.state_adapter import STATE_USER_AGENT
 from ..federal.senate_transport import NoRedirect
 from .inventory import atomic, inspect, origin, page_url, parse_page, save
+
+
+STATE_USER_AGENT = "JusticaLivre/1.0 (+https://librejustice.org; https://github.com/arthrod/librejustice/issues)"
+
+
+def robots_lines(data):
+    lines = []
+    for original in data.splitlines():
+        line = original.partition("#")[0].strip()
+        if not line:
+            continue
+        directive, sep, value = line.partition(":")
+        if not sep:
+            raise ValueError("unexpected robots response")
+        if directive.strip().lower() == "crawl-delay":
+            value = value.strip()
+            if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value):
+                raise ValueError("invalid robots crawl-delay")
+            # urllib.robotparser only accepts integers. Round up within this group.
+            line = f"Crawl-delay: {ceil(Decimal(value))}"
+        lines.append(line)
+    if lines and not any(line.partition(":")[0].strip().lower() in ("user-agent", "sitemap")
+                         for line in lines):
+        raise ValueError("unrecognized robots response")
+    return lines
 
 
 class Client:
@@ -36,7 +63,7 @@ class Client:
                         raise ValueError(f"unexpected HTTP {response.status}")
                     return response.read()
             except HTTPError as exc:
-                if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                if exc.code not in (408, 500, 502, 503, 504) or attempt == 2:
                     raise
                 delay = exc.headers.get("Retry-After")
                 if delay and not delay.isdecimal():
@@ -58,7 +85,7 @@ class Client:
                     raise
                 data = ""
             rules = RobotFileParser()
-            rules.parse(data.splitlines())
+            rules.parse(robots_lines(data))
             rate = rules.request_rate("JusticaLivre")
             self.interval = max(1, rules.crawl_delay("JusticaLivre") or 0,
                                 rate.seconds / rate.requests if rate else 0)
