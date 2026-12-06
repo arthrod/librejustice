@@ -18,6 +18,11 @@ HEADING = re.compile(
 ARTICLE = re.compile(r"^[ \t]*art(?:igo|\.)?\s*(\d+)(?:[º°o]|\b)", re.M)
 CLOSING = re.compile(r"^[ \t]*(?:rio branco(?=[,\s]+\d)|palacio rio branco|governador(?:a)? do estado|"
                      r"(?:sala|mesa diretora) das? sessoes|assembleia legislativa do estado do acre)\b", re.M)
+STATE_ISSUER = re.compile(
+    r"^[ \t]*(?:(?:o|a)\s+)?(?:(?:vice[- ])?governador(?:a)?|"
+    r"(?:(?:presidente|mesa(?: diretora)?)\s+(?:da|do)\s+)?(?:assembleia legislativa|poder legislativo))"
+    r"\s+do\s+estado\s+do\s+acre\b", re.M,
+)
 TYPES = {2: {"lei complementar"}, 3: {"lei", "lei ordinaria"}, 5: {"lei complementar consolidada"},
          6: {"emenda constitucional"}}
 
@@ -58,7 +63,7 @@ def _assess_text(row, text):
     if not articles:
         return "missing_operative_articles", evidence
     preamble = folded[heading.end():articles[0].start()]
-    if not re.search(r"\b(?:governador(?:a)? do estado|assembleia legislativa)\b", preamble):
+    if not STATE_ISSUER.search(preamble):
         return "unverified_issuing_authority_identity", evidence
     evidence["identity_verified"] = True
     # Exclude explicit external references from the gap check, leaving source text intact.

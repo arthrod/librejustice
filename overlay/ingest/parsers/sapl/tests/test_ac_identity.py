@@ -181,3 +181,9 @@ def test_explicitly_named_annexes_of_amended_act(tmp_path):
     assert assess(tmp_path, lines)["bucket"] == "full_text"
     lines[1] = lines[1].replace("1.429", "1.234")
     assert assess(tmp_path, lines)["bucket"] == "metadata_only"
+
+
+def test_other_state_issuer_cannot_borrow_acre_from_subject(tmp_path):
+    lines = LAW.copy()
+    lines[1] = "O GOVERNADOR DO ESTADO DE GOIAS decreta sobre convenio com o Estado do Acre."
+    assert assess(tmp_path, lines)["bucket"] == "metadata_only"
