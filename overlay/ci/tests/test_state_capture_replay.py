@@ -124,3 +124,9 @@ def test_media_inference_only_for_binding_from_acquisition_ledger(tmp_path):
         row["capture"]["media_type"] = "application/pdf"
         with pytest.raises(ValueError, match="capture_media_mismatch"):
             verifier.replay(BASE, row, acquisition=True)
+
+
+def test_unclosed_deletion_during_link_discovery_rejects_only_this_capture(tmp_path):
+    row = claim(tmp_path, BODY.replace(b"</body>", b"<del>texto</body>"))
+    with CaptureVerifier(tmp_path) as verifier, pytest.raises(ValueError, match="unclosed deletion"):
+        verifier.replay(BASE, row)

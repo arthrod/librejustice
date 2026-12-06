@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import subprocess
 import xml.etree.ElementTree as ET
+import zlib
+from zipfile import BadZipFile
 from urllib.parse import quote, urljoin, urlsplit
 
 from overlay.ingest.core.runner import IncompleteInventoryError
@@ -22,7 +24,7 @@ def read_capture(path, digest):
     try:
         with gzip.open(path) as stream:
             raw = stream.read()
-    except (OSError, EOFError) as exc:
+    except (OSError, EOFError, zlib.error) as exc:
         raise ValueError("missing_capture_file") from exc
     if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError("source_digest_mismatch")
@@ -171,7 +173,7 @@ class CaptureVerifier:
         records = self.catalog(identifier)
         if not records:
             raise ValueError("unverified_source_url")
-        expected = assets.asset_urls(raw, url)
+        expected = None
         volume_listing = None
         linked = any(url in acquire.source_urls(record) for record in records)
         if not linked:
@@ -189,11 +191,17 @@ class CaptureVerifier:
                 and linked and "presidente wenceslau" in fold(base["text"])):
             catalog_number = base["number"]
         try:
+            if expected is None:
+                expected = assets.asset_urls(raw, url)
             supplement, sources = self.supplements(expected, edition.get("attachment_captures"))
             row = normalize(base, raw, url, digest, stamp, catalog_number=catalog_number,
                             attachment_text=supplement, defer_pdf_ocr=True)
-        except (IncompleteInventoryError, subprocess.TimeoutExpired) as exc:
+        except IncompleteInventoryError as exc:
             raise ValueError(str(exc)) from exc
+        except subprocess.TimeoutExpired as exc:
+            raise ValueError("capture_extraction_timeout") from exc
+        except (OSError, ET.ParseError, BadZipFile, KeyError, IndexError) as exc:
+            raise ValueError("unreadable_capture_content") from exc
         # normalize verifies a PDF's signed heading against the inventory. Its
         # output title is the inventory abstract, which may cite another law.
         kind, number, date = (None, None, None) if pdf else alesp._extract_title_meta(row["title"])
