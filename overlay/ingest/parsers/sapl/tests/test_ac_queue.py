@@ -29,3 +29,12 @@ def test_rondonia_draw_replays_from_all_publisher_pages():
     assert len(set(ids)) == len(ids) == 8098
     assert binding["inventory_count"] == 12506
     assert len(binding["ids"]) == 20 and ids[:20] == binding["ids"]
+
+
+def test_amazonas_draw_replays_from_all_publisher_pages():
+    queue, binding = draw("am")
+    assert binding == json.loads((FREEZE.parent / "am/q2-draw.json").read_bytes())
+    ids = [entry["row"]["id"] for entry in json.loads(queue)]
+    assert len(set(ids)) == len(ids) == 11768
+    assert binding["inventory_count"] == 15044
+    assert len(binding["ids"]) == 20 and ids[:20] == binding["ids"]
