@@ -41,3 +41,25 @@ def test_overcount():
     doc = candidate()
     doc["articles"].append(doc["articles"][0])
     assert compare_body(RAW, doc)["status"] == "mismatch"
+
+
+def test_records_last_operative_line_before_dateline_and_signatories():
+    end = "<p>Brasília, 1º de março de 1988.</p><p>JOSÉ SARNEY</p>"
+    raw = RAW.replace(b"</body>", end.encode() + b"</body>")
+    doc = candidate()
+    for key in [doc, doc["articles"][-1]]:
+        key["text"] += "\nBrasília, 1º de março de 1988.\nJOSÉ SARNEY"
+    result = compare_body(raw, doc)
+    assert result["status"] == "matched"
+    assert result["last_operative_line"] == "Cláusula final."
+
+
+def test_incomplete_source_is_unreviewable_even_if_parser_copied_it():
+    for ending, number in [("Art. 3º Há uma lacuna.", "3"), ("Art. 2º", "2"),
+                           ("Art. 2º ...", "2")]:
+        lines = ["Art. 1º Abre crédito.", ending]
+        raw = ("<html><body><p>" + "</p><p>".join(lines) + "</p></body></html>").encode()
+        doc = {"text": "\n".join(lines), "articles": [
+            {"number": n, "text": line} for n, line in zip(["1", number], lines)
+        ]}
+        assert compare_body(raw, doc)["status"] == "unreviewable"

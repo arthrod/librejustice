@@ -8,11 +8,11 @@ from lxml import etree, html
 
 
 ARTICLE = re.compile(
-    r"^Art(?:igo)?\.?\s*(?P<n>\d+(?:\.\d{3})*|[IVXLCDM]+)"
+    r"^Art(?:igo)?\.?\s*(?:[-–—]\s*)?(?P<n>\d+(?:\.\d{3})*|[IVXLCDM]+)"
     r"(?:\s*[º°ª])?(?P<suffix>-[A-Z](?!\w))?(?=[\s.,:;º°ª()–—-]|$)", re.I,
 )
 STRUCTURE = re.compile(
-    r"^(?:CAP[IÍ]TULO|T[IÍ]TULO|SE[ÇC][AÃ]O|SUBSE[ÇC][AÃ]O|LIVRO|PARTE)\s+(?:[IVXLCDM0-9]+|[ÚU]NIC[OA])\b",
+    r"^(?:DISPOSI[ÇC][ÕO]ES (?:TRANSIT[ÓO]RIAS|FINAIS)$|SE[ÇC][AÃ]O$)|^(?:CAP[IÍ]TULO|T[IÍ]TULO|SE[ÇC][AÃ]O|SUBSE[ÇC][AÃ]O|LIVRO|PARTE)\s+(?:[IVXLCDM0-9]+|[ÚU]NIC[OA])\b",
     re.I,
 )
 ANNEX_HEADING = re.compile(r"^ANEX[OA]S?(?:\s+[IVXLCDM0-9]+)?(?:\s*[-–—:].*)?$", re.I)
@@ -72,6 +72,24 @@ def publication_dom(raw):
     return root
 
 
+DATELINE = re.compile(
+    r"^(?:Bras[ií]lia|Rio de Janeiro|Senado Federal|Congresso Nacional|"
+    r"C[âa]mara dos Deputados|Pal[áa]cio (?:do Planalto|do Congresso Nacional))\s*[,;]"
+    r".*?\d", re.I,
+)
+ELISION = re.compile(r"^[\s.º°ª:;,‐–—-]*$")
+ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+
+
+def ordinal(number):
+    if number.isdecimal():
+        return int(number)
+    if set(number) <= ROMAN.keys():
+        values = [ROMAN[ch] for ch in number] + [0]
+        return sum(-a if a < b else a for a, b in zip(values, values[1:]))
+    return None
+
+
 def compare_body(raw, candidate):
     """Compare the source body, indexed article spans and ordered table cells."""
     findings = []
@@ -85,8 +103,25 @@ def compare_body(raw, candidate):
         lines[0] = lines[0].lstrip("\ufeff").strip()
     lines = [s for s in lines if s]
     boundaries = []
+    quoted_amendment = False
+    source_gaps = []
     for i, line in enumerate(lines):
         match = ARTICLE.match(line)
+        if re.match(r'^[“"«]Art(?:igo)?\.', line, re.I):
+            quoted_amendment = True
+            if re.search(r'[”"»]\.?$', line[1:]):
+                quoted_amendment = False
+            continue
+        if quoted_amendment:
+            if re.search(r'[”"»]\.?$', line):
+                quoted_amendment = False
+                continue
+            if (match and boundaries and boundaries[-1][1].isdigit() and
+                    match["n"] == str(int(boundaries[-1][1]) + 1)):
+                source_gaps.append({"kind": "ambiguous_unclosed_amendment_quote"})
+                quoted_amendment = False
+            else:
+                continue
         if match:
             number = match["n"].replace(".", "") + (match["suffix"] or "")
             boundaries.append((i, number.upper()))
@@ -106,6 +141,29 @@ def compare_body(raw, candidate):
         findings.append({"kind": "publication_text", "offset": pos,
                          "original": source[pos:pos + 90], "candidate": body[pos:pos + 90]})
     numbers = [n for _, n in boundaries]
+    if quoted_amendment:
+        source_gaps.append({"kind": "unclosed_amendment_quote"})
+    if numbers[0] not in {"1", "I"}:
+        source_gaps.append({"kind": "initial_number", "number": numbers[0]})
+    for previous, current in zip(numbers, numbers[1:]):
+        a, b = ordinal(previous), ordinal(current)
+        if previous.isdecimal() == current.isdecimal() and a is not None and b is not None and b > a + 1:
+            source_gaps.append({"kind": "number_gap", "before": previous, "after": current})
+    if not re.search(rb"</html\s*>", raw, re.I):
+        source_gaps.append({"kind": "unclosed_publication"})
+    operative = None
+    for j, (start, number) in enumerate(boundaries):
+        end = boundaries[j + 1][0] if j + 1 < len(boundaries) else len(lines)
+        portion = []
+        for line in lines[start:end]:
+            if DATELINE.match(line) or ANNEX_HEADING.fullmatch(line) or STRUCTURE.match(line):
+                break
+            portion.append(line)
+        operative = portion[-1] if portion else None
+        heading = ARTICLE.match(portion[0])
+        if ELISION.fullmatch("".join([portion[0][heading.end():], *portion[1:]])):
+            source_gaps.append({"kind": "empty_or_elided_article", "number": number})
+
     observed = [row["number"] for row in indexed]
     if observed != numbers:
         findings.append({"kind": "article_sequence", "original": numbers, "candidate": observed})
@@ -116,9 +174,10 @@ def compare_body(raw, candidate):
             # Independent endpoints exclude a following structural heading or
             # separately headed annex. The whole-document comparison covers them.
             for k, line in enumerate(span[1:], 1):
-                if STRUCTURE.match(line) or ANNEX_HEADING.fullmatch(line):
+                if ANNEX_HEADING.fullmatch(line):
                     span = span[:k]
                     break
+            span = [line for line in span if not STRUCTURE.match(line)]
             expected = compact("".join(span))
             actual = compact(row["text"])
             if actual != expected:
@@ -139,7 +198,9 @@ def compare_body(raw, candidate):
             findings.append({"kind": "table_cell", "index": len(cells) - 1, "original": value[:120]})
         if offset >= 0:
             cursor = offset + len(value)
-    result.update(status="mismatch" if findings else "matched", article_count=len(numbers),
+    status = "mismatch" if findings else "unreviewable" if source_gaps else "matched"
+    result.update(status=status, article_count=len(numbers), source_gaps=source_gaps,
+                  last_operative_line=operative,
                   first_article=numbers[0], last_article=numbers[-1], last_line=lines[-1][-160:],
                   source_body_sha256=digest(source), candidate_body_sha256=digest(body),
                   nonempty_table_cells=len(cells), table_cells_sha256=digest("\0".join(cells)))
