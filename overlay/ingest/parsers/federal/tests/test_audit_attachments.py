@@ -101,3 +101,9 @@ class AttachmentAuditTest(TestCase):
         self.assertEqual(result["references"][0]["kind"], "staff_membership")
         mixed = self.audit(source.replace("Superintendência.", "Superintendência, conforme tabela."))
         self.assertTrue(mixed["gaps"])
+
+    def test_numbered_survey_plan_requires_attributed_approval(self):
+        source = "<p>Área constante da planta de situação n° 4.008, aprovada mediante ato do Diretor da Divisão de Concessão.</p>"
+        self.assertEqual(self.audit(source)["references"][0]["kind"], "external_reference")
+        self.assertTrue(self.audit(source.replace(", aprovada", ". Outra planta aprovada"))["gaps"])
+        self.assertTrue(self.audit(source.replace(", aprovada", ", anexa a este decreto, aprovada"))["gaps"])

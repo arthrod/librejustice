@@ -97,6 +97,10 @@ def _external(line, marks):
     """Close only references with an explicit external instrument or custodian."""
     patterns = (
         rf"^anex[oa]s?(?:\s+{NUMBER})?\s+(?:(?:da|do|ao)\s+(?:lei|decreto(?:-lei)?)\s+n[º°o.]|ao orçamento geral da união)",
+        # A period inside the publisher's drawing number is not a sentence break.
+        r"^planta de situação n[°º]\s*[A-Z0-9]+(?:[./-][A-Z0-9]+)*"
+        r"(?:\s*-\s*[A-ZÀ-Ÿ0-9/-]+)?(?: \(folhas [0-9/ a]+\))?,\s*"
+        r"aprovadas? mediante ato do diretor da divisão\b",
         r"^plantas? de situação[^.;]{0,140}(?:aprovad[oa]s? mediante ato|constantes? do processo)",
     )
     return all(any(re.search(pattern, line[m.start():], re.I) for pattern in patterns)
