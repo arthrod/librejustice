@@ -141,7 +141,8 @@
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "access_request_id": "ales"
   },
   {
     "uf": "GO",
@@ -203,7 +204,8 @@
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "enumeration_documentation": "https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira"
   },
   {
     "uf": "MS",
@@ -407,7 +409,8 @@
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "access_request_id": "casa-civil-rs"
   },
   {
     "uf": "SC",
