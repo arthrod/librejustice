@@ -25,3 +25,29 @@ def test_entire_three_type_snapshot_matches_independent_unlimited_probes():
     assert [(row["captured_rows"], row["unique_publisher_ids"]) for row in results.values()] == [
         (25479, 25050), (308, 296), (88, 88)]
     assert all(row["unreconciled_rows"] == 0 for row in results.values())
+
+
+def test_refresh_matches_frozen_api_and_diff_detects_republications(tmp_path):
+    import gzip
+    import json
+    from pathlib import Path
+    from overlay.ingest.parsers.pr_estadual.alep_refresh import refresh, changes
+    from overlay.ingest.parsers.pr_estadual.alep import audit
+    fixture = Path(__file__).resolve().parents[5] / "overlay/inventories/pr_estadual/alep"
+    ledger = json.loads((fixture / "receipts.json").read_bytes())
+    calls = []
+    def source(url, fields):
+        calls.append(fields)
+        meta = next(x for x in ledger.values() if x["request"] == fields and x["url"] == url)
+        return gzip.decompress((fixture / "blobs" / (meta["sha256"] + ".gz")).read_bytes())
+    refresh(tmp_path, source)
+    assert len(calls) == 6 and audit(tmp_path) == audit(fixture)
+    assert changes(fixture, tmp_path) == {"added": [], "removed": [], "changed": {}}
+
+
+def test_movement_diff_retains_changed_fields_and_pairings():
+    from overlay.ingest.parsers.pr_estadual.alep_refresh import compare
+    older = {"1/1": [{"x": 1, "y": 1}, {"x": 2, "y": 2}], "1/2": [{"foo": "a"}]}
+    newer = {"1/1": [{"x": 1, "y": 2}, {"x": 2, "y": 1}], "1/2": [{"foo": "b"}], "2/5": [{}]}
+    assert compare(older, newer) == {"added": ["2/5"], "removed": [],
+                                      "changed": {"1/1": ["movement_row_association"], "1/2": ["foo"]}}

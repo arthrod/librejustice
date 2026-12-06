@@ -123,10 +123,17 @@ times an end-to-end refresh. For RAM, use 8–16 GiB as a trial range around
 the observed VM configuration, and measure high-water usage during overlapping
 import and search before choosing a host.
 
-**Acceptance remains open.** MG, RJ, BA, PR and RS have no measured Wave 1
-result here. Before Wave 2, repeat with frozen inventories and full federal
-scope, measure a full import and representative nightly deltas including
+**At the #491 baseline**, MG, RJ, BA, PR and RS still lacked Wave 1
+measurements. The production acceptance criteria called for frozen inventories,
+full federal scope, and measurements of a full import and representative nightly deltas including
 index builds, WAL, staging disk, peak memory and elapsed time through cutover.
 A hosting change depends on measured peaks versus the host budget and nightly
 window. This baseline establishes neither a required upgrade nor adequate
 production headroom.
+
+### Wave 1 measurements
+
+[Issue #609 measurements and reproduction instructions](../benchmarks/wave1/README.md)
+extend the #491 baseline with isolated imports, historical snapshot replacement,
+and repeated native PostgreSQL deltas. Use the source and phase denominators in
+that report when sizing a deployment.
