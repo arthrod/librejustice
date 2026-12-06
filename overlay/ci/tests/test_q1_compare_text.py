@@ -179,3 +179,18 @@ class FreshComparisonTests(unittest.TestCase):
                        source.replace(article, doc["text"])):
             self.assertEqual(compare_body(doc, broken.encode(), url=url, content_type="text/html")["status"],
                              "missing_fresh_text")
+
+    def test_whole_act_judicial_invalidation_requires_editorial_proof(self):
+        from overlay.ci.q1_compare_text import edition_views
+
+        header = "(Lei declarada inconstitucional pelo STF, nos autos da ADI 3121)"
+        decision = '- Lei declarada inconstitucional, com efeitos "ex tunc", pelo Tribunal de Justiça do Estado de São Paulo, em Ação Direta de Inconstitucionalidade.'
+        body = f"<h1><i>{header}</i></h1><h3>Ementa</h3><p><em>{decision}</em></p>"
+        text = f"{header}\nEmenta\n{decision}"
+        with self.assertRaisesRegex(ValueError, "publisher_invalidation_notice_only"):
+            edition_views({"text": text}, f"<html><body>{body}</body></html>".encode(), URL, "Ementa", None, True)
+        for active in ("Artigo 1º - O tribunal dará ciência da decisão ao interessado.",
+                       "- Artigo 1º declarado inconstitucional pelo Supremo Tribunal Federal."):
+            html = f"<html><body>{body}<p>{active}</p></body></html>".encode()
+            parsed = {"text": text + "\n" + active}
+            self.assertEqual(edition_views(parsed, html, URL, "Ementa", None, True)["fresh_text"], parsed["text"])

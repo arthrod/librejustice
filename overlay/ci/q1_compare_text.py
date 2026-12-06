@@ -65,35 +65,52 @@ def compilation_link(html, url):
     return None
 
 
-def repeal_notice_only(text, ementa, html):
+def status_notice(text, ementa, html):
+    """Identify a whole-act status notice when every unstruck line is accounted for."""
     lines = Counter(subject_key(line) for line in text.splitlines())
-    notice = re.compile(r"^(?:norma )?revogad[oa]\b")
-    if not any(notice.match(line) for line in lines):
-        return False
+    repeal = re.compile(r"^(?:norma )?revogad[oa]\b")
+    invalidation = re.compile(
+        r"^(?:(?:lei|norma|resolucao|decreto) )?declarad[oa] inconstitucional "
+        r"(?:em \d{2} \d{2} \d{4} |com efeitos ex (?:tunc|nunc) )?"
+        r"pelo (?:supremo tribunal federal|stf|tribunal de justica)\b"
+    )
+    suspension = re.compile(r"^(?:lei|norma|resolucao|decreto) com execucao suspensa "
+                            r"por inconstitucionalidade pela resolucao do senado federal\b")
+    has_repeal = any(repeal.match(line) for line in lines)
+    if not has_repeal and not any(invalidation.match(line) for line in lines):
+        return None
     for heading in ("", subject_key(ementa)):
         lines.pop(heading, None)
     remainder = {line: count for line, count in lines.items() if not (
-        notice.match(line) or line.startswith(("ultima atualizacao ", "atualizado ate ", "atualizada ate ",
+        repeal.match(line) or line.startswith(("ultima atualizacao ", "atualizado ate ", "atualizada ate ",
                                                "projeto de lei n ", "projeto de lei no ",
                                                "projeto de resolucao n ", "projeto de resolucao no ")))}
     if not remainder:
-        return True
-    # ALESP's judicial annotations occupy whole italicized, dash-led blocks.
-    # Exclude each observed instance once; another occurrence in operative
-    # prose must still block a notice-only classification.
-    court_annotation = re.compile(
-        r"^(?:lei|norma|resolucao|decreto) (?:declarad[oa] inconstitucional pelo "
-        r"(?:supremo tribunal federal|tribunal de justica)|com execucao suspensa "
-        r"por inconstitucionalidade pela resolucao do senado federal)\b"
-    )
-    if not all(court_annotation.match(line) for line in remainder):
-        return False
+        return "publisher_repeal_notice" if has_repeal else None
+    if not all(invalidation.match(line) or suspension.match(line) for line in remainder):
+        return None
+    # Verify the annotation markup, allowing each instance only once. A
+    # paragraph discussing a court case is itself part of the act.
     parser = _AlespHTMLParser()
     parser.feed(html)
     parser.close()
-    notes = Counter(subject_key(block.operative_text) for block in parser.finish()
-                    if block.is_editorial and block.operative_text.startswith(("-", "–", "—")))
-    return all(notes[line] >= count for line, count in remainder.items())
+    notes = Counter()
+    court_decision = False
+    for block in parser.finish():
+        if not block.is_editorial:
+            continue
+        key = subject_key(block.operative_text)
+        if block.tag == "p" and block.operative_text.startswith(("-", "–", "—")):
+            notes[key] += 1
+            if invalidation.match(key):
+                court_decision = True
+        elif block.tag == "h1" and invalidation.match(key):
+            notes[key] += 1
+    if not all(notes[line] >= count for line, count in remainder.items()):
+        return None
+    if has_repeal:
+        return "publisher_repeal_notice"
+    return "publisher_invalidation_notice" if court_decision else None
 
 
 def historical_provisions(text):
@@ -119,24 +136,24 @@ def edition_views(parsed, raw, url, ementa, frozen_role, has_baseline):
     if raw.startswith(b"%PDF-"):
         return {"fresh_text": text, "comparison_view": "publisher_pdf"}
     html = decode_html(raw)
-    notice_only = repeal_notice_only(text, ementa, html)
+    notice = status_notice(text, ementa, html)
     documentary = None
     if re.search(r"<(?:s|strike|del)\b|line-through", html, re.I):
         documentary = documentary_text(html)
     if not documentary or canonical(documentary) == canonical(text):
-        if notice_only:
-            raise ValueError("publisher_repeal_notice_only")
+        if notice:
+            raise ValueError(notice + "_only")
         return {"fresh_text": text, "comparison_view": "unstruck_publisher_text"}
 
     companion = compilation_link(html, url)
-    if notice_only:
+    if notice:
         # An annotated historical page can retain a complete repealed text in
         # its markup. Require an identified edition and actual statutory wording.
         if (not companion or not historical_provisions(documentary)
                 or (has_baseline and frozen_role != "original_text")):
-            raise ValueError("publisher_repeal_notice_only")
+            raise ValueError(notice + "_only")
         return dict(fresh_text=documentary, comparison_view="historical_documentary_text",
-                    alternate_text=text, alternate_view="publisher_repeal_notice",
+                    alternate_text=text, alternate_view=notice,
                     alternate_normalized_sha256=text_hash(text), compilation_url=companion)
     return dict(fresh_text=text, comparison_view="unstruck_publisher_text",
                 alternate_text=documentary, alternate_view="including_publisher_deletions",
