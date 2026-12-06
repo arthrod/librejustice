@@ -10,6 +10,8 @@ from overlay.ingest.parsers.statutory_articles import start_article
 
 
 AMENDMENT_SEQUENCES = {
+    # Law 96/1976 quotes articles 8, 48 and 274 of the amended legislation.
+    "1d5bb24ee90f54cff91911d2da3373ca01f95ead30aa90607e0a736566adb9d5": [1, 8, 48, 2, 274, 3],
     # Law 155 quotes the leave provisions; Law 163 quotes the tax provision.
     "ee3a7c963e998787e374024ed821d2c9bf64ae232ad01993d8fa3133264bfe84": [1, 1, 2, 3, 2],
     "257f14a4d4ba4feba3bcb7f98b91c2472086a8181b3a84aef15c01c02ce29755": [1, 76, 2, 3],

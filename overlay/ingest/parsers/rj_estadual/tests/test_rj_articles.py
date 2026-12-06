@@ -247,6 +247,7 @@ def test_amending_laws_keep_replacement_articles_inside_the_parent_provisions():
     docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
     by_number = {doc["number"]: doc for doc in docs}
     for number, targets in {
+        "96": [(8, 48), (274,), ()],
         "144": [(3,), (3,), ()],
         "149": [(204, 216, 230), (209,), (216, 217), (), ()],
         "150": [(20,), ()],
