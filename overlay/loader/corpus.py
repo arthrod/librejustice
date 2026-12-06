@@ -10,6 +10,7 @@ import tempfile
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -210,6 +211,11 @@ def corpus_document(doc):
         jurisdiction=CONFIG["jurisdiction"],
         source=doc["source_id"],
         language=CONFIG["locale"].split("-")[0],
+        translation=doc.get("translation") or (
+            "officiel" if (urlsplit(doc["source_url"]).hostname or "").endswith(
+                (".leg.br", ".gov.br", ".jus.br")
+            ) else "non_officiel"
+        ),
         articles=output,
         date_texte=doc["date"],
         # lj-ingest uses this only for mono-version articles. The snapshot

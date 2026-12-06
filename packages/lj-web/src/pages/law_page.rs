@@ -45,6 +45,27 @@ use data::{
     CitingResult, NormNode, PageError, RelatedResult,
 };
 
+#[cfg(brazil_overlay)]
+include!(concat!(env!("OUT_DIR"), "/br_legal_notice.rs"));
+
+#[component]
+pub fn LawReaderNotice() -> impl IntoView {
+    #[cfg(brazil_overlay)]
+    {
+        let params = leptos_router::hooks::use_params_map();
+        move || {
+            params.read().get("juris").is_some_and(|j| j.eq_ignore_ascii_case("br")).then(|| view! {
+            <aside lang="pt-BR" class="mx-auto max-w-6xl px-4 py-6 text-sm text-[var(--color-ink-subtle)]">
+                <p>{BR_DISCLAIMER}</p>
+                <p>{BR_REFERRAL}</p>
+            </aside>
+        })
+        }
+    }
+    #[cfg(not(brazil_overlay))]
+    {}
+}
+
 const RELATED_LIMIT: usize = 5;
 
 /// `/norm/{juris}/{code}/{*rest}`: the page the segments after the slug name.
