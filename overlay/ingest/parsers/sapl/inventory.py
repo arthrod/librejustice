@@ -116,7 +116,7 @@ def state_tier(row):
 
 def inspect(uf, root, *, freeze=None, on_page=None, verify_origin=False):
     errors, receipts, records = [], {}, {}
-    tiers = Counter(A=0, B=0, C=0) if uf in ("ac", "am", "al") else None
+    tiers = Counter(A=0, B=0, C=0)
     total = pages = None
     last_page = last_end = 0
     files = sorted((int(m[1]), p) for p in root.glob("*.json*")
@@ -165,9 +165,8 @@ def inspect(uf, root, *, freeze=None, on_page=None, verify_origin=False):
                 raise ValueError("conflicting page positions")
             if any(row["id"] in records for row in rows):
                 raise ValueError("duplicate id across pages")
-            if tiers is not None:
-                # Validate the whole page before adding any of its counts.
-                tiers.update([state_tier(row) for row in rows])
+            # Validate the whole page before adding any of its counts.
+            tiers.update([state_tier(row) for row in rows])
             for row in rows:
                 records[row["id"]] = row
             if on_page is not None:
@@ -197,8 +196,7 @@ def inspect(uf, root, *, freeze=None, on_page=None, verify_origin=False):
                   total_entries=total, total_pages=pages, unique_ids=len(records),
                   missing_pages=missing, errors=errors, by_year=years, by_tipo=types,
                   by_year_tipo=dict(cross), sha256=receipts)
-    if tiers is not None:
-        report["by_tier"] = tiers
+    report["by_tier"] = tiers
     if freeze:
         conflicts = [error for error in errors if error not in ("incomplete coverage", "final manifest missing")]
         if conflicts:

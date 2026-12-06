@@ -24,7 +24,7 @@ class TierTests(unittest.TestCase):
             ("Lei Delegada", "3", "C"),
             ("Resolução Legislativa", "11", "C"),
         )
-        for uf in ("am", "al"):
+        for uf in ("am", "al", "ro"):
             with self.subTest(uf=uf), TemporaryDirectory() as directory:
                 root = Path(directory)
                 rows = [
