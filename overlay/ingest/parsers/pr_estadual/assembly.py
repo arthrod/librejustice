@@ -6,7 +6,7 @@ import re
 import unicodedata
 
 from overlay.ingest.core.runner import FailedRecord, InventoryResult
-from overlay.ingest.parsers.pr_estadual.alep import validate_result, verified_response
+from overlay.ingest.parsers.pr_estadual.alep import complete_type
 from overlay.ingest.parsers.pr_estadual.status import mark_unverified, repeal_evidence
 
 
@@ -50,24 +50,16 @@ def parse_assembly(root, manifest):
     receipts = json.loads(receipt_file.read_bytes()) if receipt_file.exists() else {}
     seen = set()
     for code in KINDS:
-        key = "all-1" if code == 1 else f"type-{code}"
-        response, query = verified_response(root, ledger, key)
-        probe, probe_query = verified_response(root, ledger, f"total-{code}")
-        validate_result(probe, code, require_complete=False)
-        total = probe["totalRegistrosSemLimitador"]
-        if (probe_query != {"codigoTipoNormaLegal": code, "numeroMaximoRegistro": 1}
-                or query != {"codigoTipoNormaLegal": code, "numeroMaximoRegistro": total}
-                or response["totalRegistrosSemLimitador"] != total):
-            raise ValueError("ALEP full capture disagrees with the independent type-total probe")
+        rows, receipt, _ = complete_type(root, ledger, code)
         groups = defaultdict(list)
-        for row in validate_result(response, code):
+        for row in rows:
             groups[row["codigo"]].append(row)
         if seen & groups.keys():
             raise ValueError("ALEP repeated an identifier across law types")
         seen.update(groups)
         for aid, rows in groups.items():
             try:
-                doc = assembly_document(code, aid, rows, ledger[key], manifest)
+                doc = assembly_document(code, aid, rows, receipt, manifest)
                 if str(aid) in receipts:
                     if "Revogada" not in doc["alep_evidence"]["legislative_outcomes"]:
                         raise ValueError("ALEP detail and list disagree about repeal")
@@ -75,7 +67,7 @@ def parse_assembly(root, manifest):
                     doc["status"] = "revoked"
                 documents.append(doc)
             except (TypeError, ValueError) as exc:
-                failures.append(FailedRecord(f"alep-{aid}", str(exc), ledger[key]["url"]))
+                failures.append(FailedRecord(f"alep-{aid}", str(exc), receipt["url"]))
     return InventoryResult(len(seen), documents, failures, index_count=len(seen))
 
 
