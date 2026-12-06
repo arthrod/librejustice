@@ -1636,6 +1636,7 @@ def parse_alesp_normas_xml(
                         id=urn,
                         error=str(last_exc or "Failed to fetch ALESP act HTML"),
                         source_url=used_url,
+                        fatal=True,
                     )
                 )
                 continue
@@ -1668,7 +1669,7 @@ def parse_alesp_normas_xml(
                 documents.append(doc)
             except Exception as exc:  # noqa: BLE001 — per-act parse failure bucket
                 failures.append(
-                    FailedRecord(id=urn, error=str(exc), source_url=used_url)
+                    FailedRecord(id=urn, error=str(exc), source_url=used_url, fatal=True)
                 )
             continue
 
