@@ -78,33 +78,43 @@ REASON_LABELS = {
 }
 
 
-def coverage_html(report):
+PENDING = "<p>Níveis A, B e C — cobertura pendente.</p>"
+
+
+def sp_coverage_html(unit, report):
+    if report is None:
+        return PENDING
+    rows = []
+    for tier, data in sorted(report["tiers"].items()):
+        missing = data["metadata_only"] + data["failed"]
+        reasons = ", ".join(f"{escape(REASON_LABELS.get(reason, reason))} ({count})"
+                            for reason, count in sorted(data["reasons"].items()))
+        rows.append(f'<tr><th scope="row">{escape(tier)}</th>'
+                    f'<td>{data["inventory"]}</td><td>{data["full_text"]}</td><td>{missing}</td>'
+                    f'<td>{reasons or "—"}</td></tr>')
+    url = escape(unit["enumeration"], quote=True)
+    return (f'<p><a class="underline" href="{url}">Inventário oficial da ALESP</a></p>'
+            '<p>A: Constituição, emendas e leis. B: decretos numerados e decretos-leis. '
+            'C: demais atos.</p>'
+            '<div class="overflow-x-auto"><table><caption>Atos por nível</caption><thead><tr>'
+            '<th>Nível</th><th>Listados</th><th>Com texto</th><th>Sem texto</th>'
+            '<th>Motivos</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
+            f'<p>Última atualização do arquivo: {escape(report["updated_at"])}</p>'
+            f'<details><summary>Identificação dos dados (SHA-256)</summary>'
+            f'<p class="break-all">Inventário: {escape(report["inventory_sha256"])}</p>'
+            f'<p class="break-all">Arquivo servido: {escape(report["store_sha256"])}</p></details>')
+
+
+def coverage_html(report, *, sp_only=False):
     registry = Path(__file__).resolve().parents[1] / "manifests/state-sources.json"
+    units = json.loads(registry.read_text())
+    if sp_only:
+        return sp_coverage_html(next(unit for unit in units if unit["uf"] == "SP"), report)
     sections = []
-    for unit in json.loads(registry.read_text()):
+    for unit in units:
         uf = escape(unit["uf"])
         publisher = escape(unit["publisher"])
-        body = "<p>Níveis A, B e C — cobertura pendente.</p>"
-        if uf == "SP" and report is not None:
-            rows = []
-            for tier, data in sorted(report["tiers"].items()):
-                missing = data["metadata_only"] + data["failed"]
-                reasons = ", ".join(f"{escape(REASON_LABELS.get(reason, reason))} ({count})"
-                                    for reason, count in sorted(data["reasons"].items()))
-                rows.append(f'<tr><th scope="row">{escape(tier)}</th>'
-                            f'<td>{data["inventory"]}</td><td>{data["full_text"]}</td><td>{missing}</td>'
-                            f'<td>{reasons or "—"}</td></tr>')
-            url = escape(unit["enumeration"], quote=True)
-            body = (f'<p><a class="underline" href="{url}">Inventário oficial da ALESP</a></p>'
-                    '<p>A: Constituição, emendas e leis. B: decretos numerados e decretos-leis. '
-                    'C: demais atos.</p>'
-                    '<div class="overflow-x-auto"><table><caption>Atos por nível</caption><thead><tr>'
-                    '<th>Nível</th><th>Listados</th><th>Com texto</th><th>Sem texto</th>'
-                    '<th>Motivos</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
-                    f'<p>Última atualização do arquivo: {escape(report["updated_at"])}</p>'
-                    f'<details><summary>Identificação dos dados (SHA-256)</summary>'
-                    f'<p class="break-all">Inventário: {escape(report["inventory_sha256"])}</p>'
-                    f'<p class="break-all">Arquivo servido: {escape(report["store_sha256"])}</p></details>')
+        body = sp_coverage_html(unit, report) if uf == "SP" else PENDING
         sections.append(f'<section id="uf-{uf}" class="mt-6"><h2 class="font-semibold">'
                         f'{uf} · {publisher}</h2>{body}</section>')
     return "".join(sections)
@@ -113,11 +123,13 @@ def coverage_html(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("store", type=Path, nargs="?")
-    parser.add_argument("--html", action="store_true")
+    formats = parser.add_mutually_exclusive_group()
+    formats.add_argument("--html", action="store_true")
+    formats.add_argument("--sp-html", action="store_true", help="render only the mounted São Paulo coverage fragment")
     args = parser.parse_args()
-    if args.html:
+    if args.html or args.sp_html:
         report = public_report(args.store) if args.store is not None else None
-        print(coverage_html(report))
+        print(coverage_html(report, sp_only=args.sp_html))
     elif args.store is None:
         parser.error("a serving JSONL file is required")
     else:

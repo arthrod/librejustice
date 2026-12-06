@@ -1,4 +1,6 @@
 from pathlib import Path
+import subprocess
+import sys
 
 from overlay.ci import state_tier_coverage as coverage
 
@@ -25,3 +27,11 @@ def test_runtime_packages_gate_and_frozen_inventory():
                  "overlay/ci/full_content.py", "overlay/ci/annex_inventory.py",
                  "overlay/inventories/sp_estadual/normas.xml.gz", "overlay/inventories/sp_estadual/summary.json"]:
         assert "!" + path in rules.splitlines()
+
+
+def test_native_sp_fragment_only_reports_the_mounted_snapshot():
+    result = subprocess.run([sys.executable, "-m", "overlay.ci.state_tier_coverage", "--sp-html"],
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert "Níveis A, B e C — cobertura pendente." in result.stdout
+    assert 'id="uf-' not in result.stdout
