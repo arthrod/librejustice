@@ -543,11 +543,42 @@ INCOMPLETE_BUDGET_CAPTURES = {
 }
 
 
+
+def technical_publication(body):
+    """Read the publication cell in the technical sheet of an ALERJ act."""
+    section = re.search(
+        r'<a\s+name="_Section2"\s*>(.*?)(?=<a\s+name="_Section\d+"\s*>|\Z)',
+        body.decode("cp1252"), re.I | re.S,
+    )
+    if not section or "Ficha Técnica" not in plain(section[1]):
+        return None
+    values = []
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", section[1], re.I | re.S):
+        cells = [plain(cell) for cell in re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.I | re.S)]
+        values.extend(value for label, value in zip(cells, cells[1:])
+                      if label.casefold() == "data de publicação")
+    if len(values) != 1 or not re.fullmatch(r"\d{2}/\d{2}/\d{4}", values[0]):
+        return None
+    try:
+        # ALERJ's Domino capture formats technical sheet dates as month/day/year.
+        return datetime.strptime(values[0], "%m/%d/%Y").date().isoformat()
+    except ValueError:
+        return None
+
 def parse(raw_input, manifest):
-    digest = manifest["index_count_query"]["capture"]["sha256"]
+    receipt = manifest["index_count_query"]["capture"]
+    digest = receipt["sha256"]
+    publication = None
+
+    def extract_with_publication(body):
+        nonlocal publication
+        extracted = extract(body)
+        publication = technical_publication(body)
+        return extracted
+
     reason = "missing_detailed_budget_annexes" if digest in INCOMPLETE_BUDGET_CAPTURES else None
     reason = INCOMPLETE_EDITION_REASONS.get(digest, reason)
-    doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract,
+    doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract_with_publication,
                          metadata_only_reason=reason)
     if digest == "f097ab1225382794aa27316d5f369f3d4934fab890088f5360e194594de4b582":
         first = doc["articles"][0]
@@ -747,6 +778,8 @@ def parse(raw_input, manifest):
         doc["date_source"] = date_source
         doc["id"] = f"urn:lex:br;rio.de.janeiro:estadual:lei:{signed};{doc['number']}"
         doc["date"] = signed
+    if publication and publication >= doc["date"]:
+        doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
     label = doc["status"]
     doc["status"] = verified(label)
     if label:

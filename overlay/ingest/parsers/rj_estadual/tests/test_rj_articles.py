@@ -13,6 +13,9 @@ def test_captured_alerj_law(tmp_path):
         REPO_ROOT / manifest["url"].removeprefix("fixture://") / manifest["index_count_query"]["capture"]["filename"], manifest)
     assert doc["id"].endswith("2024-05-23;10387")
     assert doc["status"] == "in_force"
+    assert doc["date"] == "2024-05-23"
+    assert doc["publication_date"] == "2024-05-24"
+    assert doc["publication_source"] == doc["source_url"] + "#_Section2"
     assert [article["number"] for article in doc["articles"]] == ["1", "2", "3"]
     assert "23 DE OUTUBRO" in doc["articles"][1]["text"]
     assert "CLAUDIO CASTRO" not in doc["articles"][2]["text"]
@@ -742,6 +745,7 @@ def test_investment_budget_1981_1983_reports_missing_annexes_and_conflicting_dat
     assert budget["date"] == "1980-11-27"
     assert budget["printed_signature_date"] == "1980-11-20"
     assert "publicação em 21 de novembro" in budget["publisher_edition_note"]
+    assert "publication_date" not in budget
     assert budget["metadata_only_reason"] == "missing_investment_budget_annexes"
     assert budget["availability"] == "metadata_only" and not budget.get("articles")
 
@@ -1054,3 +1058,23 @@ def test_land_discrimination_keeps_corrected_articles_and_gazette_notes():
     }
     assert "Rio de Janeiro, 3 de dezembro de 1981." in text
     assert "confinência" not in text
+
+
+
+def test_publication_date_is_drawn_from_a_unique_ficha_tecnica_cell():
+    from overlay.ingest.parsers.rj_estadual.parser import technical_publication
+
+    def page(rows):
+        return ('<tr><td>Data de publicação</td><td>01/01/1900</td></tr>'
+                '<a name="_Section2"></a><b>Ficha Técnica</b><table>' + rows + '</table>'
+                '<a name="_Section3"></a>').encode("cp1252")
+
+    def row(label, date):
+        return f"<tr><td><b>{label}</b></td><td><font>{date}</font></td></tr>"
+
+    publication = row("Data de publicação", "12/04/1981")
+    veto = row("Data Publ. partes vetadas", "01/15/1982")
+    assert technical_publication(page(publication + veto)) == "1981-12-04"
+    assert technical_publication(page(veto)) is None
+    assert technical_publication(page(publication + row("Data de publicação", "12/05/1981"))) is None
+    assert technical_publication(page(row("Data de publicação", "31/12/1981"))) is None
