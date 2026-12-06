@@ -15,7 +15,7 @@
     }
   ],
   "consolidated": false,
-  "availability": "full_text",
+  "availability": "metadata_only",
   "status": "in_force",
   "licence": "BSD-3-Clause (danalec/legalize-br metadata) / Public Domain (Brazilian federal legislation, Lei 9.610/1998 Art. 8o IV)",
   "source_url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-republicacao-156213-pl.html",
@@ -27,5 +27,21 @@
     "retrieved_at": "2026-12-02T23:50:29Z"
   },
   "schema_version": "1.1.0",
+  "publication_gaps": [
+    {
+      "reason": "incomplete_html"
+    },
+    {
+      "reason": "partial_republication"
+    },
+    {
+      "reason": "unverified_attachment",
+      "role": "img"
+    },
+    {
+      "reason": "unverified_attachment",
+      "role": "iframe"
+    }
+  ],
   "publication_date": "2018-08-15"
 }
