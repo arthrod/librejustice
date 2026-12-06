@@ -21,6 +21,7 @@ TAX_FEES_383 = "0bb666936f4812db6952d15feaa4fdd90b5f2a69d6a5fa70cae7b8091deaa82e
 ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0243b13ef"
 FIRST_INSTANCE_420 = "4f2d741c621484be3bfda0abdf9bab23c1d2bd6fa36a9bea77888edd1f320fee"
 DEVELOPMENT_COUNCIL_421 = "33b7f1c9a4a8638c735264a637d56ef83b93135f0489f73d1f9b26dc062d667c"
+PUBLIC_PROSECUTORS_382 = "69aa846b278394bafd6918f1610b4603583769b4e7dc7701b1bec30b831ca1c5"
 MILITARY_AGE_LIMITS_467 = "03beaa25851733aaa400cccf74bd4b0a720dd1db969a092845123e500f028b47"
 BAND_OFFICERS_457 = "74e0fe648d1d5df1d9f630b41d606b14eeef535b11a6564ed3c865505e9395b9"
 ASSEMBLY_PROMULGATION_400 = "053a68e332c72a39124aec82f05d7fc14861a265590f3893c0c4779fabcc55b1"
@@ -124,6 +125,12 @@ def extract(body):
     if len(sections) != 3:
         raise ValueError("missing ALERJ text section boundary")
     header, section, _ = sections
+    if hashlib.sha256(body).hexdigest() == PUBLIC_PROSECUTORS_382:
+        section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
+        section = re.sub(r'(<b><font color="#0000FF" face="Arial">)\* *(?=Art\. (?:9º|30)<)',
+                         r"\1", section)
+        section = section.replace('<b><font color="#0000FF" face="Arial">*</font></b>', "", 1)
+
     # This archived edition explicitly strikes the superseded first article
     # and identifies its replacement and amending law with an asterisk.
     if hashlib.sha256(body).hexdigest() == "f097ab1225382794aa27316d5f369f3d4934fab890088f5360e194594de4b582":
@@ -350,6 +357,8 @@ def extract(body):
         # Law 452 mixes straight opening and curled closing quotation marks.
         reviewed_name = reviewed_name or (number in {"3", "4", "5"} and digest ==
             "a5398aede225ff471ccb85cef4217d9b2f8829a22ee9cbaa9e813ad02de6abea")
+        # Law 382 prints an unmatched closing quote after "Anexo I" in article 9.
+        reviewed_name = reviewed_name or (digest == PUBLIC_PROSECUTORS_382 and int(number) >= 10)
         # Law 293 has an unmatched quote in its title and two closing quotes in article 1.
         if not (reviewed_sequence or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
             raise ValueError("quoted ALERJ article boundary requires review")
@@ -375,6 +384,26 @@ def extract(body):
         added_a["editorial_notes"] = [note_a]
         added_b["editorial_notes"] = [note_b]
         articles[3:3] = [added_a, added_b]
+    if digest == PUBLIC_PROSECUTORS_382:
+        article32, heading, annex = articles[-1]["text"].partition(" ANEXO I ")
+        schedule, signature, _ = annex.partition(" A. DE P. CHAGAS FREITAS - Governador")
+        if not heading or not signature:
+            raise ValueError("unrecognized staffing annex in ALERJ Law 382")
+        articles[-1]["text"] = article32
+        articles.append(start_article("anexo", "ANEXO I " + schedule, []))
+        for index, pattern in (
+            (8, r"\*\(\s*(Nova redação dada pelo artigo 26 da Lei 1103/86)\s*\)"),
+            (22, r"\*\(\s*(Revogado pelo artigo 221 da Lei Complementar 28/82)\s*\)"),
+            (29, r"\*\(\s*(Nova redação dada pelo artigo 27 da Lei 1103/86)\s*\)"),
+            (32, r"\*\(\s*(Nova redação dada pelo artigo 28 da Lei 1103/86)\s*\)"),
+        ):
+            article = articles[index]
+            note = re.search(pattern, article["text"])
+            if not note:
+                raise ValueError("missing editorial attribution in ALERJ Law 382")
+            article["text"] = " ".join((article["text"][:note.start()] + article["text"][note.end():]).split())
+            article["editorial_notes"] = [note[1]]
+        articles[22]["text"] = re.sub(r"\*II - \.+", "II - (Revogado)", articles[22]["text"], count=1)
     if digest == "5846bb50ec9d53a8492aabb159dbb22618566df1efda8e9d583bc044c749e849":
         # The only schedule follows both the signature and the printed ANEXO heading.
         _, heading, schedule = article_section[1].partition('>ANEXO</font>')
@@ -639,7 +668,11 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1981-01-06",
                    publisher_edition_note="O cabeçalho e a fórmula de promulgação identificam a lei "
                                           "como de 5 de janeiro de 1981. A assinatura é de 6 de janeiro.")
-    if digest in {VETERANS_DAY_390, POLICE_MEDALS_455}:
+    if digest == PUBLIC_PROSECUTORS_382:
+        doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
+                   publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
+                                          "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455}:
         doc["consolidated"] = True
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
