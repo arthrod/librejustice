@@ -783,6 +783,15 @@
       "metadata_only": 17722,
       "failed": 1,
       "unresolved": "One portal ID has conflicting years of enactment. Collection stopped on HTTP 403; official bulk-access request pending."
+    },
+    "independent_assembly_inventory": {
+      "scope": "Full ALEP public API results for three published categories. Distinct publisher IDs are reported separately from legislative movement rows. The constitution itself has no entry in the published type dictionary.",
+      "documentation": "https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos",
+      "endpoint": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/filtrar",
+      "transport": "HTTP as published by ALEP. Exact received bytes are pinned.",
+      "summary": "overlay/inventories/pr_estadual/alep/summary.json",
+      "receipts": "overlay/inventories/pr_estadual/alep/receipts.json",
+      "known_limits": "Twelve ordinary-law rows have a recorded year before 1800 or after the 2026 capture. Movement outcomes such as Sancionada do not establish current legal force."
     }
   },
   {
