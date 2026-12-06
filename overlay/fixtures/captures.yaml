@@ -2661,7 +2661,7 @@ captures:
     fetched_at: "2026-12-06T08:12:55.346043+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/transcriptions.json
-    sha256: 12e4882cec01800c1a5696498d782e0909ce0fae3b6a771529a692483f6a8b7d
+    sha256: 67316732e9fd6a4509e3541e6886ed6a698a6b028d2afa221d9ced94c0841e78
     role: generated_record
     media_type: application/json
     url: fixture://overlay/fixtures/raw/sapl/am/transcriptions.json
@@ -3120,3 +3120,24 @@ captures:
     role: original_text
     url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2025/13766/7347.pdf
     fetched_at: "2026-12-06T08:24:55.701966+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/7501.pdf
+    sha256: 132f52e32ec2c15c334c3e0c229994eace1989b21ad523a6d4fbf527b20cd1f1
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2006/7501/7501_texto_integral.pdf
+    fetched_at: "2026-12-06T08:17:56.005530+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/7898.pdf
+    sha256: fcb96e784a0124df1e9aabda91bfd4c3873defe5a7b6ccd919c56188f40e1d26
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2009/7898/7898_texto_integral.pdf
+    fetched_at: "2026-12-06T08:14:54.881295+00:00"
+
+  - path: overlay/fixtures/raw/sapl/am/7967.pdf
+    sha256: 6b85df81cb86dfbdb4129af9798bdfc40a68ae9d1c597e309a706fbdfec80b09
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2010/7967/7967_texto_integral.pdf
+    fetched_at: "2026-12-06T08:21:55.335093+00:00"

@@ -129,8 +129,8 @@
     "verified_ingest": {
       "scope_pt": "Catálogo SAPL completo em 151 páginas.",
       "partial_inventory_count": 15044,
-      "full_text": 8,
-      "metadata_only": 15036,
+      "full_text": 11,
+      "metadata_only": 15033,
       "failed": 0
     }
   },
