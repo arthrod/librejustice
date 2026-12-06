@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 9927
-    assert report["inventory_count"] == 9926
+    assert report["inventory"]["catalogue_records"] == 9941
+    assert report["inventory_count"] == 9940
     for number, date, publication, count in [
         ("661", "1983-05-23", "1983-05-24", 3),
         ("662", "1983-06-15", "1983-06-16", 2),
@@ -257,6 +257,11 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert "1975" in law690["articles"][0]["text"]
     assert law690["publication_date"] == law690["commencement_date"] == "1983-12-06"
     assert law690["status"] == "in_force"
+    law691, = [doc for doc in docs if doc["number"] == "691" and doc.get("date") == "1983-12-05"]
+    assert [article["number"] for article in law691["articles"]] == ["1", "2"]
+    assert "majores pm" in law691["articles"][0]["text"].lower()
+    assert law691["publication_date"] == law691["commencement_date"] == "1983-12-06"
+    assert law691["status"] == "revoked"
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
