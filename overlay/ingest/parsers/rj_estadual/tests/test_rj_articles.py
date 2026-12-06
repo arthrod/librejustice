@@ -124,3 +124,13 @@ def test_regular_weight_ordinals_and_quoted_replacement_articles():
         assert [article["number"] for article in docs[number]["articles"]] == expected
     wording = docs["214"]["articles"][0]["text"]
     assert "Art. 14" in wording and "Art. 15" in wording
+
+
+def test_lei_73_preserves_printed_second_article_heading():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    articles = next(doc for doc in docs if doc["number"] == "73")["articles"]
+    assert [article["number"] for article in articles] == ["1", "2", "3"]
+    assert articles[1]["text"].startswith("At 2.º")
+    assert "art. 43" in articles[1]["text"]

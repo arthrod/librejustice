@@ -45,6 +45,11 @@ def extract(body):
     markers = []
     for match in re.finditer(r"<b>(.*?)</b>", content, re.I | re.S):
         label = plain(match[1])
+        # Lei 73/1976 prints its second ordinal as “At 2.º”.
+        misprint = re.fullmatch(r"At (\d+)\.º", label)
+        if misprint:
+            markers.append((match, misprint[1]))
+            continue
         if not re.match(r"^Art\.\s*\d", label, re.I):
             continue
         article = re.fullmatch(r"Art\.\s*([\d.]+(?:-[A-Z]+)?)[º°]?\s*[-–—]?", label, re.I)
@@ -57,7 +62,7 @@ def extract(body):
     previous_line = ""
     replacement_articles = []
     for line in filter(None, lines):
-        lead = re.match(r"^Art\.\s*(\d+)", line, re.I)
+        lead = re.match(r"^Art\.\s*(\d+)", line, re.I) or re.match(r"^At (\d+)\.º\s*[-–—]", line)
         if lead:
             # The amending text can quote an explicitly identified article of
             # another law without enclosing it in quotation marks (Lei 14/1975).
