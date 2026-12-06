@@ -5,6 +5,15 @@
     "metadata_only": 122
   },
   "catalog_complete": false,
+  "failed_records": [
+    {
+      "number": "0",
+      "publisher_id": "99c5dfbca0b119d383257e68007a0959",
+      "reason": "missing ALERJ document identity",
+      "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/99c5dfbca0b119d383257e68007a0959?OpenDocument",
+      "year": null
+    }
+  ],
   "inventory_count": 225,
   "next_publisher_offset": 225,
   "statuses": {

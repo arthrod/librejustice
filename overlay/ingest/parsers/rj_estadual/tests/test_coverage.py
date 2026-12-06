@@ -12,3 +12,8 @@ def test_complete_bucket_accounting_for_partial_publisher_snapshot():
     assert result["next_publisher_offset"] == 225
     assert result["records"]["99c5dfbca0b119d383257e68007a0959"]["bucket"] == "failed"
     assert result["records"]["f63f8ef885b7ba54032565ca0080435c"]["bucket"] == "full_text"
+    failure, = result["failed_records"]
+    assert failure["publisher_id"] == "99c5dfbca0b119d383257e68007a0959"
+    assert failure["source_url"].endswith(f'{failure["publisher_id"]}?OpenDocument')
+    assert failure["number"] == "0" and failure["year"] is None
+    assert failure["reason"] == "missing ALERJ document identity"
