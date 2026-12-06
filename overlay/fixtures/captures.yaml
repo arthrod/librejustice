@@ -532,3 +532,37 @@ captures:
     role: inventory
     url: https://dadosabertos.rj.gov.br/dataset/07ab48cd-583d-49e6-8eaf-5682066fb605/resource/e40d5907-e533-4c13-aee4-ee4022bfc4b1/download/-6-leis-ordinarias-e-leis-complementares-todos-os-anos.xlsx
     fetched_at: "2026-12-06T04:47:34.527562+00:00"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/blobs/a9aa7b0bd8a186b5066fa4bcc67dcb7200196e0d13818990162a3cc844e2be31.gz
+    sha256: 8b18db6f6cc523155db4ae423ec30973605227c7bcc9640dbc1d0696b49a19cb
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/d82d0de806ef8f68032565aa0077792d?OpenDocument
+    fetched_at: "2026-12-06T04:53:38.520110+00:00"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/blobs/aa778fc28ea2b7ebcd402f82e009ac9f541f9076face76fce00241f24c602329.gz
+    sha256: dcfde0a6c6775872c777fb136710d713b9cfae74c0dff9c47f17c37e33caf34b
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/f63f8ef885b7ba54032565ca0080435c?OpenDocument
+    fetched_at: "2026-12-06T04:52:56.490495+00:00"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/index.json
+    sha256: ec0d540de4efff6588833e06b5a5dff210269ceb5c22bf68a7ce58ae880dada5
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/1975/index.json
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/receipts/d82d0de806ef8f68032565aa0077792d.json
+    sha256: b592ab1773df74e58e97908708f86b1cfa7b136b32bb7fcf53f2c6342f729a22
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/d82d0de806ef8f68032565aa0077792d.json
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/receipts/f63f8ef885b7ba54032565ca0080435c.json
+    sha256: 43df4b53813af5af08c2a3ab48aa7029c166cb8fd8ccc1631d3576892dbc5258
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/f63f8ef885b7ba54032565ca0080435c.json

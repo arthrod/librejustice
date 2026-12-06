@@ -74,12 +74,21 @@ class StateAdapter:
 
     def parse(self, capture: StateCapture) -> Act:
         amendments = {}
+        identities = {}
+        ambiguous = set()
         for dependency in capture.dependencies:
             try:
                 doc = self._parse_single(dependency, {})
             except ValueError:
                 continue
-            amendments[doc["doc_type"], doc["number"], doc["date"]] = alesp._build_amending_info_from_doc(doc)
+            key = doc["doc_type"], doc["number"], doc["date"]
+            identity = doc["id"], dependency.sha256
+            if key in identities and identities[key] != identity:
+                ambiguous.add(key)
+            identities[key] = identity
+            amendments[key] = alesp._build_amending_info_from_doc(doc)
+        for key in ambiguous:
+            amendments.pop(key)
         return self._parse_single(capture, amendments)
 
     def _parse_single(self, capture, amendments):
@@ -101,13 +110,15 @@ class StateAdapter:
         if doc["id"] not in {legal_id, act["id"]} or (selected and doc["availability"] != "full_text"):
             raise ValueError(f"Official text does not identify or contain articles for {act['id']}")
         record_id = act.get("id_norma")
+        from .acquire import linked_ficha
+        linked_id = linked_ficha(capture.content)
+        if record_id and linked_id and linked_id != record_id:
+            raise ValueError(f"Contradictory official record identity for {act['id']}")
         if act["id"] != legal_id and record_id:
-            from .acquire import linked_ficha
-            linked_id = linked_ficha(capture.content)
             curated_url = self.selected_urls.get(record_id)
             curated = curated_url == capture.url and list(self.selected_urls.values()).count(curated_url) == 1
             exact_ficha = capture.url == alesp.ALESP_NORMA_URL.format(id_norma=record_id)
-            if (linked_id and linked_id != record_id) or not (linked_id or curated or exact_ficha):
+            if not (linked_id or curated or exact_ficha):
                 raise ValueError(f"Ambiguous official record identity for {act['id']}")
         doc["id"] = act["id"]
         doc.update({k: act[k] for k in ("id_norma", "propositura", "source_situation") if k in act})
