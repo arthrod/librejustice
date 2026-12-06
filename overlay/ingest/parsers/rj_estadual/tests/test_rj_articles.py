@@ -941,3 +941,17 @@ def test_law_382_keeps_consolidated_articles_and_staffing_annex():
     assert "Procurador 20" in articles[32]["text"]
     assert "artigo 28 da Lei 1103/86" in articles[32]["editorial_notes"][0]
     assert "26 de dezembro de 1980" in body
+
+
+def test_1982_budget_and_investments_require_their_printed_annexes():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    for expected_number, digest in (
+        ("477", "afe63c331f9f55be1746dffedd15eb4790f9d8ddd3a3b96a8a20171c1b7eaac6"),
+        ("478", "4c77f5b190062ea0b0cbee6ca085935018b607146022b3b057b71aa563d784d9"),
+    ):
+        _, number, date, articles, label, body = extract(gzip.open(archive / (digest + ".gz")).read())
+        assert (number, date, label) == (expected_number, "1981-11-12", "Revogado")
+        assert articles == [] and body == ""
