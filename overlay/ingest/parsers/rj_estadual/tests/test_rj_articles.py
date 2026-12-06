@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8877
-    assert report["inventory_count"] == 8876
+    assert report["inventory"]["catalogue_records"] == 8891
+    assert report["inventory_count"] == 8890
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -252,6 +252,10 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert placeholder["status"] == "unknown"
     assert placeholder["availability"] == "metadata_only"
     assert placeholder["date"] is None
+    tax_staff, = [d for d in docs if d["number"] == "619" and d["date"] == "1982-12-02"]
+    assert tax_staff["consolidated"] and tax_staff["status"] == "in_force"
+    assert tax_staff["publication_date"] == tax_staff["commencement_date"] == "1982-12-03"
+    assert tax_staff["articles"][0]["text"] == "Art. 1º - (Revogado)"
     assert not newsstands["articles"]
     association, = [d for d in docs if d["number"] == "597" and d["date"] == "1982-11-03"]
     assert [a["number"] for a in association["articles"]] == ["1", "2"]
@@ -1430,3 +1434,20 @@ def test_property_transfer_tax_amendments_stay_inside_article_one():
     assert [article["number"] for article in articles] == ["1", "2", "3"]
     assert all(f"Art. {number} -" in articles[0]["text"] for number in (83, 87, 99))
     assert "base de cálculo" in articles[0]["text"]
+
+
+def test_tax_staff_law_keeps_published_wording_and_marks_article_one_revoked():
+    import gzip
+
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    captures = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    raw = gzip.decompress(
+        (captures / "88f61dafc4c0ebd878d26515717f2c14d8cfc8ecba3e1845813fbb8ff803d6be.gz").read_bytes()
+    )
+    _, number, date, articles, status, rendition = extract(raw)
+    assert (number, date, status) == ("619", "1982-12-02", "Em Vigor")
+    assert [article["number"] for article in articles] == ["1", "2", "3", "4", "5"]
+    assert articles[0]["text"] == "Art. 1º - (Revogado)"
+    assert articles[0]["editorial_notes"] == ["Revogado pela Lei 2565/96"]
+    assert "será computado o tempo de exercício" in rendition
