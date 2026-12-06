@@ -517,6 +517,11 @@ def run_ingest(
             if stream_idx < skip_count:
                 continue
 
+            if isinstance(item, dict) and "text_acquisition_error" in item:
+                parse_error = f"Hydration failed for {item.get('id')!r}: {item['text_acquisition_error']}"
+                report["errors"].append(parse_error)
+                break
+
             if (
                 kind == "failure"
                 or isinstance(item, FailedRecord)
