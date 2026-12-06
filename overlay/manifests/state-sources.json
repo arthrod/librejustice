@@ -33,31 +33,88 @@
     "uf": "AM",
     "publisher": "Assembleia Legislativa do Amazonas",
     "legislature_host": "www.aleam.gov.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "url": "https://sapl.al.am.leg.br/robots.txt",
+        "http_status": 200,
+        "bytes": 19871,
+        "observed_at": "2026-12-06T04:37:28+00:00"
+      },
+      {
+        "url": "https://sapl.al.am.leg.br/norma/pesquisar?salvar=Pesquisar",
+        "http_status": 200,
+        "bytes": 61105,
+        "observed_at": "2026-12-06T04:38:32+00:00"
+      },
+      {
+        "url": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15281/8637.pdf",
+        "http_status": 200,
+        "bytes": 298079,
+        "observed_at": "2026-12-06T04:39:46+00:00"
+      }
+    ],
+    "enumeration": "https://sapl.al.am.leg.br/norma/pesquisar?salvar=Pesquisar",
+    "text_format": "application/pdf",
     "compiled_text": null,
-    "revocation_evidence": null,
-    "access_terms": null,
-    "count": null,
-    "count_source": null,
-    "sample": null
+    "revocation_evidence": "SAPL labels this record as having no subsequent changes.",
+    "access_terms": "Footer names Creative Commons 4.0 and share-alike but links to CC BY 4.0. Exact grant unresolved. robots.txt requests a 60-second crawl delay.",
+    "count": 15044,
+    "count_source": "overlay/fixtures/raw/am_estadual_e1/search-page.html.gz",
+    "sample": {
+      "title": "Lei Ordinária nº 8.637",
+      "law_date": "2026-11-30",
+      "record_url": "https://sapl.al.am.leg.br/norma/15281?display",
+      "url": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15281/8637.pdf",
+      "fetched_at": "2026-12-06T04:39:46+00:00",
+      "path": "overlay/fixtures/raw/am_estadual_e1/lei_8637_2026.pdf",
+      "sha256": "a57b4eb1c7f28463ec71fd7072d1efe544a7f9b873f992811165c6cd4b387939"
+    },
+    "inventory_scope": "Paginated SAPL search across norm types. The unfiltered response reports 15,044 norms."
   },
   {
     "uf": "AP",
     "publisher": "Assembleia Legislativa do Amapá",
     "legislature_host": "al.ap.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
-    "compiled_text": null,
-    "revocation_evidence": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "url": "https://elegis.al.ap.leg.br/robots.txt",
+        "http_status": 200,
+        "bytes": 24,
+        "observed_at": "2026-12-06T04:37:28+00:00"
+      },
+      {
+        "url": "https://elegis.al.ap.leg.br/portal/legislacao/290",
+        "http_status": 200,
+        "bytes": 451585,
+        "observed_at": "2026-12-06T04:37:34+00:00"
+      },
+      {
+        "url": "https://elegis.al.ap.leg.br/portal/legislacao",
+        "http_status": 200,
+        "bytes": 58532,
+        "observed_at": "2026-12-06T04:37:44+00:00"
+      }
+    ],
+    "enumeration": "https://elegis.al.ap.leg.br/portal/legislacao",
+    "text_format": "text/html",
+    "compiled_text": "overlay/fixtures/raw/ap_estadual_e1/lei_0066_1993.html",
+    "revocation_evidence": "Article-level repeal and amendment notes in the consolidated text, including citations to Laws 0129/1993 and 0420/1998.",
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei Ordinária nº 0066",
+      "law_date": "1993-05-03",
+      "record_url": "https://elegis.al.ap.leg.br/portal/legislacao/290",
+      "url": "https://elegis.al.ap.leg.br/portal/legislacao/290",
+      "fetched_at": "2026-12-06T04:37:34+00:00",
+      "path": "overlay/fixtures/raw/ap_estadual_e1/lei_0066_1993.html",
+      "sha256": "f174fbe32c5187190870ecd087a8bf22f13a94aee94392d64d34eefd34e27768",
+      "publication_date": "1993-05-13"
+    },
+    "inventory_scope": "Paginated eLegis search by legislation type and year, with gazette and full-text links."
   },
   {
     "uf": "BA",
@@ -241,16 +298,59 @@
     "uf": "PA",
     "publisher": "Assembleia Legislativa do Pará",
     "legislature_host": "alepa.pa.gov.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "url": "https://www.sistemas.pa.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:37:47+00:00",
+        "error": "curl: (28) Connection timed out after 20005 milliseconds"
+      },
+      {
+        "url": "https://bancodeleis.alepa.pa.gov.br/robots.txt",
+        "http_status": 404,
+        "bytes": 290,
+        "observed_at": "2026-12-06T04:38:01+00:00"
+      },
+      {
+        "url": "https://bancodeleis.alepa.pa.gov.br/",
+        "http_status": 200,
+        "bytes": 44676,
+        "observed_at": "2026-12-06T04:38:05+00:00"
+      },
+      {
+        "url": "https://bancodeleis.alepa.pa.gov.br/arquivos/lei_20261125155843_efb3258a.pdf",
+        "http_status": 200,
+        "bytes": 296821,
+        "observed_at": "2026-12-06T04:38:20+00:00"
+      },
+      {
+        "url": "https://bancodeleis.alepa.pa.gov.br/api.php",
+        "http_status": 200,
+        "bytes": 11890,
+        "observed_at": "2026-12-06T04:38:45+00:00"
+      }
+    ],
+    "enumeration": "https://bancodeleis.alepa.pa.gov.br/",
+    "text_format": "application/pdf",
     "compiled_text": null,
-    "revocation_evidence": null,
-    "access_terms": null,
-    "count": null,
-    "count_source": null,
-    "sample": null
+    "revocation_evidence": "The PDF cites DOE 36.851, extra edition, and defers to its published text. Legal force and subsequent amendments unresolved.",
+    "access_terms": "API instructions permit automated filtered queries, discourage rapid repeats and request minimal local storage. Footer reserves rights. Bulk redistribution terms unresolved.",
+    "count": 30515,
+    "count_source": "overlay/fixtures/raw/pa_estadual_e1/search-page.html.gz",
+    "sample": {
+      "title": "Lei Ordinária nº 11.797",
+      "law_date": "2026-11-24",
+      "record_url": "https://bancodeleis.alepa.pa.gov.br/",
+      "url": "https://bancodeleis.alepa.pa.gov.br/arquivos/lei_20261125155843_efb3258a.pdf",
+      "fetched_at": "2026-12-06T04:38:20+00:00",
+      "path": "overlay/fixtures/raw/pa_estadual_e1/lei_11797_2026.pdf",
+      "sha256": "1be9cb7ace0050c5e496d707aec543926de81d726bf005e3799f6b443370ee64",
+      "publication_date": "2026-11-24"
+    },
+    "inventory_scope": "Banco de Leis reports 30,515 records across act types. Search by number, year, type and subject. JSON API documents active records only, up to 50 per call.",
+    "api_documentation": "https://bancodeleis.alepa.pa.gov.br/api.php"
   },
   {
     "uf": "PB",
@@ -379,16 +479,26 @@
     "uf": "RR",
     "publisher": "Assembleia Legislativa de Roraima",
     "legislature_host": "al.rr.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://sapl.al.rr.leg.br/robots.txt",
+        "http_status": 403,
+        "bytes": 199,
+        "observed_at": "2026-12-06T04:37:30+00:00"
+      }
+    ],
+    "enumeration": "https://al.rr.leg.br/categoria/leis-ordinarias/",
     "text_format": null,
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "inventory_scope": "Indexed Assembly ordinary-law archive. The Assembly also identifies SAPL as its state legislation search. Direct SAPL robots request returned HTTP 403. Stopped before the PDF.",
+    "candidate_law_url": "https://sapl.al.rr.leg.br/media/sapl/public/normajuridica/2024/4703/lei_2.050.pdf",
+    "probe_fixture": "overlay/fixtures/raw/rr_estadual_e1/access.json"
   },
   {
     "uf": "RS",
@@ -475,15 +585,54 @@
     "uf": "TO",
     "publisher": "Assembleia Legislativa do Tocantins",
     "legislature_host": "www.al.to.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://www.al.to.leg.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:37:37+00:00",
+        "error": "curl: (7) Failed to connect to www.al.to.leg.br port 443 after 10128 ms: Couldn't connect to server"
+      },
+      {
+        "url": "https://al.to.leg.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:38:11+00:00",
+        "error": "curl: (7) Failed to connect to al.to.leg.br port 443 after 10894 ms: Couldn't connect to server"
+      },
+      {
+        "url": "https://central.to.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:38:28+00:00",
+        "error": "curl: (28) Connection timed out after 20008 milliseconds"
+      },
+      {
+        "url": "https://central3.to.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:39:04+00:00",
+        "error": "curl: (28) Connection timed out after 20004 milliseconds"
+      },
+      {
+        "url": "https://doe.to.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:39:31+00:00",
+        "error": "curl: (28) Connection timed out after 20005 milliseconds"
+      }
+    ],
+    "enumeration": "https://www.al.to.leg.br/legislacaoEstadual",
     "text_format": null,
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "inventory_scope": "Indexed Assembly legislation search shows numbered laws, gazette references and PDF links. Direct access to both Assembly hostnames failed while checking robots.txt.",
+    "candidate_law_url": "https://central.to.gov.br/download/246019",
+    "probe_fixture": "overlay/fixtures/raw/to_estadual_e1/access.json"
   }
 ]
