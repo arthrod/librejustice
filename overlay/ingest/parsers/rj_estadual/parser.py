@@ -121,6 +121,10 @@ def noise_law_articles(content):
     return articles
 
 
+LAND_DISCRIMINATION_508 = "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3db968527230"
+GAZETTE_CORRECTION = re.compile(r"\* (Retificação(?: com acréscimo)? feita no D\.O\. - P\.I, de \d{2}/\d{2}/\d{4}\.)")
+
+
 def extract(body):
     html = body.decode("cp1252")
     if "<title>Lei Ordinária</title>" not in html:
@@ -129,6 +133,14 @@ def extract(body):
     if len(sections) != 3:
         raise ValueError("missing ALERJ text section boundary")
     header, section, _ = sections
+    digest = hashlib.sha256(body).hexdigest()
+    if digest == LAND_DISCRIMINATION_508:
+        # The supplier preserves original words as struck text alongside the corrigenda.
+        section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
+        section = re.sub(
+            r'(<font color="#0000FF" face="Arial">[^<*]+?)\s*\*(\s*</font>)',
+            r"\1\2", section,
+        )
     if hashlib.sha256(body).hexdigest() == PUBLIC_PROSECUTORS_382:
         section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
         section = re.sub(r'(<b><font color="#0000FF" face="Arial">)\* *(?=Art\. (?:9º|30)<)',
@@ -226,7 +238,6 @@ def extract(body):
     # Some originals print the ordinal in the same regular-weight font as its text.
     # In these editions bold marks the amending law's own articles.
     # Verify the independent visible sequence including every quoted article.
-    digest = hashlib.sha256(body).hexdigest()
     if digest == PAY_CEILING_374:
         # The publisher places a standalone footnote marker before article 5.
         content = content.replace('<b><font color="#0000FF" face="Arial">*</font></b><b><s>', '<b><s>', 1)
@@ -267,7 +278,8 @@ def extract(body):
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
     # Compare independently against visible line starts. Reject unsupported hierarchy.
-    parts = re.split(r"(</ul\s*>|<(?:br|div)\b[^>]*>)", content, flags=re.I)
+    paragraph_tags = "br|div|p" if digest == LAND_DISCRIMINATION_508 else "br|div"
+    parts = re.split(rf"(</ul\s*>|<(?:{paragraph_tags})\b[^>]*>)", content, flags=re.I)
     lines = []
     visible = []
     quoted_offsets = set()
@@ -370,6 +382,7 @@ def extract(body):
             raise ValueError("ambiguous ALERJ single article")
         markers = [(single[0], "único")]
     articles = []
+    chapter_spacing = "br|p" if digest == LAND_DISCRIMINATION_508 else "br"
     for i, (match, number) in enumerate(markers):
         if not number:
             raise ValueError("unrecognized ALERJ article label")
@@ -391,11 +404,18 @@ def extract(body):
         if not (reviewed_sequence or reviewed_name) and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
             raise ValueError("quoted ALERJ article boundary requires review")
         fragment = content[match.start():end]
-        chapter = re.search(r'<div\b[^>]*>\s*(?:<br\b[^>]*>\s*)*<b>\s*(?:<font\b[^>]*>)?\s*(?:CAPÍTULO|TÍTULO|SEÇÃO|LIVRO)\b',
+        chapter = re.search(rf'<div\b[^>]*>\s*(?:<(?:{chapter_spacing})\b[^>]*>\s*)*<b>\s*(?:<font\b[^>]*>)?\s*(?:CAPÍTULO|TÍTULO|SEÇÃO|LIVRO)\b',
                             fragment, re.I)
         if chapter and not reviewed_sequence:
             fragment = fragment[:chapter.start()]
-        articles.append(start_article(number, legal_text(fragment), []))
+        text = legal_text(fragment)
+        article = start_article(number, text, [])
+        if digest == LAND_DISCRIMINATION_508:
+            notes = GAZETTE_CORRECTION.findall(text)
+            if notes:
+                article.update(text=" ".join(GAZETTE_CORRECTION.sub("", text).split()),
+                               editorial_notes=notes)
+        articles.append(article)
     if digest == POLICE_MEDALS_455:
         # ALERJ prints both additions and their attributions outside bold article markers.
         third = articles[2]

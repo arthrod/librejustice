@@ -1028,3 +1028,29 @@ def test_missing_replacement_cannot_hide_the_final_outer_article():
     ))
     with pytest.raises(ValueError, match="ambiguous ALERJ article boundaries"):
         extract(raw)
+
+
+def test_land_discrimination_keeps_corrected_articles_and_gazette_notes():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    capture = (REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+               / "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3db968527230.gz")
+    _, number, date, articles, status, text = extract(gzip.decompress(capture.read_bytes()))
+    assert (number, date, status) == ("508", "1981-12-03", "Em Vigor")
+    assert [article["number"] for article in articles] == [str(n) for n in range(1, 28)]
+    assert "confinância certa ou aproximada" in articles[2]["text"]
+    assert "tomadas por termo" in articles[4]["text"]
+    assert "Encontradas ocupações" in articles[8]["text"]
+    assert "processo discriminatório judicial obedecerá" in articles[19]["text"]
+    assert "preferência para a aquisição do lote" in articles[22]["text"]
+    assert articles[0]["text"].endswith("administrativo ou judicial.")
+    assert all(f"CAPÍTULO {label}" in text for label in ("I", "II", "III", "IV"))
+    assert {article["number"]: [note.split()[-1] for note in article["editorial_notes"]]
+            for article in articles if "editorial_notes" in article} == {
+        "3": ["30/04/1982."], "5": ["05/05/1982."], "9": ["30/04/1982."],
+        "14": ["30/04/1982."], "20": ["30/04/1982."], "21": ["30/04/1982."],
+        "23": ["30/04/1982.", "30/04/1982."],
+    }
+    assert "Rio de Janeiro, 3 de dezembro de 1981." in text
+    assert "confinência" not in text
