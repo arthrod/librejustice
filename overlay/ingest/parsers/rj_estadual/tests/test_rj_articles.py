@@ -322,6 +322,10 @@ def test_law_238_keeps_the_budget_caput_and_surviving_paragraphs():
     assert "O reforço das dotações" in text and "Parágrafos revogados pela Lei 271/79" in text
     assert "§ 1º" not in text and "§ 4º" not in text
     assert "§ 5º" in text and "§ 6º" in text
+    repealer, = [doc for doc in docs if doc["number"] == "271"]
+    repeal, salaries, commencement = repealer["articles"]
+    assert "§§ 1º, 2º, 3º e 4º do art. 5º da Lei nº 238" in repeal["text"]
+    assert "1º de dezembro" in salaries["text"] and "data de sua publicação" in commencement["text"]
 
 
 def test_law_245_retains_all_commissioned_posts_after_the_signature():
