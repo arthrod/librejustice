@@ -987,3 +987,44 @@ def test_law_489_preserves_quoted_court_cost_amendment_inside_article_one():
     assert "8 centésimos (0,08)" in articles[0]["text"]
     assert "2 centésimos (0,02)" in articles[0]["text"]
     assert "Mútua dos Magistrados" in articles[0]["text"]
+
+
+def test_unquoted_additions_and_replacements_stay_inside_the_amending_article():
+    import gzip
+    import pytest
+
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    captures = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    for digest, number, cited, count, nested_text in [
+        ("6659682a4cb9ec5d26cc7b29510e186a665720ab8531a6801a08804da230ef03", "490", "19", 2, "Inciso VIII - sem vencimentos"),
+        ("6a0eee3fd824280b486a9332abd08daa862e457ed62c13576ceddeffaa9ae1cc", "494", "12", 2, "48 (quarenta e oito)"),
+        ("39a9bc7240814e2d1c1b195f883c319c9463ec1e04cbf981fd92a8f54e4f520f", "495", "260", 3, "restante do período"),
+    ]:
+        raw = gzip.decompress((captures / f"{digest}.gz").read_bytes())
+        _, act, date, articles, _, text = extract(raw)
+        assert act == number and date.startswith("1981-11-")
+        assert [article["number"] for article in articles] == [str(i) for i in range(1, count + 1)]
+        assert f"Art. {cited} -" in articles[0]["text"]
+        assert nested_text in articles[0]["text"]
+        assert " ".join(article["text"] for article in articles) in text
+
+        uncited = raw.replace(f"Art. {cited} -".encode(), b"Art. 999 -", 1)
+        assert uncited != raw
+        with pytest.raises(ValueError, match="ambiguous ALERJ article boundaries"):
+            extract(uncited)
+
+
+def test_missing_replacement_cannot_hide_the_final_outer_article():
+    import gzip
+    import pytest
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    capture = (REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+               / "39a9bc7240814e2d1c1b195f883c319c9463ec1e04cbf981fd92a8f54e4f520f.gz")
+    raw = gzip.decompress(capture.read_bytes()).replace(b"O art. 260 do ", b"O art. 2 do ")
+    raw = b"\n".join(line for line in raw.splitlines() if not any(
+        marker in line for marker in (b"Art. 260 -", b"Verificando-se vagas", b"Art. 3\xba -")
+    ))
+    with pytest.raises(ValueError, match="ambiguous ALERJ article boundaries"):
+        extract(raw)
