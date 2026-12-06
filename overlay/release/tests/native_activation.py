@@ -162,7 +162,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
     finally:
         for compose, env in reversed(generations):
             subprocess.run([*compose, "down", "-v"], env=env, capture_output=True)
-        subprocess.run([*model, "down", "-v"], capture_output=True)
+        subprocess.run([*model, "--profile", "embed", "down", "-v"], capture_output=True)
         subprocess.run(["docker", "rm", "-f", edge], capture_output=True)
         subprocess.run(["docker", "network", "rm", edge], capture_output=True)
 
