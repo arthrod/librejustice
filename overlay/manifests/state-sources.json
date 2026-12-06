@@ -866,6 +866,11 @@
       {
         "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=2&url=L0NPTlRMRUkuTlNGL0xlaU9yZEludD9PcGVuRm9ybSZTdGFydD0yMTEmQ291bnQ9MTUmUmVzb3J0QXNjZW5kaW5nPTA%3D",
         "observed_at": "2026-12-06T05:02:19.153998+00:00"
+      },
+      {
+        "url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/5f4eedfad9bd2ba0032565ae0065600f?OpenDocument",
+        "observed_at": "2026-12-06T05:08:41.021483+00:00",
+        "sha256": "5559fdefa00f78f1d7f0607a63b9c82c6ad411d239b6d10ee750f1d3d86c221c"
       }
     ],
     "enumeration": null,

@@ -186,8 +186,12 @@ pub(super) fn state_inventory(sp_coverage: impl Fn() -> AnyView) -> impl IntoVie
             (None, Some(url)) => (Some(url), "Documentação oficial"),
             _ => (probes.first().map(|probe| probe.url.clone()), "Portal consultado"),
         };
-        let observation = probes.into_iter().filter_map(|p| Some((p.observed_at?, p.url))).max()
-            .map(|(date, url)| view! { <p>{source_link(url, "Última consulta registrada")}" · "<time datetime=date.clone()>{date.clone()}</time></p> });
+        let observation = probes.into_iter().filter_map(|probe| {
+            let date = probe.observed_at?;
+            let instant = date.parse::<jiff::Timestamp>().expect("checked survey timestamp");
+            Some((instant, date, probe.url))
+        }).max_by_key(|(instant, _, _)| *instant)
+            .map(|(_, date, url)| view! { <p>{source_link(url, "Última consulta registrada no levantamento")}" · "<time datetime=date.clone()>{date.clone()}</time></p> });
         let restriction = unit.portal_observation_url.zip(unit.portal_observation_pt)
             .map(|(url, label)| view! { <p>{source_link(url, label)}</p> });
         let documentation = unit.api_documentation
