@@ -194,3 +194,21 @@ def test_article_repeal_notice_is_honored_when_parent_act_is_current(tmp_path):
     assert reply["quotes"] == []
     assert "dispositivo" in reply["text"].lower()
     assert "norma foi revogada" not in reply["text"]
+
+
+def test_federal_repeal_evidence_reaches_native_reader():
+    from overlay.ingest.parsers.federal.official_sources import parse_senado_document
+    from overlay.native.export import native_document
+
+    # Senate detail 518647, Decreto 96.007/1988, points to the 13 May 1991 edition.
+    xml = """<root><documento id="518647"><vides><vide>
+        <codnormaposterior>570701</codnormaposterior><edicao>13836914</edicao>
+        <datapub>13/05/1991</datapub><itens/>
+        <comentario>Declaração de Revogação Permanente da Norma no Todo</comentario>
+        </vide></vides></documento></root>"""
+    doc = parse_senado_document({"urn": "urn:lex:br:federal:decreto:1988-05-03;96007",
+                                 "senado_xml": xml, "fetched_at": "2026-12-02T10:00:00Z"}, {})
+    article = native_document(doc)["articles"][0]
+    assert "https://legis.senado.leg.br/dadosabertos/legislacao/570701" in article["nota"]
+    assert "13836914" in article["nota"]
+    assert "Início de vigência" not in article["nota"]

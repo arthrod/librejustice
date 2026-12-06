@@ -38,3 +38,9 @@ def test_original_publication_bytes_preserved_when_decoding_legacy_accents(monke
     monkeypatch.setattr(sources, "_fetch_bytes_with_retry", lambda url: raw)
     assert sources.fetch_senado_publication_html("123", "456", tmp_path) == raw.decode("cp1252")
     assert (tmp_path / "senado_pub_123_456.html").read_bytes() == raw
+
+
+def test_offline_record_rejects_status_links_for_a_different_act():
+    xml = "<root><documento><identificacao><urlDocumento>https://normas.leg.br/?urn=urn:lex:br:federal:decreto:1988-03-10;95804</urlDocumento></identificacao></documento></root>"
+    with pytest.raises(ValueError, match="identity"):
+        sources.parse_senado_document({"senado_xml": xml, "urn": "urn:lex:br:federal:decreto:1988-03-09;95803"}, {})

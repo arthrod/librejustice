@@ -61,7 +61,7 @@ def source_articles(doc):
 
 def revoked_article(doc, article):
     """Reconcile article windows with the publisher's observed act revocation."""
-    observed = doc["fetched_at"][:10]
+    observed = doc.get("status_observed_at", doc["fetched_at"])[:10]
     versions = []
     for version in sorted(article.get("versions", []), key=lambda item: item["effective_from"] or ""):
         start, end = version["effective_from"], version["effective_to"]
@@ -176,7 +176,15 @@ def corpus_document(doc):
                 entry["nota"] += f" A cópia consultada menciona {topic}."
         if doc["status"] == "revoked" or article.get("status") == "revoked":
             subject = "ato" if doc["status"] == "revoked" else "dispositivo"
-            entry["nota"] = f"Na consulta de {doc['fetched_at'][:10]}, o {subject} constava como revogado."
+            entry["nota"] = f"Na consulta de {doc.get('status_observed_at', doc['fetched_at'])[:10]}, o {subject} constava como revogado."
+        if doc["source_id"] == "federal":
+            for i in doc.get("status_evidence", {}).get("vide_indexes", []):
+                link = doc["act_history"][i]
+                target = link.get("codnormaposterior")
+                if target and link.get("edicao"):
+                    entry["nota"] = "\n".join(filter(None, (entry.get("nota"),
+                        f"{link['comentario']} (Senado Federal, edição {link['edicao']}). "
+                        f"https://legis.senado.leg.br/dadosabertos/legislacao/{target}")))
         if commencement:
             entry["nota"] = "\n".join(filter(None, (
                 entry.get("nota"), f"Início de vigência do ato: {commencement}."

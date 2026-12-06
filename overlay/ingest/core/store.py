@@ -127,7 +127,19 @@ class JsonlStore:
         if (existing and existing.get("availability") == "full_text"
                 and doc.get("availability") == "metadata_only"):
             capture = doc.get("capture") or {}
-            if (self.source_id == "sp_estadual" and doc.get("id_norma")
+            evidence = doc.get("status_evidence") or {}
+            if (self.source_id == "federal" and capture.get("role") == "act_record"
+                    and evidence.get("source_url") == f"https://legis.senado.leg.br/dadosabertos/legislacao/urn?urn={doc_id}"
+                    and re.fullmatch(r"[a-f0-9]{64}", str(capture.get("sha256", "")))
+                    and evidence.get("sha256") == capture["sha256"]
+                    and isinstance(doc.get("act_history"), list)):
+                observed = doc["fetched_at"]
+                prior = existing.get("status_observed_at", existing["fetched_at"])
+                if observed < prior or evidence == existing.get("status_evidence"):
+                    return "duplicate"
+                doc = dict(existing, status=doc["status"], status_evidence=evidence,
+                           act_history=doc["act_history"], status_observed_at=observed)
+            elif (self.source_id == "sp_estadual" and doc.get("id_norma")
                     and doc["id_norma"] == existing.get("id_norma")
                     and doc.get("status") == "revoked" and doc.get("source_situation") == "5"
                     and capture.get("role") == "inventory"
