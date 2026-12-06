@@ -49,3 +49,13 @@ def test_chapter_and_article_boundaries_hold_when_typography_changes():
     first = next(d for d in resolve_parser("rj_estadual").parse_inventory(arch, manifest).documents
                  if d["number"] == "1")
     assert "CAPÍTULO II" not in first["articles"][4]["text"]
+
+
+def test_annex_pairs_every_office_with_its_published_grade_and_headcount():
+    arch = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    first = next(d for d in resolve_parser("rj_estadual").parse_inventory(arch, manifest).documents
+                 if d["number"] == "1")
+    assert "DAS 6 | Inspetor Regional | 9" in first["text"]
+    assert "DAS 6 | Diretor de Divisão | 6" in first["text"]
+    assert "DAS 6 | Assistente | 10" in first["text"]
