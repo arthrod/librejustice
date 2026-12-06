@@ -60,9 +60,12 @@ def test_historical_answer_distinguishes_signed_date_from_missing_history(tmp_pa
     store = tmp_path / "store"
     code, report = run_ingest(manifest_path=MANIFESTS_DIR / "rj_estadual.yaml", store_dir=store)
     assert code == 0, report["errors"]
+    assert report["inventory"]["status"] == "partial"
+    question = "Qual era a redação do art. 1º da Lei nº 1?"
+    public = answer(question, jurisdiction="br.rj.estadual", as_of="1975-11-14", store_dir=store)
+    assert public["citations"] == []
     for when in ("1975-02-01", "1975-11-14"):
-        reply = answer("Qual era a redação do art. 1º da Lei nº 1?", jurisdiction="br.rj.estadual",
-                       as_of=when, store_dir=store)
+        reply = answer(question, jurisdiction="br.rj.estadual", as_of=when, store_dir=store / "partial")
         assert reply["citations"] == ["urn:lex:br;rio.de.janeiro:estadual:lei:1975-11-13;1"]
         assert reply["quotes"] == []
         assert when in reply["text"] and "hoje" not in reply["text"]
