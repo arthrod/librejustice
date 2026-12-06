@@ -26,7 +26,8 @@ esac
             commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, cwd=REPO).strip()
             result = subprocess.run(["overlay/release/deploy", "refresh"], cwd=REPO, env=dict(
                 os.environ, PATH=directory + ":" + os.environ["PATH"], ACTIVE=str(active),
-                JL_BUILD_COMMIT=commit, JL_CANDIDATE_STORE=directory, JL_REVIEW_DIR=directory))
+                JL_BUILD_COMMIT=commit, JL_CANDIDATE_STORE=directory, JL_REVIEW_DIR=directory,
+                JL_QUERY_EMBED_URL="http://synthetic-fixture:8080/v1/embeddings"))
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(active.read_text(), "previous")
             self.assertTrue((root / "active.interrupted").exists())
