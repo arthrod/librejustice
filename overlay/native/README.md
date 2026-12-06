@@ -40,3 +40,25 @@ Run `python3 -m pytest overlay/native/test_native.py` in the overlay test enviro
 The legislation build runs legislation sync. To package STJ ingestion, CNJ staging
 and PNCP, use the separate `codex/plan2-parked-judiciary` branch and its opt-in
 build instructions.
+
+### Daily official inventories
+
+Supercronic runs São Paulo at 03:05 and the Senate at 03:35 in its configured
+timezone. Set `JL_PUBLISHER_CONTACT` in the cron environment to a monitored
+email address. Each job checks its own origin's robots policy, refuses redirects
+and spaces requests by at least two seconds for ALESP and one for the Senate.
+A publisher's longer crawl delay, request rate or Retry-After takes precedence.
+
+Inspect `$LIBREJUSTICE_STATE_DIR/ingest/official-inventory/<source>/<UTC-day>/`.
+A complete edition has `inventory.json`. ALESP editions include the gzip XML
+and its uncompressed SHA-256. Senate editions include the annual list bytes,
+their hashes and one JSONL row per distinct act ID for the current signing year
+(and the previous year on January 1–2). These jobs refresh discovery inventories.
+Full-text acquisition and native search import have separate entry points.
+
+Failures append a dated event to `attempts.jsonl`, write it to stderr and exit
+nonzero for supercronic. Retry today's edition with
+`python3 -m overlay.native.inventory_refresh sp_estadual` or use `federal`.
+Completed editions skip collection. A subsequent day starts a fresh edition
+and preserves earlier failures. The December 5 Senate robots check returned
+HTTP 403. A blocked edition stays failed until identified access succeeds.

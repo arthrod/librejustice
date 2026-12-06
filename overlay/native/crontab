@@ -1,2 +1,4 @@
 
 17 * * * * cd /app && python3 -m overlay.native.sync
+5 3 * * * cd /app && python3 -m overlay.native.inventory_refresh sp_estadual
+35 3 * * * cd /app && python3 -m overlay.native.inventory_refresh federal
