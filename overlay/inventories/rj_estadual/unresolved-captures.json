@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "publisher_id": "193dc67053855638032565ae006afd69",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/193dc67053855638032565ae006afd69?OpenDocument",
+    "sha256": "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc",
+    "reason": "ambiguous ALERJ article boundaries"
+  },
+  {
+    "publisher_id": "2184880759a62fff032565a20064ccc1",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/2184880759a62fff032565a20064ccc1?OpenDocument",
+    "sha256": "952f4974e514c27ff3fccc66fc2c193d8af81a585ea7da452979e64fe9d124a6",
+    "reason": "unrecognized ALERJ signature boundary"
+  },
+  {
+    "publisher_id": "36b969f7dfd0d69a032565a10068436a",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/36b969f7dfd0d69a032565a10068436a?OpenDocument",
+    "sha256": "7317348a52ec322713b67a16679bbc3d787dc8fd09f80c1163db9597654f929a",
+    "reason": "ambiguous ALERJ article boundaries"
+  },
+  {
+    "publisher_id": "64071b0d1b761277032565a2006551f9",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/64071b0d1b761277032565a2006551f9?OpenDocument",
+    "sha256": "ec7d0b43ceb1679e8ebb35855d4ed9e1b0d9342e708b7d439544d286d6db55bc",
+    "reason": "ambiguous ALERJ article boundaries"
+  },
+  {
+    "publisher_id": "689b63d6f4c07cad032565a1006a8c78",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/689b63d6f4c07cad032565a1006a8c78?OpenDocument",
+    "sha256": "dea5ab3ae484acd7c67375aa2a33dfeaf0ddbe143a0545ffc46c50d0686e8e58",
+    "reason": "ambiguous ALERJ article boundaries"
+  },
+  {
+    "publisher_id": "e4450d0e681134ff032565a100686739",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/e4450d0e681134ff032565a100686739?OpenDocument",
+    "sha256": "c6fc64219ce71b03a07b1bf9d26e474b3ab99c8b2bb73b2d84e8410997f2d8ac",
+    "reason": "ambiguous ALERJ article boundaries"
+  },
+  {
+    "publisher_id": "f7b7b4ed3c92fc35032565a200650773",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/f7b7b4ed3c92fc35032565a200650773?OpenDocument",
+    "sha256": "39f3770ac58564ccb7d5b95e3742794181177816a28a8eced006d3becd164b3b",
+    "reason": "unrecognized ALERJ signature boundary"
+  }
+]
