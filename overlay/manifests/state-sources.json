@@ -250,23 +250,77 @@
     "uf": "ES",
     "publisher": "Assembleia Legislativa do Espírito Santo",
     "legislature_host": "www.al.es.gov.br",
-    "status": "blocked",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www3.al.es.gov.br/legislacao/",
         "http_status": null,
         "bytes": 0
+      },
+      {
+        "url": "https://idaf.es.gov.br/legislacao-idaf",
+        "http_status": 200,
+        "observed_at": "2026-12-06T04:57:58+00:00",
+        "bytes": 2112920,
+        "sha256": "0c0b7b9939dd4bdffa34bd83b65efafaab9f10ae88bb4f7556f36452d70c9dc8",
+        "path": "overlay/fixtures/raw/es_estadual_e1/idaf-catalogue.html.gz",
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "url": "https://idaf.es.gov.br/media/Documentos/Legisla%C3%A7%C3%A3o/Lei_n%C2%BA_12.722%2C_de_29_de_dezembro_de_2025.pdf?v=1777573126000",
+        "http_status": 200,
+        "observed_at": "2026-12-06T04:58:00+00:00",
+        "bytes": 326975,
+        "sha256": "6cbac11fe3dbe69513bde7c569fab365299fffcf407d623b5e28c613e78263cf",
+        "path": "overlay/fixtures/raw/es_estadual_e1/lei-12722-2025.pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "url": "https://api.ioes.dio.es.gov.br/",
+        "http_status": 200,
+        "observed_at": "2026-12-06T04:58:01+00:00",
+        "bytes": 3947,
+        "sha256": "b0daa7b561e25d568c7c151e159c1baaf56f4991bebc7468db252ede7f2c3288",
+        "path": "overlay/fixtures/raw/es_estadual_e1/dio-api.html.gz",
+        "content_type": "text/html; charset=UTF-8"
+      },
+      {
+        "url": "https://dados.es.gov.br/api/3/action/group_show?id=legislacao&include_datasets=false",
+        "http_status": 200,
+        "observed_at": "2026-12-06T04:58:02+00:00",
+        "bytes": 519,
+        "sha256": "b42f23e4ad06b8b2868ed808471d2a9effad9559a9b42a5c681c8579637d1098",
+        "path": "overlay/fixtures/raw/es_estadual_e1/ckan-group.json",
+        "content_type": "application/json;charset=utf-8"
       }
     ],
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://idaf.es.gov.br/legislacao-idaf",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "DIO documents an API requiring authentication unless expressly exempted. No statewide bulk reuse terms established. The active state CKAN Legislação group reports zero datasets. Track existing Assembly export request ales.",
     "count": null,
     "count_source": null,
-    "sample": null,
-    "access_request_id": "ales"
+    "sample": {
+      "title": "Lei nº 12.722",
+      "law_date": "2025-12-29",
+      "published_on": "2025-12-30",
+      "record_url": "https://idaf.es.gov.br/legislacao-idaf",
+      "url": "https://idaf.es.gov.br/media/Documentos/Legisla%C3%A7%C3%A3o/Lei_n%C2%BA_12.722%2C_de_29_de_dezembro_de_2025.pdf?v=1777573126000",
+      "fetched_at": "2026-12-06T04:58:00+00:00",
+      "path": "overlay/fixtures/raw/es_estadual_e1/lei-12722-2025.pdf",
+      "sha256": "6cbac11fe3dbe69513bde7c569fab365299fffcf407d623b5e28c613e78263cf"
+    },
+    "access_request_id": "ales",
+    "inventory_scope": "IDAF publishes a subject catalogue of state and federal legislation in its remit, including locally hosted gazette copies. Statewide holdings and current force are unresolved.",
+    "text_publisher": "Instituto de Defesa Agropecuária e Florestal do Espírito Santo (IDAF), reproducing the Diário Oficial do Espírito Santo.",
+    "official_status": "Edição 26.638 reproduces the Governor’s sanction on 29 December 2025, arts. 1–2 and Anexo Único amending the fee schedule of Lei 7.001/2001.",
+    "reference": {
+      "path": "overlay/fixtures/raw/es_estadual_e1/idaf-catalogue.html.gz",
+      "url": "https://idaf.es.gov.br/legislacao-idaf",
+      "fetched_at": "2026-12-06T04:57:58+00:00",
+      "sha256": "0c0b7b9939dd4bdffa34bd83b65efafaab9f10ae88bb4f7556f36452d70c9dc8"
+    }
   },
   {
     "uf": "GO",
@@ -425,31 +479,71 @@
     "uf": "MT",
     "publisher": "Assembleia Legislativa de Mato Grosso",
     "legislature_host": "www.al.mt.gov.br",
-    "status": "blocked",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.al.mt.gov.br/norma-juridica/urn%3Alex%3Abr%3Bmato.grosso%3Aestadual%3Alei.ordinaria%3A2024-03-01%3B12434/gerar-pdf-redacao",
         "http_status": 302,
         "bytes": 176
+      },
+      {
+        "url": "https://www.iomat.mt.gov.br/legislacao/diario_oficial/download/769594",
+        "http_status": 200,
+        "observed_at": "2026-12-06T04:57:37.384057+00:00",
+        "bytes": 186200
+      },
+      {
+        "url": "https://www.iomat.mt.gov.br/legislacao/diario_oficial/955/2024/3/page:2",
+        "http_status": 200,
+        "observed_at": "2026-12-06T04:57:30.350834+00:00",
+        "bytes": 4685337
+      },
+      {
+        "url": "https://www.iomat.mt.gov.br/portal/edicoes/download/17793",
+        "http_status": 200,
+        "observed_at": "2026-12-06T04:58:01.503861+00:00",
+        "bytes": 829299
       }
     ],
-    "enumeration": "https://www.al.mt.gov.br/norma-juridica",
-    "text_format": null,
+    "enumeration": "https://www.iomat.mt.gov.br/legislacao/diario_oficial/955/2024/3/page:2",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "IOMAT provides free individual edition downloads under article 14. A statewide bulk feed and its reuse conditions remain unverified.",
     "count": null,
     "count_source": null,
-    "sample": null,
-    "legislation_publisher": "Assembleia Legislativa do Estado de Mato Grosso",
-    "scope": "Assembly legal-norm search and per-law PDF identified by legislative URN. The Assembly service charter describes publication and compilation.",
+    "sample": {
+      "url": "https://www.iomat.mt.gov.br/legislacao/diario_oficial/download/769594",
+      "path": "overlay/fixtures/raw/mt_estadual/lei-12434-2024.pdf",
+      "sha256": "921edc941460687417e830b99efa02deca69f11e1f17d244c6970537619d24db",
+      "fetched_at": "2026-12-06T04:57:37.384057+00:00",
+      "title": "Lei nº 12.434, de 1º de março de 2024",
+      "law_date": "2024-03-01",
+      "published_on": "2024-03-01",
+      "record_url": "https://www.iomat.mt.gov.br/legislacao/diario_oficial/detalhes/769594"
+    },
+    "legislation_publisher": "SEPLAG — Imprensa Oficial do Estado de Mato Grosso (IOMAT)",
+    "scope": "One March 2024 gazette catalogue page links the law and the full extra edition of DOE 28.693.",
     "access_obstacle": {
       "observed_on": "2026-12-06",
       "reason": "Law PDF request returned a redirect to /challenge. Stopped before following it.",
       "response_path": "overlay/fixtures/raw/mt_estadual/challenge-redirect.html",
       "sha256": "18220b036835f2034c375b742175dfd9655c48d4e0bb77afa23e79d7adc37deb"
     },
-    "scope_source": "https://www.al.mt.gov.br/build/arquivos/institucional/carta-de-servicos-ao-cidadao-2024.pdf#page=106"
+    "assembly_enumeration": "https://www.al.mt.gov.br/norma-juridica",
+    "reference": {
+      "url": "https://www.iomat.mt.gov.br/legislacao/diario_oficial/955/2024/3/page:2",
+      "path": "overlay/fixtures/raw/mt_estadual/iomat-march-2024-page-2.html",
+      "sha256": "fc00cabb440e36d7fe47d35541a0ff2106d2cb30f1720fa10b3c5775e60f16ec",
+      "fetched_at": "2026-12-06T04:57:30.350834+00:00"
+    },
+    "gazette": {
+      "url": "https://www.iomat.mt.gov.br/portal/edicoes/download/17793",
+      "path": "overlay/fixtures/raw/mt_estadual/do-28693-extra.pdf",
+      "sha256": "36073459b8578fcf8af0edc121f4aba1600e66defc0ab816c8ae978a48501e32",
+      "fetched_at": "2026-12-06T04:58:01.503861+00:00"
+    },
+    "assembly_scope_source": "https://www.al.mt.gov.br/build/arquivos/institucional/carta-de-servicos-ao-cidadao-2024.pdf#page=106"
   },
   {
     "uf": "PA",
@@ -779,26 +873,57 @@
     "uf": "RR",
     "publisher": "Assembleia Legislativa de Roraima",
     "legislature_host": "al.rr.leg.br",
-    "status": "blocked",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://sapl.al.rr.leg.br/robots.txt",
         "http_status": 403,
         "bytes": 199,
         "observed_at": "2026-12-06T04:37:30+00:00"
+      },
+      {
+        "url": "https://www.sefaz.rr.gov.br/downloads/legislacao?dir=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024",
+        "http_status": 200,
+        "bytes": 44397,
+        "observed_at": "2026-12-06T04:56:40+00:00"
+      },
+      {
+        "url": "https://www.sefaz.rr.gov.br/downloads/legislacao?file=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024%2FLei%201.956_24%20Institui%20isen%20o%20do%20ITCD%20para%20Programa%20Federal%20Minha%20Casa%20Minha%20Vida.pdf",
+        "http_status": 200,
+        "bytes": 112775,
+        "observed_at": "2026-12-06T04:56:47+00:00"
       }
     ],
-    "enumeration": "https://al.rr.leg.br/categoria/leis-ordinarias/",
-    "text_format": null,
+    "enumeration": "https://www.sefaz.rr.gov.br/downloads/legislacao?dir=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null,
-    "inventory_scope": "Indexed Assembly ordinary-law archive. The Assembly also identifies SAPL as its state legislation search. Direct SAPL robots request returned HTTP 403. Stopped before the PDF.",
+    "sample": {
+      "path": "overlay/fixtures/raw/rr_estadual_e1/lei_1956_2024.pdf",
+      "sha256": "10a24815becb4a874404804aa7dded8ee616a0be98dc807fcad4420626f4c7a1",
+      "url": "https://www.sefaz.rr.gov.br/downloads/legislacao?file=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024%2FLei%201.956_24%20Institui%20isen%20o%20do%20ITCD%20para%20Programa%20Federal%20Minha%20Casa%20Minha%20Vida.pdf",
+      "fetched_at": "2026-12-06T04:56:47+00:00",
+      "title": "Lei nº 1.956, de 13 de março de 2024",
+      "law_date": "2024-03-13",
+      "published_on": "2024-03-13",
+      "record_url": "https://www.sefaz.rr.gov.br/downloads/legislacao?dir=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024"
+    },
+    "inventory_scope": "SEFAZ state legislation download catalogue. Its 2024 ordinary-law folder lists nine individual tax-related PDFs.",
     "candidate_law_url": "https://sapl.al.rr.leg.br/media/sapl/public/normajuridica/2024/4703/lei_2.050.pdf",
-    "probe_fixture": "overlay/fixtures/raw/rr_estadual_e1/access.json"
+    "survey_fixture": "overlay/fixtures/raw/rr_estadual_e1/e1-survey.json",
+    "reference": {
+      "path": "overlay/fixtures/raw/rr_estadual_e1/sefaz-ordinary-laws-2024.html",
+      "sha256": "2f13e25b2b70a40cbb1e8c242e8dfee2ac72a1c598da9349b9f17af978bc7148",
+      "url": "https://www.sefaz.rr.gov.br/downloads/legislacao?dir=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024",
+      "fetched_at": "2026-12-06T04:56:40+00:00"
+    },
+    "legislation_publisher": "Secretaria de Estado da Fazenda de Roraima",
+    "scope": "SEFAZ state legislation download catalogue. Its 2024 ordinary-law folder lists nine individual tax-related PDFs.",
+    "assembly_enumeration": "https://al.rr.leg.br/categoria/leis-ordinarias/",
+    "prior_access_fixture": "overlay/fixtures/raw/rr_estadual_e1/access.json"
   },
   {
     "uf": "RS",
@@ -930,7 +1055,7 @@
     "uf": "TO",
     "publisher": "Assembleia Legislativa do Tocantins",
     "legislature_host": "www.al.to.leg.br",
-    "status": "blocked",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.al.to.leg.br/robots.txt",
@@ -966,18 +1091,47 @@
         "bytes": 0,
         "observed_at": "2026-12-06T04:39:31+00:00",
         "error": "curl: (28) Connection timed out after 20005 milliseconds"
+      },
+      {
+        "url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/politica-nacional-de-recursos-hidricos/cobranca/normativos-cobranca",
+        "http_status": 200,
+        "bytes": 418195,
+        "observed_at": "2026-12-06T04:56:48Z"
+      },
+      {
+        "url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/politica-nacional-de-recursos-hidricos/cobranca/LeiTOn1.307_02.pdf",
+        "http_status": 200,
+        "bytes": 71944,
+        "observed_at": "2026-12-06T04:56:49Z"
       }
     ],
-    "enumeration": "https://www.al.to.leg.br/legislacaoEstadual",
-    "text_format": null,
-    "compiled_text": null,
-    "revocation_evidence": null,
+    "enumeration": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/politica-nacional-de-recursos-hidricos/cobranca/normativos-cobranca",
+    "text_format": "application/pdf",
+    "compiled_text": "The ANA copy annotates subsequent amendments.",
+    "revocation_evidence": "The text identifies provisions revoked by Lei 2.089/2009.",
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null,
-    "inventory_scope": "Indexed Assembly legislation search shows numbered laws, gazette references and PDF links. Direct access to both Assembly hostnames failed while checking robots.txt.",
+    "sample": {
+      "path": "overlay/fixtures/raw/to_estadual_e1/lei-1307-2002.pdf",
+      "url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/politica-nacional-de-recursos-hidricos/cobranca/LeiTOn1.307_02.pdf",
+      "sha256": "af101ce089788925ed62a8a67342a1f649961f7cf57f6f332288448dcb13f24c",
+      "fetched_at": "2026-12-06T04:56:49Z",
+      "title": "Lei nº 1.307, de 22 de março de 2002",
+      "law_date": "2002-03-22",
+      "record_url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/politica-nacional-de-recursos-hidricos/cobranca/normativos-cobranca"
+    },
+    "inventory_scope": "Thematic federal catalogue, with individual document downloads.",
     "candidate_law_url": "https://central.to.gov.br/download/246019",
-    "probe_fixture": "overlay/fixtures/raw/to_estadual_e1/access.json"
+    "reference": {
+      "path": "overlay/fixtures/raw/to_estadual_e1/ana-normativos.html",
+      "url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/politica-nacional-de-recursos-hidricos/cobranca/normativos-cobranca",
+      "sha256": "0de6376dd891d64925fad3ac1a33569eee445bbdc060b74748e473a60bce0ba9",
+      "fetched_at": "2026-12-06T04:56:48Z"
+    },
+    "legislation_publisher": "Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "scope": "ANA’s water-use charging catalogue links state water legislation. The Tocantins PDF cites DOE 1156 and includes articles 1–41.",
+    "assembly_enumeration": "https://www.al.to.leg.br/legislacaoEstadual",
+    "prior_access_fixture": "overlay/fixtures/raw/to_estadual_e1/access.json"
   }
 ]

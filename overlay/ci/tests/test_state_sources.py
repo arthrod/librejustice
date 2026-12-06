@@ -5,7 +5,9 @@ import hashlib
 import json
 import unittest
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = ROOT / "overlay/manifests/state-sources.json"
@@ -59,6 +61,40 @@ class StateSources(unittest.TestCase):
                     data = path.read_bytes()
                     self.assertTrue(data.startswith(b"%PDF-"))
                     self.assertTrue(data.rstrip().endswith(b"%%EOF"))
+
+    def test_independent_source_receipts(self):
+        class CatalogueLinks(HTMLParser):
+            def __init__(self, base_url):
+                super().__init__()
+                self.base_url = base_url
+                self.urls = set()
+
+            def handle_starttag(self, tag, attrs):
+                href = dict(attrs).get("href")
+                if tag == "a" and href:
+                    self.urls.add(urljoin(self.base_url, href))
+
+        for row in self.rows:
+            if row["uf"] not in {"ES", "MT", "RR", "TO"}:
+                continue
+            with self.subTest(uf=row["uf"]):
+                self.assertIn("reference", row)
+                for item in (row["sample"], row["reference"]):
+                    data = (ROOT / item["path"]).read_bytes()
+                    if item["path"].endswith(".gz"):
+                        data = gzip.decompress(data)
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), item["sha256"])
+                    self.assertTrue(any(
+                        p["url"] == item["url"] and p["http_status"] == 200
+                        and p["bytes"] == len(data) and p["observed_at"] == item["fetched_at"]
+                        for p in row["probe"]
+                    ))
+                    if item == row["reference"]:
+                        links = CatalogueLinks(item["url"])
+                        links.feed(data.decode("utf-8"))
+                        self.assertIn(row["sample"]["url"], links.urls)
+                        if "gazette" in row:
+                            self.assertIn(row["gazette"]["url"], links.urls)
 
     def test_sp_inventory_and_original_law(self):
         sp = next(r for r in self.rows if r["uf"] == "SP")
