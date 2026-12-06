@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import tempfile
 import uuid
 from datetime import UTC, datetime
@@ -121,7 +122,16 @@ class JsonlStore:
         existing = self._records.get(doc_id)
         if (existing and existing.get("availability") == "full_text"
                 and doc.get("availability") == "metadata_only"):
-            return "updated" if migrated else "duplicate"
+            capture = doc.get("capture") or {}
+            if (self.source_id == "sp_estadual" and doc.get("id_norma")
+                    and doc["id_norma"] == existing.get("id_norma")
+                    and doc.get("status") == "revoked" and doc.get("source_situation") == "5"
+                    and capture.get("role") == "inventory"
+                    and re.fullmatch(r"[a-f0-9]{64}", str(capture.get("sha256", "")))):
+                doc = dict(existing, status="revoked", source_situation="5",
+                           status_evidence={"source_url": doc.get("source_url"), "capture": capture})
+            else:
+                return "updated" if migrated else "duplicate"
         digest = content_digest(doc)
         discovery = doc.get("discovery") or {}
         alias = discovery.get("id")
