@@ -75,10 +75,12 @@ class JsonlStore:
         self._checkpoint_tip: str | None = None
         self._records: dict[str, dict[str, Any]] = {}
         self._digests: dict[str, str] = {}
+        self._alep_metadata: dict[tuple[str, int], set[str]] = {}
         self._dirty = False
         self.load()
 
     def load(self) -> dict[str, dict[str, Any]]:
+        self._alep_metadata.clear()
         self._records.clear()
         self._digests.clear()
         if not self.path.exists():
@@ -92,6 +94,7 @@ class JsonlStore:
                 if not isinstance(record, dict) or "id" not in record:
                     raise ValueError(f"Malformed JSONL record in {self.path}:{line_no}")
                 doc_id = str(record["id"])
+                self._index_alep_metadata(record)
                 self._records[doc_id] = record
                 self._digests[doc_id] = content_digest(record)
         return self._records
@@ -115,6 +118,36 @@ class JsonlStore:
                 return True
         return False
 
+    def _alep_key(self, doc):
+        if self.source_id != "pr_estadual":
+            return None
+        evidence = doc.get("alep_evidence") or {}
+        capture = evidence.get("capture") or {}
+        publisher_id = evidence.get("publisher_id")
+        if (evidence.get("source_url") == "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/filtrar"
+                and capture.get("role") == "inventory"
+                and re.fullmatch(r"[a-f0-9]{64}", str(capture.get("sha256", "")))
+                and type(publisher_id) is int and publisher_id > 0 and doc.get("doc_type")):
+            return doc["doc_type"], publisher_id
+        return None
+
+    def _index_alep_metadata(self, doc):
+        if doc.get("availability") == "metadata_only" and not doc.get("publisher_id"):
+            key = self._alep_key(doc)
+            if key:
+                self._alep_metadata.setdefault(key, set()).add(doc["id"])
+
+    def _migrate_alep_metadata(self, doc):
+        key = self._alep_key(doc)
+        migrated = False
+        for alias in self._alep_metadata.pop(key, ()):
+            old = self._records.get(alias)
+            if (alias != doc["id"] and old and not old.get("publisher_id")
+                    and old.get("availability") == "metadata_only" and self._alep_key(old) == key):
+                del self._records[alias], self._digests[alias]
+                self._dirty = migrated = True
+        return migrated
+
     def upsert(self, doc: dict[str, Any], *, authoritative: bool = False) -> str:
         """Insert or update a validated normalized document.
 
@@ -124,6 +157,8 @@ class JsonlStore:
         migrated = self.source_id == "sp_estadual" and self._migrate_alesp_sequence(
             doc_id, doc.get("id_norma")
         )
+        if self.source_id == "pr_estadual":
+            migrated = self._migrate_alep_metadata(doc)
         existing = self._records.get(doc_id)
         if (not authoritative and existing and existing.get("availability") == "full_text"
                 and doc.get("availability") == "metadata_only"):
@@ -164,6 +199,7 @@ class JsonlStore:
                 and discovery["capture"]["sha256"] == (original.get("capture") or {}).get("sha256")):
             del self._records[alias], self._digests[alias]
             self._dirty = replaced_alias = True
+        self._index_alep_metadata(doc)
         if doc_id not in self._records:
             self._records[doc_id] = dict(doc)
             self._digests[doc_id] = digest
