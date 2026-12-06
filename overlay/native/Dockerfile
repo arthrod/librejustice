@@ -7,7 +7,12 @@ COPY packages packages
 COPY apps apps
 COPY overlay/locales overlay/locales
 COPY overlay/web overlay/web
-COPY overlay/manifests/state-sources.json overlay/manifests/state-sources.json
+COPY overlay/manifests/state-sources.json overlay/manifests/access-requests.json overlay/manifests/
+COPY overlay/inventories/federal/senate/summary.json overlay/inventories/federal/senate/acquisition-summary.json overlay/inventories/federal/senate/
+COPY overlay/inventories/federal/camara/sources.json overlay/inventories/federal/camara/crosscheck.json overlay/inventories/federal/camara/
+COPY overlay/inventories/sapl/ac/report.json overlay/inventories/sapl/ac/report.json
+COPY overlay/inventories/sapl/ro/report.json overlay/inventories/sapl/ro/report.json
+COPY overlay/inventories/sp_estadual/coverage-4141571c.json overlay/inventories/sp_estadual/coverage-4141571c.json
 ENV CC=clang CXX=clang++ CARGO_PROFILE_DEV_DEBUG=0 CARGO_BUILD_JOBS=4 JL_OVERLAY=1
 ARG JL_JUDICIARY=0
 RUN cargo build --locked -p lj-ingest -p lj-server

@@ -1,0 +1,52 @@
+{
+  "1891": {
+    "camara": 8,
+    "matched": 8,
+    "union": 8
+  },
+  "1920": {
+    "camara": 4,
+    "matched": 4,
+    "union": 4
+  },
+  "1946": {
+    "camara": 12,
+    "matched": 12,
+    "union": 12
+  },
+  "1970": {
+    "camara": 5,
+    "matched": 5,
+    "union": 5
+  },
+  "1988": {
+    "camara": 2,
+    "matched": null,
+    "union": null
+  },
+  "1990": {
+    "camara": 2,
+    "matched": 2,
+    "union": 2
+  },
+  "2005": {
+    "camara": 3,
+    "matched": 3,
+    "union": 3
+  },
+  "2015": {
+    "camara": 5,
+    "matched": 5,
+    "union": 5
+  },
+  "2020": {
+    "camara": 5,
+    "matched": 5,
+    "union": 5
+  },
+  "2025": {
+    "camara": 13,
+    "matched": 13,
+    "union": 13
+  }
+}
