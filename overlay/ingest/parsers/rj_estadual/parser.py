@@ -46,7 +46,9 @@ MUNICIPAL_SEATS_541 = "f7545fdeab863832632262c6ef54c347d08117da51c28c48ac63f98fb
 ADMIN_APPEALS_598 = "6538588683f63d4dd19b7503e0bca84032e79203195bd21e782877c765230acf"
 JUDICIARY_REORGANIZATION_606 = "f53f3648959030a0a02a8c5d70d08af9d69d81d20bcfb24c87748aedc6edc095"
 DEVELOPMENT_PROGRAM_609 = "c55ee0bb3588fd5fad2fbbb0b5ae2fc9ea6ef8394cf1571a408536541d8b7875"
+ACCESSIBILITY_623 = "10f3189ecb55b656d22364a5463b4551ca3f48bf077a1a426eb3bc820e463614"
 AMENDMENT_SEQUENCES = {
+    ACCESSIBILITY_623: [1, 2, 1, 3, 146, 4],
     # Law 615 prints three amended Tax Code labels in regular weight.
     "c333e1b1ed8958590ec961cb76b69d84ce6f5010d0f2943e851adb5c18024501": [1, 83, 87, 99, 2, 3],
     DEVELOPMENT_PROGRAM_609: [1, 6, 1, 2, 2, 3],
@@ -152,6 +154,7 @@ LAND_DISCRIMINATION_508 = "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3
 HAZARD_PAY_581 = "6112e16f529921aba9153f1491b2148ce5141222a41ef92feada67c926968c17"
 PUBLIC_SERVICE_RETURN_595 = "f897ac99d819638f3897d984126b97dd0dcc879a7cb190239330cc2c207107b6"
 DRIVER_PAY_593 = "530fd33fd401351a45c784b6ccb7bbb6031a8923977170ecc4faf42a73b88fcb"
+PROSECUTOR_FINANCE_624 = "3ff98f5ebe22cca3249866e3bd6e2c06ae63f07419830ca006c5fac26ddaeb19"
 FIRE_SERVICE_FUND_622 = "ffaa2333755e0ec099d89083129d4b66eacafb3b3236657c779719c13ed311ba"
 TAX_STAFF_619 = "88f61dafc4c0ebd878d26515717f2c14d8cfc8ecba3e1845813fbb8ff803d6be"
 POLICE_FUND_600 = "1364e8ffc520c12b9cfd54570417ab618431761ce5982f7df93ce4b5d2edd8fd"
@@ -387,6 +390,7 @@ def extract(body):
         LAND_DISCRIMINATION_508, MILITARY_STAFFING_544, PENSION_REVIEW_579,
         HAZARD_PAY_581, SPECIAL_PENSION_588, FULL_TIME_589, TRAFFIC_FINES_591, DRIVER_PAY_593,
         PUBLIC_SERVICE_RETURN_595, ADMIN_APPEALS_598, POLICE_FUND_600,
+        ACCESSIBILITY_623, PROSECUTOR_FINANCE_624,
     }:
         paragraph_tags += "|p"
     parts = re.split(rf"(</ul\s*>|<(?:{paragraph_tags})\b[^>]*>)", content, flags=re.I)
@@ -1024,6 +1028,10 @@ def parse(raw_input, manifest):
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
         if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622}:
             doc.update(publication_clause(doc["articles"], publication))
+        if digest == PROSECUTOR_FINANCE_624:
+            # Article 7 follows the fixed commencement date with a separate repeal.
+            opening, _, _ = doc["articles"][-1]["text"].partition(", revogadas as disposições em contrário")
+            doc.update(publication_clause([{"text": opening}], publication))
     if digest == SPECIAL_PENSION_588:
         doc.update(commencement_date="1982-10-22", retroactive_effects_from="1975-07-17")
     if digest == ADMIN_APPEALS_598:
