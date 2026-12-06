@@ -145,3 +145,9 @@ def test_conflicting_catalogue_dates_follow_the_heading_and_signature():
         if doc["number"] in expected:
             assert doc["date"] == expected[doc["number"]]
             assert doc["id"].endswith(f':{doc["date"]};{doc["number"]}')
+
+
+def test_budget_table_keeps_parenthetical_label_with_its_only_amount():
+    from overlay.ingest.parsers.rj_estadual.tables import legal_text
+    row = "<table><tr><td>RECEITAS DE AUTARQUIAS<br>(Excluídas as Transferências do Tesouro)</td><td>1.455.931.000</td></tr></table>"
+    assert legal_text(row) == "RECEITAS DE AUTARQUIAS (Excluídas as Transferências do Tesouro) | 1.455.931.000"

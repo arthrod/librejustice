@@ -19,6 +19,10 @@ def legal_text(fragment):
                 columns.append(values)
             if not columns or not any(any(column) for column in columns):
                 continue
+            if (len(columns) == 2 and len(columns[0]) == 2 and len(columns[1]) == 1
+                    and re.fullmatch(r"\([^()]+\)", columns[0][1])
+                    and re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", columns[1][0])):
+                columns[0] = [" ".join(columns[0])]
             if len({len(column) for column in columns}) != 1:
                 raise ValueError("unaligned ALERJ table cells require review")
             lines.extend(" | ".join(cells) for cells in zip(*columns))
