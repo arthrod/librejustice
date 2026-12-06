@@ -347,7 +347,7 @@
     "uf": "PR",
     "publisher": "Assembleia Legislativa do Paraná",
     "legislature_host": "www.assembleia.pr.leg.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.legislacao.pr.gov.br/",
@@ -355,14 +355,23 @@
         "bytes": 14384
       }
     ],
-    "enumeration": null,
-    "text_format": null,
-    "compiled_text": null,
+    "enumeration": "https://www.legislacao.pr.gov.br/legislacao/entradaSite.do?action=iniciarProcesso",
+    "text_format": "HTML",
+    "compiled_text": "The official law page offers original and compiled views.",
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 22.058, de 18 de julho de 2024",
+      "publisher": "Sistema Estadual de Legislação do Paraná",
+      "url": "https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=331114&codItemAto=2094597",
+      "record_url": "https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=331114&codItemAto=2094597",
+      "path": "overlay/fixtures/raw/pr_estadual/lei_22058_2024.html.gz",
+      "fetched_at": "2026-12-06T04:34:59.840133+00:00",
+      "sha256": "896d0fb8c36404cd6e92268742739bfbd8a9c2d34e7d8d6bf5cae187fcb5eee7"
+    },
+    "inventory_note": "The state system provides public browse-by-type and year routes. A complete statewide inventory and year/type counts have not yet been verified."
   },
   {
     "uf": "RJ",
