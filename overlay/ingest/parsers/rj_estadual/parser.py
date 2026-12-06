@@ -39,7 +39,9 @@ SPLIT_HEADING_552 = "5aec2997a0805673d3f592353cfbd8016e3e28ed22395ef6bfc0fe93067
 SPLIT_HEADING_553 = "53651a7debb8bebf7f3817a341e76f50050aaedb35033a5c9696124ec8e39bc4"
 TAX_APPEALS_547 = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70"
 STAFFING_556 = "675ecde69bfff2c4bc259be8be8f3d56a9a5e519cc33f31209b5c0d6a49eb0ea"
+FIRE_BRIGADE_558 = "81417e11c8ebb280aa4fc6b9d530a4882f1e6c8b9e10b4fb219c5f6ef4dd6ddd"
 AMENDMENT_SEQUENCES = {
+    FIRE_BRIGADE_558: [1, 1, 2, 2],
     "ff385cb014b3172d058cf4b67452f4b2fb007960a28ce29d10f3c4b120f4d657": [1, 2, 3, 4, 5, 6, 1, 3, 7],
     SPLIT_HEADING_552: [1, 7, 2, 7, 3, 11, 4, 13, 5, 6],
     TAX_APPEALS_547: [1, 255, 256, 260, 263, 265, 266, 267, 268, 271, 2, 3, 4],
@@ -817,6 +819,10 @@ def parse(raw_input, manifest):
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
     if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544}:
         doc["consolidated"] = True
+    if digest == FIRE_BRIGADE_558:
+        doc["publisher_edition_note"] = (
+            "A ementa indica o Decreto-Lei nº 391. O art. 1º imprime «39111»."
+        )
     if digest == SPLIT_HEADING_552:
         doc["publisher_edition_note"] = (
             "A edição da ALERJ imprime marcas vermelhas «V» após trechos dos arts. 1º a 4º. "
