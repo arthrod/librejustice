@@ -980,20 +980,20 @@
       "scope_pt": "Primeira página de leis ordinárias da ALERJ em ordem crescente de número"
     },
     "verified_ingest": {
-      "scope": "First 724 ascending ALERJ ordinary-law catalogue pages. The catalogue includes the verified 2006 original. The package reconciles the two verified Law 535 publisher IDs. The normal import also includes a 2024 law beyond these pages.",
+      "scope": "First 725 ascending ALERJ ordinary-law catalogue pages. The catalogue includes the verified 2006 original. The package reconciles the two verified Law 535 publisher IDs. The normal import also includes a 2024 law beyond these pages.",
       "catalog_report": "overlay/inventories/rj_estadual/ordinary-index-extended/coverage.json",
       "ingest_report": "overlay/inventories/rj_estadual/ingest-report.json",
-      "partial_inventory_count": 10136,
+      "partial_inventory_count": 10150,
       "failed": 1,
-      "full_text": 650,
-      "metadata_only": 9485,
+      "full_text": 651,
+      "metadata_only": 9498,
       "status_counts": {
-        "in_force": 9286,
+        "in_force": 9300,
         "revoked": 650,
         "unknown": 200
       },
       "independent_casa_civil_snapshot": "overlay/fixtures/raw/rj_estadual/casa_civil_register.audit.json",
-      "scope_pt": "Primeiras 724 páginas do catálogo de leis ordinárias da ALERJ, incluindo o original de 2006. O inventário reúne as duas fichas verificadas da Lei 535. A importação também inclui uma lei de 2024 fora dessas páginas."
+      "scope_pt": "Primeiras 725 páginas do catálogo de leis ordinárias da ALERJ, incluindo o original de 2006. O inventário reúne as duas fichas verificadas da Lei 535. A importação também inclui uma lei de 2024 fora dessas páginas."
     },
     "filtered_result": {
       "scope_pt": "Identificadores distintos nas primeiras 16 páginas de leis ordinárias da ALERJ, em ordem crescente",
