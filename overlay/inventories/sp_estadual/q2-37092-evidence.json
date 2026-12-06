@@ -1,0 +1,623 @@
+{
+  "main": {
+    "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-31.10.1956.html",
+    "sha256": "c4dce0589aeda714ecb254f75a8daacc6c854f1929b527461ae596f19e0503a5",
+    "path": "overlay/fixtures/raw/sp_estadual/q2-37092/official.html.gz",
+    "retrieved_at": "2026-12-06T15:28:47.283101+00:00"
+  },
+  "attachments": [
+    {
+      "sequence": 1,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img1-31.10.1956.jpg",
+      "sha256": "b12634fcc59dd65d1566cdee7d718374649fc2d8b2e56c58371ea66f2406556b",
+      "retrieved_at": "2026-12-06T15:30:24.994079+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "TRIBUNAL DE CONTAS DO ESTADO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/01.jpg"
+    },
+    {
+      "sequence": 2,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img2-31.10.1956.jpg",
+      "sha256": "a7cbe782e3a6381965c1558a61820e35a9433d50d4b4edbb59851e2844663c62",
+      "retrieved_at": "2026-12-06T15:30:26.131574+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "GOVÊRNO DO ESTADO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/02.jpg"
+    },
+    {
+      "sequence": 3,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img3-31.10.1956.jpg",
+      "sha256": "759aa9013b02adac0d6da8d84c946ee1ae7c1fcb17934afacabbc2c085904fbb",
+      "retrieved_at": "2026-12-06T15:30:27.103604+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DO GOVÊRNO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/03.jpg"
+    },
+    {
+      "sequence": 4,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img4-31.10.1956.jpg",
+      "sha256": "0f494bf54acdccffba770771f97519342e6f7632383e4e27ab97a6d70b07e58e",
+      "retrieved_at": "2026-12-06T15:30:28.001998+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DA JUSTIÇA E NEGÓCIOS DO INTERIOR",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/04.jpg"
+    },
+    {
+      "sequence": 5,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img5-31.10.1956.jpg",
+      "sha256": "e30e18b4531f7b6e4efab3a816b16e324e5926523fc6683603218f00c70389c2",
+      "retrieved_at": "2026-12-06T15:30:29.287809+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DA JUSTIÇA E NEGÓCIOS DO INTERIOR",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/05.jpg"
+    },
+    {
+      "sequence": 6,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img6-31.10.1956.jpg",
+      "sha256": "9350a1a99fa00609d3ec254bf326a3a96dab268c0cabf9d4b5f622e422dacea2",
+      "retrieved_at": "2026-12-06T15:30:30.405456+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SEGURANÇA PÚBLICA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/06.jpg"
+    },
+    {
+      "sequence": 7,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img7-31.10.1956.jpg",
+      "sha256": "669732df703c6452a4a0c4b17d6c6c9b41ddc1c1ed32006b49223192ab448fcf",
+      "retrieved_at": "2026-12-06T15:30:31.521833+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SEGURANÇA PÚBLICA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/07.jpg"
+    },
+    {
+      "sequence": 8,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img8-31.10.1956.jpg",
+      "sha256": "bcbe225d4937051a40a298307f2cce12b5d13ba7f8ed236155878d3a86515da5",
+      "retrieved_at": "2026-12-06T15:30:32.373507+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SEGURANÇA PÚBLICA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/08.jpg"
+    },
+    {
+      "sequence": 9,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img9-31.10.1956.jpg",
+      "sha256": "0b152447bdb509f6ac8782f7ff86da1282cc2a7e18f31414f7e6b4157a761eb9",
+      "retrieved_at": "2026-12-06T15:30:33.545494+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA EDUCAÇÃO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/09.jpg"
+    },
+    {
+      "sequence": 10,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img10-31.10.1956.jpg",
+      "sha256": "215c7eb9232689a28c5e57edbb404fd6ad9e8d6d446c2060344e28e86af32ec0",
+      "retrieved_at": "2026-12-06T15:30:34.411642+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA EDUCAÇÃO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/10.jpg"
+    },
+    {
+      "sequence": 11,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img11-31.10.1956.jpg",
+      "sha256": "04d5332b39e909d1300df6639fa5b5c90258b098b3a6fe111b0585d8e054bf04",
+      "retrieved_at": "2026-12-06T15:30:35.556657+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SAÚDE PÚBLICA E DA ASSISTÊNCIA SOCIAL",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/11.jpg"
+    },
+    {
+      "sequence": 12,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img12-31.10.1956.jpg",
+      "sha256": "2c176cf1286cc4478dc68250c8d8a8a23bee8b3323a4f540311799b1a7a0c167",
+      "retrieved_at": "2026-12-06T15:30:36.677229+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SAÚDE PÚBLICA E DA ASSISTÊNCIA SOCIAL",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/12.jpg"
+    },
+    {
+      "sequence": 13,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img13-31.10.1956.jpg",
+      "sha256": "5606020b33c0fdc0c353caf57f21251292b187ab145378e454ae88177708779c",
+      "retrieved_at": "2026-12-06T15:30:37.866918+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SAÚDE PÚBLICA E DA ASSISTÊNCIA SOCIAL",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/13.jpg"
+    },
+    {
+      "sequence": 14,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img14-31.10.1956.jpg",
+      "sha256": "e0e4bdef7f6a967a06a5da7fe254047f3fe3a5c6dd64c5417446c64ae2523aa4",
+      "retrieved_at": "2026-12-06T15:30:38.691462+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SAÚDE PÚBLICA E DA ASSISTÊNCIA SOCIAL",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/14.jpg"
+    },
+    {
+      "sequence": 15,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img15-31.10.1956.jpg",
+      "sha256": "6a33394821304cf26a5d0d149e1611906f56f4b842b47998645592a046ff593d",
+      "retrieved_at": "2026-12-06T15:30:39.759085+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DO TRABALHO, INDÚSTRIA E COMÉRCIO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/15.jpg"
+    },
+    {
+      "sequence": 16,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img16-31.10.1956.jpg",
+      "sha256": "866a672038d0104cc197546046d60440c65c73a1b2a2b7b2599ae98c9f1a301c",
+      "retrieved_at": "2026-12-06T15:30:40.847396+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA AGRICULTURA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/16.jpg"
+    },
+    {
+      "sequence": 17,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img17-31.10.1956.jpg",
+      "sha256": "710aee0e7ad4c68a132b7cda337a1098862a525ec378c1dc6fd693780fe28aa5",
+      "retrieved_at": "2026-12-06T15:30:42.045627+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA AGRICULTURA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/17.jpg"
+    },
+    {
+      "sequence": 18,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img18-31.10.1956.jpg",
+      "sha256": "6d6be49ab9f68c972d992c918d3b8400cb465c3f20d5ed5d1390236322bd0dd6",
+      "retrieved_at": "2026-12-06T15:30:43.047644+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA AGRICULTURA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/18.jpg"
+    },
+    {
+      "sequence": 19,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img19-31.10.1956.jpg",
+      "sha256": "adce62b77f2dbd4cd74831c6786b3a00511fa2a3d430b2af380985fb131b218e",
+      "retrieved_at": "2026-12-06T15:30:44.040022+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA VIAÇÃO E OBRAS PÚBLICAS",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/19.jpg"
+    },
+    {
+      "sequence": 20,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img20-31.10.1956.jpg",
+      "sha256": "b17f5c5e5383f012fa53757bb45ba4225484265ec91c93b75d47bb3de593d1e5",
+      "retrieved_at": "2026-12-06T15:30:45.065283+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA VIAÇÃO E OBRAS PÚBLICAS",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/20.jpg"
+    },
+    {
+      "sequence": 21,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img21-31.10.1956.jpg",
+      "sha256": "557202f5e789afad5f9120229329a49232395a871c734dec0d61d9307a4a2709",
+      "retrieved_at": "2026-12-06T15:30:46.087605+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA FAZENDA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/21.jpg"
+    },
+    {
+      "sequence": 22,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img22-31.10.1956.jpg",
+      "sha256": "94960a8ed4daca560b57bf09090dc344120050f1c463fc6aecade799c05496f5",
+      "retrieved_at": "2026-12-06T15:30:47.194530+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA FAZENDA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/22.jpg"
+    },
+    {
+      "sequence": 23,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img23-31.10.1956.jpg",
+      "sha256": "fa1df939736b5e3920d431d7659fa54f488f8370aa0aa46ac0f4e241e00e44bf",
+      "retrieved_at": "2026-12-06T15:30:48.199356+00:00",
+      "section": "original",
+      "preceding_article": "1",
+      "preceding_text": "PODER JUDICIÁRIO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/23.jpg"
+    },
+    {
+      "sequence": 24,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img24-31.10.1956.jpg",
+      "sha256": "4fd22fda23e082e026e388c7054f607eb5ff8b7db67edaa330b32ab0e729e442",
+      "retrieved_at": "2026-12-06T15:30:49.057285+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "PODER LEGISLATIVO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/24.jpg"
+    },
+    {
+      "sequence": 25,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img25-31.10.1956.jpg",
+      "sha256": "812aeb4f953be1b3c6431d32c047800b025f86281813bee63473e433a3598e36",
+      "retrieved_at": "2026-12-06T15:30:50.075619+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "PODER LEGISLATIVO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/25.jpg"
+    },
+    {
+      "sequence": 26,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img26-31.10.1956.jpg",
+      "sha256": "be98b50defd7137dcaa56434cf845db336f7c5bc925f0ea628d7c725375f377d",
+      "retrieved_at": "2026-12-06T15:30:51.079979+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "TRIBUNAL DE CONTAS DO ESTADO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/26.jpg"
+    },
+    {
+      "sequence": 27,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img27-31.10.1956.jpg",
+      "sha256": "9f9065126c0c9ca240e974f7c0dc3c44ef54440d3af1a2dc62ab9e101fa9b51c",
+      "retrieved_at": "2026-12-06T15:30:52.253242+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "GOVÊRNO DO ESTADO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/27.jpg"
+    },
+    {
+      "sequence": 28,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img28-31.10.1956.jpg",
+      "sha256": "0d538281198fcdbb09586e0997bf48a3d1181c87930b7efeacf90857abae1fd4",
+      "retrieved_at": "2026-12-06T15:30:53.236892+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DO GOVÊRNO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/28.jpg"
+    },
+    {
+      "sequence": 29,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img29-31.10.1956.jpg",
+      "sha256": "5d0408dd1a0dd4d249ca3024925ac4072f658f696a04b3e3893482115c196be2",
+      "retrieved_at": "2026-12-06T15:30:54.109302+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DA JUSTIÇA E NEGÓCIOS DO INTERIOR",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/29.jpg"
+    },
+    {
+      "sequence": 30,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img30-31.10.1956.jpg",
+      "sha256": "a257635cc52349e86eb6e5c341731024fe3d83281259543e687e47edf8db1479",
+      "retrieved_at": "2026-12-06T15:30:55.241724+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DA JUSTIÇA E NEGÓCIOS DO INTERIOR",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/30.jpg"
+    },
+    {
+      "sequence": 31,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img31-31.10.1956.jpg",
+      "sha256": "31bb4be3503aec5295c8ea8b4cc2eb4a16277bcc33ee5b24993ab5513dd268f2",
+      "retrieved_at": "2026-12-06T15:30:56.238022+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DA JUSTIÇA E NEGÓCIOS DO INTERIOR",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/31.jpg"
+    },
+    {
+      "sequence": 32,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img32-31.10.1956.jpg",
+      "sha256": "69f8b62bdc9f4013fc4bb026d0ba681d9a32ed9f79285f006cfc402514273b8f",
+      "retrieved_at": "2026-12-06T15:30:57.259730+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SEGURANÇA PÚBLICA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/32.jpg"
+    },
+    {
+      "sequence": 33,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img33-31.10.1956.jpg",
+      "sha256": "4c6308ad839655e50db593054529af74b30ac0bb746946efd35867ac84e7a61c",
+      "retrieved_at": "2026-12-06T15:30:58.447574+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SEGURANÇA PÚBLICA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/33.jpg"
+    },
+    {
+      "sequence": 34,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img34-31.10.1956.jpg",
+      "sha256": "387f9c84a98bb9fa4a546960fb62379c50962b608dd520d040880755b5ad865e",
+      "retrieved_at": "2026-12-06T15:30:59.430326+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SEGURANÇA PÚBLICA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/34.jpg"
+    },
+    {
+      "sequence": 35,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img35-31.10.1956.jpg",
+      "sha256": "817420da8f31f245edd0200870f9a614c989b4a2384545171e1999150fc6ff6d",
+      "retrieved_at": "2026-12-06T15:31:00.438146+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA EDUCAÇÃO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/35.jpg"
+    },
+    {
+      "sequence": 36,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img36-31.10.1956.jpg",
+      "sha256": "af5bbe2f03b1e860d4c719c9da8ca8d24b8a642bcaf60020cd4da933f9f9851a",
+      "retrieved_at": "2026-12-06T15:31:01.432331+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA EDUCAÇÃO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/36.jpg"
+    },
+    {
+      "sequence": 37,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img37-31.10.1956.jpg",
+      "sha256": "44cefd64fabab284344120f5b993c927c6d093166a0cdf8e95e3413dc7c3475b",
+      "retrieved_at": "2026-12-06T15:31:02.472745+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SAÚDE PÚBLICA E DA ASSISTÊNCIA SOCIAL",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/37.jpg"
+    },
+    {
+      "sequence": 38,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img38-31.10.1956.jpg",
+      "sha256": "5e4df3ac803dcfa9b224c650618f0c2e5306024e7817f2d2caa6807b55b293b3",
+      "retrieved_at": "2026-12-06T15:31:03.588981+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SAÚDE PÚBLICA E DA ASSISTÊNCIA SOCIAL",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/38.jpg"
+    },
+    {
+      "sequence": 39,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img39-31.10.1956.jpg",
+      "sha256": "4dbb0513b15a9d2c107eae7a64da4f4f610f52eaf3d590bcc2c3c70d8929dcba",
+      "retrieved_at": "2026-12-06T15:31:04.742443+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SAÚDE PÚBLICA E DA ASSISTÊNCIA SOCIAL",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/39.jpg"
+    },
+    {
+      "sequence": 40,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img40-31.10.1956.jpg",
+      "sha256": "a73081b7802ff17a577abb10c22fa520a0caa57d68d2a7e90cd6fff5c1ea1b14",
+      "retrieved_at": "2026-12-06T15:31:05.595815+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DO TRABALHO, INDÚSTRIA E COMÉRCIO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/40.jpg"
+    },
+    {
+      "sequence": 41,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img41-31.10.1956.jpg",
+      "sha256": "4f444b5d162ba3f0ce3ce901318e2f6ebb9668d93333e183ab18e918d2ed7105",
+      "retrieved_at": "2026-12-06T15:31:06.610174+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DO TRABALHO, INDÚSTRIA E COMÉRCIO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/41.jpg"
+    },
+    {
+      "sequence": 42,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img42-31.10.1956.jpg",
+      "sha256": "8c05eb17d77b7b46d7578269f6bbe408905a36a2830439e1396c59c0faa3fb9c",
+      "retrieved_at": "2026-12-06T15:31:07.778404+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA AGRICULTURA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/42.jpg"
+    },
+    {
+      "sequence": 43,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img43-31.10.1956.jpg",
+      "sha256": "02bb3deb5e66443889a5734aed977d3c5d9c98c65bab0ca8cb36fc59836305cb",
+      "retrieved_at": "2026-12-06T15:31:08.807305+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA AGRICULTURA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/43.jpg"
+    },
+    {
+      "sequence": 44,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img44-31.10.1956.jpg",
+      "sha256": "a75fbf6b6af079171f3dd47f220bb695de2c1497405e1236cbec143a4073f33d",
+      "retrieved_at": "2026-12-06T15:31:09.662381+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA VIAÇÃO E OBRAS PÚBLICAS",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/44.jpg"
+    },
+    {
+      "sequence": 45,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img45-31.10.1956.jpg",
+      "sha256": "bfa125cb3d854689ac9c672991686ef67e443a8e85f05142958a52ea3b46b559",
+      "retrieved_at": "2026-12-06T15:31:10.961976+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA VIAÇÃO E OBRAS PÚBLICAS",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/45.jpg"
+    },
+    {
+      "sequence": 46,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img46-31.10.1956.jpg",
+      "sha256": "48c9316179603a724cc8b1f306506d0b6526b7f0dba35cbbd3c7e716c7ddbc52",
+      "retrieved_at": "2026-12-06T15:31:11.792818+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA VIAÇÃO E OBRAS PÚBLICAS",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/46.jpg"
+    },
+    {
+      "sequence": 47,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img47-31.10.1956.jpg",
+      "sha256": "9201717c3ce1a6e53b64cbfa4fc996e3125ed7bbbd9fbab2591e1712a8fbe473",
+      "retrieved_at": "2026-12-06T15:31:12.974072+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA FAZENDA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/47.jpg"
+    },
+    {
+      "sequence": 48,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img48-31.10.1956.jpg",
+      "sha256": "901e3093bd5ab8246329458dd221d75170cbe485c3566c12ab81ded42747690f",
+      "retrieved_at": "2026-12-06T15:31:14.076654+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA FAZENDA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/48.jpg"
+    },
+    {
+      "sequence": 49,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img49-31.10.1956.jpg",
+      "sha256": "8fc4c255a5b7004318fb2c7f66291d4c04bd79aac75acbb4b0f6737b28193266",
+      "retrieved_at": "2026-12-06T15:31:15.089356+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA FAZENDA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/49.jpg"
+    },
+    {
+      "sequence": 50,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img50-31.10.1956.jpg",
+      "sha256": "c0da5397688461f52d3af7b3aad6f8526fd5fdd804712814181ea283d13ac12a",
+      "retrieved_at": "2026-12-06T15:31:16.114683+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "PODER JUDICIÁRIO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/50.jpg"
+    },
+    {
+      "sequence": 51,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img51-31.10.1956.jpg",
+      "sha256": "34d0561e5f7f0d361bc9d46e36a4cbf66bedd85e3163ec71c2f247c3d7f8e329",
+      "retrieved_at": "2026-12-06T15:31:17.132565+00:00",
+      "section": "original",
+      "preceding_article": "2",
+      "preceding_text": "PODER JUDICIÁRIO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/51.jpg"
+    },
+    {
+      "sequence": 52,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img52-31.10.1956.jpg",
+      "sha256": "b6bebcf4ded48d56f151578659be37e3aeb94a8e433a280f7d7324880c7b15e5",
+      "retrieved_at": "2026-12-06T15:31:17.987159+00:00",
+      "section": "original",
+      "preceding_article": "3",
+      "preceding_text": "PODER LEGISLATIVO",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/52.jpg"
+    },
+    {
+      "sequence": 53,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img53-31.10.1956.jpg",
+      "sha256": "7e40de512288f9a05ae9f7360cf98b06203f53b8d9ab1c49525556a29c5c6592",
+      "retrieved_at": "2026-12-06T15:31:18.991691+00:00",
+      "section": "original",
+      "preceding_article": "3",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SEGURANÇA PÚBLICA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/53.jpg"
+    },
+    {
+      "sequence": 54,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img54-31.10.1956.jpg",
+      "sha256": "fe5601496f27ca03ec994207ebe1cc98b9464eb07289beb4f36ce9379ee7d603",
+      "retrieved_at": "2026-12-06T15:31:20.035956+00:00",
+      "section": "original",
+      "preceding_article": "3",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA SAÚDE PÚBLICA E DA ASSISTÊNCIA SOCIAL",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/54.jpg"
+    },
+    {
+      "sequence": 55,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img55-31.10.1956.jpg",
+      "sha256": "5435cc42f2c7833e7b9a8e3cff2c6272f1dd744efec3463e5e92fc86f732ffed",
+      "retrieved_at": "2026-12-06T15:31:20.966288+00:00",
+      "section": "original",
+      "preceding_article": "3",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA AGRICULTURA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/55.jpg"
+    },
+    {
+      "sequence": 56,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img56-31.10.1956.jpg",
+      "sha256": "bd933f6c9b6db1e97f332c4eb902675d224cb2beb26187b4d33abc6c0c3e363d",
+      "retrieved_at": "2026-12-06T15:31:22.034837+00:00",
+      "section": "retificacao",
+      "preceding_article": "1",
+      "preceding_text": "SECRETARIA DE ESTADO DA JUSTIÇA E NEGÓCIOS DO INTERIOR",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/56.jpg"
+    },
+    {
+      "sequence": 57,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img57-31.10.1956.jpg",
+      "sha256": "3a9a8495f22608bc6de5083f7ce553e8c3de29150f8d2b739022310bba8e2326",
+      "retrieved_at": "2026-12-06T15:31:22.856536+00:00",
+      "section": "retificacao",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA AGRICULTURA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/57.jpg"
+    },
+    {
+      "sequence": 58,
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1956/lei-3563-img58-31.10.1956.jpg",
+      "sha256": "12da8ba5812a24ca44995d2a7b7930528c066080453c6d7fc361a09f4d256a7f",
+      "retrieved_at": "2026-12-06T15:31:24.034109+00:00",
+      "section": "retificacao",
+      "preceding_article": "2",
+      "preceding_text": "SECRETARIA DE ESTADO DOS NEGÓCIOS DA AGRICULTURA",
+      "path": "overlay/fixtures/raw/sp_estadual/q2-37092/58.jpg",
+      "raster_note": "A imagem também contém um cabeçalho de retificação do artigo 3º."
+    }
+  ],
+  "transcription_status": "pending",
+  "id_norma": "37092",
+  "sampled_corrections": [
+    {
+      "image": 56,
+      "placement": "Artigo 1, Parte II, Parágrafo 6",
+      "column": 4,
+      "before": "3.000.000,00",
+      "after": "8.000.000,00"
+    },
+    {
+      "image": 57,
+      "placement": "Artigo 2, Parágrafo 10, Verba 256, Material Permanente",
+      "column": 4,
+      "before": "1.479.909,00",
+      "after": "1.479.909,40"
+    },
+    {
+      "image": 58,
+      "placement": "Artigo 2, Parágrafo 11, Verba 292",
+      "column": 4,
+      "before": "140.000.000,00",
+      "after": "100.000.000,00"
+    },
+    {
+      "image": 58,
+      "placement": "Artigo 2, Parágrafo 11, Verba 298",
+      "column": 2,
+      "before": "3.000.000,00",
+      "after": "3.600.000,00"
+    }
+  ]
+}
