@@ -1,9 +1,9 @@
 """Combine the frozen ordinary-law catalogue with individually verified originals."""
 import hashlib
 import json
-from urllib.parse import urlsplit
 
 from overlay.ingest.core.runner import InventoryResult, REPO_ROOT
+from .identity import aliases_by_publisher_id, publisher_id
 from .pagination import enumerate_pages
 
 
@@ -12,7 +12,8 @@ def catalogue_snapshot(acts, manifest):
     root = REPO_ROOT / query["catalogue_archive"]
     catalogue = enumerate_pages(root, limit=query["catalogue_pages"])
     documents = list(acts.documents)
-    originals = {urlsplit(d["source_url"]).path.rsplit("/", 1)[-1].lower(): d for d in documents}
+    originals = {publisher_id(d["source_url"]): d for d in documents}
+    aliases = aliases_by_publisher_id(documents)
     if len(originals) != len(documents):
         raise ValueError("duplicate ALERJ publisher act ID")
     excluded = []
@@ -23,6 +24,15 @@ def catalogue_snapshot(acts, manifest):
             excluded.append({"id": key, "reason": observed["reason"], "source_url": row["url"]})
             continue
         number, year = row["number"], row["year"]
+        if key in aliases:
+            doc = aliases[key]
+            if doc["number"] != number or int(doc["date"][:4]) != year:
+                raise ValueError(f"ALERJ alias identity conflict for {key}")
+            if doc["status"] != observed["status"]:
+                doc.update(status="unknown", catalogue_alias_status_evidence=evidence)
+            excluded.append({"id": key, "reason": "verified_publisher_alias",
+                             "source_url": row["url"], "canonical_id": doc["id"]})
+            continue
         if key in originals:
             doc = originals[key]
             if doc["number"] != number or int(doc["date"][:4]) != year:

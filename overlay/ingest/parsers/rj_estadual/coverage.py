@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 import yaml
 
 from overlay.ingest.core.runner import REPO_ROOT
+from overlay.ingest.parsers.rj_estadual.identity import aliases_by_publisher_id, publisher_id
 from overlay.ingest.parsers.rj_estadual.pagination import enumerate_pages
 from overlay.ingest.parsers.rj_estadual.parser import parse, parse_inventory
 
@@ -61,8 +62,23 @@ def reconcile(catalog, act_archive, manifest, pages):
         if doc.get("metadata_only_reason"):
             row["reason"] = doc["metadata_only_reason"]
         row.update(bucket=doc["availability"], article_count=len(doc["articles"]), act_sha256=doc["capture"]["sha256"])
+    aliases = {}
+    for alias_id, doc in aliases_by_publisher_id(documents).items():
+        if alias_id not in records:
+            continue
+        canonical_id = publisher_id(doc["source_url"])
+        if canonical_id not in records:
+            raise ValueError("ALERJ alias precedes its canonical catalogue record")
+        canonical, alias = records[canonical_id], records[alias_id]
+        if (canonical["number"], canonical["year"]) != (alias["number"], alias["year"]):
+            raise ValueError("ALERJ alias catalogue identity mismatch")
+        if canonical["status"] != alias["status"]:
+            canonical.update(status="unknown", alias_status_conflict=alias["source"])
+        aliases[alias_id] = canonical_id
+        del records[alias_id]
     return {
-        "inventory_count": index["count"], "catalog_complete": index["complete"],
+        "inventory_count": len(records),
+        **({"publisher_record_count": index["count"], "publisher_aliases": aliases} if aliases else {}), "catalog_complete": index["complete"],
         "next_publisher_offset": index["next_start"],
         "buckets": {b: sum(r["bucket"] == b for r in records.values())
                     for b in ("full_text", "metadata_only", "failed")},
