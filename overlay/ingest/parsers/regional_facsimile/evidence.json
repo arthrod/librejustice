@@ -46,6 +46,20 @@
     "metadata_only_reason": "The act incorporates budget tables in Annexes I and II. The complete tables are available in the official PDF.",
     "body_sha256": "a6245e90bd508f7d73dc0cda09c76ca54fb08d83880cc1f605de4f83ce60d5c5"
   },
+  "ES": {
+    "number": "12722",
+    "date": "2025-12-29",
+    "heading": "LEI Nº 12.722",
+    "pages": 7,
+    "page_start": 1,
+    "page_end": 1,
+    "last_line": "Palácio Anchieta, em Vitória, 29 de dezembro de 2025.",
+    "article_count": 2,
+    "skip_lines": [],
+    "extraction_order": "raw",
+    "metadata_only_reason": "Anexo Único replaces Tabela IV of Lei nº 7.001/2001. The fee schedule is available in the official PDF and has not been normalized.",
+    "body_sha256": "2aea1ccea5bae88cd70466a98ed119b36773d0612f5cdbf73680c7809814d6cc"
+  },
   "GO": {
     "number": "22941",
     "date": "2024-08-23",
@@ -57,6 +71,23 @@
     "article_count": 2,
     "skip_lines": [],
     "body_sha256": "9cb472d2efd02e9fcfe319031f52e558134a037dd64efe83b107952131662ebb"
+  },
+  "MT": {
+    "number": "12434",
+    "date": "2024-03-01",
+    "heading": "LEI Nº 12.434, DE 01 DE MARÇO DE 2024.",
+    "pages": 36,
+    "page_start": 2,
+    "page_end": 3,
+    "last_line": "Art. 6º Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 6,
+    "skip_lines": [
+      "GOVERNO DO ESTADO DE MATO GROSSO Secretaria de Estado de Planejamento e Gestão - SEPLAG - Imprensa Oficial - IOMAT Código de Autenticidade: 83c26ce2"
+    ],
+    "extraction_order": "raw",
+    "text_capture": "gazette",
+    "page_header_prefix": "Página 3 01 de Março de 2024 Nº 28.693 Diário Oficial ",
+    "body_sha256": "1633d54a8aa8ad6de9a7aa5ab243f4930811fc7cb77277a493d2c8cb9553e657"
   },
   "PA": {
     "number": "11797",
@@ -70,6 +101,20 @@
     "skip_lines": [],
     "body_sha256": "6a2d27a4d37714925a8dbfb186f69fbf8ed53afc0f0d7f935d66ba9675dbede4"
   },
+  "RR": {
+    "number": "1956",
+    "date": "2024-03-13",
+    "heading": "LEI N9 1.956, DE 13 DE MARÇO DE 2024",
+    "pages": 2,
+    "page_start": 1,
+    "page_end": 1,
+    "last_line": "Art. 3P Esta Lei entra em vigor na data de sua publicação",
+    "article_count": 3,
+    "skip_lines": [],
+    "transcription_sha256": "ba4a9493a0afcdc667459465ff6e4f35a6f12ee4cf5093bf5fb4a2dc5d0ed5a3",
+    "reviewed_transcription": "rr-1956.txt",
+    "body_sha256": "d4fe1e8c6739f0b3872d597c995528f5584275d251ed5570931d072fd2cc8272"
+  },
   "RS": {
     "number": "15149",
     "date": "2018-04-16",
@@ -81,5 +126,18 @@
     "article_count": 2,
     "skip_lines": [],
     "body_sha256": "467e3ffd48f78fc51901b7f9a1189daa07c81f5d77d990f74a48a3c0e92233f6"
+  },
+  "TO": {
+    "number": "1307",
+    "date": "2002-03-22",
+    "heading": "LEI Nº 1.307, DE 22 DE MARÇO DE 2002.",
+    "pages": 18,
+    "page_start": 1,
+    "page_end": 18,
+    "last_line": "Art. 41. Esta Lei entra em vigor na data de sua publicação.",
+    "article_count": 41,
+    "skip_lines": [],
+    "capture_role": "consolidated_text",
+    "body_sha256": "5cd7bca88051982baae89983f7f10800f078ddadbc6ee613a546fd97a2bd7c36"
   }
 }

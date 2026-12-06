@@ -60,20 +60,26 @@ def test_frozen_sample_via_source_entry_point(uf, last_article, tmp_path, capsys
             assert "retroagindo" in doc["articles"][1]["text"]
 
 
+@pytest.mark.parametrize(("uf", "other_uf"), [
+    ("go", "al"), ("es", "mt"), ("mt", "rr"), ("rr", "to"), ("to", "es"),
+])
 @pytest.mark.parametrize("corruption", ["truncated", "other_act"])
-def test_invalid_replay_preserves_published_act(corruption, tmp_path):
-    source = "go_estadual"
+def test_invalid_replay_preserves_published_act(uf, other_uf, corruption, tmp_path, capsys):
+    source = f"{uf}_estadual"
     args = ["--source", source, "--store-dir", str(tmp_path)]
     assert main(args) == 0
     output = tmp_path / f"{source}.jsonl"
     before = output.read_bytes()
-    original = ROOT / SURVEY["go"]["sample"]["path"]
+    capsys.readouterr()
+    original = ROOT / SURVEY[uf]["sample"]["path"]
     if corruption == "truncated":
         raw = tmp_path / original.name
         raw.write_bytes(original.read_bytes()[:-64])
     else:
-        raw = ROOT / SURVEY["al"]["sample"]["path"]
+        raw = ROOT / SURVEY[other_uf]["sample"]["path"]
     assert main([*args, "--raw-input", str(raw)]) != 0
+    errors = json.loads(capsys.readouterr().out)["errors"]
+    assert any("frozen official sample" in error for error in errors)
     assert output.read_bytes() == before
 
 
