@@ -118,6 +118,39 @@ class _ParagraphHTMLParser(HTMLParser):
         return self.paragraphs
 
 
+# Treaty and statute annexes sometimes print the article marker on its own line.
+_ROMAN_HEADING = re.compile(
+    r"(?i:artigo)\s*(?P<number>(?=[MDCLXVI])M{0,3}(?:CM|CD|D?C{0,3})"
+    r"(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))"
+)
+_RULE_HEADING = re.compile(r"(?i:artigo)\s+(\d+):?\s*[-–—]{3,}")
+# Some Senate transcriptions use zero for the article's first word O or Os,
+# or start the statutory repeal formula in lower case. Match only those forms.
+_TRANSCRIBED_START = re.compile(r"(?i:art(?:igo)?)\.?\s*(\d+)\s*[º°]\s+(?:0s?\s+\w|revogam-se\b)")
+
+
+def _federal_article_number(paragraph, allow_quoted):
+    number = FEDERAL.match_article_start(paragraph, allow_quoted=allow_quoted)
+    if number is not None:
+        return number
+    marker = (
+        _ROMAN_HEADING.fullmatch(paragraph)
+        or _RULE_HEADING.fullmatch(paragraph)
+        or _TRANSCRIBED_START.match(paragraph)
+    )
+    return marker[1] if marker else None
+
+
+def _roman_value(number):
+    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+    total = previous = 0
+    for numeral in reversed(number):
+        current = values[numeral]
+        total += -current if current < previous else current
+        previous = current
+    return total
+
+
 def _extract_articles_from_paragraphs(
     paragraphs: list[str],
     *,
@@ -130,7 +163,7 @@ def _extract_articles_from_paragraphs(
     seen_first_article = False
 
     for para in paragraphs:
-        art_num = FEDERAL.match_article_start(para, allow_quoted=allow_quoted)
+        art_num = _federal_article_number(para, allow_quoted)
         if art_num is not None:
             seen_first_article = True
             if current_art is not None:
@@ -184,6 +217,14 @@ def _publication_gaps(html_text, text, articles):
     if not articles:
         return [{"reason": "no_official_articles"}]
     gaps = text_gaps(text)
+    for previous, current in zip(articles, articles[1:]):
+        before, after = previous["number"], current["number"]
+        if _ROMAN_HEADING.fullmatch(previous["text"].splitlines()[0]) and _ROMAN_HEADING.fullmatch(current["text"].splitlines()[0]):
+            if _roman_value(after) > _roman_value(before) + 1:
+                gaps.append({"reason": "incomplete_roman_article_sequence", "before": before, "after": after})
+        elif before.isdecimal() and after.isdecimal() and int(after) > int(before) + 1:
+            if re.search(r"(?m)^Art\.\s+[A-ZÀ-Ý][a-zà-ÿ]*\s+\w", previous["text"]):
+                gaps.append({"reason": "unnumbered_article_in_sequence", "before": before, "after": after})
     if re.search(r"<html\b", html_text, re.I) and not _is_complete_html(html_text):
         gaps.append({"reason": "incomplete_html"})
     if articles[0]["number"] != "1" and re.search(r"republica[çc][ãa]o", html_text, re.I):
@@ -218,6 +259,15 @@ def extract_articles_from_html(html_text: str) -> tuple[str, list[dict[str, Any]
             full_text, articles = q_full_text, q_articles
     if embedded and articles:
         full_text = "\n\n".join(paragraphs)
+    elif articles:
+        # Standalone Câmara editions put the ementa and its editorial notes
+        # between the dated act heading and article one, below the masthead.
+        first = paragraphs.index(articles[0]["text"].splitlines()[0])
+        heading = next((i for i in reversed(range(first))
+                        if _CAMARA_HEADER_RE.fullmatch(paragraphs[i])), None)
+        if heading is not None:
+            preamble = [p for p in paragraphs[heading:first] if not _looks_like_portal_chrome(p)]
+            full_text = "\n\n".join([*preamble, full_text])
     return full_text, articles
 
 
@@ -493,7 +543,7 @@ def _act_commencement(articles, publication_date, doc_type):
     clause = re.fullmatch(
         r"art\.\s*\d+[º°o]?\s*[.\-]?\s*(?:esta lei|este (?:código|decreto)) "
         r"entra(?:rá)? em vigor (?:na data de sua publicação|"
-        r"(?:dentro de |após )(\d{1,3}|cento e oitenta) dias a contar de sua publicação)\.",
+        r"(?:dentro de |após )(\d{1,3}|cento e oitenta) dias a contar de sua publicação)\s*\.",
         clauses[0],
     )
     if not clause:

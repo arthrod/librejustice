@@ -56,3 +56,15 @@ def test_remote_material_is_pinned_for_offline_replay(tmp_path):
     assert ref.exists()
     again = audit(tmp_path, html, "Art. 1.")
     assert first == again
+
+
+def test_missing_schedules_in_signed_budget_act():
+    from overlay.ingest.parsers.federal.annexes import text_gaps
+
+    body = ("Art. 1º Distribua-se conforme indicado no Anexo I;\n"
+            "Art. 2º Dotações indicadas no Anexo II deste decreto.\n"
+            "Art. 3º Aplica-se o Anexo V à Lei nº 7.632, de 1987.\n"
+            "Brasília 3 de março de 1988; 167° da Independência e 100°da República.\n"
+            "JOSÉ SARNEY")
+    assert [g["label"] for g in text_gaps(body)] == ["Anexo II deste decreto", "conforme indicado no Anexo I"]
+    assert not text_gaps(body + "\nANEXO I\nRecursos A 500\nANEXO II\nDotações B 100")

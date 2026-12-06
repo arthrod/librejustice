@@ -6,11 +6,11 @@ from dataclasses import dataclass
 from typing import Any
 
 _FEDERAL_START = re.compile(
-    r"^(?i:art(?:igo)?)\.?\s*"
+    r"^(?i:art(?:igo)?)\.?\s*(?:[-–—]\s*(?=\d+[º°]))?"
     r"(?P<num>(?:[lL](?=\d)|\d)(?:\d{0,2}(?:\.\d{3})+|\d*))"
-    r"(?P<ord>[ºo°])?"
+    r"(?P<ord>\s*[º°]|o)?"
     r"(?P<suffix>(?:-[A-Za-z]+)*)"
-    r"(?P<rest>.*)$"
+    r"(?:\s+(?=\.(?!\d)))?(?P<rest>.*)$"
 )
 _ALESP_START = re.compile(
     r"^(?:Artigo|Art\.?)\s*"
