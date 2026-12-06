@@ -529,6 +529,11 @@ def parse(raw_input, manifest):
             "A ementa identifica a Associação dos Antigos Alunos da Escola de Comunicação da UFRJ. "
             "O art. 1º traz a denominação Associação da Universidade Federal do Rio de Janeiro."
         )
+    if digest == "f692ba2b6ca496ea7ef48552687f5e0259abc1ad51ed4e4f9dc174ab28b2ef8b":
+        doc.update(date_source="publisher_heading", printed_signature_date="1981-07-31",
+                   publisher_edition_note="O cabeçalho e o catálogo indicam 30 de junho de 1981. "
+                                          "A fórmula de promulgação indica 30 de julho e a assinatura, 31 de julho. "
+                                          "A ficha técnica registra publicação em 19 de agosto de 1981.")
     if digest == INVESTMENT_BUDGET_376:
         doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
                    publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
