@@ -70,7 +70,7 @@ def extract(body):
     publisher_status = situation[1].strip() if situation else None
     # The dateline precedes the governor's signature after the last provision.
     dateline = (r'(?:(?:<div\b[^>]*>|<b>|<font\b[^>]*>)\s*)+'
-                r'(?:Rio\s+de\s+Janeiro,\s*(?:em\s+)?\d|Assembl[eé]ia Legislativa do Estado do Rio de Janeiro,\s*(?:em\s+)?\d)')
+                r'(?:Rio\s+de\s+Janeiro,\s*(?:em\s+)?\d|Assembl[eé]ia Legi{1,2}slativa do Estado do Rio de Janeiro,?\s+(?:em\s+)?\d)')
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")

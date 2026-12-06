@@ -219,3 +219,15 @@ def test_noise_law_preserves_added_article_and_amended_threshold():
     assert "cada Município" in articles["9-A"]["text"]
     assert "DAS DISPOSIÇÕES GERAIS" in articles["9-A"]["title_path"]
     assert "6410/2013" in articles["9-A"]["editorial_notes"][0]
+
+
+def test_assembly_dateline_variants_end_the_final_provision():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    acts = {d["number"]: d for d in docs if d["number"] in {"146", "148"}}
+    assert set(acts) == {"146", "148"}
+    for law in acts.values():
+        assert [a["number"] for a in law["articles"]] == ["1", "2"]
+        assert law["articles"][-1]["text"].endswith("revogadas as disposições em contrário.")
+        assert "MOACYR" in law["text"]
