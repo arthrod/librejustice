@@ -142,6 +142,7 @@ def noise_law_articles(content):
 
 LAND_DISCRIMINATION_508 = "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3db968527230"
 HAZARD_PAY_581 = "6112e16f529921aba9153f1491b2148ce5141222a41ef92feada67c926968c17"
+SPECIAL_PENSION_588 = "add29e323dc0d97b2116378f839182e20a5e2e88936f00690d5272229050a2dc"
 PENSION_REVIEW_579 = "48da9c5bb2ce7c641906523dea526388c08ad39c87de9e1865030b2f599bc6fa"
 MILITARY_STAFFING_544 = "ff9d94cc6384d9089f95b091786b8048e5386e48f4cd21b2be5360d62506df98"
 GAZETTE_CORRECTION = re.compile(r"\* (Retificação(?: com acréscimo)? feita no D\.O\. - P\.I, de \d{2}/\d{2}/\d{4}\.)")
@@ -316,6 +317,11 @@ def extract(body):
             '<b><font color="#0000FF" face="Arial">*</font></b><b><font face="Arial"> </font></b><b>',
             '<b>', 1,
         )
+    if digest == SPECIAL_PENSION_588:
+        content = content.replace(
+            '<b><font color="#000080" face="Arial">* </font></b><b><s><font face="Arial">Art. 3º',
+            '<b><s><font face="Arial">Art. 3º', 1,
+        )
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -338,7 +344,7 @@ def extract(body):
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
     # Compare independently against visible line starts. Reject unsupported hierarchy.
-    paragraph_tags = "br|div|p" if digest in {LAND_DISCRIMINATION_508, MILITARY_STAFFING_544, PENSION_REVIEW_579, HAZARD_PAY_581} else "br|div"
+    paragraph_tags = "br|div|p" if digest in {LAND_DISCRIMINATION_508, MILITARY_STAFFING_544, PENSION_REVIEW_579, HAZARD_PAY_581, SPECIAL_PENSION_588} else "br|div"
     parts = re.split(rf"(</ul\s*>|<(?:{paragraph_tags})\b[^>]*>)", content, flags=re.I)
     lines = []
     visible = []
@@ -524,6 +530,12 @@ def extract(body):
             raise ValueError("missing amendment attribution in ALERJ Law 491")
         fourth.update(text=wording.replace(" * Parágrafo Único", " Parágrafo Único"),
                       editorial_notes=["Alterações feitas" + note])
+    if digest == SPECIAL_PENSION_588:
+        third = articles[2]
+        note = "Revogado pelo art.1º da Lei 1592/89"
+        if not third["text"].endswith(note):
+            raise ValueError("missing repeal attribution in ALERJ Law 588")
+        third.update(text="Art. 3º - (Revogado)", editorial_notes=[note])
     if digest == MUNICIPAL_SEATS_541:
         second = articles[1]
         note = "Artigo revogado pelo artigo 1º da Lei 561"
@@ -872,7 +884,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
@@ -927,6 +939,8 @@ def parse(raw_input, manifest):
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
         if not doc["consolidated"]:
             doc.update(publication_clause(doc["articles"], publication))
+    if digest == SPECIAL_PENSION_588:
+        doc.update(commencement_date="1982-10-22", retroactive_effects_from="1975-07-17")
     label = doc["status"]
     doc["status"] = verified(label)
     if label:
