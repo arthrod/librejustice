@@ -11,7 +11,6 @@ import subprocess
 import tempfile
 import time
 from urllib.parse import urlencode
-from urllib.request import urlopen
 from uuid import uuid4
 
 from overlay.release.gate import packet
@@ -61,12 +60,12 @@ def exercise(image, pg_image, root, *, repository=ROOT):
     cli("docker", "network", "create", "--internal", edge)
     generations = []
     try:
-        cli("docker", "run", "-d", "--name", edge, "--network", edge, "-p", "127.0.0.1::8300",
+        cli("docker", "run", "-d", "--name", edge, "--network", edge,
             "caddy:2.11.4-alpine", "caddy", "run", "--resume", "--config", "/etc/caddy/Caddyfile")
-        address = "http://" + cli("docker", "port", edge, "8300/tcp")
+        address = "http://127.0.0.1:8300"
         def search(term):
-            with urlopen(address + "/internal/search-textes?" + urlencode({"query": term}), timeout=15) as response:
-                return json.load(response)["total"]
+            url = address + "/internal/search-textes?" + urlencode({"query": term})
+            return json.loads(cli("docker", "exec", edge, "wget", "-qO-", url))["total"]
 
         def start(label, terms, approvals, *, wait=True):
             name = prefix + "-" + label
