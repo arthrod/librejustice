@@ -94,3 +94,18 @@ python3 -m overlay.eval.real_reader --web jl-682-x6-reader --mode auto > auto.js
 - The host ran llama.cpp b11277 (`eae11d221`) on Apple M5 Pro Metal with all 29 layers offloaded. The existing Qwen3-Embedding-0.6B F16 GGUF matched the repository's pinned SHA-256 `421a27e58d165478cc7acb984a688c2aa41404968b0203e7cd743ece44c54340` for publisher revision `370f27d7550e0def9b39c1f16d3fbaa13aa67728`. It used last-token pooling, one slot, three threads and a 4,096-token context. [Model pin](../docker/fetch-embedding-model) · [Query service configuration](../docker/embed.yml)
 - The model listened on host loopback. A dedicated Docker relay with no published ports served `http://jl-682-query:8080/v1/embeddings`. Both `JL_QUERY_EMBED_URL` and the native reader's `LIBREJUSTICE_EMBED_URL` pointed there, with `LIBREJUSTICE_EMBED_BACKEND=openai-http`. The private network probe returned 1,024 finite values in 85 ms. Its float32 little-endian vector digest matched the host probe (`52771ed7aa87a1f9671192c5fcd87f8d0ad582d9aed7f853191a21eb193c9d29`). A separate probe from the reader itself returned 1,024 values with L2 norm 1.000000013.
 - The unmodified reader enforced its five-second embedding timeout. The baseline HTTP client retained its 35-second deadline. Each mode submitted each question once. A successful auto response records the reader's own `queryMode`; a hybrid response alone does not attribute any individual article to the vector search.
+
+## Native Metal query embeddings
+
+The additional [37-query automatic-mode run](x6-metal-auto-65468.json) used the native macOS ARM64 llama-server b11277 with the query endpoint reached from the reader through Docker. All 37 queries, their order, the expected UIDs and slugs, the catalogue counts and the before/after catalogue fingerprints matched the earlier comparison.
+
+| Measurement | Earlier automatic run | Metal automatic run |
+| --- | ---: | ---: |
+| Positive questions with the expected act in the first five article hits | 3/9 | 6/9 |
+| Paraphrases with the expected act in the first five | 2/4 | 3/4 |
+| Responses reporting hybrid mode | 26/37 | 37/37 |
+| Client errors | 4 | 0 |
+| Median client time | 6.116 s | 1.420 s |
+| 95th percentile client time | 35.204 s | 8.013 s |
+
+Both absent-act controls returned results. The 26 missing-state queries still address jurisdictions outside the evaluation database. The two runs occurred at different times on a shared host, so this comparison measures the observed reader behavior under each configuration. It cannot isolate the contribution of the embedding backend to ranking or latency.
