@@ -68,9 +68,25 @@ def repeal_notice_only(text, ementa):
     lines = {subject_key(line) for line in text.splitlines()} - {"", subject_key(ementa)}
     notice = re.compile(r"^(?:norma )?revogad[oa]\b")
     return any(notice.match(line) for line in lines) and all(
-        notice.match(line) or line.startswith(("ultima atualizacao ", "atualizado ate ", "atualizada ate "))
+        notice.match(line) or line.startswith(("ultima atualizacao ", "atualizado ate ", "atualizada ate ",
+                                                "projeto de lei n ", "projeto de lei no ",
+                                                "projeto de resolucao n ", "projeto de resolucao no "))
         for line in lines
     )
+
+
+def historical_provisions(text):
+    for line in text.splitlines():
+        if (re.match(r"^\s*art(?:igo)?\.?\s*(?:\d+[ºªo]?|[uú]nico)\b", line, re.I)
+                and len(line.split()) >= 8):
+            return True
+    # Assembly orders often consist of an issuer and an unnumbered decision.
+    decision = re.search(
+        r"(?:mesa|presidente) da assembleia legislativa do estado de sao paulo"
+        r"\b.{0,2500}?\b(?:resolve|decide|designa|nomeia|promulga)\b(.*)",
+        subject_key(text),
+    )
+    return bool(decision and len(decision[1].split()) >= 12)
 
 
 def text_hash(text):
@@ -95,8 +111,8 @@ def edition_views(parsed, raw, url, ementa, frozen_role, has_baseline):
     if notice_only:
         # An annotated historical page can retain a complete repealed text in
         # its markup. Require an identified edition and actual statutory wording.
-        article = re.search(r"^\s*art(?:igo)?\.?\s*(?:\d+|[uú]nico)\b", documentary, re.I | re.M)
-        if not companion or not article or (has_baseline and frozen_role != "original_text"):
+        if (not companion or not historical_provisions(documentary)
+                or (has_baseline and frozen_role != "original_text")):
             raise ValueError("publisher_repeal_notice_only")
         return dict(fresh_text=documentary, comparison_view="historical_documentary_text",
                     alternate_text=text, alternate_view="publisher_repeal_notice",
@@ -143,7 +159,8 @@ def compare_body(frozen, body, *, url, content_type, catalogue=None):
         ) or ""
         complement = (catalogue.get("complement") or "").strip()
         signed_number = doc["number"]
-        if signed_number != "0" and re.fullmatch("[A-Za-z]+", complement) and signed_number == (catalogue.get("number") or "").replace(".", ""):
+        catalogue_number = (catalogue.get("number") or "").replace(".", "")
+        if signed_number != "0" and signed_number == catalogue_number and re.fullmatch("[A-Za-z]+", complement):
             signed_number += "-" + complement
         parsed = normalize(
             identity, body, url, raw_sha, None, defer_pdf_ocr=False, catalog_number=signed_number,
@@ -172,8 +189,9 @@ def compare_body(frozen, body, *, url, content_type, catalogue=None):
     fresh = canonical(text)
     fresh_role = parsed["capture"]["role"]
     result.update(
-        fresh_capture_role=fresh_role, frozen_capture_role=frozen_role, fresh_text=text,
-        extraction_method=parsed["extraction_method"], fresh_normalized_sha256=hashlib.sha256(fresh.encode()).hexdigest(),
+        fresh_capture_role=fresh_role, frozen_capture_role=frozen_role,
+        extraction_method=parsed["extraction_method"],
+        fresh_normalized_sha256=hashlib.sha256(fresh.encode()).hexdigest(),
     )
     if not stored:
         return {**result, "status": "missing_frozen_text", "reason": "frozen_act_lacks_full_text"}
@@ -185,7 +203,7 @@ def compare_body(frozen, body, *, url, content_type, catalogue=None):
     if raw_sha == result["frozen_capture_sha256"]:
         reason = "same_capture_different_extraction"
     elif frozen_role in {"original_text", "consolidated_text"} and fresh_role != frozen_role:
-        reason = "different_capture_and_edition"
+        reason = "different_capture_and_role_labels"
     elif result["frozen_capture_sha256"]:
         reason = "different_capture_and_text"
     else:
