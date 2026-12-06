@@ -24,9 +24,22 @@ pub struct ReaderScope {
     addressed: Memo<Option<String>>,
     cookie_read: RwSignal<bool>,
     lang: Lang,
+    decision_stats: Option<Signal<Option<lj_dtos::CorpusStatsResponse>>>,
 }
 
 impl ReaderScope {
+    pub fn prioritizes_laws(self) -> bool {
+        lj_dtos::BRAZIL_OVERLAY && self.code() == "br"
+    }
+
+    /// On the Brazilian landing, offer judicial search once the corpus has decisions.
+    pub fn shows_decisions(self) -> bool {
+        !self.prioritizes_laws()
+            || self.decision_stats.is_some_and(|stats| {
+                stats.with(|value| value.as_ref().is_some_and(|s| s.decisions_count > 0))
+            })
+    }
+
     /// The jurisdiction the reader reads under, a lower-case code.
     pub fn code(self) -> String {
         self.addressed().unwrap_or_else(|| self.chosen.get())
@@ -192,6 +205,7 @@ pub fn provide_reader_scope() {
             .with(|p| addressed_code(p).map(str::to_string))
     });
     let scope = ReaderScope {
+        decision_stats: lj_dtos::BRAZIL_OVERLAY.then(crate::components::search::corpus_stats),
         chosen: RwSignal::new(DEFAULT_CODE.to_string()),
         known: RwSignal::new(None),
         addressed,
