@@ -358,7 +358,7 @@
     "uf": "RJ",
     "publisher": "Assembleia Legislativa do Rio de Janeiro",
     "legislature_host": "www.alerj.rj.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.alerj.rj.gov.br/",
@@ -367,13 +367,50 @@
       }
     ],
     "enumeration": null,
-    "text_format": null,
+    "text_format": "HTML (Lotus Notes)",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 10.387, de 23 de maio de 2024",
+      "publisher": "Assembleia Legislativa do Estado do Rio de Janeiro",
+      "url": "https://alerjln1.alerj.rj.gov.br/contlei.nsf/c8aa0900025feef6032564ec0060dfff/b9743798cdbd663203258b2b00639e8e",
+      "record_url": "https://alerjln1.alerj.rj.gov.br/contlei.nsf/c8aa0900025feef6032564ec0060dfff/b9743798cdbd663203258b2b00639e8e",
+      "path": "overlay/fixtures/raw/rj_estadual/lei_10387_2024.html.gz",
+      "fetched_at": "2026-12-06T04:33:48.009523+00:00",
+      "sha256": "070acaa0d8ce620ee8855cf90fed4cccf54868ec0b78bdc7b83db150f172d667"
+    },
+    "inventory_note": "The Assembly identifies its legislative database as covering March 1975 onward. A statewide year/type snapshot has not yet been frozen.",
+    "enumeration_documentation": "https://www.alerj.rj.gov.br/Alerj/Biblioteca",
+    "partial_inventory": {
+      "scope": "First 15 records in ALERJ ordinary laws, sorted by ascending number",
+      "year": 1975,
+      "type": "lei",
+      "count": 15,
+      "act_ids": [
+        "15c3bc18b848fc4b032565aa00751e6e",
+        "1fb751b492836e18032565ae006619e2",
+        "39678cadb4740d8a032565aa0077d08a",
+        "3f71ed2a40c15481032565aa0074ca36",
+        "41ba45caa287fd37032565aa007465b1",
+        "580ffe6b646da25f032565ae0064d7f4",
+        "5f4eedfad9bd2ba0032565ae0065600f",
+        "6b0f8f57a523886d032565aa007496af",
+        "99c5dfbca0b119d383257e68007a0959",
+        "ad01bfcdcc9f1c83032565aa0077f9ec",
+        "bbb27d2931f0fb6b032565aa00737f51",
+        "c25002129cd663d10325660a00004ff5",
+        "d82d0de806ef8f68032565aa0077792d",
+        "e32994cf4e2a9585032565ae0063d2f3",
+        "f63f8ef885b7ba54032565ca0080435c"
+      ],
+      "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=2&url=L0NPTlRMRUkuTlNGL0xlaU9yZEludD9PcGVuRm9ybSZDb3VudD0xNSZSZXNvcnRBc2NlbmRpbmc9MA%3D%3D",
+      "path": "overlay/fixtures/raw/rj_estadual/ordinary_laws_page_1.html.gz",
+      "sha256": "11b61cb5fec1d8202f9e53f3de73e0c5ed190d15cd57d3d7b22ccaed469658a3",
+      "fetched_at": "2026-12-06T04:35:02.399698+00:00"
+    }
   },
   {
     "uf": "RN",
