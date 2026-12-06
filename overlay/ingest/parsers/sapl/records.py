@@ -168,7 +168,10 @@ def normalize_record(uf, row, page, page_sha256, manifest, *, include_acquisitio
         entry = json.loads((root / "transcriptions.json").read_bytes())[str(identity)]
         pdf = root / f"{identity}.pdf"
         url = entry["url"]
-        if (str(number), act_date, row.get("texto_integral")) == (entry["number"], entry["date"], url.replace("https:", "http:", 1)):
+        publisher_url = row.get("texto_integral")
+        matches_act = (str(number), act_date, year, row.get("tipo")) == (
+            entry["number"], entry["date"], int(entry["date"][:4]), 1)
+        if matches_act and publisher_url in (url, url.replace("https:", "http:", 1)):
             digest = sha256(pdf.read_bytes()).hexdigest()
             if digest != entry["sha256"]:
                 raise ValueError("Amazonas facsimile digest mismatch")
