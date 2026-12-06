@@ -33,3 +33,20 @@ def test_six_archived_acts_preserve_single_article_lists_and_unnumbered_repeal()
     assert "Revogadas as disposições em contrario." not in results["138521"][1][-1]["text"]
     assert "trinta réis por quinze kilos de café" in results["138283"][1][1]["text"]
     assert "Maria Ramos Gonzales" in results["72366"][1][0]["text"]
+
+
+def test_formal_sample_texts_preserve_source_quirks_and_operative_boundaries():
+    import json
+
+    root = Path(__file__).resolve().parents[3]
+    evidence = json.loads((root / "overlay/inventories/sp_estadual/q2-formal-six-evidence.json").read_bytes())
+    results = {
+        e["id_norma"]: extract(gzip.decompress((root / e["capture"]["path"]).read_bytes()), e)
+        for e in evidence
+    }
+    assert len(results) == 6
+    assert "Parágrafo único" in results["29414"][1][1]["text"]
+    assert results["64075"][0].startswith("LEI N. 3.119")
+    assert results["64417"][1][0]["number"] == "único"
+    assert "§ 2.º" in results["64521"][1][1]["text"]
+    assert "6 de Janeiro de 1922" in results["66097"][0]

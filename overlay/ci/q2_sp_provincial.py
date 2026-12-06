@@ -14,7 +14,7 @@ from overlay.ci.state_recovery_coverage import audit_candidate
 from overlay.ingest.parsers.sp_estadual.normalize import ActBody, decode_html
 
 EVIDENCE = ROOT / "overlay/inventories/sp_estadual/q2-139049-evidence.json"
-ARTICLE = re.compile(r"^Art(?:\.|igo) (?:(\d+)\.?[º°]?\s*-|(único)\.)")
+ARTICLE = re.compile(r"^Art(?:\.|igo) (?:(\d+)\.?[º°]?\s*-|([úu]nico)\.)")
 
 
 def extract(raw, evidence=None):
@@ -26,6 +26,8 @@ def extract(raw, evidence=None):
             or " ".join("".join(act.heading).split()) != evidence["heading"]):
         raise ValueError("Unexpected reviewed law heading or source structure")
     lines = [" ".join(line.split()) for line in "".join(act.body).splitlines() if line.strip()]
+    if evidence.get("body_heading") and (not lines or lines[0] != evidence["body_heading"]):
+        raise ValueError("Unexpected heading in the reviewed law body")
     closure = next((i for i, line in enumerate(lines) if line.startswith(evidence["closure_prefix"])), None)
     if closure is None:
         raise ValueError("Missing reviewed enactment closure")
@@ -36,8 +38,8 @@ def extract(raw, evidence=None):
     continuation = evidence.get("continuation_prefix")
     for line in lines[:closure]:
         if marker := ARTICLE.match(line):
-            articles.append({"number": marker[1] or marker[2], "text": line, "history": "unavailable"})
-        elif articles and (line.startswith("§ ") or (continuation and line.startswith(continuation))):
+            articles.append({"number": marker[1] or "único", "text": line, "history": "unavailable"})
+        elif articles and (line.startswith(("§ ", "Parágrafo único -")) or (continuation and line.startswith(continuation))):
             articles[-1]["text"] += "\n" + line
         elif articles and line != evidence.get("unnumbered_tail"):
             raise ValueError("Unclassified operative paragraph in reviewed edition")
