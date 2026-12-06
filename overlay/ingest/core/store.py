@@ -94,6 +94,10 @@ class JsonlStore:
         Returns one of: 'new', 'duplicate', or 'updated'.
         """
         doc_id = str(doc["id"])
+        existing = self._records.get(doc_id)
+        if (existing and existing.get("availability") == "full_text"
+                and doc.get("availability") == "metadata_only"):
+            return "duplicate"
         digest = content_digest(doc)
         discovery = doc.get("discovery") or {}
         alias = discovery.get("id")
