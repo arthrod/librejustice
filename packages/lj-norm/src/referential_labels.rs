@@ -13,6 +13,9 @@
 //!
 //! `None` = valeur inconnue du mapping, l'appelant retombe sur la valeur brute.
 
+#[path = "../../../overlay/config/reader_sources.rs"]
+mod brazilian_sources;
+
 /// Nom FR d'une juridiction du référentiel (code ISO alpha-2, `EU`, `INTL`).
 pub fn jurisdiction_label(code: &str) -> Option<&'static str> {
     Some(match code {
@@ -203,6 +206,9 @@ pub fn nature_label(nature: &str) -> Option<&'static str> {
 /// Libellé FR d'un diffuseur à jeton court (`legal_article.source`). Les
 /// domaines (fedlex, legilux, sgg-mali.ml…) restent leur propre libellé.
 pub fn source_label(source: &str) -> Option<&'static str> {
+    if let Some(label) = brazilian_sources::label(source) {
+        return Some(label);
+    }
     Some(match source {
         "legifrance" => "Légifrance",
         "bofip" => "BOFiP (DGFiP)",
@@ -448,6 +454,14 @@ mod tests {
         assert_eq!(jurisdiction_label("EU"), Some("Union européenne"));
         assert_eq!(jurisdiction_label("INTL"), Some("International"));
         assert_eq!(jurisdiction_label("ZZ"), None);
+    }
+
+    #[test]
+    fn brazilian_source_labels_identify_publishers() {
+        assert_eq!(source_label("sp_estadual"), Some("Assembleia Legislativa do Estado de São Paulo"));
+        assert_eq!(source_label("federal"), Some("Legislação federal"));
+        assert_eq!(source_label("sp_municipal"), Some("Prefeitura de São Paulo"));
+        assert_eq!(source_label("cvm"), Some("Comissão de Valores Mobiliários"));
     }
 
     #[test]

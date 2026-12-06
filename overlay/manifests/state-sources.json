@@ -50,31 +50,88 @@
     "uf": "AM",
     "publisher": "Assembleia Legislativa do Amazonas",
     "legislature_host": "www.aleam.gov.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "url": "https://sapl.al.am.leg.br/robots.txt",
+        "http_status": 200,
+        "bytes": 19871,
+        "observed_at": "2026-12-06T04:37:28+00:00"
+      },
+      {
+        "url": "https://sapl.al.am.leg.br/norma/pesquisar?salvar=Pesquisar",
+        "http_status": 200,
+        "bytes": 61105,
+        "observed_at": "2026-12-06T04:38:32+00:00"
+      },
+      {
+        "url": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15281/8637.pdf",
+        "http_status": 200,
+        "bytes": 298079,
+        "observed_at": "2026-12-06T04:39:46+00:00"
+      }
+    ],
+    "enumeration": "https://sapl.al.am.leg.br/norma/pesquisar?salvar=Pesquisar",
+    "text_format": "application/pdf",
     "compiled_text": null,
-    "revocation_evidence": null,
-    "access_terms": null,
-    "count": null,
-    "count_source": null,
-    "sample": null
+    "revocation_evidence": "SAPL labels this record as having no subsequent changes.",
+    "access_terms": "Footer names Creative Commons 4.0 and share-alike but links to CC BY 4.0. Exact grant unresolved. robots.txt requests a 60-second crawl delay.",
+    "count": 15044,
+    "count_source": "overlay/fixtures/raw/am_estadual_e1/search-page.html.gz",
+    "sample": {
+      "title": "Lei Ordinária nº 8.637",
+      "law_date": "2026-11-30",
+      "record_url": "https://sapl.al.am.leg.br/norma/15281?display",
+      "url": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15281/8637.pdf",
+      "fetched_at": "2026-12-06T04:39:46+00:00",
+      "path": "overlay/fixtures/raw/am_estadual_e1/lei_8637_2026.pdf",
+      "sha256": "a57b4eb1c7f28463ec71fd7072d1efe544a7f9b873f992811165c6cd4b387939"
+    },
+    "inventory_scope": "Paginated SAPL search across norm types. The unfiltered response reports 15,044 norms."
   },
   {
     "uf": "AP",
     "publisher": "Assembleia Legislativa do Amapá",
     "legislature_host": "al.ap.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
-    "compiled_text": null,
-    "revocation_evidence": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "url": "https://elegis.al.ap.leg.br/robots.txt",
+        "http_status": 200,
+        "bytes": 24,
+        "observed_at": "2026-12-06T04:37:28+00:00"
+      },
+      {
+        "url": "https://elegis.al.ap.leg.br/portal/legislacao/290",
+        "http_status": 200,
+        "bytes": 451585,
+        "observed_at": "2026-12-06T04:37:34+00:00"
+      },
+      {
+        "url": "https://elegis.al.ap.leg.br/portal/legislacao",
+        "http_status": 200,
+        "bytes": 58532,
+        "observed_at": "2026-12-06T04:37:44+00:00"
+      }
+    ],
+    "enumeration": "https://elegis.al.ap.leg.br/portal/legislacao",
+    "text_format": "text/html",
+    "compiled_text": "overlay/fixtures/raw/ap_estadual_e1/lei_0066_1993.html",
+    "revocation_evidence": "Article-level repeal and amendment notes in the consolidated text, including citations to Laws 0129/1993 and 0420/1998.",
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei Ordinária nº 0066",
+      "law_date": "1993-05-03",
+      "record_url": "https://elegis.al.ap.leg.br/portal/legislacao/290",
+      "url": "https://elegis.al.ap.leg.br/portal/legislacao/290",
+      "fetched_at": "2026-12-06T04:37:34+00:00",
+      "path": "overlay/fixtures/raw/ap_estadual_e1/lei_0066_1993.html",
+      "sha256": "f174fbe32c5187190870ecd087a8bf22f13a94aee94392d64d34eefd34e27768",
+      "publication_date": "1993-05-13"
+    },
+    "inventory_scope": "Paginated eLegis search by legislation type and year, with gazette and full-text links."
   },
   {
     "uf": "BA",
@@ -133,7 +190,7 @@
     "uf": "DF",
     "publisher": "Câmara Legislativa do Distrito Federal",
     "legislature_host": "www.cl.df.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.sinj.df.gov.br/sinj/",
@@ -141,14 +198,27 @@
         "bytes": 75406
       }
     ],
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://www.sinj.df.gov.br/sinj/default.aspx",
+    "text_format": "text/html",
     "compiled_text": null,
-    "revocation_evidence": null,
+    "revocation_evidence": "Article 4 of the sample names the repealed provisions.",
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 7.586, de 2024-11-28",
+      "law_date": "2024-11-28",
+      "publication_date": "2024-11-29",
+      "record_url": "https://www.sinj.df.gov.br/sinj/Norma/43755320e8774e288dbdc2b93e55cffd/Lei_7586_2024.html",
+      "url": "https://www.sinj.df.gov.br/sinj/Norma/43755320e8774e288dbdc2b93e55cffd/Lei_7586_2024.html",
+      "path": "overlay/fixtures/raw/df_estadual/lei-7586-2024.html",
+      "fetched_at": "2026-12-06T04:37:38.255159+00:00",
+      "sha256": "90c2ca157e5cb029b5b08735220857c62fe392113418f7bb6eb9d2db6f5ab554"
+    },
+    "legislation_publisher": "Sistema Integrado de Normas Jurídicas do Distrito Federal (SINJ-DF)",
+    "scope": "Advanced search for executive and legislative laws, portarias, decrees and other acts.",
+    "publication_evidence": "Republished after correction of final wording in DODF 217 on 2026-11-24. The HTML cites both gazette publications and disclaims substitution. Article 4 identifies provisions of Lei 4.949/2012 repealed by this act.",
+    "scope_source": "https://www2.tc.df.gov.br/consultas-e-servicos/legislacao/legislacao-do-df-sinj/"
   },
   {
     "uf": "ES",
@@ -176,7 +246,7 @@
     "uf": "GO",
     "publisher": "Assembleia Legislativa de Goiás",
     "legislature_host": "portal.al.go.leg.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://legisla.casacivil.go.gov.br/",
@@ -184,14 +254,26 @@
         "bytes": 1164
       }
     ],
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://legisla.casacivil.go.gov.br/pesquisa_legislacao",
+    "text_format": "application/pdf",
     "compiled_text": null,
-    "revocation_evidence": null,
+    "revocation_evidence": "Article 1 of the sample identifies the repealed provisions. Search results have a situação field.",
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 22.941, de 2024-08-23",
+      "law_date": "2024-08-23",
+      "publication_date": "2024-08-26",
+      "record_url": "https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/109402/pdf",
+      "url": "https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/109402/pdf",
+      "path": "overlay/fixtures/raw/go_estadual/lei-22941-2024.pdf",
+      "fetched_at": "2026-12-06T04:37:59.998386+00:00",
+      "sha256": "c42f29877ef7e144ff98bbb4146ae93d146c6ca4d33e07ee1394140621812ca1"
+    },
+    "legislation_publisher": "Secretaria de Estado da Casa Civil de Goiás (Legisla Goiás)",
+    "scope": "Advanced search covers legal and subordinate executive acts, with gazette, date and situação columns.",
+    "publication_evidence": "Article 1 expressly repeals provisions of Lei 21.792/2023. The PDF names the governor and identifies the Diário Oficial publication as authoritative."
   },
   {
     "uf": "MA",
@@ -269,46 +351,116 @@
     "uf": "MS",
     "publisher": "Assembleia Legislativa de Mato Grosso do Sul",
     "legislature_host": "www.al.ms.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf",
+    "text_format": "text/html",
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 6.278, de 2024-07-16",
+      "law_date": "2024-07-16",
+      "publication_date": "2024-07-17",
+      "record_url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/4693f97af1a2d6b704258b5d006e0093",
+      "url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/4693f97af1a2d6b704258b5d006e0093",
+      "path": "overlay/fixtures/raw/ms_estadual/lei-6278-2024.html",
+      "fetched_at": "2026-12-06T04:37:38.988171+00:00",
+      "sha256": "1c1d9a7c97d4528ee7a72db1e8363f07c4b956e1890cab392a5fe81bf0ce90ba"
+    },
+    "legislation_publisher": "Governo de Mato Grosso do Sul (Legislação Governadoria)",
+    "scope": "Domino database exposes a search form and expandable subject views for state legislation.",
+    "publication_evidence": "Assembly-promulgated statute of legislative employees. The HTML identifies Diário Oficial 11.558, extra edition, pp. 2–61, and reserves legal effect to gazette publication."
   },
   {
     "uf": "MT",
     "publisher": "Assembleia Legislativa de Mato Grosso",
     "legislature_host": "www.al.mt.gov.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://www.al.mt.gov.br/norma-juridica/urn%3Alex%3Abr%3Bmato.grosso%3Aestadual%3Alei.ordinaria%3A2024-03-01%3B12434/gerar-pdf-redacao",
+        "http_status": 302,
+        "bytes": 176
+      }
+    ],
+    "enumeration": "https://www.al.mt.gov.br/norma-juridica",
     "text_format": null,
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "legislation_publisher": "Assembleia Legislativa do Estado de Mato Grosso",
+    "scope": "Assembly legal-norm search and per-law PDF identified by legislative URN. The Assembly service charter describes publication and compilation.",
+    "access_obstacle": {
+      "observed_on": "2026-12-06",
+      "reason": "Law PDF request returned a redirect to /challenge. Stopped before following it.",
+      "response_path": "overlay/fixtures/raw/mt_estadual/challenge-redirect.html",
+      "sha256": "18220b036835f2034c375b742175dfd9655c48d4e0bb77afa23e79d7adc37deb"
+    },
+    "scope_source": "https://www.al.mt.gov.br/build/arquivos/institucional/carta-de-servicos-ao-cidadao-2024.pdf#page=106"
   },
   {
     "uf": "PA",
     "publisher": "Assembleia Legislativa do Pará",
     "legislature_host": "alepa.pa.gov.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "url": "https://www.sistemas.pa.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:37:47+00:00",
+        "error": "curl: (28) Connection timed out after 20005 milliseconds"
+      },
+      {
+        "url": "https://bancodeleis.alepa.pa.gov.br/robots.txt",
+        "http_status": 404,
+        "bytes": 290,
+        "observed_at": "2026-12-06T04:38:01+00:00"
+      },
+      {
+        "url": "https://bancodeleis.alepa.pa.gov.br/",
+        "http_status": 200,
+        "bytes": 44676,
+        "observed_at": "2026-12-06T04:38:05+00:00"
+      },
+      {
+        "url": "https://bancodeleis.alepa.pa.gov.br/arquivos/lei_20261125155843_efb3258a.pdf",
+        "http_status": 200,
+        "bytes": 296821,
+        "observed_at": "2026-12-06T04:38:20+00:00"
+      },
+      {
+        "url": "https://bancodeleis.alepa.pa.gov.br/api.php",
+        "http_status": 200,
+        "bytes": 11890,
+        "observed_at": "2026-12-06T04:38:45+00:00"
+      }
+    ],
+    "enumeration": "https://bancodeleis.alepa.pa.gov.br/",
+    "text_format": "application/pdf",
     "compiled_text": null,
-    "revocation_evidence": null,
-    "access_terms": null,
-    "count": null,
-    "count_source": null,
-    "sample": null
+    "revocation_evidence": "The PDF cites DOE 36.851, extra edition, and defers to its published text. Legal force and subsequent amendments unresolved.",
+    "access_terms": "API instructions permit automated filtered queries, discourage rapid repeats and request minimal local storage. Footer reserves rights. Bulk redistribution terms unresolved.",
+    "count": 30515,
+    "count_source": "overlay/fixtures/raw/pa_estadual_e1/search-page.html.gz",
+    "sample": {
+      "title": "Lei Ordinária nº 11.797",
+      "law_date": "2026-11-24",
+      "record_url": "https://bancodeleis.alepa.pa.gov.br/",
+      "url": "https://bancodeleis.alepa.pa.gov.br/arquivos/lei_20261125155843_efb3258a.pdf",
+      "fetched_at": "2026-12-06T04:38:20+00:00",
+      "path": "overlay/fixtures/raw/pa_estadual_e1/lei_11797_2026.pdf",
+      "sha256": "1be9cb7ace0050c5e496d707aec543926de81d726bf005e3799f6b443370ee64",
+      "publication_date": "2026-11-24"
+    },
+    "inventory_scope": "Banco de Leis reports 30,515 records across act types. Search by number, year, type and subject. JSON API documents active records only, up to 50 per call.",
+    "api_documentation": "https://bancodeleis.alepa.pa.gov.br/api.php"
   },
   {
     "uf": "PB",
@@ -389,7 +541,29 @@
       "fetched_at": "2026-12-06T04:34:59.840133+00:00",
       "sha256": "896d0fb8c36404cd6e92268742739bfbd8a9c2d34e7d8d6bf5cae187fcb5eee7"
     },
-    "inventory_note": "The state system provides public browse-by-type and year routes. A complete statewide inventory and year/type counts have not yet been verified."
+    "inventory_note": "The state system provides public browse-by-type and year routes. A complete statewide inventory and year/type counts have not yet been verified.",
+    "partial_inventory": {
+      "scope": "Sistema Estadual de Legislação — ordinary laws in the publisher’s 2024 year bucket",
+      "type": "lei",
+      "year": 2024,
+      "count": 415,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2024&isPaginado=false",
+      "method": "POST",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "path": "overlay/fixtures/raw/pr_estadual/leis_2024.html.gz",
+      "sha256": "f28f33fc66e173ed4d50533734262c5726e42f14b0ac1c3cdf7543bc376aaae5",
+      "fetched_at": "2026-12-06T04:39:13.949130+00:00"
+    }
   },
   {
     "uf": "RJ",
@@ -492,16 +666,26 @@
     "uf": "RR",
     "publisher": "Assembleia Legislativa de Roraima",
     "legislature_host": "al.rr.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://sapl.al.rr.leg.br/robots.txt",
+        "http_status": 403,
+        "bytes": 199,
+        "observed_at": "2026-12-06T04:37:30+00:00"
+      }
+    ],
+    "enumeration": "https://al.rr.leg.br/categoria/leis-ordinarias/",
     "text_format": null,
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "inventory_scope": "Indexed Assembly ordinary-law archive. The Assembly also identifies SAPL as its state legislation search. Direct SAPL robots request returned HTTP 403. Stopped before the PDF.",
+    "candidate_law_url": "https://sapl.al.rr.leg.br/media/sapl/public/normajuridica/2024/4703/lei_2.050.pdf",
+    "probe_fixture": "overlay/fixtures/raw/rr_estadual_e1/access.json"
   },
   {
     "uf": "RS",
@@ -539,7 +723,7 @@
     "uf": "SC",
     "publisher": "Assembleia Legislativa de Santa Catarina",
     "legislature_host": "www.alesc.sc.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://leis.alesc.sc.gov.br/",
@@ -547,14 +731,28 @@
         "bytes": 82818
       }
     ],
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://leis.alesc.sc.gov.br/legislativo",
+    "text_format": "text/html",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "ALESC describes unrestricted public consultation. Bulk access and reuse conditions are unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 18.969, de 2024-07-08",
+      "law_date": "2024-07-08",
+      "publication_date": "2024-07-09",
+      "record_url": "https://leis.alesc.sc.gov.br/ato-normativo/22475",
+      "url": "https://leis.alesc.sc.gov.br/ato-normativo/22475",
+      "path": "overlay/fixtures/raw/sc_estadual/lei-18969-2024.html",
+      "fetched_at": "2026-12-06T04:38:17.561832+00:00",
+      "sha256": "cefe1187aad7e6341b13f027a7c8d2d7e1e14a3880ad8eeacef9e652cb38b898"
+    },
+    "legislation_publisher": "Assembleia Legislativa de Santa Catarina (ALESC/GCAN)",
+    "scope": "Search lists mixed legislative acts. The 2024 filter displayed 1–5 of 419, including Atos da Mesa and laws. This is a filtered result count.",
+    "publication_evidence": "Articles 1–3 and the annex amend the public-utility list. The text cites DOE 22.304-A. ALESC describes its online texts as informational and provides a separate consolidation collection.",
+    "terms_source": "https://leis.alesc.sc.gov.br/sumario",
+    "scope_source": "https://leis.alesc.sc.gov.br/legislativo?ano=2024"
   },
   {
     "uf": "SE",
@@ -598,15 +796,54 @@
     "uf": "TO",
     "publisher": "Assembleia Legislativa do Tocantins",
     "legislature_host": "www.al.to.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
+    "status": "blocked",
+    "probe": [
+      {
+        "url": "https://www.al.to.leg.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:37:37+00:00",
+        "error": "curl: (7) Failed to connect to www.al.to.leg.br port 443 after 10128 ms: Couldn't connect to server"
+      },
+      {
+        "url": "https://al.to.leg.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:38:11+00:00",
+        "error": "curl: (7) Failed to connect to al.to.leg.br port 443 after 10894 ms: Couldn't connect to server"
+      },
+      {
+        "url": "https://central.to.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:38:28+00:00",
+        "error": "curl: (28) Connection timed out after 20008 milliseconds"
+      },
+      {
+        "url": "https://central3.to.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:39:04+00:00",
+        "error": "curl: (28) Connection timed out after 20004 milliseconds"
+      },
+      {
+        "url": "https://doe.to.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "observed_at": "2026-12-06T04:39:31+00:00",
+        "error": "curl: (28) Connection timed out after 20005 milliseconds"
+      }
+    ],
+    "enumeration": "https://www.al.to.leg.br/legislacaoEstadual",
     "text_format": null,
     "compiled_text": null,
     "revocation_evidence": null,
     "access_terms": null,
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": null,
+    "inventory_scope": "Indexed Assembly legislation search shows numbered laws, gazette references and PDF links. Direct access to both Assembly hostnames failed while checking robots.txt.",
+    "candidate_law_url": "https://central.to.gov.br/download/246019",
+    "probe_fixture": "overlay/fixtures/raw/to_estadual_e1/access.json"
   }
 ]

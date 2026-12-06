@@ -1531,7 +1531,7 @@ def parse_alesp_normas_xml(
         situacao = (norma.findtext("situacao") or "").strip()
         propositura = re.sub(r"\s+", " ", (norma.findtext("propositura") or "")).strip()
 
-        act_url = url_ficha or source_url or str(manifest.get("url") or "")
+        act_url = url_ficha or (ALESP_NORMA_URL.format(id_norma=id_norma) if id_norma else source_url or str(manifest.get("url") or ""))
 
         doc_rec: dict[str, Any] = {
             "id": urn,
@@ -1564,17 +1564,6 @@ def parse_alesp_normas_xml(
         if id_norma:
             doc_rec["id_norma"] = id_norma
         doc_rec["status"] = adapter.status(doc_rec)
-        if not inventory_only and (fetch_acts or id_norma in full_text_acts):
-            try:
-                capture = adapter.fetch(doc_rec)
-            except Exception as exc:
-                failures.append(FailedRecord(id=urn, error=str(exc), source_url=getattr(exc, "url", act_url), fatal=True))
-                continue
-            try:
-                doc_rec = adapter.parse(capture)
-            except Exception as exc:
-                failures.append(FailedRecord(id=urn, error=str(exc), source_url=capture.url, fatal=True))
-                continue
         documents.append(doc_rec)
 
     # Separate official records that share a type, signature date and number.
@@ -1585,6 +1574,24 @@ def parse_alesp_normas_xml(
             doc["id"] = (
                 f"urn:jl:sp_estadual:{doc['doc_type']}:{doc['date']};{doc['id_norma']}"
             )
+
+    if not inventory_only:
+        adapter.index_selected(documents)
+        hydrated = []
+        for doc_rec in documents:
+            if fetch_acts or doc_rec.get("id_norma") in full_text_acts:
+                try:
+                    capture = adapter.fetch(doc_rec)
+                except Exception as exc:
+                    failures.append(FailedRecord(id=doc_rec["id"], error=str(exc), source_url=getattr(exc, "url", doc_rec["source_url"]), fatal=True))
+                    continue
+                try:
+                    doc_rec = adapter.parse(capture)
+                except Exception as exc:
+                    failures.append(FailedRecord(id=doc_rec["id"], error=str(exc), source_url=capture.url, fatal=True))
+                    continue
+            hydrated.append(doc_rec)
+        documents = hydrated
 
     capture_root = os.environ.get("JL_ALESP_ACQUISITION_DIR")
     if capture_root and not inventory_only:

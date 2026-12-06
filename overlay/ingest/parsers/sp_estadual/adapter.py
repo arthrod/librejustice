@@ -1,5 +1,7 @@
 """São Paulo adapter for ALESP's official XML inventory and act HTML."""
 import re
+from html import unescape
+from dataclasses import replace
 
 from overlay.ingest.core.state_adapter import Act, StateCapture
 from . import alesp
@@ -17,16 +19,42 @@ class StateAdapter:
         self.inventory_bytes = inventory_bytes
         query = manifest.get("index_count_query", {})
         self.selected_urls = query.get("full_text_acts", {}) if selected_urls is None else selected_urls
-        self.amending_acts = {}
+        self.selected_acts = {}
 
     def inventory(self):
         url = self.manifest.get("url")
         raw = self.inventory_bytes
         if raw is None:
             raw = alesp._fetch_cached_or_remote(url, kind="xml", manifest=self.manifest)
-        return alesp.parse_alesp_normas_xml(raw, self.manifest, source_url=url, inventory_only=True)
+        result = alesp.parse_alesp_normas_xml(raw, self.manifest, source_url=url, inventory_only=True)
+        self.index_selected(result.documents)
+        return result
+
+    def index_selected(self, documents):
+        self.selected_acts = {row["id_norma"]: row for row in documents if row.get("id_norma") in self.selected_urls}
 
     def fetch(self, act: Act) -> StateCapture:
+        capture = self._fetch_single(act)
+        if act.get("id_norma") not in self.selected_urls:
+            return capture
+        content = unescape(capture.content.decode("utf-8", errors="replace"))
+        cited = {(alesp._kind_to_doc_type(m["kind"]), m["num"].replace(".", ""))
+                 for m in alesp._AMENDING_CITE_RE.finditer(content)}
+        cited.discard((act["doc_type"], act["number"]))
+        if not cited:
+            return capture
+        if not self.selected_acts:
+            self.inventory()
+        dependencies = []
+        for candidate in self.selected_acts.values():
+            if (candidate["doc_type"], candidate["number"]) in cited:
+                try:
+                    dependencies.append(self._fetch_single(candidate))
+                except CaptureError:
+                    continue
+        return replace(capture, dependencies=tuple(dependencies))
+
+    def _fetch_single(self, act: Act) -> StateCapture:
         record_id = act.get("id_norma", "")
         selected_url = self.selected_urls.get(record_id)
         urls = [selected_url] if selected_url else alesp._candidate_act_urls(
@@ -44,19 +72,27 @@ class StateAdapter:
         raise ValueError(f"No official capture URL for {act['id']}")
 
     def parse(self, capture: StateCapture) -> Act:
+        amendments = {}
+        for dependency in capture.dependencies:
+            try:
+                doc = self._parse_single(dependency, {})
+            except ValueError:
+                continue
+            amendments[doc["doc_type"], doc["number"], doc["date"]] = alesp._build_amending_info_from_doc(doc)
+        return self._parse_single(capture, amendments)
+
+    def _parse_single(self, capture, amendments):
         act = capture.act
         selected = act.get("id_norma") in self.selected_urls
         doc = alesp.parse_act_html(
             capture.content, self.manifest, source_url=capture.url, fetched_at=capture.fetched_at,
             publication_date_override=act.get("publication_date"), discover_siblings=False,
-            amending_acts=self.amending_acts,
+            amending_acts=amendments,
         )
         legal_id = alesp._build_urn(doc_type=act["doc_type"], date_str=act["date"], number=act["number"])
         if doc["id"] != legal_id or (selected and not doc["articles"]):
             raise ValueError(f"Official text does not identify or contain articles for {act['id']}")
         doc["id"] = act["id"]
-        if selected:
-            self.amending_acts[act["doc_type"], act["number"], act["date"]] = alesp._build_amending_info_from_doc(doc)
         doc.update({k: act[k] for k in ("id_norma", "propositura", "source_situation") if k in act})
         doc["status"] = self.status(act)
         return doc

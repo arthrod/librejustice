@@ -1,14 +1,44 @@
 """Export cumulative normalized JSONL inputs to a new native state directory."""
 
 import argparse
+import gzip
 import hashlib
 import json
+import re
 import sqlite3
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from overlay.loader.corpus import VALIDATOR, corpus_document
+
+
+ORIGINALS = Path(__file__).with_name("originals")
+ORIGINAL_CATALOGUE = json.loads((ORIGINALS / "catalogue.json").read_bytes())
+
+
+def original_publication_pieces(record, evidence):
+    from overlay.ingest.parsers.federal.official_sources import extract_articles_from_html
+
+    raw = gzip.decompress((ORIGINALS / evidence["file"]).read_bytes())
+    if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
+        raise ValueError(f"Original publication hash mismatch for {record['id']}")
+    # Câmara uses repeated line breaks between acts' articles and paragraphs.
+    html = re.sub(r"(?:<br\s*/?>\s*){2,}", "<p>", raw.decode(), flags=re.I)
+    _, articles = extract_articles_from_html(html)
+    for number in evidence["articles"]:
+        [article] = [a for a in articles if a["number"] == number]
+        published = evidence["publication_date"]
+        note = (f"Publicação original de {published}. A vigência desta redação "
+                "na data consultada não foi verificada.")
+        if commencement := record.get("commencement_date"):
+            note += f" Início de vigência do ato: {commencement}."
+        yield {
+            "num": f"Art. {number} (publicação original)", "num_key": f"jl-original-{number}",
+            "nota": note,
+            "versions": [{"status": "unknown", "date_debut": published, "source_asof": published,
+                          "source_url": evidence["source_url"], "texte": article["text"]}],
+        }
 
 
 def native_document(record):
@@ -21,6 +51,8 @@ def native_document(record):
         if any(a.get("num_key", a["num"]) == body["num_key"] for a in doc["articles"]):
             raise ValueError(f"reserved source body key in {record['id']}")
         doc["articles"].append(body)
+    if evidence := ORIGINAL_CATALOGUE.get(record["id"]):
+        doc["articles"].extend(original_publication_pieces(record, evidence))
     return doc
 
 

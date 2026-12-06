@@ -1,4 +1,5 @@
 """Offline checks against publisher bytes and the independent UF roster."""
+from datetime import date, datetime
 import gzip
 import hashlib
 import json
@@ -31,6 +32,33 @@ class StateSources(unittest.TestCase):
                     if sample["path"].endswith(".gz"):
                         data = gzip.decompress(data)
                     self.assertEqual(hashlib.sha256(data).hexdigest(), sample["sha256"])
+
+    def test_requested_survey_evidence(self):
+        rows = {r["uf"]: r for r in self.rows}
+        for folder in (ROOT / "overlay/fixtures/raw").glob("*_estadual_e1"):
+            uf = folder.name.split("_")[0].upper()
+            row = rows[uf]
+            with self.subTest(uf=uf):
+                self.assertTrue(row["enumeration"])
+                self.assertTrue(row["inventory_scope"])
+                if row["status"] == "blocked":
+                    observations = json.loads((ROOT / row["probe_fixture"]).read_text())
+                    self.assertEqual(observations, row["probe"])
+                    self.assertFalse(row["sample"])
+                    continue
+                sample = row["sample"]
+                path = ROOT / sample["path"]
+                self.assertEqual(path.parent, folder)
+                capture = next(p for p in row["probe"] if p["url"] == sample["url"])
+                self.assertEqual(capture["http_status"], 200)
+                self.assertEqual(capture["bytes"], path.stat().st_size)
+                self.assertEqual(capture["observed_at"], sample["fetched_at"])
+                self.assertLessEqual(date.fromisoformat(sample["law_date"]),
+                                     datetime.fromisoformat(sample["fetched_at"]).date())
+                if row["text_format"] == "application/pdf":
+                    data = path.read_bytes()
+                    self.assertTrue(data.startswith(b"%PDF-"))
+                    self.assertTrue(data.rstrip().endswith(b"%%EOF"))
 
     def test_sp_inventory_and_original_law(self):
         sp = next(r for r in self.rows if r["uf"] == "SP")
@@ -69,3 +97,20 @@ class StateSources(unittest.TestCase):
         self.assertEqual(len(links), 9)
         self.assertEqual(sorted(links), partial["act_paths"])
         self.assertIn("/empresas/legislacao_tributaria/leis/2024/l25087_2024.html", links)
+
+    def test_survey_evidence(self):
+        for row in self.rows:
+            if "legislation_publisher" not in row:
+                continue
+            with self.subTest(uf=row["uf"]):
+                self.assertTrue(row["enumeration"])
+                self.assertTrue(row["scope"])
+                if row["sample"]:
+                    sample = row["sample"]
+                    self.assertLessEqual(date.fromisoformat(sample["law_date"]),
+                                         datetime.fromisoformat(sample["fetched_at"].replace("Z", "+00:00")).date())
+                    self.assertTrue(sample["url"].startswith("https://"))
+                else:
+                    obstacle = row["access_obstacle"]
+                    response = (ROOT / obstacle["response_path"]).read_bytes()
+                    self.assertEqual(hashlib.sha256(response).hexdigest(), obstacle["sha256"])

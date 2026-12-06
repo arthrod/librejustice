@@ -82,3 +82,60 @@ def test_wrong_publisher_text_fails_even_outside_manifest_selection(monkeypatch)
                         lambda *a, **kw: (RAW / "lc944_2003.html").read_bytes())
     with pytest.raises(ValueError, match="does not identify"):
         adapter.parse(adapter.fetch(act))
+
+
+def test_missing_ficha_uses_official_act_endpoint(monkeypatch):
+    import re
+    manifest = yaml.safe_load((OVERLAY / "manifests/sp_estadual.yaml").read_text())
+    xml = re.sub(rb"<urlFicha>[^<]+</urlFicha>", b"", (RAW / "alesp_normas_excerpt.xml").read_bytes())
+    adapter = sp_estadual.StateAdapter(manifest, inventory_bytes=xml, selected_urls={})
+    act = next(row for row in adapter.inventory().documents if row["id_norma"] == "8716")
+    seen = []
+    def unavailable(url, **kwargs):
+        seen.append(url)
+        raise OSError("unavailable")
+    monkeypatch.setattr(sp_estadual.alesp, "_fetch_cached_or_remote", unavailable)
+    import pytest
+    with pytest.raises(OSError):
+        adapter.fetch(act)
+    assert seen[-1] == "https://www.al.sp.gov.br/norma/8716"
+
+
+def test_colliding_inventory_keys_survive_single_capture_failure(monkeypatch):
+    from copy import deepcopy
+    from xml.etree import ElementTree as ET
+    manifest = yaml.safe_load((OVERLAY / "manifests/sp_estadual.yaml").read_text())
+    tree = ET.fromstring((RAW / "alesp_normas_excerpt.xml").read_bytes())
+    row = next(item for item in tree if item.findtext("idNorma") == "2035")
+    duplicate = deepcopy(row)
+    duplicate.find("idNorma").text = "34567"
+    duplicate.find("urlFicha").text = "https://www.al.sp.gov.br/norma/34567"
+    tree = ET.Element("normas")
+    tree.extend([duplicate, row])
+    xml = ET.tostring(tree)
+    adapter = sp_estadual.StateAdapter(manifest, inventory_bytes=xml)
+    expected = {item["id_norma"]: item["id"] for item in adapter.inventory().documents}
+    manifest["index_count_query"]["full_text_acts"]["34567"] = duplicate.findtext("urlFicha")
+    def retrieve(url, **kwargs):
+        if url.endswith("/34567"):
+            raise OSError("no capture")
+        return (RAW / "lc944_2003.html").read_bytes()
+    monkeypatch.setattr(sp_estadual.alesp, "_fetch_cached_or_remote", retrieve)
+    result = sp_estadual.alesp.parse_alesp_normas_xml(xml, manifest, source_url=manifest["url"])
+    assert [item.id for item in result.failures] == [expected["34567"]]
+    assert [item["id"] for item in result.documents] == [expected["2035"]]
+
+
+def test_capture_replays_history_on_fresh_adapter_without_network(monkeypatch):
+    manifest = yaml.safe_load((OVERLAY / "manifests/sp_estadual.yaml").read_text())
+    xml = (RAW / "alesp_normas_excerpt.xml").read_bytes()
+    adapter = sp_estadual.StateAdapter(manifest, inventory_bytes=xml)
+    older = next(row for row in adapter.inventory().documents if row["id_norma"] == "8716")
+    selected = manifest["index_count_query"]["full_text_acts"]
+    bodies = {selected["8716"]: RAW / "lc863_1999_versioned.html", selected["2035"]: RAW / "lc944_2003.html"}
+    monkeypatch.setattr(sp_estadual.alesp, "_fetch_cached_or_remote", lambda url, **kw: bodies[url].read_bytes())
+    capture = adapter.fetch(older)
+    monkeypatch.setattr(sp_estadual.alesp, "_fetch_cached_or_remote", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("unexpected network")))
+    replay = sp_estadual.StateAdapter(manifest).parse(capture)
+    article = next(a for a in replay["articles"] if a["number"] == "6")
+    assert article["versions"][1]["effective_from"] == "2003-07-27"
