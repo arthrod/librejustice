@@ -21,6 +21,7 @@ TAX_FEES_383 = "0bb666936f4812db6952d15feaa4fdd90b5f2a69d6a5fa70cae7b8091deaa82e
 ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0243b13ef"
 FIRST_INSTANCE_420 = "4f2d741c621484be3bfda0abdf9bab23c1d2bd6fa36a9bea77888edd1f320fee"
 DEVELOPMENT_COUNCIL_421 = "33b7f1c9a4a8638c735264a637d56ef83b93135f0489f73d1f9b26dc062d667c"
+MILITARY_AGE_LIMITS_467 = "03beaa25851733aaa400cccf74bd4b0a720dd1db969a092845123e500f028b47"
 BAND_OFFICERS_457 = "74e0fe648d1d5df1d9f630b41d606b14eeef535b11a6564ed3c865505e9395b9"
 ASSEMBLY_PROMULGATION_400 = "053a68e332c72a39124aec82f05d7fc14861a265590f3893c0c4779fabcc55b1"
 CENTERED_DATELINES = {
@@ -34,6 +35,7 @@ AMENDMENT_SEQUENCES = {
     # Law 385 quotes three regular-weight provisions from two decree-laws.
     "c56e80f4cdd1ec8052b2663f41b831b9de58e64d96c97e068aa9692aa96599fc": [1, 6, 1, 2, 2, 3],
     BAND_OFFICERS_457: [1, 6, 15, 18, 2],
+    MILITARY_AGE_LIMITS_467: [1, 96, 2],
     # Laws 386 and 454 print the quoted provisions in regular weight.
     "dd3f769d6840bc2ea70061251d37314ecefe3126cdbc3b8beba78ec5445995e0": [1, 65, 2],
     "94e72b83515494749a1f4dc3e7294f60f3a81467edca74a34b267849872db50c": [1, 1, 2],
@@ -239,6 +241,9 @@ def extract(body):
     markers = []
     for match in re.finditer(r"<b>(.*?)</b>", content, re.I | re.S):
         label = plain(match[1])
+        if digest == MILITARY_AGE_LIMITS_467 and re.fullmatch(r"Art\. 96 - \.+", label):
+            # The bold dot leader marks a provision quoted inside article 1.
+            continue
         # Lei 73/1976 prints its second ordinal as “At 2.º”.
         misprint = re.fullmatch(r"At (\d+)\.º", label)
         if misprint:
@@ -626,6 +631,10 @@ def parse(raw_input, manifest):
         wording, note = first["text"].split("*(Parágrafo acrescentado pelo ")
         first.update(text=wording.rstrip(), editorial_notes=["Parágrafo acrescentado pelo " + note.rstrip(")")])
         doc["consolidated"] = True
+    if digest == MILITARY_AGE_LIMITS_467:
+        doc.update(date_source="publisher_heading", printed_signature_date="1981-10-21",
+                   publisher_edition_note="O cabeçalho e o cadastro indicam 23 de outubro de 1981. "
+                                          "A assinatura impressa indica 21 de outubro.")
     if digest == ASSEMBLY_PROMULGATION_400:
         doc.update(date_source="publisher_heading", printed_signature_date="1981-01-06",
                    publisher_edition_note="O cabeçalho e a fórmula de promulgação identificam a lei "

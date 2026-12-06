@@ -904,3 +904,19 @@ def test_law_390_indexes_only_consolidated_provisions_with_attribution():
     assert "Durante a semana" in inserted["text"]
     assert "Monumento aos Mortos da Segunda Guerra Mundial" in inserted["text"]
     assert inserted["editorial_notes"] == ["Art. 2ª-A incluído pela Lei 10398/2024"]
+
+
+def test_law_467_keeps_quoted_age_limits_in_article_one():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    digest = "03beaa25851733aaa400cccf74bd4b0a720dd1db969a092845123e500f028b47"
+    _, number, date, articles, _, body = extract(gzip.open(archive / (digest + ".gz")).read())
+    assert (number, date) == ("467", "1981-10-23")
+    assert [a["number"] for a in articles] == ["1", "2"]
+    assert "Art. 96 - ..." in articles[0]["text"]
+    assert "Em qualquer posto" in articles[0]["text"]
+    assert "Cabo PM e Soldado PM" in articles[0]["text"]
+    assert "1º de junho de 1981" in articles[1]["text"]
+    assert "21 de Outubro de 1981" in body
