@@ -49,3 +49,34 @@ def extract(body):
 
 def parse(raw_input, manifest):
     return parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract)
+
+
+def parse_inventory(raw_input, manifest):
+    import json
+    from pathlib import Path
+    from overlay.ingest.core.publisher_archive import observe
+    from overlay.ingest.core.runner import FailedRecord, InventoryResult
+    from overlay.ingest.parsers.rj_estadual.inventory import DOC
+    from overlay.ingest.parsers.rj_estadual.acquire import ORIGIN
+
+    if not isinstance(raw_input, (str, Path)) or not Path(raw_input).is_dir():
+        return InventoryResult(1, parse(raw_input, manifest))
+    root = Path(raw_input)
+    planned = json.loads((root / "index.json").read_bytes())
+    documents = []
+    failures = []
+    for key, entry in planned.items():
+        url = entry["url"]
+        try:
+            match = DOC.fullmatch(url.removeprefix(ORIGIN))
+            if not match or match[1].lower() != key:
+                raise ValueError("ALERJ link differs from publisher ID")
+            receipt = json.loads((root / "receipts" / (key + ".json")).read_bytes())
+            per_act = {**manifest, "index_count_query": {"capture": receipt}}
+            doc, = observe(root, key, url, None, lambda b: parse(b, per_act))
+            if doc["number"] != entry["number"] or int(doc["date"][:4]) != entry["year"]:
+                raise ValueError("ALERJ identity differs from its index")
+            documents.append(doc)
+        except (OSError, KeyError, ValueError) as exc:
+            failures.append(FailedRecord(key, str(exc), url))
+    return InventoryResult(len(planned), documents, failures, index_count=len(planned))
