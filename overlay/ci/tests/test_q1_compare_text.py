@@ -71,7 +71,7 @@ class FreshComparisonTests(unittest.TestCase):
                "text": ARTICLE.replace("cinco", "seis")}
         result = compare(doc)
         self.assertEqual(result["status"], "mismatch")
-        self.assertEqual(result["reason"], "different_capture_and_edition")
+        self.assertEqual(result["reason"], "different_capture_and_role_labels")
         self.assertEqual(result["fresh_capture_role"], "original_text")
 
     def test_inventory_suffix_verifies_shortened_frozen_number(self):
