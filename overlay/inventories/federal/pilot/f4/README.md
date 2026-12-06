@@ -12,15 +12,15 @@ The selection spans October 25, 1966 through August 14, 2018. Of the 400 acts, 3
 
 | Independent assessment | Frozen full | Frozen partial | Corrected full | Corrected partial |
 | --- | ---: | ---: | ---: | ---: |
-| Matched archived original and checked references | 262 | 0 | 266 | 0 |
+| Matched archived original and checked references | 263 | 0 | 267 | 0 |
 | Demonstrably incomplete attachment | 13 | 48 | 0 | 61 |
 | Extra indexed articles | 5 | 0 | 0 | 0 |
-| Inconclusive with a comparable original | 42 | 15 | 43 | 15 |
+| Inconclusive with a comparable original | 41 | 15 | 42 | 15 |
 | Original missing | 13 | 0 | 13 | 0 |
 | Primary is a different edition from the archived original | 2 | 0 | 2 | 0 |
 | **Total** | **337** | **63** | **324** | **76** |
 
-The corrected sample has 58 full acts for which original-publication completeness remains unresolved. The comparison found zero confirmed truncations among the 324 still counted full. It established a match for 266. Each act appears once per replay in the table. Row-level evidence preserves overlapping findings.
+The corrected sample has 57 full acts for which original-publication completeness remains unresolved. The comparison found zero confirmed truncations among the 324 still counted full. It established a match for 267. Each act appears once per replay in the table. Row-level evidence preserves overlapping findings.
 
 ## Reproduced defects
 

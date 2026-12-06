@@ -138,6 +138,14 @@ class AttachmentAuditTest(TestCase):
                            "Conforme tabela. " + source):
             self.assertTrue(self.audit(f"<p>{incomplete}</p>")["gaps"])
 
+    def test_joined_administrative_dockets_require_both_numbers(self):
+        phrase = "dos Processos MTb n° 24.000.007112/87 e, em apenso, n° 24.440.053500/87"
+        self.assertEqual(self.audit(f"<p>{phrase}.</p>")["references"][0]["kind"], "external_reference")
+        for unresolved in (phrase.replace("24.440.053500/87", "a identificar"),
+                           phrase.replace("24.000.007112/87", "a identificar"),
+                           phrase + " e tabela anexa", "A Ata de Retificação, em apenso, entrou em vigor."):
+            self.assertTrue(self.audit(f"<p>{unresolved}</p>")["gaps"])
+
     def test_survey_plan_in_identified_agency_docket(self):
         reference = "planta constante do Processo PRONI N° 43000.101104/87-50"
         self.assertEqual(self.audit(f"<p>{reference}.</p>")["references"][0]["kind"], "external_reference")
