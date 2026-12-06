@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 10263
-    assert report["inventory_count"] == 10262
+    assert report["inventory"]["catalogue_records"] == 10277
+    assert report["inventory_count"] == 10276
     for number, date, publication, count in [
         ("661", "1983-05-23", "1983-05-24", 3),
         ("662", "1983-06-15", "1983-06-16", 2),
@@ -342,6 +342,14 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert law707["publication_date"] == law707["commencement_date"] == "1983-12-22"
     assert law707["status"] == "in_force"
     assert law707["printed_signature_date"] == "1984-12-21"
+    law708, = [doc for doc in docs if doc["number"] == "708" and doc.get("date") == "1983-12-21"]
+    assert [article["number"] for article in law708["articles"]] == [str(n) for n in range(1, 7)]
+    assert "Art. 17" in law708["articles"][0]["text"]
+    assert "Art. 19" in law708["articles"][4]["text"]
+    assert law708["articles"][3]["text"] == "Art. 4º - (Revogado)"
+    assert "Lei 1685/90" in law708["articles"][3]["editorial_notes"][0]
+    assert "É permitida a averbação" in law708["text"]
+    assert law708["publication_date"] == law708["commencement_date"] == "1983-12-26"
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]

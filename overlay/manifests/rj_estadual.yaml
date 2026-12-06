@@ -12,7 +12,7 @@ core_set:
 inventory_scope: Numbered ordinary laws on the frozen ALERJ catalogue pages and verified individual originals. Pagination is incomplete. Excludes the unnumbered, undated placeholder.
 index_count_query:
   catalogue_archive: overlay/inventories/rj_estadual/ordinary-index-extended
-  catalogue_pages: 733
+  catalogue_pages: 734
   additional_captures:
     - filename: lei_4826_2006.html.gz
       url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/f685e7fff40f410d832571d3006306af?OpenDocument

@@ -49,7 +49,9 @@ ADMIN_APPEALS_598 = "6538588683f63d4dd19b7503e0bca84032e79203195bd21e782877c7652
 JUDICIARY_REORGANIZATION_606 = "f53f3648959030a0a02a8c5d70d08af9d69d81d20bcfb24c87748aedc6edc095"
 DEVELOPMENT_PROGRAM_609 = "c55ee0bb3588fd5fad2fbbb0b5ae2fc9ea6ef8394cf1571a408536541d8b7875"
 ACCESSIBILITY_623 = "10f3189ecb55b656d22364a5463b4551ca3f48bf077a1a426eb3bc820e463614"
+PENSION_REVIEW_708 = "ba6b286b9eb23fcee95cb0d3bd3abe8a4a965c31569e2b57694db69f071479ab"
 AMENDMENT_SEQUENCES = {
+    PENSION_REVIEW_708: [1, 17, 2, 3, 4, 5, 19, 6],
     # Law 693 quotes an unbolded Article 1 of Law 639 inside its own Article 1.
     "8866b278612448fdde512c2f4be8bd0f67587e932b703902e4b528d34e5e1d8c": [1, 1, 2],
     ACCESSIBILITY_623: [1, 2, 1, 3, 146, 4],
@@ -378,6 +380,15 @@ def extract(body):
             '<b><font color="#FF0000" face="Arial">*</font></b><b><font face="Arial">Art. 6º -',
             '<b><font face="Arial">Art. 6º -', 1,
         )
+    if digest == PENSION_REVIEW_708:
+        # Use the publisher's repeal marker as the boundary for the former article.
+        content = re.sub(r"<s>.*?</s>", "", content, flags=re.I | re.S)
+        content = re.sub(r'<b><font color="#0000FF" face="Arial">\*\s*</font></b>', "", content)
+        content = content.replace(
+            '<b><font color="#0000FF" face="Arial">* Art. 4º - Artigo',
+            '<b>Art. 4º -</b><b><font color="#0000FF" face="Arial"> Artigo', 1,
+        )
+        content = re.sub(r'<b><font color="#FF0000" face="Arial">V\s*</font></b>', "", content)
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -566,6 +577,12 @@ def extract(body):
             if not separator or note != "ver: Lei nº 790/1984." or wording.count("*") != 1:
                 raise ValueError("missing deadline cross-reference in ALERJ Law 690")
             article.update(text=wording.replace("*", "", 1), editorial_notes=[note])
+    if digest == PENSION_REVIEW_708:
+        fourth = articles[3]
+        note = "Artigo e Parágrafo Único revogados pelo art. 21 da Lei 1685/90"
+        if fourth["text"] != f"Art. 4º - {note}":
+            raise ValueError("missing repeal attribution in ALERJ Law 708")
+        fourth.update(text="Art. 4º - (Revogado)", editorial_notes=[note])
     if digest == PAYROLL_LEVELING_680:
         sixth = articles[5]
         wording, marker, note = sixth["text"].partition(" *Lei 711/83")
@@ -1044,7 +1061,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639, OLDER_PERSON_DAY_682}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639, OLDER_PERSON_DAY_682, PENSION_REVIEW_708}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
@@ -1251,6 +1268,9 @@ def parse(raw_input, manifest):
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
         if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639, OLDER_PERSON_DAY_682}:
             doc.update(publication_clause(doc["articles"], publication))
+        if digest == PENSION_REVIEW_708:
+            clause = doc["articles"][-1]["text"].replace("data da sua publicação", "data de sua publicação", 1)
+            doc.update(publication_clause([{"text": clause}], publication))
         if digest == ABOLITION_OBSERVANCE_697:
             opening = doc["articles"][-1]["text"].split(" revogadas", 1)[0]
             doc.update(publication_clause([{"text": opening}], publication))
