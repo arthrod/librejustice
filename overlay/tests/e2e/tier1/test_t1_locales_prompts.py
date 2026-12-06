@@ -79,7 +79,7 @@ def _count_rust_i18n_structs_and_fields(i18n_dir: Path) -> tuple[int, int, int]:
     return modules_with_fields, total_structs, total_fields
 
 
-def test_t1_f7_upstream_rust_1260_key_parity_and_module_completeness(
+def test_t1_f7_upstream_rust_1274_key_parity_and_module_completeness(
     repo_root: Path, overlay_root: Path
 ) -> None:
     i18n_dir = repo_root / "packages" / "lj-web" / "src" / "i18n"
@@ -95,13 +95,13 @@ def test_t1_f7_upstream_rust_1260_key_parity_and_module_completeness(
     mod_count, struct_count, field_count = _count_rust_i18n_structs_and_fields(i18n_dir)
     assert mod_count == 26, f"Expected 26 field-bearing modules, got {mod_count}"
     assert struct_count == 34, f"Expected 34 pub structs, got {struct_count}"
-    assert field_count == 1260, f"Expected 1260 pub fields, got {field_count}"
+    assert field_count == 1274, f"Expected 1274 pub fields, got {field_count}"
 
     locales = import_target("overlay.locales")
     extracted = locales.extract_schema()
     assert extracted["summary"]["modules_with_fields"] == 26
     assert extracted["summary"]["total_structs"] == 34
-    assert extracted["summary"]["total_pub_fields"] == 1260
+    assert extracted["summary"]["total_pub_fields"] == 1274
 
     pt_br_dir = overlay_root / "locales" / "pt-BR"
     schema = locales.load_base_schema()

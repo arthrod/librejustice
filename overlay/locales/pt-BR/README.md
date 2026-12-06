@@ -4,7 +4,7 @@ Este diretório contém o catálogo completo em português brasileiro (`pt-BR`) 
 
 ## Estrutura dos Arquivos
 
-- `base_schema.json` — Esquema canônico extraído dinamicamente de `packages/lj-web/src/i18n/{mod.rs,*.rs,fr/*.rs,de/*.rs,nl/*.rs}` por `overlay/locales/schema_extract.py` (**34 structs públicas**, **1.260 campos `pub`** em 26 módulos não vazios; `places.rs` possui 0 campos `pub`).
+- `base_schema.json` — Esquema canônico extraído dinamicamente de `packages/lj-web/src/i18n/{mod.rs,*.rs,fr/*.rs,de/*.rs,nl/*.rs}` por `overlay/locales/schema_extract.py` (**34 structs públicas**, **1.274 campos `pub`** em 26 módulos não vazios; `places.rs` possui 0 campos `pub`).
 - `jl.json` — Namespace exclusivo do overlay (`jl.disclaimer.*`, `jl.referral.*`, `jl.temporal.*`, `jl.account_delete_word`). Todas as mensagens de aviso legal, encaminhamento e estado temporal devem atingir pontuação **>= 50** no índice de legibilidade Flesch adaptado ao português (Martins et al., 1996).
 - `mod.json` — Campos de `HeldIn` (`held_in`) e `Ui` (`ui`: `lang_name`, `law_adjective`, `list` e referências `{"$ref": "<module>.json"}` para os 24 submódulos).
 - `seat.json` — Campos de `SeatWords` (`packages/lj-web/src/i18n/seat.rs`), utilizados por `ReferentialUi::seat` via `seat::compose(&SEAT, parts)`.

@@ -111,6 +111,7 @@
   "creates": "Cria",
   "repeals": "Revoga",
   "preparatory_work": ", trabalhos preparatórios no Légifrance",
+  "law_dossier": ", dossiê legislativo",
   "parliamentary_work": {
     "kind": "fn",
     "params": ["n"],
@@ -302,26 +303,6 @@
   },
   "undated": "sem data",
   "data_sources": "Dados e fontes",
-  "n_articles": {
-    "kind": "fn",
-    "params": ["n"],
-    "template": "{n} artigos"
-  },
-  "last_modified_on": {
-    "kind": "fn",
-    "params": ["day"],
-    "template": "Última alteração em {day}"
-  },
-  "signed_on": {
-    "kind": "fn",
-    "params": ["day"],
-    "template": "Data de assinatura: {day}"
-  },
-  "published_in": {
-    "kind": "fn",
-    "params": ["issue"],
-    "template": "Publicação: {issue}"
-  },
   "journal_name": {
     "kind": "match",
     "params": ["label"],
@@ -341,12 +322,6 @@
     },
     "default": "{label}"
   },
-  "nor": {
-    "kind": "fn",
-    "params": ["nor"],
-    "template": "NOR: {nor}"
-  },
-  "jo_text": "Texto no Diário Oficial · Légifrance",
   "text_will_change": "Esta norma será alterada",
   "text_repealed": "Esta norma está revogada.",
   "text_heading": "Texto",
@@ -448,10 +423,26 @@
   },
   "fact_published": "Publicação",
   "fact_text_date": "Data da norma",
+  "fact_articles": "Número de artigos",
+  "fact_last_modified": "Última alteração",
   "fact_nature": "Natureza",
   "fact_issuer": "Órgão emissor",
   "in_force_text": "Texto em vigor: ",
   "see_official": "Ver publicação oficial",
+  "fact_authors": "Autores",
+  "fact_fate": "Resultado da tramitação",
+  "fact_dossier": "Dossiê legislativo",
+  "law_of_dossier": "Lei resultante da tramitação: ",
+  "fact_state": "Situação",
+  "fact_filed": "Apresentação",
+  "fact_period": "Legislatura",
+  "fact_law": "Lei resultante da tramitação",
+  "dossier_documents": "Documentos do dossiê",
+  "state_on": {
+    "kind": "fn",
+    "params": ["state", "day"],
+    "template": "{state} em {day}"
+  },
   "action_verb": {
     "kind": "match",
     "params": ["action"],

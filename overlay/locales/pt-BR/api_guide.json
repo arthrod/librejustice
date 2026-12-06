@@ -21,7 +21,7 @@
   "example": {
     "kind": "fn",
     "params": ["base"],
-    "template": "curl -H 'Authorization: Bearer ljk_sua_chave' \\\n  '{base}/api/search?query=dano+moral+consumidor&limit=3'"
+    "template": "curl -H 'Authorization: Bearer ljk_sua_chave' \\\n  -H 'Content-Type: application/json' \\\n  -d '{{\"query\": \"dano moral consumidor\", \"limit\": 3}}' \\\n  '{base}/api/search'"
   },
   "key_header": [
     {"type": "Text", "text": "O cabeçalho "},
@@ -39,6 +39,10 @@
     [
       "GET /api/search-textes",
       "Busca de artigos no repositório de normas. Use `query`, `code` para restringir a um texto e `as_of` para consultar versões vigentes em uma data."
+    ],
+    [
+      "POST /api/search, /api/search-textes",
+      "As mesmas buscas aceitam parâmetros em um corpo JSON."
     ],
     [
       "GET /api/decision/{id}",

@@ -76,10 +76,10 @@ def test_part3_modules_and_field_counts() -> None:
         "referential": 9,
         "search": 149,
         "shell": 55,
-        "sources": 98,
+        "sources": 99,
         "tools": 21,
     }
-    assert sum(counts.values()) == 332
+    assert sum(counts.values()) == 333
 
 
 @pytest.mark.parametrize("module", PART_3_MODULES)
@@ -110,8 +110,8 @@ def test_referential_parity_seat_ref_and_match_tables() -> None:
         "formation": 29,
         "jurisdiction_type": 45,
         "legal_domain": 54,
-        "nature": 121,
-        "norm_scope": 9,
+        "nature": 122,
+        "norm_scope": 10,
         "norm_source": 25,
         "publication": 8,
         "solution": 33,
@@ -220,12 +220,12 @@ def test_sources_parity_paragraphs_reuse_and_links() -> None:
     source_keys = [
         k for k, v in schema["structs"]["SourcesUi"]["fields"].items() if v["kind"] == "struct"
     ]
-    assert len(source_keys) == 86
+    assert len(source_keys) == 87
 
     empty_reuse = {k for k in source_keys if sources[k]["reuse"] == []}
     assert empty_reuse == EXPECTED_EMPTY_REUSE_SOURCES
     assert len(empty_reuse) == 26
-    assert len(source_keys) - len(empty_reuse) == 60
+    assert len(source_keys) - len(empty_reuse) == 61
 
     two_para = {k for k in source_keys if len(sources[k]["body"]) == 2}
     assert two_para == EXPECTED_TWO_PARA_SOURCES

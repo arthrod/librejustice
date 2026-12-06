@@ -143,22 +143,32 @@
       "template": "{t}"
     }
   },
-  "rate_band_colour": "Faixa de percentual",
   "rate_bands": [
     "1 a 9%",
     "10 a 19%",
     "20 a 49%",
     "50% ou mais"
   ],
-  "order_colour": "Ordem jurisdicional",
+  "age_bands": ["menos de 20 anos", "20 a 39 anos", "40 a 59 anos", "60 anos ou mais"],
+  "cotation_bands": ["1 a 2 de 7", "2,5 a 3,5 de 7", "4 a 5 de 7", "5,5 a 7 de 7"],
+  "up_to_year": {
+    "kind": "fn",
+    "params": ["year"],
+    "template": "até {year}"
+  },
+  "order_label": "Ordem jurisdicional",
   "orders": [
     "judicial",
     "administrativa"
   ],
-  "level_colour": "Tribunal",
-  "sex_colour": "Sexo da vítima",
-  "regime_colour": "Regime",
-  "reading_colour": "Leitura",
+  "level_label": "Tribunal",
+  "sex_label": "Sexo da vítima",
+  "sex_named": "o sexo",
+  "sex_missing": "sexo não informado",
+  "regime_named": "o regime",
+  "regime_missing": "regime não informado",
+  "regime_short": ["lei Badinter", "direito comum", "culpa inescusável", "erro médico"],
+  "regime_label": "Regime",
   "level": {
     "kind": "match",
     "params": ["code"],
