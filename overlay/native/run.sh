@@ -39,6 +39,14 @@ docker exec "$db" psql -U postgres -v ON_ERROR_STOP=1 -c \
     "INSERT INTO facet_value(uid,facet,label,sort) VALUES('geo:BR','geo','Brasil',0) ON CONFLICT(uid) DO NOTHING"
 docker run --rm "${opts[@]}" "$image" lj-ingest load-legal-corpus
 docker run --rm "${opts[@]}" "$image" lj-ingest precompute
+# Compact the bulk-loaded BM25 segments while this new generation is offline.
+docker exec -i "$db" psql -X -U postgres -v ON_ERROR_STOP=1 <<'SQL'
+VACUUM (INDEX_CLEANUP ON) legal_article;
+VACUUM (INDEX_CLEANUP ON) legal_text;
+SET max_parallel_maintenance_workers = 0;
+REINDEX INDEX legal_article_bm25;
+REINDEX INDEX legal_text_bm25;
+SQL
 docker run -d --name "$api" "${opts[@]}" -e LEPTOS_SITE_ADDR=0.0.0.0:3000 -e LEPTOS_OUTPUT_NAME=lj-web \
     -e LEPTOS_SITE_ROOT=/tmp/site -e LIBREJUSTICE_API_VERSION=native -e LIBREJUSTICE_EMBED_BACKEND=dummy \
     "$image" lj-server >/dev/null

@@ -62,3 +62,19 @@ nonzero for supercronic. Retry today's edition with
 Completed editions skip collection. A subsequent day starts a fresh edition
 and preserves earlier failures. The December 5 Senate robots check returned
 HTTP 403. A blocked edition stays failed until identified access succeeds.
+
+## Bulk-load search latency (#456)
+
+The isolated generation builder vacuums the article and act tables and rebuilds their BM25 indexes after precomputation, before the reader starts. The rebuild takes an index lock and adds several minutes to a 410,549-article import. This maintenance runs once per new generation.
+
+On the disposable 65,468-act snapshot, the executed plan for “saúde” visited 61 article-index segments for a top-200 candidate scan, with nine parallel workers. The act-title scan visited 31 segments for four candidates. After maintenance, both indexes had 18 visible segments and zero deleted documents. Disabling parallel query workers alone increased scoped p95 to 1,800 ms.
+
+| Fresh reader | Unscoped p95 | São Paulo state p95 |
+|---|---:|---:|
+| Before maintenance | 667 ms | 1,449 ms |
+| After maintenance | 497 ms | 1,036 ms |
+| After maintenance, repeat | 251 ms | 663 ms |
+
+Each run used the same release reader, database and default four queries from `overlay/eval/search_latency.py` with `--mode lexical`. Each scope has 20 observations, including four first requests and 16 repeats. PostgreSQL and filesystem caches were warm to varying degrees. The slowest first request after maintenance was 1,547 ms. The reader image's revision matches the checkout in the API, store, search and server paths. The archived 4.146 s / 10.606 s run used a different binary.
+
+Every request returned 20 hits and every scoped hit belonged to `sp_estadual`. All eight first-ranked articles were preserved. Seven query/scope pairs retained the full top-20 membership, and scoped “saúde” retained 19. The paired samples and article-identity comparison are in [the measurement record](../eval/search-compaction-65468.json).
