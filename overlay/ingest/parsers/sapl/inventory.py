@@ -108,7 +108,11 @@ def inspect(uf, root, *, freeze=None):
         manifest = {}
         total = pages = None
 
+    if manifest and (root / "acquisition-report.json").exists():
+        errors.append("acquisition has not completed revalidation")
     stored_hashes = manifest.get("sha256")
+    if manifest and uf in ("am", "al") and stored_hashes is None:
+        errors.append("final manifest missing page hashes")
     report_path = root / "report.json"
     if stored_hashes is None and report_path.exists():
         try:

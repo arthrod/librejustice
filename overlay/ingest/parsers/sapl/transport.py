@@ -100,6 +100,9 @@ def acquire(uf, root):
     page = 1
     seen = set()
     expected = None
+    if (root / "manifest.json").exists():
+        # Keep the prior digest evidence, but revoke completion while revalidating.
+        save(root / "acquisition-report.json", dict(uf=uf, status="in_progress"))
     try:
         while True:
             url = page_url(uf, page)
