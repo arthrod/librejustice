@@ -6,8 +6,8 @@ E1 has a legislature entry for all 26 states and the Federal District. The table
 | --- | --- | --- | --- |
 | AC | Assembleia Legislativa do Acre | unverified | Directory entry only |
 | AL | Assembleia Legislativa de Alagoas | unverified | Directory entry only |
-| AM | Assembleia Legislativa do Amazonas | unverified | Directory entry only |
-| AP | Assembleia Legislativa do Amapá | unverified | Directory entry only |
+| AM | Assembleia Legislativa do Amazonas | sampled | [Inventory](https://sapl.al.am.leg.br/norma/pesquisar?salvar=Pesquisar). Original law PDF and SAPL relationship field. |
+| AP | Assembleia Legislativa do Amapá | sampled | [Inventory](https://elegis.al.ap.leg.br/portal/legislacao). Consolidated HTML, articles through 278, DOE 0585 of 1993-05-13. |
 | BA | Assembleia Legislativa da Bahia | sampled | SEDUR Lei 14.800/2024, articles 1–11 |
 | CE | Assembleia Legislativa do Ceará | unverified | Portal returned HTML |
 | DF | Câmara Legislativa do Distrito Federal | unverified | Portal returned HTML |
@@ -17,7 +17,7 @@ E1 has a legislature entry for all 26 states and the Federal District. The table
 | MG | Assembleia Legislativa de Minas Gerais | sampled | [SEF/MG Lei 25.087/2024](https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2024/l25087_2024.html); nine tax laws in the 2024 SEF list |
 | MS | Assembleia Legislativa de Mato Grosso do Sul | unverified | Directory entry only |
 | MT | Assembleia Legislativa de Mato Grosso | unverified | Directory entry only |
-| PA | Assembleia Legislativa do Pará | unverified | Directory entry only |
+| PA | Assembleia Legislativa do Pará | sampled | [Inventory](https://bancodeleis.alepa.pa.gov.br/). Assembly PDF, arts. 1–8, DOE 36.851 extra edition of 2026-11-24. |
 | PB | Assembleia Legislativa da Paraíba | unverified | Directory entry only |
 | PE | Assembleia Legislativa de Pernambuco | unverified | Portal returned HTML |
 | PI | Assembleia Legislativa do Piauí | unverified | Directory entry only |
@@ -25,12 +25,12 @@ E1 has a legislature entry for all 26 states and the Federal District. The table
 | RJ | Assembleia Legislativa do Rio de Janeiro | sampled | ALERJ Lei 10.387/2024, articles 1–3 |
 | RN | Assembleia Legislativa do Rio Grande do Norte | unverified | Directory entry only |
 | RO | Assembleia Legislativa de Rondônia | unverified | Directory entry only |
-| RR | Assembleia Legislativa de Roraima | unverified | Directory entry only |
+| RR | Assembleia Legislativa de Roraima | blocked | [Inventory](https://al.rr.leg.br/categoria/leis-ordinarias/). SAPL robots.txt returned 403. No law bytes acquired. |
 | RS | Assembleia Legislativa do Rio Grande do Sul | sampled | Diário Oficial of 17 April 2018, Lei 15.149/2018, p. 5 |
 | SC | Assembleia Legislativa de Santa Catarina | unverified | Portal returned HTML |
 | SE | Assembleia Legislativa de Sergipe | unverified | Directory entry only |
 | SP | Assembleia Legislativa de São Paulo | sampled | Pinned LC 863/1999 |
-| TO | Assembleia Legislativa do Tocantins | unverified | Directory entry only |
+| TO | Assembleia Legislativa do Tocantins | blocked | [Inventory](https://www.al.to.leg.br/legislacaoEstadual). Assembly connections failed and state document hosts timed out. No law bytes acquired. |
 
 ## Source evidence
 

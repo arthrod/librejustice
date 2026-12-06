@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://www.al.to.leg.br/robots.txt",
+    "http_status": null,
+    "bytes": 0,
+    "observed_at": "2026-12-06T04:37:37+00:00",
+    "error": "curl: (7) Failed to connect to www.al.to.leg.br port 443 after 10128 ms: Couldn't connect to server"
+  },
+  {
+    "url": "https://al.to.leg.br/robots.txt",
+    "http_status": null,
+    "bytes": 0,
+    "observed_at": "2026-12-06T04:38:11+00:00",
+    "error": "curl: (7) Failed to connect to al.to.leg.br port 443 after 10894 ms: Couldn't connect to server"
+  },
+  {
+    "url": "https://central.to.gov.br/robots.txt",
+    "http_status": null,
+    "bytes": 0,
+    "observed_at": "2026-12-06T04:38:28+00:00",
+    "error": "curl: (28) Connection timed out after 20008 milliseconds"
+  },
+  {
+    "url": "https://central3.to.gov.br/robots.txt",
+    "http_status": null,
+    "bytes": 0,
+    "observed_at": "2026-12-06T04:39:04+00:00",
+    "error": "curl: (28) Connection timed out after 20004 milliseconds"
+  },
+  {
+    "url": "https://doe.to.gov.br/robots.txt",
+    "http_status": null,
+    "bytes": 0,
+    "observed_at": "2026-12-06T04:39:31+00:00",
+    "error": "curl: (28) Connection timed out after 20005 milliseconds"
+  }
+]
