@@ -672,3 +672,14 @@ def test_undated_governor_signature_ends_the_excursionist_law():
     assert "CENTRO EXCURSIONISTA BRASILEIRO" in first["text"]
     assert second["text"].endswith("revogadas as disposições em contrário.")
     assert "CHAGAS FREITAS" in law["text"]
+
+
+def test_spaced_number_mark_preserves_lins_imperial_identity():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = (doc for doc in docs if doc["number"] == "349")
+    assert law["id"].endswith(":1980-09-04;349")
+    designation, commencement = law["articles"]
+    assert "ESCOLA DE SAMBA LINS IMPERIAL" in designation["text"]
+    assert "data de sua publicação" in commencement["text"]
