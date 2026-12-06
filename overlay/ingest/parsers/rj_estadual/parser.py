@@ -21,6 +21,8 @@ ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0
 FIRST_INSTANCE_420 = "4f2d741c621484be3bfda0abdf9bab23c1d2bd6fa36a9bea77888edd1f320fee"
 DEVELOPMENT_COUNCIL_421 = "33b7f1c9a4a8638c735264a637d56ef83b93135f0489f73d1f9b26dc062d667c"
 AMENDMENT_SEQUENCES = {
+    # Law 422 quotes the amended provision of the officers' promotion decree-law.
+    "76bc4e3e9f9fd6bd633df1a95dfe02decaa73c1265b536f794a4389b94b66d9d": [1, 25, 2],
     FIRST_INSTANCE_420: [
         1, 68, 70, 71, 72, 73, 74, 75, 78, 80, 82, 86, 94, 95, 100, 103, 104,
         108, 109, 111, 112, 113, *range(116, 122), *range(123, 128), *range(130, 138),
