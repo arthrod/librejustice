@@ -183,6 +183,15 @@ pub fn HeroSearch() -> impl IntoView {
             }
             Scope::Annuaire => lang.path(&format!("/entity-search?q={}", encode_query(&trimmed))),
         };
+        // A real document navigation also retires the landing autocomplete
+        // timers when the reader submits before their debounce finishes.
+        #[cfg(feature = "hydrate")]
+        if target == Scope::Textes
+            && untrack(|| juris.prioritizes_laws())
+            && web_sys::window().is_some_and(|window| window.location().assign(&href).is_ok())
+        {
+            return;
+        }
         navigate(&href, Default::default());
     };
 
