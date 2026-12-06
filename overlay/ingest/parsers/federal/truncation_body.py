@@ -131,11 +131,31 @@ def compare_body(raw, candidate):
     # Reviewed attachment rows are separately assessed. Only trim a literal
     # suffix, so an embedded occurrence cannot conceal a missing publication tail.
     rows = candidate["articles"]
-    body = compact(candidate["text"])
-    for row in reversed(rows):
-        if "transcription_sha256" in row:
-            body = body.removesuffix(compact(row["text"]))
-    indexed = [row for row in rows if "transcription_sha256" not in row]
+    first_attachment = next((i for i, row in enumerate(rows)
+                             if "transcription_sha256" in row or row["number"].startswith("anexo-fonte-")), len(rows))
+    indexed = rows[:first_attachment]
+    supplemental = rows[first_attachment:]
+    body = candidate["text"]
+    if supplemental:
+        seen = set()
+        statute_text = {compact(row["text"]) for row in indexed}
+        valid = True
+        for i, row in enumerate(supplemental, 1):
+            transcript = row.get("transcription_sha256", "")
+            if (row["number"] != f"anexo-fonte-{i}" or not row["text"].strip()
+                    or compact(row["text"]) in statute_text or transcript in seen
+                    or not re.fullmatch(r"[a-f0-9]{64}", transcript)
+                    or not re.fullmatch(r"[a-f0-9]{64}", row.get("source_sha256", ""))
+                    or not re.fullmatch(r"https?://[\w.-]+/\S+", row.get("source_url", ""))):
+                valid = False
+            seen.add(transcript)
+        suffix = "\n\n" + "\n\n".join(row["text"] for row in supplemental)
+        if valid and body.endswith(suffix):
+            body = body[:-len(suffix)]
+            source_gaps.append({"kind": "supplemental_rows_require_external_authentication"})
+        else:
+            findings.append({"kind": "invalid_attachment_rows", "candidate_rows": len(supplemental)})
+    body = compact(body)
     source = compact("".join(lines))
     if source != body:
         pos = next((i for i, (s, c) in enumerate(zip(source, body)) if s != c), min(len(source), len(body)))

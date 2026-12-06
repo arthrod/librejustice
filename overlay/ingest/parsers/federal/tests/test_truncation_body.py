@@ -80,3 +80,25 @@ def test_verified_overcount_preserves_quoted_text():
             {"number": "8", "text": lines[2]}, {"number": "2", "text": lines[3]}]
     result = compare_body(raw, {"articles": rows, "text": "\n".join(lines)})
     assert [f["category"] for f in result["findings"]] == ["index_overcount"]
+
+
+def test_transcription_metadata_cannot_hide_an_extra_indexed_row():
+    doc = candidate()
+    doc["articles"].append({"number": "2", "text": "Art. 2º Duplicated.", "transcription_sha256": "fake"})
+    result = compare_body(RAW, doc)
+    assert result["status"] == "mismatch"
+    assert any(f["kind"] == "invalid_attachment_rows" for f in result["findings"])
+
+
+def test_attachment_suffix_needs_external_authentication():
+    doc = candidate()
+    extra = {"number": "anexo-fonte-1", "text": "Especificação publicada.",
+             "transcription_sha256": "a" * 64, "source_sha256": "b" * 64,
+             "source_url": "https://www.planalto.gov.br/attachment.pdf"}
+    doc["articles"].append(extra)
+    assert compare_body(RAW, doc)["status"] == "mismatch"
+    doc["text"] += "\n\n" + extra["text"]
+    assert compare_body(RAW, doc)["status"] == "unreviewable"
+    doc["articles"].append({**extra, "number": "anexo-fonte-2"})
+    doc["text"] += "\n\n" + extra["text"]
+    assert compare_body(RAW, doc)["status"] == "mismatch"
