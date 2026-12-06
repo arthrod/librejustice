@@ -203,6 +203,8 @@ def evidence(doc, article, when, historical):
         ):
             for key in ("effective_from", "effective_to", "status"):
                 detail[key] = version.get(key)
+            if detail["status"] == "unknown":
+                detail["history"] = "unavailable"
             return detail, version["text"] if detail["status"] in {
                 "in_force",
                 "superseded",

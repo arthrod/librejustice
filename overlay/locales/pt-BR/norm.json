@@ -20,6 +20,11 @@
     "returns_option": true,
     "arms": {
       "VIGUEUR": "Em vigor",
+      "IN_FORCE": "Em vigor",
+      "NOT_YET_IN_FORCE": "Ainda não estava em vigor",
+      "REVOKED": "Revogado",
+      "SUPERSEDED": "Substituído",
+      "UNKNOWN": "Situação não verificada",
       "MODIFIE": "Alterado",
       "ABROGE": "Revogado",
       "PERIME": "Caducado",
