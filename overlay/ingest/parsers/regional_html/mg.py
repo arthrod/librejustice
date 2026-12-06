@@ -75,6 +75,7 @@ def extract(content: bytes) -> dict:
     if re.fullmatch(
         r"art\. \d+[º°]? [-–] esta lei entra em vigor na data de sua publicacao, "
         r"produzindo efeitos (?:a partir do exercicio de \d{4}|"
+        r"a partir de cento e oitenta dias contados da data de sua publicacao|"
         r"no exercicio financeiro subsequente ao de sua publicacao)\.",
         folded(articles[-1]["text"]),
     ):
