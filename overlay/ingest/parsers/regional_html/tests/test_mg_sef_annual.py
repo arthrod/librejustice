@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from overlay.ingest.core.runner import run_ingest
 from overlay.native.export import native_document
 
@@ -27,7 +29,20 @@ def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
         assert "ROMEU ZEMA NETO" in law["text"]
     assert "nota XII" in rows["23705"]["articles"][2]["text"]
     assert "Art. 33" in rows["24612"]["text"]
-    assert "noventa dias" in rows["25525"]["articles"][-1]["text"]
+    telecom = rows["25525"]
+    assert "noventa dias" in telecom["articles"][-1]["text"]
+    assert telecom["commencement_date"] == "2026-01-07"
+    assert telecom["commencement_evidence"]["source_url"].endswith("/LEI/25525/2025")
+    assert "Início de vigência do ato: 2026-01-07." in native_document(telecom)["articles"][0]["nota"]
+
+    from overlay.ingest.parsers.mg_sef import apply_assembly_commencement
+    observations_path = registry_path.parent.parent / "inventories/mg_estadual/almg-commencement.json"
+    observation = json.loads(observations_path.read_bytes())[telecom["id"]]
+    different_edition = {**telecom, "capture": {**telecom["capture"], "sha256": "0" * 64}}
+    with pytest.raises(ValueError, match="bound to a different SEF edition"):
+        apply_assembly_commencement(different_edition, observation)
+    with pytest.raises(ValueError, match="conflicts with the SEF act"):
+        apply_assembly_commencement(telecom, {**observation, "reference_text": "Esta lei entra em vigor em 8/1/2026."})
     assert "consórcios microrregionais" in rows["24398"]["articles"][2]["text"]
     fem = rows["24471"]
     assert fem["commencement_date"] == fem["publication_date"] == "2023-09-30"
@@ -37,7 +52,8 @@ def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     assert "noventa dias" in rows["23589"]["articles"][0]["text"]
     assert rows["23589"]["commencement_date"] == "2020-03-10"
     refunds = rows["23858"]
-    assert refunds.get("commencement_date") != refunds["publication_date"]
+    assert refunds["commencement_date"] == "2021-10-29"
+    assert refunds["commencement_evidence"]["source_url"].endswith("/LEI/23858/2021")
     assert "noventa dias" in refunds["articles"][-1]["text"]
     assert "menor valor" in rows["24029"]["articles"][1]["text"]
     itcd = rows["23840"]
