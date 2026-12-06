@@ -591,6 +591,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 583 omits the investment schedules incorporated by Article 2.
+    "30a6adf295a04c465e3a762cbdac7752247b115b9f54e00fc0d32ee0bc674a4d": "missing_investment_budget_annexes",
     # Law 582 gives the 1983 budget summary without the detailed annexes.
     "e3ab3bdaa0942eb0b029cda7fb5f29d1a8a9a05ba560fe0ce1c19fd8673e8cbc": "missing_detailed_budget_annexes",
     # Article 3, item I has a corrupt character where its staffing count should appear.
