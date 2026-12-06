@@ -8,6 +8,8 @@ from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, s
 from overlay.ingest.parsers.state_act_capture import plain
 from .blocks import read_blocks
 
+CHRONOLOGICAL_URL = "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html"
+
 HEADING = re.compile(r"(LEI Nº (\d{2}\.\d{3}), DE (\d{1,2} DE [A-ZÇ]+ DE \d{4})) \(MG de (\d{2}/\d{2}/\d{4})\)")
 
 
