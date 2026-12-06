@@ -24,18 +24,25 @@ def visible_characters(document):
     return re.sub(r"\s+", "", unescape(re.sub(r"</?[a-zA-Z!][^>]*>", "", document)))
 
 
-def verify_visible_body(body, embedded, text, articles, urn):
+def verify_visible_body(body, embedded, text, articles, urn, *, statutory_heading=None):
     """Check retained text against the independently stripped publisher character stream."""
     expected = visible_characters(body)
     actual = re.sub(r"\s+", "", text)
-    if not embedded:
+    if not embedded and statutory_heading:
+        # A preamble may cite another fully dated act. Anchor at the heading
+        # already checked against the publication's frozen act identity.
+        start = expected.find(re.sub(r"\s+", "", statutory_heading))
+        if start < 0:
+            raise ValueError(f"Missing statutory heading in capture for {urn}")
+        expected = expected[start:]
+    elif not embedded:
         # Locate the statutory title independently on single-root pages.
         start = expected.find(re.sub(r"\s+", "", articles[0]["text"].splitlines()[0]))
         if start < 0:
             raise ValueError(f"Missing first article in capture for {urn}")
         headings = list(re.finditer(
             r"(?:LEI(?:COMPLEMENTAR|DELEGADA)?|DECRETO(?:-LEI|LEGISLATIVO)?|MEDIDAPROVISÓRIA|"
-            r"EMENDACONSTITUCIONAL)N[ºO°]?[\d.]+,DE\d{1,2}[ºO°]?DE[A-ZÇ]+DE\d{4}",
+            r"EMENDACONSTITUCIONAL)N[ºO°]?[\d.]+(?:-[A-Z]+)?,DE\d{1,2}[ºO°]?DE[A-ZÇ]+DE\d{4}",
             expected[:start], re.I,
         ))
         expected = expected[headings[-1].start() if headings else start:]
