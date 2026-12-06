@@ -1,0 +1,30 @@
+{
+  "manifest_sha256": "61af7aeb1c73f94af6b6020235871380c6d7d32dfea2970b9123411e4a8eceb5",
+  "inventory_count": 4068,
+  "tier_a_count": 3035,
+  "queue_sha256": "96843d5be9cdaa7f519d6b48064f4b9be17a2874d73889dd95ff18af8baf4fd0",
+  "sample_size": 20,
+  "method": "First 20 ascending SHA256(ASCII Q2-AL-v1/{manifest_sha256}/{decimal_id}), numeric ID tiebreak.",
+  "ids": [
+    3827,
+    1564,
+    685,
+    491,
+    199,
+    2078,
+    3154,
+    3924,
+    1674,
+    3518,
+    644,
+    3091,
+    1790,
+    419,
+    3515,
+    2519,
+    1233,
+    2587,
+    2079,
+    3676
+  ]
+}
