@@ -95,7 +95,7 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 2591
+    assert report["inventory"]["catalogue_records"] == 2857
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
@@ -258,3 +258,15 @@ def test_amending_laws_keep_replacement_articles_inside_the_parent_provisions():
             for target in nested:
                 assert f"Art. {target}" in article["text"]
         assert " ".join(a["text"] for a in doc["articles"]) in doc["text"]
+
+
+def test_court_staffing_amendment_keeps_quoted_articles_and_table_rows():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "138"]
+    articles = law["articles"]
+    assert [a["number"] for a in articles] == ["1", "2", "3", "4"]
+    assert all(label in articles[0]["text"] for label in ("Art. 3º", "Art. 6º", "Art. 13"))
+    assert "DAS-6 | Diretor de Divisão | 11 | 10" in articles[2]["text"]
+    assert "DAS-6 | Assistente de Conselheiro | 32 | 33" in articles[2]["text"]
