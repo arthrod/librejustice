@@ -4,16 +4,16 @@
 use std::sync::LazyLock;
 
 use regex::Regex;
-use serde_json::{Map, Value, json};
+use serde_json::{json, Map, Value};
 use unicode_normalization::UnicodeNormalization;
 
 use lj_core::decision::Decision;
 use lj_core::error::{CoreError, Result};
 
-use crate::ejo::{EjoText, ejo_title_reference};
+use crate::ejo::{ejo_title_reference, EjoText};
 use crate::entscheidsuche::language;
 use crate::juricaf::script_language;
-use crate::justice_lu::{SMALL, small_number, year_in_words};
+use crate::justice_lu::{small_number, year_in_words, SMALL};
 use crate::reflow_page_text;
 
 /// A court read from its own site, under the source its provenances carry.
@@ -26,14 +26,7 @@ pub struct SiteCourt {
     pub place: &'static str,
 }
 
-pub const SITE_COURTS: [SiteCourt; 20] = [
-    SiteCourt {
-        source: "stj-br",
-        jurisdiction_type: "COUR_CASSATION",
-        code: "br_cour_cassation_stj",
-        label: "Superior Tribunal de Justiça",
-        place: "geo:BR",
-    },
+pub const SITE_COURTS: [SiteCourt; 19] = [
     SiteCourt {
         source: "cc-bj",
         jurisdiction_type: "COUR_CONSTITUTIONNELLE",
@@ -341,30 +334,12 @@ pub fn html_text(html: &str) -> String {
     static BREAK: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|tr|table|ul|ol|blockquote)>").expect("regex")
     });
-    static TAG: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r"(?s)(?P<citation><(?i:https?)://)|<!--(?:-?>|.*?(?:--!?>|\z))|</?[A-Za-z][^>]*>|<[!?][^>]*>").expect("regex")
-    });
-    // HTML permits the legacy quot and QUOT references without a semicolon in text.
-    static QUOTE: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"&(?:quot|QUOT);?").expect("regex"));
+    static TAG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<[^>]*>").expect("regex"));
     let html = DROPPED.replace_all(html, "");
     let html = BREAK.replace_all(&html, "\n");
-    let decode = |fragment: &str| {
-        let quoted = QUOTE.replace_all(fragment, "&quot;");
-        html_escape::decode_html_entities(&quoted).into_owned()
-    };
-    let mut text = String::new();
-    let mut start = 0;
-    for token in TAG.captures_iter(&html) {
-        let matched = token.get(0).expect("whole match");
-        text.push_str(&decode(&html[start..matched.start()]));
-        if token.name("citation").is_some() {
-            text.push_str(matched.as_str());
-        }
-        start = matched.end();
-    }
-    text.push_str(&decode(&html[start..]));
-    text.replace(['\u{a0}', '\u{feff}'], " ")
+    let text = TAG.replace_all(&html, "");
+    html_escape::decode_html_entities(&text)
+        .replace(['\u{a0}', '\u{feff}'], " ")
         .lines()
         .map(|l| l.split_whitespace().collect::<Vec<_>>().join(" "))
         .filter(|l| !l.is_empty())
@@ -1718,7 +1693,7 @@ pub fn parse_site_decision(
         court,
         format!("{source}/{}", entry.id),
         entry.id.clone(),
-        Some(date),
+        date,
         numbers,
         text,
     );
@@ -1733,7 +1708,7 @@ fn decision_of(
     court: &SiteCourt,
     source_uid: String,
     member_name: String,
-    date: Option<String>,
+    date: String,
     numbers: Vec<String>,
     text: String,
 ) -> Decision {
@@ -1750,7 +1725,7 @@ fn decision_of(
         numero_dossier: numbers.first().cloned(),
         numero_dossiers: (!numbers.is_empty()).then_some(numbers),
         numero_role: None,
-        date_lecture: date,
+        date_lecture: Some(date),
         date_audience: None,
         date_mise_jour: None,
         formation: None,
@@ -1782,12 +1757,8 @@ pub(crate) fn from_source_fields_site(
     let court = field("court")
         .and_then(|code| coded_court(source, code))
         .unwrap_or_else(|| panic!("stored site decision of no court ({source_uid})"));
-    let date = (source != "stj-br").then(|| {
-        field("date")
-            .unwrap_or_else(|| {
-                panic!("source_fields of a site decision without a date ({source_uid})")
-            })
-            .to_string()
+    let date = field("date").unwrap_or_else(|| {
+        panic!("source_fields of a site decision without a date ({source_uid})")
     });
     let numbers = source_fields
         .get("numbers")
@@ -1801,7 +1772,7 @@ pub(crate) fn from_source_fields_site(
         court,
         source_uid.to_string(),
         field("id").unwrap_or_default().to_string(),
-        date,
+        date.to_string(),
         numbers,
         full_text.to_string(),
     )
@@ -1901,12 +1872,10 @@ mod tests {
             .expect("a ruling");
         assert_eq!(parsed.court.code, "dj_cour_constitutionnelle");
         assert_eq!(parsed.decision.source_uid, "journalofficiel-dj/62654");
-        assert!(
-            parsed
-                .decision
-                .texte_integral_clean
-                .starts_with("Décision n° 1/2018/CC du 19 Février 2018")
-        );
+        assert!(parsed
+            .decision
+            .texte_integral_clean
+            .starts_with("Décision n° 1/2018/CC du 19 Février 2018"));
 
         let proclamation = ejo_ruling(&djibouti_ruling(
             "Proclamation n° des résultats des élections législatives du 22 février 2013.",
@@ -2144,44 +2113,6 @@ mod tests {
         assert_eq!(
             html_text(html),
             "La Haute Cour Constitutionnelle,\nVu la Constitution ;"
-        );
-    }
-
-    #[test]
-    fn preserves_literal_numeric_markers_among_html_tags() {
-        assert_eq!(
-            html_text("Dano moral.<461/19> <b>Responsabilidade</b><!-- > nota -->"),
-            "Dano moral.<461/19> Responsabilidade"
-        );
-        assert_eq!(
-            html_text("<!-- note --!><p>Decision</p><!-- end -->"),
-            "Decision"
-        );
-    }
-
-    #[test]
-    fn keeps_angle_bracketed_citations_with_source_spacing() {
-        assert_eq!(
-            html_text("A &amp; B & C <https://example.org>"),
-            "A & B & C <https://example.org>"
-        );
-        assert_eq!(
-            html_text("<p>Instituto: <<https://agencia. ibge. gov. br/2015>>, acesso.</p>"),
-            "Instituto: <<https://agencia. ibge. gov. br/2015>>, acesso."
-        );
-    }
-
-    #[test]
-    fn legacy_quotes_in_text_do_not_consume_the_next_entity() {
-        assert_eq!(
-            html_text("&quotaer em posse&quot; ou &QUOT;portar&QUOT"),
-            r#""aer em posse" ou "portar""#
-        );
-        assert_eq!(html_text("&amp;quot;"), "&quot;");
-        assert_eq!(html_text("<span>&quo</span><span>ta</span>"), "&quota");
-        assert_eq!(
-            html_text("processo?x=647&numero=1"),
-            "processo?x=647&numero=1"
         );
     }
 
@@ -2866,12 +2797,10 @@ mod tests {
             parse_site_decision("cc-ma", &entry, &text, false).expect("an Arabic decision");
         assert_eq!(parsed.court.code, "ma_conseil_constitutionnel");
         assert_eq!(parsed.source_fields["lang"], "ara");
-        assert!(
-            parsed
-                .decision
-                .texte_integral_clean
-                .starts_with("المجلس الدستوري، بعد")
-        );
+        assert!(parsed
+            .decision
+            .texte_integral_clean
+            .starts_with("المجلس الدستوري، بعد"));
         assert!(parse_site_decision("cc-ma", &entry, BODY, false).is_err());
     }
 }

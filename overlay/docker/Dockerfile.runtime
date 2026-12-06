@@ -15,7 +15,7 @@ ENV LEPTOS_HASH_FILES=true LEPTOS_OUTPUT_NAME=lj-web LEPTOS_SITE_PKG_DIR=pkg
 COPY overlay /app/overlay
 ARG JL_JUDICIARY=0
 ENV JL_JUDICIARY=${JL_JUDICIARY}
-RUN case "$JL_JUDICIARY" in 0) rm -rf /app/overlay/ingest/judiciary /app/overlay/native/pncp.py ;; 1) ;; *) exit 2 ;; esac
+RUN test "$JL_JUDICIARY" = 0 || { echo "Use the parked judiciary branch for JL_JUDICIARY=1" >&2; exit 2; }
 COPY overlay/docker/check-runtime /usr/local/bin/check-runtime
 USER 1000:1000
 ENV LIBREJUSTICE_STATE_DIR=/var/lib/jl-snapshot
