@@ -218,6 +218,8 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Article 1 of Law 269 refers to its own staffing annex as well as Decree-Law 416.
+    "f08696b4815b95062cf4305472680318d36490728ffa10de12b5808447a3fde4": "missing_commissioned_post_allocation_annex",
     MISSING_ARTICLE_8_CAPTURE: "article_8_absent_from_publisher_edition",
     MISSING_PAY_SCHEDULES: "missing_pay_tables_i_and_ii",
     MISSING_CAREER_ANNEX_CAPTURE: "missing_career_positions_annex",
@@ -263,6 +265,11 @@ def parse(raw_input, manifest):
         doc["publisher_edition_note"] = (
             "No art. 1º, a edição da ALERJ registra 27 (vinte e cinco) cargos de datilógrafo. "
             "Os quantitativos em algarismos são 31, 27 e 19. O total impresso é 136."
+        )
+    if digest == "d1a229e1887cd46657815581f777db611e4ee5003a7dd614d69ff96fc595ca03":
+        doc["publisher_edition_note"] = (
+            "O cabeçalho e a assinatura indicam 24 de novembro de 1979. "
+            "A ficha técnica informa publicação em 25 de setembro de 1979."
         )
     signed = SIGNED_DATES.get(doc["capture"]["sha256"])
     if signed and signed != doc["date"]:
