@@ -1,0 +1,18 @@
+{
+  "26682": {
+    "url": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/26682",
+    "robots_url": "http://webservices.assembleia.pr.leg.br/robots.txt",
+    "content_type": "application/json;charset=UTF-8",
+    "retrieved_at": "2026-12-06T05:25:15.465841+00:00",
+    "sha256": "1af32652350965eda2e4ecae95b79577daa94dabc9627ee281da98a22af19bbe",
+    "bytes": 2434
+  },
+  "51533": {
+    "url": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/51533",
+    "robots_url": "http://webservices.assembleia.pr.leg.br/robots.txt",
+    "content_type": "application/json;charset=UTF-8",
+    "retrieved_at": "2026-12-06T05:25:17.357576+00:00",
+    "sha256": "75d7fb6c8a550e185fe608756fc5e4620618300228164eae970ecf54304cad22",
+    "bytes": 1189
+  }
+}
