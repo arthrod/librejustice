@@ -137,6 +137,9 @@ def test_fallback_only_attests_matched_facsimile(tmp_path, monkeypatch):
     for number, label in [("1234", "identity_verified_facsimile"), ("9999", "identity_mismatch")]:
         row = ROW | {"numero": number, "texto_integral": url}
         assessment = identity.classify(row, path)
+        if number == "9999":
+            assert assessment["reason"] == "mismatched_source_identity"
+            assert assessment["evidence"]["format_gap"] == "pdf_images_require_review"
         record = assessment | {"status": "captured", "receipt": {"id": 17, "sha256": assessment["sha256"],
                                                                   "url": url}}
         original = identity.fallback(row, record)["original"]

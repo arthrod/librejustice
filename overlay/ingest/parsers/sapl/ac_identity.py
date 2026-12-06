@@ -144,9 +144,10 @@ def _classify(row: dict, path: Path) -> dict:
         result["reason"] = f"extraction_unavailable:{type(exc).__name__}"
         return result
     reason, evidence = _assess_text(row, text)
-    result.update(reason=gap or reason, evidence=evidence)
+    result.update(reason=reason if reason == "mismatched_source_identity" else gap or reason, evidence=evidence)
     if gap:
         evidence["text_assessment"] = reason
+        evidence["format_gap"] = gap
     elif reason == "verified_original_text":
         result.update(bucket="full_text", text=text.strip())
     return result
