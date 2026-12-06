@@ -63,7 +63,7 @@ def revoked_article(doc, article):
     """Reconcile article windows with the publisher's observed act revocation."""
     observed = doc["fetched_at"][:10]
     versions = []
-    for version in sorted(article["versions"], key=lambda item: item["effective_from"] or ""):
+    for version in sorted(article.get("versions", []), key=lambda item: item["effective_from"] or ""):
         start, end = version["effective_from"], version["effective_to"]
         if end and end < observed:
             versions.append(version)
@@ -91,7 +91,7 @@ def articles(doc):
     used = set()
     repeats = Counter()
     for article in source_articles(doc):
-        if doc.get("status") == "revoked" and article.get("versions"):
+        if doc.get("status") == "revoked" or article.get("status") == "revoked":
             article = revoked_article(doc, article)
         number = (
             unicodedata.normalize("NFKD", article["number"])
@@ -174,8 +174,9 @@ def corpus_document(doc):
             )
             if topic := observed_topic(article):
                 entry["nota"] += f" A cópia consultada menciona {topic}."
-        if doc["status"] == "revoked" and article.get("versions"):
-            entry["nota"] = f"Na consulta de {doc['fetched_at'][:10]}, o ato constava como revogado."
+        if doc["status"] == "revoked" or article.get("status") == "revoked":
+            subject = "ato" if doc["status"] == "revoked" else "dispositivo"
+            entry["nota"] = f"Na consulta de {doc['fetched_at'][:10]}, o {subject} constava como revogado."
         if commencement:
             entry["nota"] = "\n".join(filter(None, (
                 entry.get("nota"), f"Início de vigência do ato: {commencement}."
