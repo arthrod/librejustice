@@ -124,6 +124,20 @@ class Review(unittest.TestCase):
             self.assertEqual(stage(store, self.root, prior, self.commit, Path(dest)),
                              [Path(dest) / corpus.name])
 
+    def test_restart_fingerprint_binds_source_names_bytes_and_binary(self):
+        from overlay.release.production import generation_digest
+        store = self.root / "store"
+        store.mkdir()
+        data = store / "mg_estadual.jsonl"
+        data.write_text("fixture")
+        before = generation_digest(self.root, self.commit)
+        self.assertNotEqual(before, generation_digest(self.root, "b" * 40))
+        data.write_text("changed")
+        self.assertNotEqual(before, generation_digest(self.root, self.commit))
+        data.write_text("fixture")
+        data.rename(store / "ba_estadual.jsonl")
+        self.assertNotEqual(before, generation_digest(self.root, self.commit))
+
     def test_existing_database_stops_before_migration_or_import(self):
         from unittest.mock import Mock
         from overlay.release.production import load_generation

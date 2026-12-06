@@ -111,6 +111,8 @@ def synchronize(db, store, state, run=subprocess.run, *, setup=False):
     previous = db.execute(
         "SELECT digest,render_version FROM jl_native_handoff WHERE singleton"
     ).fetchone()
+    if previous and previous[1] > RENDER_VERSION:
+        raise ValueError("native handoff requires a newer reader exporter")
     if previous is None or previous[0] != handoff:
         observe(db, files, store)
 

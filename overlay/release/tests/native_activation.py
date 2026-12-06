@@ -19,7 +19,10 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def cli(*args, **kwargs):
-    return subprocess.run(args, check=True, text=True, capture_output=True, **kwargs).stdout.strip()
+    result = subprocess.run(args, text=True, capture_output=True, **kwargs)
+    if result.returncode:
+        raise RuntimeError(f"{args} failed ({result.returncode}): {result.stderr}")
+    return result.stdout.strip()
 
 
 def seed(directory, commit, versions, approved):
@@ -58,14 +61,19 @@ def exercise(image, pg_image, root, *, repository=ROOT):
     prefix = "jl-test-" + uuid4().hex[:10]
     edge = prefix + "-edge"
     cli("docker", "network", "create", "--internal", edge)
+    edge_override = root / "edge.json"
+    edge_override.write_text(json.dumps({"networks": {"default": {"external": True, "name": edge}}}))
+    model = ["docker", "compose", "-p", prefix + "-model", "-f", str(repository / "overlay/release/proxy.yml"),
+             "-f", str(edge_override)]
     generations = []
     try:
+        cli(*model, "up", "-d", "--wait", "embed-query")
         cli("docker", "run", "-d", "--name", edge, "--network", edge,
             "caddy:2.11.4-alpine", "caddy", "run", "--resume", "--config", "/etc/caddy/Caddyfile")
         address = "http://127.0.0.1:8300"
         def search(term):
             url = address + "/internal/search-textes?" + urlencode({"query": term})
-            return json.loads(cli("docker", "exec", edge, "wget", "-qO-", url))["total"]
+            return bool(json.loads(cli("docker", "exec", edge, "wget", "-SO-", url))["hits"])
 
         def start(label, terms, approvals, *, wait=True):
             name = prefix + "-" + label
@@ -112,6 +120,9 @@ def exercise(image, pg_image, root, *, repository=ROOT):
             raise RuntimeError(result.stderr + cli(*compose, "logs", "reader", env=env))
         activate(name)
         assert search("girassol") and search("madressilva")
+        cli(*compose, "restart", "reader", env=env)
+        cli(*compose, "up", "-d", "--no-build", "--wait", "reader", env=env)
+        assert search("girassol") and search("madressilva")
         name, result, compose, env = start("pending", dict(old, mg_estadual="orquidea"), {"ba_estadual"})
         assert result.returncode and "source review pending" in cli(*compose, "logs", "reader", env=env)
         assert search("girassol") and not search("orquidea")
@@ -139,9 +150,15 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         activate(name)
         assert search("girassol") and search("manjericao") and not search("madressilva")
         print("Pending source rejected, interrupted native load preserved prior service, independent source refreshed.")
+    except Exception:
+        for compose, env in generations:
+            print(cli(*compose, "logs", "--tail", "6", "reader", env=env), flush=True)
+        print(cli("docker", "logs", "--tail", "10", edge), flush=True)
+        raise
     finally:
         for compose, env in reversed(generations):
             subprocess.run([*compose, "down", "-v"], env=env, capture_output=True)
+        subprocess.run([*model, "down", "-v"], capture_output=True)
         subprocess.run(["docker", "rm", "-f", edge], capture_output=True)
         subprocess.run(["docker", "network", "rm", edge], capture_output=True)
 

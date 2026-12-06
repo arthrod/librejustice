@@ -1,0 +1,15 @@
+{
+  "buckets": {
+    "failed": 1,
+    "full_text": 14,
+    "metadata_only": 210
+  },
+  "catalog_complete": false,
+  "inventory_count": 225,
+  "next_publisher_offset": 225,
+  "statuses": {
+    "in_force": 197,
+    "revoked": 27,
+    "unknown": 1
+  }
+}

@@ -1,5 +1,6 @@
 """Bootstrap a disposable production generation from reviewed bytes only."""
 from datetime import date
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -73,20 +74,37 @@ def stage(store, evidence, prior, commit, target):
     return paths
 
 
+def generation_digest(state, commit):
+    fingerprint = hashlib.sha256(commit.encode())
+    for source in sorted((state / "store").glob("*.jsonl")):
+        fingerprint.update(source.name.encode() + b"\0")
+        with source.open("rb") as data:
+            fingerprint.update(hashlib.file_digest(data, "sha256").digest())
+    return fingerprint.hexdigest()
+
+
 def load_generation(db, state, run):
-    # Serialize against packaged cron while reserving this database for immutable publication.
     db.execute("SELECT pg_advisory_lock(hashtextextended('overlay.native.sync',0))")
-    # Reject reused databases, including partially imported generations.
-    if db.execute("SELECT count(*) FROM pg_class WHERE relnamespace IN "
-                  "(SELECT oid FROM pg_namespace WHERE nspname !~ '^pg_' "
-                  "AND nspname <> 'information_schema') AND relkind IN ('r','p','v','m','f')").fetchone()[0]:
-        raise ValueError("production requires an empty database")
-    db.execute("CREATE TABLE jl_reviewed_generation(singleton boolean PRIMARY KEY CHECK(singleton))")
-    run(["lj-ingest", "migrate"], check=True)
-    db.execute("INSERT INTO facet_value(uid,facet,label,sort) VALUES('geo:BR','geo','Brasil',0) "
-               "ON CONFLICT(uid) DO NOTHING")
-    for command in ("load-legal-corpus", "precompute"):
-        run(["lj-ingest", command], check=True)
+    fingerprint = generation_digest(state, os.environ.get("LIBREJUSTICE_API_VERSION", ""))
+    sealed = db.execute("SELECT to_regclass('public.jl_reviewed_generation')").fetchone()[0]
+    if sealed:
+        row = db.execute("SELECT digest FROM jl_reviewed_generation WHERE singleton").fetchone()
+        if row != (fingerprint,):
+            raise ValueError("production requires an empty database or the identical completed generation")
+    else:
+        # ParadeDB initializes extension-owned tables and views before the first connection.
+        if db.execute("""SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+                         WHERE n.nspname !~ '^pg_' AND n.nspname <> 'information_schema'
+                           AND c.relkind IN ('r','p','v','m','f') AND NOT EXISTS (
+                            SELECT 1 FROM pg_depend d WHERE d.classid='pg_class'::regclass AND d.objid=c.oid
+                            AND d.deptype='e' AND d.refclassid='pg_extension'::regclass)""").fetchone()[0]:
+            raise ValueError("production requires an empty database")
+        db.execute("CREATE TABLE jl_reviewed_generation(singleton boolean PRIMARY KEY CHECK(singleton), digest text NOT NULL)")
+        run(["lj-ingest", "migrate"], check=True)
+        db.execute("INSERT INTO facet_value(uid,facet,label,sort) VALUES('geo:BR','geo','Brasil',0) "
+                   "ON CONFLICT(uid) DO NOTHING")
+        for command in ("load-legal-corpus", "precompute"):
+            run(["lj-ingest", command], check=True)
     db.execute("CREATE TEMP TABLE reviewed(uid text PRIMARY KEY)")
     with db.cursor().copy("COPY reviewed FROM STDIN") as stream:
         for path in (state / "ingest/corpus").glob("*.json"):
@@ -95,6 +113,11 @@ def load_generation(db, state, run):
                          extra AS (SELECT text_uid FROM legal_text EXCEPT SELECT uid FROM reviewed)
                      SELECT * FROM missing UNION ALL SELECT * FROM extra LIMIT 1""").fetchone():
         raise ValueError("native database differs from reviewed corpus")
+    from overlay.native.sync import verify_pending
+    db.execute("CREATE TEMP TABLE pending AS SELECT uid FROM reviewed")
+    verify_pending(db, state / "ingest/corpus")
+    if not sealed:
+        db.execute("INSERT INTO jl_reviewed_generation VALUES(true,%s)", (fingerprint,))
 
 
 def main():

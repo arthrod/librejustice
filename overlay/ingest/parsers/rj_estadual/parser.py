@@ -50,7 +50,18 @@ def extract(body):
         markers.append((match, article[1].replace(".", "")))
     # Compare independently against visible line starts. Reject unsupported hierarchy.
     lines = [plain(part) for part in re.split(r"<(?:br|div)\b[^>]*>", content, flags=re.I)]
-    visible = [int(m[1]) for line in lines if (m := re.match(r"^Art\.\s*(\d+)", line, re.I))]
+    visible = []
+    previous_line = ""
+    for line in filter(None, lines):
+        lead = re.match(r"^Art\.\s*(\d+)", line, re.I)
+        if lead:
+            # The amending text can quote an explicitly identified article of
+            # another law without enclosing it in quotation marks (Lei 14/1975).
+            target = re.search(r"\bart\.\s*(\d+)\s+da Lei\b.*passa a vigorar com a seguinte redação:\s*$",
+                               previous_line, re.I)
+            if not target or target[1] != lead[1]:
+                visible.append(int(lead[1]))
+        previous_line = line
     expected = list(range(1, len(markers) + 1))
     if visible != expected or [n for _, n in markers] != [str(n) for n in expected]:
         raise ValueError("ambiguous ALERJ article boundaries")
