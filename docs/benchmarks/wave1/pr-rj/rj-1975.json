@@ -1,0 +1,83 @@
+{
+  "revision": "6581b16042814aa9eeaac64034a64e0496ff974d",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "sqlite": "3.54.1",
+  "dependencies": {
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.4",
+    "openpyxl": "3.1.5"
+  },
+  "phases": {
+    "rj_1975.import": {
+      "full_text": 2,
+      "metadata_only": 0,
+      "failed_records": [],
+      "new": 2,
+      "duplicate": 0,
+      "updated": 0,
+      "store_count": 2,
+      "inventory_count": 2,
+      "invalid_ratio_threshold": 0.0,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 39199,
+      "corpus_sha256": "1f0f841a70596b7802e151e5b9a84e5ae07531835f4b834833017cb90db9164e",
+      "elapsed_seconds": 1.124086,
+      "peak_rss_bytes": 42221568
+    },
+    "rj_1975.index": {
+      "database_bytes": 102400,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 45056,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 24576,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 2,
+      "elapsed_seconds": 0.324185,
+      "peak_rss_bytes": 45383680
+    },
+    "rj_1975.refresh": {
+      "full_text": 2,
+      "metadata_only": 0,
+      "failed_records": [],
+      "new": 0,
+      "duplicate": 2,
+      "updated": 0,
+      "store_count": 2,
+      "inventory_count": 2,
+      "invalid_ratio_threshold": 0.0,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 39199,
+      "corpus_sha256": "1f0f841a70596b7802e151e5b9a84e5ae07531835f4b834833017cb90db9164e",
+      "elapsed_seconds": 0.388634,
+      "peak_rss_bytes": 41730048
+    },
+    "rj_1975.index_after_refresh": {
+      "database_bytes": 102400,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 45056,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 24576,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 2,
+      "elapsed_seconds": 0.646475,
+      "peak_rss_bytes": 42336256
+    }
+  }
+}

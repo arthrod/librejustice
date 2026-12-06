@@ -1,0 +1,53 @@
+{
+  "buckets": {
+    "A": {
+      "failed": 0,
+      "full_text": 3,
+      "metadata_only": 2898
+    },
+    "B": {
+      "failed": 0,
+      "full_text": 0,
+      "metadata_only": 8244
+    },
+    "C": {
+      "failed": 0,
+      "full_text": 0,
+      "metadata_only": 3931
+    }
+  },
+  "distinct_senate_ids": 15076,
+  "inputs": {
+    "acquisition-captures.zip": {
+      "bytes": 421486,
+      "sha256": "aa743481e84064b64177de1651461773bf9ec2215da7e891a89e96ff9dea73d8"
+    },
+    "annual-lists.zip": {
+      "bytes": 1028614,
+      "sha256": "1824f0db5e11b268f911cd59e87a70a8714dd7085d81dbaaa91884281afa0ee2"
+    }
+  },
+  "offline_acquisition_peak_rss_bytes": 88702976,
+  "offline_acquisition_wall_seconds": 1.8565447920118459,
+  "output_ledger_bytes": 8227345,
+  "output_ledger_sha256": "5b841e92611ae913349f26bf7f0b72f3ba2c0a7628375338980fc319aa735ee2",
+  "pilot_in_inventory_years_senate_ids": {
+    "urn:lex:br:federal:lei:1990-07-13;8069": "549945",
+    "urn:lex:br:federal:lei:1990-09-11;8078": "549954",
+    "urn:lex:br:federal:lei:2015-03-16;13105": "584917"
+  },
+  "pilot_sha256": "189c37501d9f3c742a644367cfa7002931e08b3948adc2728e4913beba6a66f2",
+  "raw_annual_rows": 15123,
+  "summary_bytes": 1122,
+  "years": [
+    "1891",
+    "1920",
+    "1946",
+    "1970",
+    "1990",
+    "2005",
+    "2015",
+    "2020",
+    "2025"
+  ]
+}
