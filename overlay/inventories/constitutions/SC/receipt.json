@@ -1,0 +1,14 @@
+{
+  "uf": "SC",
+  "publisher": "Assembleia Legislativa do Estado de Santa Catarina",
+  "source_url": "https://leis.alesc.sc.gov.br/anexo-documento/101",
+  "source_sha256": "b0fb4d96e635b2c3dbdb51f4b5169748eadfca02f585b27190d217339b9c7dd8",
+  "source_bytes": 1055238,
+  "retrieved_at": "2026-12-06T05:23:04.427084+00:00",
+  "edition": "September 2026 compilation through EC 101",
+  "amendment_date": "2026-05-20",
+  "coverage": "All 274 PDF pages extracted. Main arts. 1–196, with 52 missing from the line-start heading scan. Transitional arts. 1–61 represented. Appendices and subdivisions unverified.",
+  "derivation": "pdftotext -layout, UTF-8 including PDF page breaks",
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "fbe211e46749c73f694b0eb3b6b33f12bab867493d66c7cf2430fdb9c3a6c3a0"
+}
