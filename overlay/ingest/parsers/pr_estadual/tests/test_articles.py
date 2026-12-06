@@ -6,11 +6,12 @@ from overlay.ingest.core.runner import resolve_parser, run_ingest, REPO_ROOT
 
 def test_frozen_parana_act(tmp_path):
     manifest_path = REPO_ROOT / "overlay/manifests/pr_estadual.yaml"
-    code, report = run_ingest(manifest_path=manifest_path, store_dir=tmp_path)
-    assert code == 0, report
     manifest = yaml.safe_load(manifest_path.read_text())
+    raw = REPO_ROOT / manifest["index_count_query"]["capture"]["path"]
+    code, report = run_ingest(manifest_path=manifest_path, store_dir=tmp_path, raw_input=raw)
+    assert code == 0, report
     parser = resolve_parser(manifest["parser"])
-    doc, = parser.parse(REPO_ROOT / manifest["url"].removeprefix("fixture://"), manifest)
+    doc, = parser.parse(raw, manifest)
     assert doc["id"].endswith(":lei:2024-07-18;22058")
     assert [a["number"] for a in doc["articles"]] == ["1", "2"]
     assert "Dia Estadual da Defesa Civil" in doc["articles"][0]["text"]

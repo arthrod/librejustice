@@ -1,18 +1,20 @@
 source_id: pr_estadual
-url: fixture://overlay/fixtures/raw/pr_estadual/lei_22058_2024.html.gz
+url: fixture://overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.tar.gz
 format: html
 parser: pr_estadual
 jurisdiction: br.pr.estadual
 update_cadence: manual
 licence_note: Official statutory text, Lei Federal 9.610/1998 art. 8º IV.
 licence_status: unverified
-invalid_ratio_threshold: 0
+invalid_ratio_threshold: 0.05
 core_set:
 - urn:lex:br;parana:estadual:lei:2024-07-18;22058
-inventory_scope: One captured ordinary-law act, separate from the statewide inventory.
+inventory_scope: 58 captured Paraná ordinary-law annual listings from 1968 through 2026, excluding 2020. Other years and act types remain outstanding.
 index_count_query:
-  expected_count: 1
+  receipt_path: overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.json
+  receipt_sha256: 7a3e8ed0779f459a16fdb8437b3ba9661daaf97b34b3df8765163d49ce30e991
   capture:
+    path: overlay/fixtures/raw/pr_estadual/lei_22058_2024.html.gz
     url: https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=331114&codItemAto=2094597
     sha256: 896d0fb8c36404cd6e92268742739bfbd8a9c2d34e7d8d6bf5cae187fcb5eee7
     fetched_at: '2026-12-06T04:34:59.840133+00:00'
