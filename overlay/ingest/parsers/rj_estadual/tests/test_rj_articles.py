@@ -808,3 +808,22 @@ def test_457_preserves_quoted_provisions_and_458_requires_schedules():
     assert number == "458"
     assert articles == []
     assert body == ""
+
+
+def test_law_455_indexes_inserted_articles_and_editorial_provenance():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    path = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    digest = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
+    _, number, _, articles, _, body = extract(gzip.open(path / (digest + ".gz")).read())
+    assert number == "455"
+    assert [a["number"] for a in articles] == ["1", "2", "3", "3-A", "3-B", *map(str, range(4, 11))]
+    third, added_a, added_b = articles[2:5]
+    assert third["text"].endswith("ao terceiro, a de ouro.")
+    assert "automática pontuação" in added_a["text"]
+    assert "listagem dos policiais civis" in added_b["text"]
+    for added in (added_a, added_b):
+        assert "Incluído pela" not in added["text"]
+        assert added["editorial_notes"] == ["Incluído pela Lei 8593/2019."]
+    assert body.count("Incluído pela Lei 8593/2019.") == 2

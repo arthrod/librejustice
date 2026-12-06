@@ -22,6 +22,7 @@ ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0
 FIRST_INSTANCE_420 = "4f2d741c621484be3bfda0abdf9bab23c1d2bd6fa36a9bea77888edd1f320fee"
 DEVELOPMENT_COUNCIL_421 = "33b7f1c9a4a8638c735264a637d56ef83b93135f0489f73d1f9b26dc062d667c"
 BAND_OFFICERS_457 = "74e0fe648d1d5df1d9f630b41d606b14eeef535b11a6564ed3c865505e9395b9"
+POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
 AMENDMENT_SEQUENCES = {
     BAND_OFFICERS_457: [1, 6, 15, 18, 2],
     # Laws 386 and 454 print the quoted provisions in regular weight.
@@ -323,6 +324,22 @@ def extract(body):
         if chapter and not reviewed_sequence:
             fragment = fragment[:chapter.start()]
         articles.append(start_article(number, legal_text(fragment), []))
+    if digest == POLICE_MEDALS_455:
+        # ALERJ prints both additions and their attributions outside bold article markers.
+        third = articles[2]
+        pattern = (
+            r"(.+?) \* (Art\. 3º A - .+?) \* (Incluído pela Lei 8593/2019\.)"
+            r" \* (Art\. 3º B - .+?) \* (Incluído pela Lei 8593/2019\.)"
+        )
+        split = re.fullmatch(pattern, third["text"])
+        if not split:
+            raise ValueError("unexpected inserted provisions in ALERJ Law 455")
+        third["text"], wording_a, note_a, wording_b, note_b = split.groups()
+        added_a = start_article("3-A", wording_a, [])
+        added_b = start_article("3-B", wording_b, [])
+        added_a["editorial_notes"] = [note_a]
+        added_b["editorial_notes"] = [note_b]
+        articles[3:3] = [added_a, added_b]
     if digest == "5846bb50ec9d53a8492aabb159dbb22618566df1efda8e9d583bc044c749e849":
         # The only schedule follows both the signature and the printed ANEXO heading.
         _, heading, schedule = article_section[1].partition('>ANEXO</font>')
@@ -578,6 +595,8 @@ def parse(raw_input, manifest):
         first = doc["articles"][0]
         wording, note = first["text"].split("*(Parágrafo acrescentado pelo ")
         first.update(text=wording.rstrip(), editorial_notes=["Parágrafo acrescentado pelo " + note.rstrip(")")])
+        doc["consolidated"] = True
+    if digest == POLICE_MEDALS_455:
         doc["consolidated"] = True
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
