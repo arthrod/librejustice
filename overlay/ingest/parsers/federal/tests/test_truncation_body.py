@@ -63,3 +63,20 @@ def test_incomplete_source_is_unreviewable_even_if_parser_copied_it():
             {"number": n, "text": line} for n, line in zip(["1", number], lines)
         ]}
         assert compare_body(raw, doc)["status"] == "unreviewable"
+
+
+def test_source_cut_mid_clause_even_when_html_is_closed():
+    line = "Art. 1º O pagamento será devido quando o"
+    raw = f"<html><body><p>{line}</p></body></html>".encode()
+    value = compare_body(raw, {"articles": [{"number": "1", "text": line}], "text": line})
+    assert value["status"] == "unreviewable"
+
+
+def test_verified_overcount_preserves_quoted_text():
+    lines = ["Art. 1º Passa a vigorar assim:", '"Art. 7º Primeira regra.',
+             'Art. 8º Segunda regra."', "Art. 2º Vigora hoje."]
+    raw = ("<html><body><p>" + "</p><p>".join(lines) + "</p></body></html>").encode()
+    rows = [{"number": "1", "text": "\n".join(lines[:2])},
+            {"number": "8", "text": lines[2]}, {"number": "2", "text": lines[3]}]
+    result = compare_body(raw, {"articles": rows, "text": "\n".join(lines)})
+    assert [f["category"] for f in result["findings"]] == ["index_overcount"]

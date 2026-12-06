@@ -165,6 +165,9 @@ def compare_body(raw, candidate):
         if ELISION.fullmatch("".join([portion[0][heading.end():], *portion[1:]])):
             source_gaps.append({"kind": "empty_or_elided_article", "number": number})
 
+    if operative == lines[-1] and not re.search(r'[.!?…”»")][”»")]*$', operative):
+        source_gaps.append({"kind": "unterminated_operative_tail"})
+
     observed = [row["number"] for row in indexed]
     # Align on both the article label and original heading. A quoted "Art. 2"
     # can otherwise impersonate the genuine Art. 2 later in the same act.
