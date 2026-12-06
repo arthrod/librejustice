@@ -28,3 +28,13 @@ def test_metadata_refresh_preserves_previously_stored_full_text(tmp_path):
     store.upsert({"id": "law", "availability": "metadata_only", "text": ""})
     store.save()
     assert JsonlStore("federal", tmp_path).records() == [original]
+
+
+def test_state_identifier_migration_preserves_old_full_text(tmp_path):
+    store = JsonlStore("sp_estadual", tmp_path)
+    old = "urn:lex:br;sao.paulo:estadual:decreto:1991-01-02;0"
+    new = "urn:jl:sp_estadual:decreto:1991-01-02;seq-alesp-42"
+    original = dict(id=old, id_norma="42", availability="full_text", text="Art. 1º")
+    store.upsert(original)
+    store.upsert(dict(id=new, id_norma="42", availability="metadata_only"))
+    assert store.records() == [dict(original, id=new)]

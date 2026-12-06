@@ -229,8 +229,10 @@ def _build_urn(
 
     clean_dt = re.sub(r"[^a-z0-9._-]", "", doc_type.lower()) or "norma"
     clean_num = re.sub(r"[^a-z0-9._-]", "", number.replace(".", "").lower())
+    if id_norma and clean_num in {"", "0", f"seq-alesp-{id_norma}"}:
+        return f"urn:jl:sp_estadual:{clean_dt}:{date_str};seq-alesp-{id_norma}"
     if not clean_num:
-        clean_num = f"seq-alesp-{id_norma}" if id_norma else "0"
+        clean_num = "0"
     candidate = f"urn:lex:br;sao.paulo:estadual:{clean_dt}:{date_str};{clean_num}"
     if LEXML_URN_RE.fullmatch(candidate):
         return candidate
@@ -1560,7 +1562,7 @@ def parse_alesp_normas_xml(
         url_ficha = (norma.findtext("urlFicha") or "").strip()
         if doc_date is None:
             fallback_id = (
-                f"urn:lex:br;sao.paulo:estadual:{doc_type}:1900-01-01;seq-alesp-{id_norma}"
+                f"urn:jl:sp_estadual:{doc_type}:1900-01-01;seq-alesp-{id_norma}"
                 if id_norma
                 else None
             )

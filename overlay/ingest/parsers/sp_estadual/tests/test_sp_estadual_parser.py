@@ -704,3 +704,10 @@ def test_official_situation_values_do_not_conflate_suspension_and_revocation():
     assert {d["source_situation"]: d["status"] for d in result.documents} == {
         "2": "unknown", "3": "unknown", "4": "unknown", "5": "revoked", "6": "unknown"
     }
+
+
+def test_unofficial_alesp_sequence_is_a_project_identifier():
+    from overlay.ingest.parsers.sp_estadual.alesp import _build_urn
+    assert _build_urn(doc_type="decreto", date_str="1991-01-02", number="0", id_norma="42") == (
+        "urn:jl:sp_estadual:decreto:1991-01-02;seq-alesp-42"
+    )
