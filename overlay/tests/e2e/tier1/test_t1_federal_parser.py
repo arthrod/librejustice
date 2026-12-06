@@ -60,7 +60,7 @@ def _sample_senado_xml(
     pub_data: str | None = None,
 ) -> str:
     vide_block = (
-        "<vides><vide><comentario>Declaração de Revogação Permanente da Norma no Todo</comentario></vide></vides>"
+        "<vides><vide><codnormaposterior>570701</codnormaposterior><edicao>13836914</edicao><comentario>Declaração de Revogação Permanente da Norma no Todo</comentario></vide></vides>"
         if revoked_whole
         else "<vides><vide><comentario>Declaração de Alteração Permanente</comentario></vide></vides>"
     )
@@ -108,7 +108,7 @@ def test_t1_f3_manifest_v1_1_and_sentinels_metadata_only(repo_root: Path) -> Non
     validate_normalized_doc(enacted)
     assert enacted["id"] == "urn:lex:br:federal:decreto:1988-04-28;95985"
     assert enacted["consolidated"] is False
-    assert enacted["status"] == "in_force"
+    assert enacted["status"] == "unknown"
     assert enacted.get("availability") == "metadata_only"
     assert (
         enacted.get("capture", {}).get("sha256")
@@ -134,7 +134,7 @@ def test_t1_f3_cdc_article_extraction_and_title_path_hierarchy(repo_root: Path) 
     cdc = cdc_docs[0]
     validate_normalized_doc(cdc)
     assert cdc["consolidated"] is True
-    assert cdc["status"] == "in_force"
+    assert cdc["status"] == "unknown"
     assert len(cdc["articles"]) >= 90
 
     by_num = {a["number"]: a for a in cdc["articles"]}
@@ -280,12 +280,12 @@ def test_t1_f3_pre1988_gap_fill_and_status_derivation_offline(
     clt_doc = federal.official_sources.fetch_and_parse_urn(clt_urn, manifest, cache_dir=tmp_path)
     validate_normalized_doc(clt_doc)
     assert clt_doc["consolidated"] is True
-    assert clt_doc["status"] == "in_force"
+    assert clt_doc["status"] == "unknown"
 
     cp_doc = federal.official_sources.fetch_and_parse_urn(cp_urn, manifest, cache_dir=tmp_path)
     validate_normalized_doc(cp_doc)
     assert cp_doc["consolidated"] is False
-    assert cp_doc["status"] == "in_force"
+    assert cp_doc["status"] == "unknown"
 
     rev_doc = federal.official_sources.fetch_and_parse_urn(rev_urn, manifest, cache_dir=tmp_path)
     validate_normalized_doc(rev_doc)
@@ -345,6 +345,7 @@ def test_t1_f3_three_bucket_ingest_and_idempotency(
     # This fixture supplies publisher captures only for the core lookup.
     manifest["index_count_query"]["hydrate_discovered"] = False
     manifest["url"] = f"file://{tarball}"
+    manifest["index_count_query"]["hydrate_discovered"] = False  # Two metadata-only fixtures.
     manifest["core_set"] = [lgpd_urn]
     manifest["invalid_ratio_threshold"] = 0.5
     manifest_path = write_manifest_yaml(tmp_path, manifest, filename="federal_t1.yaml")

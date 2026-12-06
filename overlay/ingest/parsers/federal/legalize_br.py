@@ -246,15 +246,6 @@ def is_federal_enacted(meta: dict[str, Any], exclude_rangos: set[str] | None = N
     return not is_bill_record(meta, exclude_rangos=exclude_rangos)
 
 
-def derive_status(estado: str | None) -> str:
-    val = (estado or "").strip().lower()
-    if val in {"vigente", "em vigor", "in_force"}:
-        return "in_force"
-    if "revogad" in val or val == "revoked":
-        return "revoked"
-    return "unknown"
-
-
 def _slugify_doc_type(rango: str) -> str:
     cleaned = rango.strip().lower()
     if cleaned in _RANGO_TO_DOC_TYPE:
@@ -344,7 +335,8 @@ def markdown_to_normalized_doc(
         "articles": [],
         "consolidated": False,
         "availability": "metadata_only",
-        "status": derive_status(str(meta.get("estado") or "")),
+        "status": "unknown",
+        "discovery_status": meta.get("estado"),
         "licence": str(
             manifest.get("licence_note")
             or "BSD-3-Clause (danalec/legalize-br metadata) / Public Domain (Lei 9.610/1998 Art. 8o IV)"
