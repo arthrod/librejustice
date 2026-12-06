@@ -1,0 +1,16 @@
+{
+  "uf": "ES",
+  "publisher": "Procuradoria-Geral do Estado do Espírito Santo; edition credited to the Assembleia Legislativa",
+  "source_url": "https://pge.es.gov.br/Media/docs/Outros/Constitui%C3%A7%C3%A3o_Estadual_atualizada.pdf",
+  "source_sha256": "39212295e585602282aff0cea59673f0b094cded2198ce3436a2bd34853bb677",
+  "source_bytes": 2680029,
+  "retrieved_at": "2026-12-06T05:23:03.968638+00:00",
+  "edition": "1989 constitution through EC 110 of 27 February 2018",
+  "amendment_date": "2018-02-27",
+  "coverage": "All 135 PDF pages extracted. Permanent and transitional text and appended EC 110 verified. Layout extraction interleaves two columns; article continuity and annex completeness unverified.",
+  "derivation": "pdftotext -layout, UTF-8 including PDF page breaks",
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "b85c0defd9f6e13760f79835c295c49dc1d6012db848cca52f854a807be2d85f",
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
+}

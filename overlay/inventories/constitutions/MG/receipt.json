@@ -1,0 +1,37 @@
+{
+  "uf": "MG",
+  "publisher": "Corpo de Bombeiros Militar de Minas Gerais",
+  "source_url": "https://bombeiros.mg.gov.br/images/stories/drh/drhpdf/constituicao_estadual.pdf",
+  "source_sha256": "23ee7a1e42c53a89fe1e9d9d5ef6d41bb49a40eeda7d3f45da15e7f33e4f9c36",
+  "source_bytes": 838896,
+  "captured_http_date": "2026-12-06T05:20:46+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "pdf_pages": 165,
+  "pdf_digital_signatures": 0,
+  "artifact": "edition.txt.gz",
+  "artifact_sha256": "46d21e2bd613dcb64b7556ef9a7cac4e03080e079f3b3dadd97d540d0a7d64df",
+  "extracted_sha256": "e6e7fb7018c4d6d4ee6089cb2c120458ddc4b169871fe58698f7d1e4f500435f",
+  "extraction": "Poppler 26.11.0 pdftotext -layout, complete UTF-8 output with form feeds, gzip.",
+  "edition": "Historical compilation through EC 55, signed 20 December 2002 and published 21 December 2002.",
+  "promulgated": "1989-09-21",
+  "amendment_cutoff": 55,
+  "amendment_date": "2002-12-20",
+  "coverage": "The back matter credits the Coordenadoria de Área de Biblioteca and identifies the 1997 ALMG fourth reprint as the base. The 2002 amendment heading, closing date, publication line and title-page list establish the cutoff. The contents table ends the ADCT at 102, but its body extends to 110. Includes both earlier and amended wording plus amendment texts through EC 55. All integer article headings occur in sequence within each section. This verifies numbering only; suffixed articles, illustrations and clause-level integrity have not been exhaustively compared.",
+  "article_sections": {
+    "main": {
+      "first": 1,
+      "last": 299,
+      "from_line": 134,
+      "through_line": 4036
+    },
+    "transitional": {
+      "first": 1,
+      "last": 110,
+      "from_line": 4037,
+      "through_line": 4738
+    }
+  },
+  "representation": "pdf_layout_text",
+  "retained_scope": "whole_file"
+}
