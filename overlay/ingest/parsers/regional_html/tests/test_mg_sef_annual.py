@@ -10,8 +10,8 @@ from overlay.native.export import native_document
 def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     code, report = run_ingest(source_id="mg_estadual", store_dir=tmp_path)
     assert code == 0, report["errors"]
-    assert (report["inventory_count"], report["index_count"], report["full_text"]) == (231, 231, 38)
-    assert (report["metadata_only"], report["failed"]) == (193, 0)
+    assert (report["inventory_count"], report["index_count"], report["full_text"]) == (231, 231, 40)
+    assert (report["metadata_only"], report["failed"]) == (191, 0)
     registry_path = Path(__file__).resolve().parents[4] / "manifests/state-sources.json"
     state = next(row for row in json.loads(registry_path.read_bytes()) if row["uf"] == "MG")
     coverage = state["verified_ingest"]
@@ -24,6 +24,13 @@ def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     assert "2024 SEF tax-law directory" in report["inventory_scope"]
     assert len(rows) == 231
     assert "8137" not in rows  # The fiscal directory expressly labels it federal.
+    assert rows["24313"]["availability"] == "metadata_only"
+    assert len(rows["24112"]["articles"]) == 4
+    fees = rows["25974"]
+    assert len(fees["articles"]) == 23
+    assert "noventa dias" in fees["articles"][-1]["text"]
+    assert "commencement_date" not in fees
+    assert "| | por vez, dia, unidade, função, processo, documento, sessão | por mês | por ano" in fees["text"]
     partial = rows["24431"]
     assert partial["date"] == "2023-09-14"
     assert partial["availability"] == "metadata_only"
@@ -172,3 +179,29 @@ def test_legacy_sef_original_preserves_two_line_heading_and_publication():
     assert "retroactive_effects_from" not in historic
     with pytest.raises(ValueError, match="unresolved article boundary"):
         extract(law_html + b"\n")
+
+
+def test_sef_spanning_table_headers_keep_columns_aligned():
+    import gzip
+
+    from overlay.ingest.parsers.regional_html.mg import extract
+
+    archive = Path(__file__).resolve().parents[4] / "inventories/mg_estadual/chronological"
+    receipt = json.loads((archive / "receipts/2022-24112.json").read_bytes())
+    original = gzip.decompress((archive / "blobs" / f"{receipt['sha256']}.gz").read_bytes())
+    law = extract(original)
+    assert (law["number"], law["publication_date"]) == ("24112", "2022-05-31")
+    assert "Item | Discriminação | Quantidade (UFEMG) | |" in law["text"]
+    assert "| | Por vez unidade | Por dia | Por ano" in law["text"]
+    item = next(line for line in law["text"].splitlines() if line.startswith("4.8 |"))
+    assert item.endswith(" | | | Calculada na forma do art. 115-A”")
+
+
+
+def test_sef_table_rejects_conflicting_spans():
+    from overlay.ingest.parsers.regional_html.mg import table_rows
+
+    table = ("<table><tr><td>first</td><td rowspan='2'>second</td></tr>"
+             "<tr><td colspan='2'>overlap</td></tr></table>")
+    with pytest.raises(ValueError, match="invalid span"):
+        table_rows([table])

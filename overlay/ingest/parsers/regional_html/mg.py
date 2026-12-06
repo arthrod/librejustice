@@ -17,21 +17,33 @@ HEADING = re.compile(r"(LEI Nº (\d{1,2}\.\d{3}), DE (\d{1,2} DE [A-ZÇ]+ DE \d{
 
 
 def table_rows(table):
-    """Keep fees in their printed column, including empty cells and spanning headings."""
+    """Keep cells in their printed columns across both kinds of span."""
+    rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", table[0], re.I | re.S)
     rendered = []
-    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table[0], re.I | re.S):
-        cells = []
+    rowspans = {}
+    for index, row in enumerate(rows):
+        rowspans = {column: end for column, end in rowspans.items() if end > index}
+        cells = dict.fromkeys(rowspans, "")
+        column = 0
         for attrs, value in re.findall(r"<td\b([^>]*)>(.*?)</td>", row, re.I | re.S):
-            if re.search(r"\browspan=", attrs, re.I):
-                raise ValueError("unexpected row-spanning SEF table")
-            span = re.search(r"""\bcolspan=["']?(\d+)""", attrs, re.I)
-            cells.append(plain(value))
-            cells.extend([""] * (int(span[1]) - 1 if span else 0))
+            while column in cells:
+                column += 1
+            colspan = re.search(r"""\bcolspan=["']?(\d+)""", attrs, re.I)
+            rowspan = re.search(r"""\browspan=["']?(\d+)""", attrs, re.I)
+            width = int(colspan[1]) if colspan else 1
+            height = int(rowspan[1]) if rowspan else 1
+            occupied = range(column, column + width)
+            if not width or not height or index + height > len(rows) or any(i in cells for i in occupied):
+                raise ValueError("invalid span in SEF table")
+            cells.update((i, "") for i in occupied)
+            cells[column] = plain(value)
+            if height > 1:
+                rowspans.update((i, index + height) for i in occupied)
+            column += width
         if not cells:
             raise ValueError("empty SEF fee-table row")
-        rendered.append("<p>" + escape(" | ".join(cells)) + "</p>")
+        rendered.append("<p>" + escape(" | ".join(cells.get(i, "") for i in range(max(cells) + 1))) + "</p>")
     return "".join(rendered)
-
 
 
 def final_commencement(text, published):
