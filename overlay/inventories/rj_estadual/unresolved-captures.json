@@ -9,5 +9,25 @@
     "missing_text": "Article 1 announces replacement wording for Article 2 § 2 of Law 508/1981. The ALERJ edition gives the Article 2 caput, then a dot leader, with no separate § 2 wording.",
     "recovery_source": "Diário Oficial do Estado do Rio de Janeiro, edição de 31 de maio de 1982 (data da ficha técnica da ALERJ).",
     "archive_contact_url": "https://portal.ioerj.com.br/atendimento/"
+  },
+  {
+    "publisher_id": "1654823c8d7c215b0325657d006f4b80",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/1654823c8d7c215b0325657d006f4b80?OpenDocument",
+    "sha256": "e22e594b4f2d97185ff6a49d806719038abb474d1c3d24e0a9143540af969ca5",
+    "capture_path": "unresolved-blobs/e22e594b4f2d97185ff6a49d806719038abb474d1c3d24e0a9143540af969ca5.gz",
+    "reason": "missing_referenced_staffing_annex",
+    "publication_date": "1981-11-30",
+    "detail": "Article 1 refers to the attached table of contracted jobs. Article 3 gives a separate table of vacant positions extinguished by the law. The attached table is absent from the capture."
+  },
+  {
+    "publisher_id": "c914f46fa1c4a642032565840060f6d5",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/c914f46fa1c4a642032565840060f6d5?OpenDocument",
+    "sha256": "5c9b08029f27784a33ec73f394d40cb8f193d33aa55adb51acd616f3d44c0a0d",
+    "capture_path": "unresolved-blobs/5c9b08029f27784a33ec73f394d40cb8f193d33aa55adb51acd616f3d44c0a0d.gz",
+    "reason": "unresolved_publisher_chronology",
+    "catalogue_date": "1982-12-21",
+    "printed_signature_date": "1982-09-21",
+    "publisher_reported_publication_date": "1982-11-30",
+    "detail": "The heading and catalogue agree on 21 December, after the stated publication. The signature says 21 September."
   }
 ]
