@@ -65,7 +65,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         address = "http://127.0.0.1:8300"
         def search(term):
             url = address + "/internal/search-textes?" + urlencode({"query": term})
-            return json.loads(cli("docker", "exec", edge, "wget", "-qO-", url))["total"]
+            return bool(json.loads(cli("docker", "exec", edge, "wget", "-qO-", url))["hits"])
 
         def start(label, terms, approvals, *, wait=True):
             name = prefix + "-" + label
@@ -111,6 +111,9 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         if result.returncode:
             raise RuntimeError(result.stderr + cli(*compose, "logs", "reader", env=env))
         activate(name)
+        assert search("girassol") and search("madressilva")
+        cli(*compose, "restart", "reader", env=env)
+        cli(*compose, "up", "-d", "--no-build", "--wait", "reader", env=env)
         assert search("girassol") and search("madressilva")
         name, result, compose, env = start("pending", dict(old, mg_estadual="orquidea"), {"ba_estadual"})
         assert result.returncode and "source review pending" in cli(*compose, "logs", "reader", env=env)
