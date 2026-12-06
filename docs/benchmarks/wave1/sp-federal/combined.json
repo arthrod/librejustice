@@ -1,0 +1,86 @@
+{
+  "fts_bytes": 196710400,
+  "fts_docsize_rows": 129484,
+  "indexed_full_rows": {
+    "ba_estadual": 1,
+    "federal": 790,
+    "mg_estadual": 1,
+    "pr_estadual": 1,
+    "rj_estadual": 3,
+    "rs_estadual": 1,
+    "sp_estadual": 128687
+  },
+  "inputs": {
+    "ba_estadual": {
+      "availability": {
+        "full_text": 1
+      },
+      "jsonl_bytes": 19311,
+      "sha256": "2795ec711bb50f91643256600aeb7521ebdf1cf4f726bf440dd172f6fd5b7124"
+    },
+    "federal": {
+      "availability": {
+        "full_text": 790
+      },
+      "jsonl_bytes": 17351573,
+      "sha256": "189c37501d9f3c742a644367cfa7002931e08b3948adc2728e4913beba6a66f2"
+    },
+    "mg_estadual": {
+      "availability": {
+        "full_text": 1
+      },
+      "jsonl_bytes": 2337,
+      "sha256": "25e022d6208dbf9143578fe161c4797f223022c5c966bb4692f11dbec392a130"
+    },
+    "pr_estadual": {
+      "availability": {
+        "full_text": 1,
+        "metadata_only": 17722
+      },
+      "jsonl_bytes": 17029688,
+      "sha256": "6a2349d190a3c7d586e3c02da559f65e472650201a16ecd35bf1801de79e455e"
+    },
+    "rj_estadual": {
+      "availability": {
+        "full_text": 3
+      },
+      "jsonl_bytes": 41677,
+      "sha256": "d10a37ca0bdbbf8479c6f7076dc4ba8a5a821c030b377c1272659f78ba93fc52"
+    },
+    "rs_estadual": {
+      "availability": {
+        "full_text": 1
+      },
+      "jsonl_bytes": 3760,
+      "sha256": "fe44e61cfa19a583a229f2769fe5268d23c353f0dad381aea6bfe23dc45e30a1"
+    },
+    "sp_estadual": {
+      "availability": {
+        "full_text": 128687,
+        "metadata_only": 52673
+      },
+      "jsonl_bytes": 1011872321,
+      "sha256": "4141571c3ab6f5c54d23606e19b9fbf013d92c34e8859c31c0048ccedb522c83"
+    }
+  },
+  "object_bytes": {
+    "by_kind": 4521984,
+    "by_number": 4018176,
+    "docs": 1028423680,
+    "snapshot": 4096,
+    "sqlite_autoindex_docs_1": 9183232,
+    "sqlite_schema": 4096,
+    "terms_config": 4096,
+    "terms_data": 194691072,
+    "terms_docsize": 1654784,
+    "terms_idx": 360448
+  },
+  "observed_peak_state_file_bytes": 1245857280,
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "publisher_peak_rss_bytes": 488587264,
+  "publisher_seconds": 70.59298962500179,
+  "python": "3.13.18",
+  "sqlite": "3.54.1",
+  "sqlite_file_bytes": 1245847552,
+  "subprocess_wall_seconds": 70.82368099997984
+}

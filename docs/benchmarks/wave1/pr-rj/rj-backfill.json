@@ -1,0 +1,118 @@
+{
+  "revision": "6581b16042814aa9eeaac64034a64e0496ff974d",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "sqlite": "3.54.1",
+  "dependencies": {
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.4",
+    "openpyxl": "3.1.5"
+  },
+  "phases": {
+    "rj_backfill.import": {
+      "full_text": 1,
+      "metadata_only": 0,
+      "failed_records": [],
+      "new": 1,
+      "duplicate": 0,
+      "updated": 0,
+      "store_count": 1,
+      "inventory_count": 1,
+      "invalid_ratio_threshold": 0.0,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 2478,
+      "corpus_sha256": "c513b7d23f210768cb31a2af9bb8d9cfddd0d392c23e79c007a369e14f7eda5f",
+      "elapsed_seconds": 0.38079,
+      "peak_rss_bytes": 44646400
+    },
+    "rj_backfill.index": {
+      "database_bytes": 40960,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 4096,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 4096,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 1,
+      "elapsed_seconds": 0.230522,
+      "peak_rss_bytes": 45367296
+    },
+    "rj_backfill.backfill": {
+      "full_text": 2,
+      "metadata_only": 0,
+      "failed_records": [],
+      "new": 2,
+      "duplicate": 0,
+      "updated": 0,
+      "store_count": 3,
+      "inventory_count": 2,
+      "invalid_ratio_threshold": 0.0,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 41677,
+      "corpus_sha256": "d10a37ca0bdbbf8479c6f7076dc4ba8a5a821c030b377c1272659f78ba93fc52",
+      "elapsed_seconds": 0.338414,
+      "peak_rss_bytes": 44826624
+    },
+    "rj_backfill.index_after_backfill": {
+      "database_bytes": 106496,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 49152,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 24576,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 3,
+      "elapsed_seconds": 0.232557,
+      "peak_rss_bytes": 45334528
+    },
+    "rj_backfill.replay_backfill": {
+      "full_text": 2,
+      "metadata_only": 0,
+      "failed_records": [],
+      "new": 0,
+      "duplicate": 2,
+      "updated": 0,
+      "store_count": 3,
+      "inventory_count": 2,
+      "invalid_ratio_threshold": 0.0,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 41677,
+      "corpus_sha256": "d10a37ca0bdbbf8479c6f7076dc4ba8a5a821c030b377c1272659f78ba93fc52",
+      "elapsed_seconds": 0.322452,
+      "peak_rss_bytes": 45023232
+    },
+    "rj_backfill.index_after_replay": {
+      "database_bytes": 106496,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 49152,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 24576,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 3,
+      "elapsed_seconds": 0.245809,
+      "peak_rss_bytes": 44761088
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "revision": "6581b16042814aa9eeaac64034a64e0496ff974d",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "sqlite": "3.54.1",
+  "dependencies": {
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.4",
+    "openpyxl": "3.1.5"
+  },
+  "phases": {
+    "pr_estadual.import": {
+      "full_text": 1,
+      "metadata_only": 17722,
+      "failed_records": [
+        {
+          "id": "258039",
+          "error": "conflicting published identity across annual catalogs",
+          "source_url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2021&isPaginado=false"
+        }
+      ],
+      "new": 17723,
+      "duplicate": 0,
+      "updated": 0,
+      "store_count": 17723,
+      "inventory_count": 17724,
+      "invalid_ratio_threshold": 0.05,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 17029688,
+      "corpus_sha256": "6a2349d190a3c7d586e3c02da559f65e472650201a16ecd35bf1801de79e455e",
+      "elapsed_seconds": 8.847317,
+      "peak_rss_bytes": 193658880
+    },
+    "pr_estadual.index": {
+      "database_bytes": 40960,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 4096,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 4096,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 1,
+      "elapsed_seconds": 2.610819,
+      "peak_rss_bytes": 44974080
+    },
+    "pr_estadual.refresh": {
+      "full_text": 1,
+      "metadata_only": 17722,
+      "failed_records": [
+        {
+          "id": "258039",
+          "error": "conflicting published identity across annual catalogs",
+          "source_url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2021&isPaginado=false"
+        }
+      ],
+      "new": 0,
+      "duplicate": 17723,
+      "updated": 0,
+      "store_count": 17723,
+      "inventory_count": 17724,
+      "invalid_ratio_threshold": 0.05,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 17029688,
+      "corpus_sha256": "6a2349d190a3c7d586e3c02da559f65e472650201a16ecd35bf1801de79e455e",
+      "elapsed_seconds": 7.873633,
+      "peak_rss_bytes": 140738560
+    },
+    "pr_estadual.index_after_refresh": {
+      "database_bytes": 40960,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 4096,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 4096,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 1,
+      "elapsed_seconds": 0.414447,
+      "peak_rss_bytes": 44302336
+    },
+    "rj_estadual.import": {
+      "full_text": 1,
+      "metadata_only": 0,
+      "failed_records": [],
+      "new": 1,
+      "duplicate": 0,
+      "updated": 0,
+      "store_count": 1,
+      "inventory_count": 1,
+      "invalid_ratio_threshold": 0.0,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 2478,
+      "corpus_sha256": "c513b7d23f210768cb31a2af9bb8d9cfddd0d392c23e79c007a369e14f7eda5f",
+      "elapsed_seconds": 0.355963,
+      "peak_rss_bytes": 44793856
+    },
+    "rj_estadual.index": {
+      "database_bytes": 40960,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 4096,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 4096,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 1,
+      "elapsed_seconds": 0.45278,
+      "peak_rss_bytes": 44400640
+    },
+    "rj_estadual.refresh": {
+      "full_text": 1,
+      "metadata_only": 0,
+      "failed_records": [],
+      "new": 0,
+      "duplicate": 1,
+      "updated": 0,
+      "store_count": 1,
+      "inventory_count": 1,
+      "invalid_ratio_threshold": 0.0,
+      "status": "ok",
+      "exit_code": 0,
+      "corpus_bytes": 2478,
+      "corpus_sha256": "c513b7d23f210768cb31a2af9bb8d9cfddd0d392c23e79c007a369e14f7eda5f",
+      "elapsed_seconds": 0.568537,
+      "peak_rss_bytes": 44662784
+    },
+    "rj_estadual.index_after_refresh": {
+      "database_bytes": 40960,
+      "object_bytes": {
+        "by_kind": 4096,
+        "by_number": 4096,
+        "docs": 4096,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 4096,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 4096,
+        "terms_docsize": 4096,
+        "terms_idx": 4096
+      },
+      "indexed_rows": 1,
+      "elapsed_seconds": 0.462739,
+      "peak_rss_bytes": 43155456
+    },
+    "register.import": {
+      "database_bytes": 4603904,
+      "object_bytes": {
+        "by_identifier": 233472,
+        "observation": 4153344,
+        "sqlite_autoindex_observation_1": 212992,
+        "sqlite_schema": 4096
+      },
+      "changed_rows": 11041,
+      "identified_rows_by_sheet": {
+        "LEI COMPLEMENTAR": 222,
+        "LEIS ": 10819
+      },
+      "unidentified_nonempty_rows": 1,
+      "source_sha256": "8d21de5433f232e7e4efbe1e3125e0f62d0ed81acffb74fd4f01b31597f0b131",
+      "source_bytes": 1811462,
+      "elapsed_seconds": 2.209931,
+      "peak_rss_bytes": 55771136
+    },
+    "register.refresh": {
+      "database_bytes": 4603904,
+      "object_bytes": {
+        "by_identifier": 233472,
+        "observation": 4153344,
+        "sqlite_autoindex_observation_1": 212992,
+        "sqlite_schema": 4096
+      },
+      "changed_rows": 0,
+      "identified_rows_by_sheet": {
+        "LEI COMPLEMENTAR": 222,
+        "LEIS ": 10819
+      },
+      "unidentified_nonempty_rows": 1,
+      "source_sha256": "8d21de5433f232e7e4efbe1e3125e0f62d0ed81acffb74fd4f01b31597f0b131",
+      "source_bytes": 1811462,
+      "elapsed_seconds": 1.609461,
+      "peak_rss_bytes": 56934400
+    }
+  }
+}
