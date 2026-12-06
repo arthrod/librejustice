@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 300,
-    "metadata_only": 4460
+    "full_text": 301,
+    "metadata_only": 4459
   },
   "catalog_complete": false,
   "failed_records": [
@@ -24,7 +24,7 @@
     "missing_investment_budget_annexes": 1,
     "missing_pay_tables_i_and_ii": 1,
     "missing_table_ii": 1,
-    "no_verified_original_in_import": 4448,
+    "no_verified_original_in_import": 4447,
     "pension_amendment_versions_require_review": 1
   },
   "next_publisher_offset": 4761,
