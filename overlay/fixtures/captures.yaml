@@ -2661,7 +2661,7 @@ captures:
     fetched_at: "2026-12-06T08:12:55.346043+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/transcriptions.json
-    sha256: 37a338aa5a0fef4abb7ead2a1afa89df001207015bb806defe28ca1eeb163f43
+    sha256: 492257e5d41912e3ab670886d589c907da80b4fcdd689c109f144067f506ec46
     role: generated_record
     media_type: application/json
     url: fixture://overlay/fixtures/raw/sapl/am/transcriptions.json
