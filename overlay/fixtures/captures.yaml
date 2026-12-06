@@ -3157,7 +3157,7 @@ captures:
     fetched_at: "2026-12-06T08:55:50.862401+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/legisla.json
-    sha256: 681014375be11ed6eff472a41d87879ae023b7087b320e6e6ce916498789feb4
+    sha256: 81f6a07310d7c071b6b3a10d484e3c05369db52dfb4cff95bbe548c10724a98b
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/sapl/am/legisla.json
@@ -3469,3 +3469,10 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/58a509a192b4d557032565a10063fab3.json
+
+  - path: overlay/fixtures/raw/sapl/am/10693-legisla.html
+    sha256: 92fd1e24af430ab9d07d14ff0f1c34545f644bc73613712a094e53b70fe5e456
+    media_type: text/html
+    role: original_text
+    url: https://legisla.imprensaoficial.am.gov.br/diario_am/12/2019/11/135
+    fetched_at: "2026-12-06T09:09:59.792464+00:00"

@@ -62,5 +62,17 @@
     "signature": "PALÁCIO DO GOVERNO DO ESTADO DO AMAZONAS, em Manaus,28 de janeiro de 1959.",
     "articles": 4,
     "publication_date": "1959-01-30"
+  },
+  "10693": {
+    "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/2019/11/135",
+    "sha256": "92fd1e24af430ab9d07d14ff0f1c34545f644bc73613712a094e53b70fe5e456",
+    "fetched_at": "2026-12-06T09:09:59.792464+00:00",
+    "number": "4971",
+    "date": "2019-11-13",
+    "heading": "LEI N.º 4.971, DE 13 DE NOVEMBRO DE 2019",
+    "signature": "PAÇO DA ASSEMBLEIA LEGISLATIVA DO ESTADO DO AMAZONAS, em Manaus, 13 de novembro de 2019.",
+    "articles": 2,
+    "catalogue_date": "2019-10-18",
+    "publication_date": "2019-11-28"
   }
 }
