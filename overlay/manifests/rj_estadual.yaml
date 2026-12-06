@@ -1,5 +1,5 @@
 source_id: rj_estadual
-url: fixture://overlay/fixtures/raw/rj_estadual/lei_10387_2024.html.gz
+url: fixture://overlay/fixtures/raw/rj_estadual
 format: html
 parser: rj_estadual
 jurisdiction: br.rj.estadual
@@ -9,10 +9,11 @@ licence_status: unverified
 invalid_ratio_threshold: 0
 core_set:
 - urn:lex:br;rio.de.janeiro:estadual:lei:2024-05-23;10387
-inventory_scope: One captured ordinary-law act, separate from the statewide inventory.
+inventory_scope: Verified numbered ALERJ ordinary-law act captures from the historic archive and the independent 2024 sample; excludes the unnumbered, undated catalog placeholder. Separate catalog coverage is computed over all 225 observed IDs.
 index_count_query:
-  expected_count: 1
+  historic_archive: "1975"
   capture:
+    filename: lei_10387_2024.html.gz
     url: https://alerjln1.alerj.rj.gov.br/contlei.nsf/c8aa0900025feef6032564ec0060dfff/b9743798cdbd663203258b2b00639e8e
     sha256: 070acaa0d8ce620ee8855cf90fed4cccf54868ec0b78bdc7b83db150f172d667
     fetched_at: '2026-12-06T04:33:48.009523+00:00'

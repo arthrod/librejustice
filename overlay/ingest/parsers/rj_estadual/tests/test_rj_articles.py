@@ -1,3 +1,4 @@
+import json
 import yaml
 
 from overlay.ingest.core.runner import REPO_ROOT, resolve_parser, run_ingest
@@ -9,7 +10,7 @@ def test_captured_alerj_law(tmp_path):
     assert code == 0, report
     manifest = yaml.safe_load(path.read_text())
     doc, = resolve_parser(manifest["parser"]).parse(
-        REPO_ROOT / manifest["url"].removeprefix("fixture://"), manifest)
+        REPO_ROOT / manifest["url"].removeprefix("fixture://") / manifest["index_count_query"]["capture"]["filename"], manifest)
     assert doc["id"].endswith("2024-05-23;10387")
     assert doc["status"] == "in_force"
     assert [article["number"] for article in doc["articles"]] == ["1", "2", "3"]
@@ -84,3 +85,13 @@ def test_assembly_promulgation_is_preserved_outside_the_articles():
         assert len(doc["articles"]) == 2
         assert "O Presidente da Assembléia Legislativa" in doc["text"]
         assert "JOSÉ PINTO" not in doc["articles"][-1]["text"]
+
+
+def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
+    path = REPO_ROOT / "overlay/manifests/rj_estadual.yaml"
+    code, report = run_ingest(manifest_path=path, store_dir=tmp_path)
+    assert code == 0, report
+    assert report["full_text"] >= 5
+    assert report["store_count"] == report["full_text"] == report["inventory_count"]
+    docs = [json.loads(line) for line in (tmp_path / "rj_estadual.jsonl").read_text().splitlines()]
+    assert {"10387", "1", "2", "8", "9"} <= {doc["number"] for doc in docs}
