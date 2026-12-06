@@ -1,0 +1,56 @@
+{
+  "total-1": {
+    "url": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/filtrar",
+    "request": {
+      "codigoTipoNormaLegal": 1,
+      "numeroMaximoRegistro": 1
+    },
+    "sha256": "6ab5ca4c0f15f3312f387e93e12ba6eff7978e85063772fa6d62df0734080239",
+    "fetched_at": "2026-12-06T05:13:54.669652+00:00"
+  },
+  "all-1": {
+    "url": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/filtrar",
+    "request": {
+      "codigoTipoNormaLegal": 1,
+      "numeroMaximoRegistro": 25479
+    },
+    "sha256": "91eb2d20dcd2ab34b6b07bd88e374f57e9416c54e057c890b20b4260518432a4",
+    "fetched_at": "2026-12-06T05:19:19.575257+00:00"
+  },
+  "total-2": {
+    "url": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/filtrar",
+    "request": {
+      "codigoTipoNormaLegal": 2,
+      "numeroMaximoRegistro": 1
+    },
+    "sha256": "281441eea85eb36f6aaa2ebb9ad507dad9f40d26f767ff68d8781aeb8484f34c",
+    "fetched_at": "2026-12-06T05:13:46.943877+00:00"
+  },
+  "type-2": {
+    "url": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/filtrar",
+    "request": {
+      "codigoTipoNormaLegal": 2,
+      "numeroMaximoRegistro": 308
+    },
+    "sha256": "72c2509b0507186824a0a75c5bc355f86f7b95af4e064fc57c2673e91b72425e",
+    "fetched_at": "2026-12-06T05:13:49.405968+00:00"
+  },
+  "total-5": {
+    "url": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/filtrar",
+    "request": {
+      "codigoTipoNormaLegal": 5,
+      "numeroMaximoRegistro": 1
+    },
+    "sha256": "ca1996321f7e6acb84322f6db55145a93ff196c6f244180c15a1590c60e582c7",
+    "fetched_at": "2026-12-06T05:13:51.038138+00:00"
+  },
+  "type-5": {
+    "url": "http://webservices.assembleia.pr.leg.br/api/public/norma-legal/filtrar",
+    "request": {
+      "codigoTipoNormaLegal": 5,
+      "numeroMaximoRegistro": 88
+    },
+    "sha256": "1f9860b3ae03277dc3f7931977cc9c9ae01df7ca72261fe4f78de6904a70ab24",
+    "fetched_at": "2026-12-06T05:13:53.012785+00:00"
+  }
+}
