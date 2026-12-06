@@ -1,6 +1,7 @@
 """Compare original full captures with the export, native BM25 index and HTTP reader."""
 
 import csv
+import gzip
 import hashlib
 import json
 import re
@@ -50,6 +51,8 @@ def lexical_probe(text):
 
 
 def check_inputs(conn, state, paths):
+    originals = Path(__file__).with_name("originals")
+    catalogue = json.loads((originals / "catalogue.json").read_bytes())
     conn.execute(
         "CREATE TABLE expected(uid, pos, day, digest, PRIMARY KEY(uid,pos,day))"
     )
@@ -67,12 +70,27 @@ def check_inputs(conn, state, paths):
                 if uid != native["text_uid"] or doc["title"] != native["title"]:
                     raise ValueError(f"wrong native document for {uid}")
                 # Archival evidence has separate capture identity and wording.
-                from overlay.native.export import ORIGINAL_CATALOGUE, original_publication_pieces
-                evidence = ORIGINAL_CATALOGUE.get(uid)
-                archived = list(original_publication_pieces(doc, evidence)) if evidence else []
-                if archived and native["articles"][-len(archived):] != archived:
-                    raise ValueError(f"original publication differs from capture for {uid}")
-                pieces = native["articles"][:-len(archived)] if archived else native["articles"]
+                evidence = catalogue.get(uid)
+                archive_keys = {}
+                if evidence:
+                    captured = gzip.decompress((originals / evidence["file"]).read_bytes())
+                    if hashlib.sha256(captured).hexdigest() != evidence["sha256"]:
+                        raise ValueError(f"original publication hash mismatch for {uid}")
+                    archive_keys = {f"jl-original-{n}": digest for n, digest in evidence["article_text_sha256"].items()}
+                pieces = []
+                for item in native["articles"]:
+                    key = item.get("num_key")
+                    if key not in archive_keys:
+                        pieces.append(item)
+                        continue
+                    [version] = item["versions"]
+                    if (sha(version["texte"]) != archive_keys.pop(key)
+                            or version["source_url"] != evidence["source_url"]
+                            or version["date_debut"] != evidence["publication_date"]
+                            or version["status"] != "unknown"):
+                        raise ValueError(f"original publication differs from capture for {uid}")
+                if archive_keys:
+                    raise ValueError(f"missing original publication for {uid}")
                 body = pieces[-1]
                 exact = (
                     body["texte"] if "texte" in body else body["versions"][0]["texte"]
