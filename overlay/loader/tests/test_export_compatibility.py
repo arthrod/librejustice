@@ -194,3 +194,28 @@ def test_article_repeal_notice_is_honored_when_parent_act_is_current(tmp_path):
     assert reply["quotes"] == []
     assert "dispositivo" in reply["text"].lower()
     assert "norma foi revogada" not in reply["text"]
+
+
+def test_ocr_label_reaches_native_reader_and_quotes_without_changing_quoted_source(tmp_path):
+    text = "Art. 1º A assembleia estabelece o prazo para registro."
+    seed(tmp_path, text=text, articles=[{"number": "1", "text": text}], extraction_method="pdf_with_ocr_por")
+    [path] = export_corpus(tmp_path, tmp_path / "state")
+    [article] = json.loads(path.read_text())["articles"]
+    assert "texto obtido por reconhecimento óptico" in article["nota"].lower()
+    reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path)
+    [quotation] = reply["quotes"]
+    assert quotation["quote"] == text
+    assert "reconhecimento óptico" in quotation["transcription_note"]
+    assert quotation["transcription_note"] in reply["text"]
+
+
+def test_attachment_ocr_does_not_relabel_ordinary_statutory_articles(tmp_path):
+    from overlay.native.export import native_document
+    original = {"number": "1", "text": "Art. 1º Institui o programa."}
+    annex = {"number": "anexos", "text": "Tabela do programa."}
+    source = seed(tmp_path, articles=[original, annex], attachment_captures=[
+        {"extraction_method": "ocr_por", "status": "transcribed"}])
+    first, table, body = native_document(source)["articles"]
+    assert "reconhecimento óptico" not in first["nota"]
+    assert "reconhecimento óptico" in table["nota"]
+    assert "reconhecimento óptico" in body["nota"]
