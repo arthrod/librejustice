@@ -26,6 +26,8 @@ use tracing::Instrument as _;
 
 #[path = "../../../overlay/web/coverage_reader.rs"]
 mod coverage_reader;
+#[path = "../../../overlay/web/state_roster_reader.rs"]
+mod state_roster_reader;
 mod pinned_render;
 mod tracing_executor;
 mod web_backend;
@@ -164,11 +166,14 @@ async fn run() -> Result<()> {
     let web_client = lj_web::api::ApiClient::new(web_backend::ServiceBackend {
         state: state.clone(),
     });
+    let state_source_reader = state_roster_reader::reader(state.clone());
     let leptos_fallback = leptos_axum::file_and_error_handler_with_context(
         {
+            let state_source_reader = state_source_reader.clone();
             let web_client = web_client.clone();
             move || {
                 provide_context(web_client.clone());
+                provide_context(state_source_reader.clone());
                 provide_context(coverage_reader::read as lj_web::app::CoverageReader);
             }
         },
@@ -209,9 +214,11 @@ async fn run() -> Result<()> {
             &leptos_options,
             routes,
             {
+                let state_source_reader = state_source_reader.clone();
                 let web_client = web_client.clone();
                 move || {
                     provide_context(web_client.clone());
+                    provide_context(state_source_reader.clone());
                     provide_context(coverage_reader::read as lj_web::app::CoverageReader);
                 }
             },

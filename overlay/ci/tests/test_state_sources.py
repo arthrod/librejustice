@@ -9,6 +9,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 
+from overlay.config.generate_reader_sources import render
+
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = ROOT / "overlay/manifests/state-sources.json"
 UFS = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO"
@@ -34,6 +36,30 @@ class StateSources(unittest.TestCase):
                     if sample["path"].endswith(".gz"):
                         data = gzip.decompress(data)
                     self.assertEqual(hashlib.sha256(data).hexdigest(), sample["sha256"])
+
+    def test_reader_labels_cover_registry(self):
+        table = (ROOT / "overlay/config/reader-sources.tsv").read_text()
+        self.assertEqual(table, render())
+        entries = [line.split("\t") for line in table.splitlines() if not line.startswith("#")]
+        states = {source: (name, label) for source, name, label in entries if name}
+        self.assertCountEqual(states, [uf.lower() + "_estadual" for uf in UFS.split()])
+        self.assertEqual(len(entries), len(states) + 3)
+        for row in self.rows:
+            uf = row["uf"]
+            name, label = states[uf.lower() + "_estadual"]
+            with self.subTest(uf=uf):
+                self.assertTrue(name)
+                self.assertTrue(row["publisher"].endswith(name))
+                expected = ("Assembleia Legislativa do Estado de São Paulo"
+                            if uf == "SP" else row["publisher"])
+                self.assertEqual(label, expected)
+        self.assertEqual(states["df_estadual"][0], "Distrito Federal")
+        self.assertEqual(states["ms_estadual"][0], "Mato Grosso do Sul")
+        self.assertEqual(
+            {source: label for source, name, label in entries if not name},
+            {"sp_municipal": "Prefeitura de São Paulo", "federal": "Legislação federal",
+             "cvm": "Comissão de Valores Mobiliários"},
+        )
 
     def test_requested_survey_evidence(self):
         rows = {r["uf"]: r for r in self.rows}
