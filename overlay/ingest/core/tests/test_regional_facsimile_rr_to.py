@@ -38,12 +38,18 @@ def test_to_annotated_ana_copy(tmp_path):
     assert "bacias hidrográficas localizadas em outros estados" in articles[9]["text"]
     assert "3.325, de 26/12/2017" in " ".join(articles[9]["editorial_notes"])
     assert "3.325" not in articles[9]["text"]
-    assert "órgãos dos poderes públicos" in articles[31]["text"]
+    for clause in ("I - Conselho Estadual", "II - Comitês", "III - Agências", "IV - órgãos"):
+        assert clause in articles[31]["text"]
     assert "estabelecidos em Decreto" not in articles[31]["text"]
     assert "2.097, de 13/07/2009" in " ".join(articles[31]["editorial_notes"])
     for number in (38, 39):
         assert articles[number]["text"] == f"Art. {number}."
         assert "2.089, de 9/07/2009" in " ".join(articles[number]["editorial_notes"])
+    notes = articles[39]["editorial_notes"]
+    assert len(notes) == 11
+    assert notes[7].startswith("a) da ajuda e cooperação")
+    assert notes[-1].startswith("Parágrafo único.")
+    assert all(note.endswith("(Revogado pela Lei nº 2.089, de 9/07/2009)") for note in notes)
     assert "É instituído o Fundo Estadual de Recursos Hídricos" not in doc["text"]
     assert "Constituem receitas do FERH" not in doc["text"]
     assert "estabelecidos em Decreto" not in doc["text"]
