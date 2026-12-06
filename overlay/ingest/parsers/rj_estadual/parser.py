@@ -677,6 +677,8 @@ OPTICAL_RETAIL_652 = "207bc767192dc90208257e9ea8ac1223181f83454a54f1c93b4a085708
 RED_MANTLES_654 = "88324e42e2201181728a9d060c2ec7963c51c536d29a657adadeca709868bf1b"
 CIVIL_SERVICE_PAY_657 = "f90b48107fa27098b0db35dd82c4c76b5d0be57f42e908a7fb18285c94075237"
 SIGNED_DATES = {
+    "9c28bbc7fbe86a5f37a39e47cc749baa9608020e820c964cb3b564608e74a6af": "1983-05-23",
+    "69ebe9a077a6f260dd9969fbdbf7fcd8cde72c543b35924f6fcbf63adb472bbe": "1983-06-15",
     CIVIL_SERVICE_PAY_657: "1983-04-05",
     RED_MANTLES_654: "1983-01-13",
     OPTICAL_RETAIL_652: "1983-01-13",
@@ -1127,6 +1129,15 @@ def parse(raw_input, manifest):
         signed = "1980-06-30"
         date_source = "publisher_heading"
         doc["printed_signature_date"] = "1980-07-03"
+    if digest == "6460cced9cc9ae194da3a728f95adf4651034c647c699b24ae2eb7f8d64a5a38":
+        doc.update(
+            date_source="publisher_heading",
+            printed_signature_date="1983-06-30",
+            publisher_edition_note=(
+                "O cabeçalho e a fórmula de promulgação indicam 29 de junho de 1983. "
+                "O fecho indica 30 de junho de 1983."
+            ),
+        )
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
         doc["date_source"] = date_source
