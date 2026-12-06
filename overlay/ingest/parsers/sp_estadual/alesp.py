@@ -1502,7 +1502,10 @@ def parse_alesp_normas_xml(
     manifest: dict[str, Any],
     *,
     source_url: str | None = None,
+    inventory_only: bool = False,
 ) -> InventoryResult:
+    from .adapter import StateAdapter
+
     root = _parse_normas_root(raw_bytes)
     tag = root.tag.split("}")[-1].lower()
     if tag == "crossqueryresult":
@@ -1538,8 +1541,8 @@ def parse_alesp_normas_xml(
     inventory_count = 0
 
     full_text_acts = query.get("full_text_acts", {}) if isinstance(query, dict) and source_url else {}
-    amending_index = {}
-    if full_text_acts:
+    adapter = StateAdapter(manifest, selected_urls=full_text_acts)
+    if full_text_acts and not inventory_only:
         priority = {key: idx for idx, key in enumerate(full_text_acts)}
         normas.sort(key=lambda row: priority.get(row.findtext("idNorma"), len(priority)))
 
@@ -1595,85 +1598,8 @@ def parse_alesp_normas_xml(
         situacao = (norma.findtext("situacao") or "").strip()
         propositura = re.sub(r"\s+", " ", (norma.findtext("propositura") or "")).strip()
 
-        if situacao == "1":
-            status = (
-                "revoked"
-                if re.search(r"\(\s*revogad[ao]\s*\)|^\s*revogad[ao]\b", title, re.IGNORECASE)
-                else "in_force"
-            )
-        elif situacao == "5":
-            status = "revoked"
-        else:
-            status = "unknown"
-
         act_url = url_ficha or source_url or str(manifest.get("url") or "")
 
-        if fetch_acts or id_norma in full_text_acts:
-            cand_urls = _candidate_act_urls(
-                doc_type=doc_type,
-                date_str=doc_date,
-                number=number,
-                url_ficha=url_ficha,
-                id_norma=id_norma,
-            )
-            if id_norma in full_text_acts:
-                cand_urls = [full_text_acts[id_norma]]
-            fetched_html: bytes | None = None
-            used_url: str = cand_urls[0] if cand_urls else act_url
-            last_exc: Exception | None = None
-            for curl in cand_urls:
-                try:
-                    fetched_html = _fetch_cached_or_remote(curl, kind="html", manifest=manifest)
-                    used_url = curl
-                    break
-                except Exception as exc:  # noqa: BLE001 — per-act failure bucket
-                    last_exc = exc
-                    used_url = curl
-
-            if fetched_html is None:
-                failures.append(
-                    FailedRecord(
-                        id=urn,
-                        error=str(last_exc or "Failed to fetch ALESP act HTML"),
-                        source_url=used_url,
-                        fatal=True,
-                    )
-                )
-                continue
-
-            try:
-                doc = parse_act_html(
-                    fetched_html,
-                    manifest,
-                    source_url=used_url,
-                    fetched_at=now_iso_utc(),
-                    urn_override=None if id_norma in full_text_acts else urn,
-                    doc_type_override=None if id_norma in full_text_acts else doc_type,
-                    number_override=None if id_norma in full_text_acts else number,
-                    date_override=None if id_norma in full_text_acts else doc_date,
-                    publication_date_override=pub_date,
-                    discover_siblings=False,
-                    amending_acts=amending_index,
-                )
-                if id_norma in full_text_acts:
-                    if doc["id"] != urn or not doc["articles"]:
-                        raise ValueError(f"Official text does not identify or contain articles for {urn}")
-                    info = _build_amending_info_from_doc(doc)
-                    amending_index[(doc_type, number, doc_date)] = info
-                doc["source_situation"] = situacao
-                doc["status"] = status
-                if propositura:
-                    doc["propositura"] = propositura
-                if id_norma:
-                    doc["id_norma"] = id_norma
-                documents.append(doc)
-            except Exception as exc:  # noqa: BLE001 — per-act parse failure bucket
-                failures.append(
-                    FailedRecord(id=urn, error=str(exc), source_url=used_url, fatal=True)
-                )
-            continue
-
-        # Offline inventory-only mode: emit metadata_only record without network fetch
         doc_rec: dict[str, Any] = {
             "id": urn,
             "source_id": str(manifest.get("source_id") or "sp_estadual"),
@@ -1686,7 +1612,6 @@ def parse_alesp_normas_xml(
             "articles": [],
             "consolidated": False,
             "availability": "metadata_only",
-            "status": status,
             "source_situation": situacao,
             "licence": licence,
             "source_url": act_url,
@@ -1705,6 +1630,18 @@ def parse_alesp_normas_xml(
             doc_rec["propositura"] = propositura
         if id_norma:
             doc_rec["id_norma"] = id_norma
+        doc_rec["status"] = adapter.status(doc_rec)
+        if not inventory_only and (fetch_acts or id_norma in full_text_acts):
+            try:
+                capture = adapter.fetch(doc_rec)
+            except Exception as exc:
+                failures.append(FailedRecord(id=urn, error=str(exc), source_url=getattr(exc, "url", act_url), fatal=True))
+                continue
+            try:
+                doc_rec = adapter.parse(capture)
+            except Exception as exc:
+                failures.append(FailedRecord(id=urn, error=str(exc), source_url=capture.url, fatal=True))
+                continue
         documents.append(doc_rec)
 
     # Separate official records that share a type, signature date and number.
@@ -1717,7 +1654,7 @@ def parse_alesp_normas_xml(
             )
 
     capture_root = os.environ.get("JL_ALESP_ACQUISITION_DIR")
-    if capture_root:
+    if capture_root and not inventory_only:
         from .normalize import enriched
         return InventoryResult(inventory_count=inventory_count,
                                documents=(doc for doc, _ in enriched(Path(capture_root), documents)),
