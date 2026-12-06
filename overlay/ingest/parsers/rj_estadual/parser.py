@@ -123,6 +123,7 @@ def noise_law_articles(content):
 
 
 LAND_DISCRIMINATION_508 = "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3db968527230"
+MILITARY_STAFFING_544 = "ff9d94cc6384d9089f95b091786b8048e5386e48f4cd21b2be5360d62506df98"
 GAZETTE_CORRECTION = re.compile(r"\* (Retificação(?: com acréscimo)? feita no D\.O\. - P\.I, de \d{2}/\d{2}/\d{4}\.)")
 
 
@@ -135,6 +136,9 @@ def extract(body):
         raise ValueError("missing ALERJ text section boundary")
     header, section, _ = sections
     digest = hashlib.sha256(body).hexdigest()
+    if digest == MILITARY_STAFFING_544:
+        # Retain the publisher’s replacement paragraphs and their attributions.
+        section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
     if digest == LAND_DISCRIMINATION_508:
         # The supplier preserves original words as struck text alongside the corrigenda.
         section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
@@ -279,7 +283,7 @@ def extract(body):
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
     # Compare independently against visible line starts. Reject unsupported hierarchy.
-    paragraph_tags = "br|div|p" if digest == LAND_DISCRIMINATION_508 else "br|div"
+    paragraph_tags = "br|div|p" if digest in {LAND_DISCRIMINATION_508, MILITARY_STAFFING_544} else "br|div"
     parts = re.split(rf"(</ul\s*>|<(?:{paragraph_tags})\b[^>]*>)", content, flags=re.I)
     lines = []
     visible = []
@@ -762,7 +766,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544}:
         doc["consolidated"] = True
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)

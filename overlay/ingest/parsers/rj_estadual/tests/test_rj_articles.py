@@ -1143,3 +1143,26 @@ def test_verified_publisher_alias_rejects_divergent_edition():
     ):
         with pytest.raises(ValueError, match="alias disagrees"):
             merge_verified_aliases([main, {**alias, **change}])
+
+
+def test_staffing_law_544_keeps_paragraph_boundary_and_staffing_schedules():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    digest = "ff9d94cc6384d9089f95b091786b8048e5386e48f4cd21b2be5360d62506df98"
+    with gzip.open(archive / f"{digest}.gz", "rb") as capture:
+        _, number, date, articles, _, text = extract(capture.read())
+
+    assert (number, date) == ("544", "1982-05-05")
+    assert [article["number"] for article in articles] == [str(n) for n in range(1, 15)]
+    assert "Os Quadros Suplementares e Quadros Especiais" not in articles[1]["text"]
+    assert articles[2]["text"].startswith("Art. 3º - Os Quadros Suplementares e Quadros Especiais")
+    assert articles[0]["text"].count("§ 1º -") == 1
+    assert "As promoções far-se ão" not in text
+    assert "§ 1º - As promoções far-se-ão" in articles[1]["text"]
+    assert "Nova redação dada pela Lei nº 794/1984" in articles[0]["text"]
+    assert "com as vagas ocorridas" in articles[5]["text"]
+    assert "o) Telefonista" in articles[6]["text"]
+    assert "13 - Músico" in articles[7]["text"]
+    assert "z) Vulcanizador" in articles[8]["text"]
