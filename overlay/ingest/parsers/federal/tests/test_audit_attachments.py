@@ -129,6 +129,15 @@ class AttachmentAuditTest(TestCase):
             self.assertTrue(self.audit(f"<p>{phrase} Ver tabela anexa.</p>")["gaps"])
         self.assertTrue(self.audit("<p>Planta do imóvel elaborada pelo RT José da Silva.</p>")["gaps"])
 
+    def test_numbered_map_sheet_in_terminal_perimeter_sources(self):
+        source = "Perímetro (fontes de referência: Carta DSG, folha SB.22-X-D-III, escala 1:100.000 e planta topográfica)."
+        self.assertEqual(self.audit(f"<p>{source}</p>")["references"][0]["kind"], "external_reference")
+        for incomplete in (source.replace("Carta DSG", "carta"),
+                           source.replace("folha SB.22-X-D-III,", "folha sem identificação,"),
+                           source.replace("topográfica", "topográfica integrante deste decreto"),
+                           "Conforme tabela. " + source):
+            self.assertTrue(self.audit(f"<p>{incomplete}</p>")["gaps"])
+
     def test_survey_plan_in_identified_agency_docket(self):
         reference = "planta constante do Processo PRONI N° 43000.101104/87-50"
         self.assertEqual(self.audit(f"<p>{reference}.</p>")["references"][0]["kind"], "external_reference")
