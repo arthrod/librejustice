@@ -541,7 +541,29 @@
       "fetched_at": "2026-12-06T04:34:59.840133+00:00",
       "sha256": "896d0fb8c36404cd6e92268742739bfbd8a9c2d34e7d8d6bf5cae187fcb5eee7"
     },
-    "inventory_note": "The state system provides public browse-by-type and year routes. A complete statewide inventory and year/type counts have not yet been verified."
+    "inventory_note": "The state system provides public browse-by-type and year routes. A complete statewide inventory and year/type counts have not yet been verified.",
+    "partial_inventory": {
+      "scope": "Sistema Estadual de Legislação — ordinary laws in the publisher’s 2024 year bucket",
+      "type": "lei",
+      "year": 2024,
+      "count": 415,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2024&isPaginado=false",
+      "method": "POST",
+      "form": {
+        "codTipoAto": "1",
+        "codTipoAtoSelecionado": "1",
+        "codOrgaoUnidade": "1100",
+        "codOrgaoUnidadeSelecionado": "1100",
+        "pesquisou": "",
+        "anoAtoPesquisado": "0",
+        "paginaAtual": "",
+        "isPaginado": "false",
+        "site": "1"
+      },
+      "path": "overlay/fixtures/raw/pr_estadual/leis_2024.html.gz",
+      "sha256": "f28f33fc66e173ed4d50533734262c5726e42f14b0ac1c3cdf7543bc376aaae5",
+      "fetched_at": "2026-12-06T04:39:13.949130+00:00"
+    }
   },
   {
     "uf": "RJ",
