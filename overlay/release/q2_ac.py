@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from overlay.ingest.parsers.sapl.ac_queue import draw
+from overlay.release.q2_render import STATUS, value
 
 
 def build(archive, output, candidate=None):
@@ -75,6 +76,13 @@ def write_packet(archive, output, report, binding, candidate=None):
                 comparison = "<p>O corpus contém somente os metadados deste ato.</p>"
             else:
                 raise ValueError(f"unexpected candidate availability for SAPL {uid}")
+            date_source = {"publisher_record": "cadastro da Assembleia", "original_text": "texto original",
+                           "unavailable": "sem informação"}[doc["date_source"]]
+            comparison += (
+                f'<dl><dt>Vigência no corpus</dt><dd>{value(STATUS[doc["status"]])}</dd>'
+                f'<dt>Data do ato</dt><dd>{value(doc.get("date"))} ({date_source})</dd>'
+                f'<dt>Data de publicação</dt><dd>{value(doc.get("publication_date"))}</dd></dl>'
+            )
         sections.append(f'<li><strong>{title}</strong><p>Extração: {availability}. '
                         f'<a href="originais/{name}">Original capturado</a> · '
                         f'<a href="{html.escape(row["record_url"], quote=True)}">Registro SAPL {uid}</a></p>{comparison}</li>')
