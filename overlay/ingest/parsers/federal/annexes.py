@@ -72,8 +72,25 @@ def official(url):
     return parts.scheme == "https" and host.endswith((".gov.br", ".leg.br", ".jus.br", ".mp.br"))
 
 
-def text_gaps(text):
+def _empty_printed_tables(text):
+    # A schedule marker followed immediately by the next annex or by the
+    # treaty's depositary clause has no cells. A terminal marker already has
+    # its own resolvable heading_without_content label below.
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
     gaps = []
+    occurrence = 0
+    for heading, following in zip(lines, lines[1:]):
+        if not re.fullmatch(r"TABELAS?\.?", heading, re.I):
+            continue
+        occurrence += 1
+        if (re.fullmatch(r"ANEXO\s+(?:[IVXLCDM]+|\d+)\.?", following, re.I)
+                or re.match(r"A Secretaria[- ]Geral da Associação será depositária\b", following, re.I)):
+            gaps.append({"reason": "empty_printed_table", "label": heading, "occurrence": occurrence})
+    return gaps
+
+
+def text_gaps(text):
+    gaps = _empty_printed_tables(text)
     for match in sorted(set(re.findall(r"<<[^<>\n]{1,160}>>", text))):
         gaps.append({"reason": "publisher_placeholder", "label": match})
     last = text.rstrip().split("\n")[-1].strip()
