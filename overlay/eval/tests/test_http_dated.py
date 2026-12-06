@@ -43,3 +43,35 @@ def test_native_unavailable_requires_provenance_and_withholds_historical_text():
     for required in ("text", "valid_from", "valid_to", "versions"):
         with pytest.raises(ValueError):
             gate.validate_unavailable({k: v for k, v in row.items() if k != required}, case, source_url, observed)
+
+
+def test_metadata_only_dated_gate_requires_answer_and_two_exact_native_misses(tmp_path, monkeypatch):
+    import json
+    from overlay.eval import run_http_dated as gate
+    from overlay.loader import answer
+
+    doc = json.loads((ROOT / "eval/dl7_partial.json").read_text())
+    (tmp_path / "federal.jsonl").write_text(json.dumps(doc))
+    case = gate.dated_cases()["DL-7"]
+    question = next(q["question"] for q in gate.read_questions(ROOT / "eval/questions.yaml")
+                    if q["id"] == "DL-7")
+    observed = doc["fetched_at"][:10]
+    paths = []
+    native = {"detail": "not_found"}
+
+    def replay(base, path, key=None, payload=None, expected=200):
+        if payload:
+            assert path == "/api/overlay/answer" and expected == 200
+            return answer(**payload, store_dir=tmp_path)
+        assert expected == 404 and key == "credential"
+        paths.append(path)
+        return native
+
+    monkeypatch.setattr(gate, "request", replay)
+    gate.verify_case("offline", "credential", case, question, doc)
+    assert paths == ["/api/norm/br/lei-n-13-709/52?as_of=" + day for day in (case["as_of"], observed)]
+    native["detail"] = "no_version_at_date"
+    with pytest.raises(ValueError, match="absent native document"):
+        gate.verify_case("offline", "credential", case, question, doc)
+    with pytest.raises(ValueError, match="full-text publication"):
+        gate.verify_case("offline", "credential", gate.dated_cases()["DL-1"], question, doc)

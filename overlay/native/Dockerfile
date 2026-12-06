@@ -19,6 +19,7 @@ RUN pip install --no-cache-dir jsonschema==4.25.1 PyYAML==6.0.3
 COPY --from=build /work/target/debug/lj-ingest /work/target/debug/lj-server /usr/local/bin/
 WORKDIR /repo
 COPY overlay overlay
+COPY packages/lj-norm/data/legal_aliases.json /repo/packages/lj-norm/data/legal_aliases.json
 ARG JL_JUDICIARY=0
 ENV JL_JUDICIARY=${JL_JUDICIARY}
 RUN test "$JL_JUDICIARY" = 0 || { echo "Use the parked judiciary branch for JL_JUDICIARY=1" >&2; exit 2; }

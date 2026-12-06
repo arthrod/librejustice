@@ -13,6 +13,7 @@ RUN chmod 0644 /app/site/ocr/por.traineddata
 ENV PYTHONDONTWRITEBYTECODE=1 JL_OVERLAY_STORE_DIR=/data/store
 ENV LEPTOS_HASH_FILES=true LEPTOS_OUTPUT_NAME=lj-web LEPTOS_SITE_PKG_DIR=pkg
 COPY overlay /app/overlay
+COPY packages/lj-norm/data/legal_aliases.json /app/packages/lj-norm/data/legal_aliases.json
 ARG JL_JUDICIARY=0
 ENV JL_JUDICIARY=${JL_JUDICIARY}
 RUN test "$JL_JUDICIARY" = 0 || { echo "Use the parked judiciary branch for JL_JUDICIARY=1" >&2; exit 2; }
