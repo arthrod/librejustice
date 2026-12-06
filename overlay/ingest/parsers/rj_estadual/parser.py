@@ -883,6 +883,10 @@ def parse(raw_input, manifest):
             "A ficha registra 8 de julho de 1999 no campo de publicação de partes vetadas. "
             "O texto capturado não identifica partes vetadas."
         )
+    if digest == "7427d1027bee43794f94231fee7deb5e602952cc247d9dc598a6701dadc06295":
+        doc.update(date_source="publisher_heading", printed_signature_date="1982-09-29",
+                   publisher_edition_note="O cabeçalho e o cadastro indicam 28 de setembro de 1982. "
+                                          "O fecho e a ficha técnica de publicação indicam 29 de setembro.")
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
     if digest in {
