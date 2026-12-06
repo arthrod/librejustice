@@ -489,6 +489,14 @@ def test_funarj_consolidation_preserves_the_museum_property_exception():
     ]
     third = law["articles"][2]["text"]
     assert "Fica excluído da transferência" in third and "Parágrafo Único" in third
+    amendment, = [doc for doc in docs if doc["number"] == "310"]
+    prior, revised = law["articles"][2]["versions"]
+    assert (prior["effective_from"], prior["effective_to"]) == ("1979-12-11", "1980-03-26")
+    assert "5 - Museu de Artes e Tradições Populares;" in prior["text"]
+    assert "Fica excluído da transferência" not in prior["text"]
+    assert revised["effective_from"] == "1980-03-27" and revised["amended_by"] == amendment["id"]
+    assert amendment["articles"][1]["text"].split(" - ", 1)[1] in revised["text"]
+    assert "data de sua publicação" in amendment["articles"][3]["text"]
 
 
 def test_assembly_public_utility_editions_across_the_1979_year_boundary():
