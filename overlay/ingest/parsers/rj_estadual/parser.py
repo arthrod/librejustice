@@ -739,6 +739,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # The operative text of Law 704 omits what the executive is authorized to establish.
+    "96ec2d36ef5e2202b017eefcea5c51f0b7f8e05cb18ea4b21f463b1e4d9e3e08": "missing_article_1_authorization_object",
     # The staffing schedules in Law 699 do not reliably pair class labels with counts.
     "cf21b6794c6054c12e2e3f49e40ab354805aea4b9b16bb6659dd9e68b19ec705": "unverifiable_staffing_annex_table_alignment",
     # The 1984 budget and the 1984–1986 investment budget omit their detailed schedules.
