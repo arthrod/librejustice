@@ -2,7 +2,7 @@
   "buckets": {
     "failed": 1,
     "full_text": 180,
-    "metadata_only": 2676
+    "metadata_only": 2816
   },
   "catalog_complete": false,
   "failed_records": [
@@ -14,16 +14,16 @@
       "year": null
     }
   ],
-  "inventory_count": 2857,
+  "inventory_count": 2997,
   "metadata_only_reasons": {
     "missing_career_positions_annex": 1,
     "missing_detailed_budget_annexes": 3,
-    "no_verified_original_in_import": 2672
+    "no_verified_original_in_import": 2812
   },
-  "next_publisher_offset": 2857,
+  "next_publisher_offset": 2997,
   "statuses": {
-    "in_force": 2392,
-    "revoked": 395,
-    "unknown": 70
+    "in_force": 2519,
+    "revoked": 405,
+    "unknown": 73
   }
 }
