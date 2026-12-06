@@ -30,5 +30,7 @@ git archive "$commit" | docker start -ai "$container"
 test "$(docker inspect -f '{{.State.ExitCode}}' "$container")" = 0
 docker cp "$container:/package" "$scratch/target"
 git archive "$commit" infra | tar -xf - -C "$scratch"
+printf '%s\n' "$commit" > "$scratch/candidate"
+echo 'COPY candidate /etc/jl-candidate' >> "$scratch/infra/Dockerfile.app"
 docker build -f "$scratch/infra/Dockerfile.app" -t "$tag" "$scratch"
 echo "Built $tag"
