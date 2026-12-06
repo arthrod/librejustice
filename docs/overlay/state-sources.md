@@ -42,6 +42,6 @@ São Paulo's 181,360 records are acts of multiple types in the [frozen ALESP inv
 
 ## Bulk access requests
 
-The [request registry](../../overlay/manifests/access-requests.json) records written requests sent to the Senate's Projeto LexML, the Espírito Santo Assembly and the Rio Grande do Sul Casa Civil. Each office was asked for an inventory export or API, incremental updates and reuse conditions. A sent request leaves access terms unresolved until a publisher replies. The RS request concerns the Casa Civil collection identified by the state's service directory. The Assembly and Casa Civil are separate publishers.
+The [request registry](../../overlay/manifests/access-requests.json) records written requests sent to the Senate's Projeto LexML, the Espírito Santo Assembly and the Casa Civil offices of Bahia and Rio Grande do Sul. Each office was asked for an inventory export or API, incremental updates and reuse conditions. A sent request leaves access terms unresolved until a publisher replies. The RS request concerns the Casa Civil collection identified by the state's service directory. The Assembly and Casa Civil are separate publishers.
 
 Minas Gerais publishes [download documentation for its legislation dataset](https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira). The earlier timeout affected the portal URL recorded in the probe. Inventory counts, historical coverage still need verification against the Assembly's dataset.
