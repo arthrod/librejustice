@@ -61,8 +61,13 @@ def exercise(image, pg_image, root, *, repository=ROOT):
     prefix = "jl-test-" + uuid4().hex[:10]
     edge = prefix + "-edge"
     cli("docker", "network", "create", "--internal", edge)
+    edge_override = root / "edge.json"
+    edge_override.write_text(json.dumps({"networks": {"default": {"external": True, "name": edge}}}))
+    model = ["docker", "compose", "-p", prefix + "-model", "-f", str(repository / "overlay/release/proxy.yml"),
+             "-f", str(edge_override)]
     generations = []
     try:
+        cli(*model, "up", "-d", "--wait", "embed-query")
         cli("docker", "run", "-d", "--name", edge, "--network", edge,
             "caddy:2.11.4-alpine", "caddy", "run", "--resume", "--config", "/etc/caddy/Caddyfile")
         address = "http://127.0.0.1:8300"
@@ -153,6 +158,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
     finally:
         for compose, env in reversed(generations):
             subprocess.run([*compose, "down", "-v"], env=env, capture_output=True)
+        subprocess.run([*model, "down", "-v"], capture_output=True)
         subprocess.run(["docker", "rm", "-f", edge], capture_output=True)
         subprocess.run(["docker", "network", "rm", edge], capture_output=True)
 

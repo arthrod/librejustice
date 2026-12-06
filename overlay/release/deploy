@@ -16,6 +16,11 @@ echo "Preparing $JL_GENERATION"
 docker build -f "$archive/overlay/docker/Dockerfile.runtime" --build-arg "UPSTREAM_IMAGE=jl-brazil-upstream:$JL_BUILD_COMMIT" -t "jl-brazil:$JL_BUILD_COMMIT" "$archive"
 edge=(docker compose -p jl-reviewed-edge -f "$archive/overlay/release/proxy.yml")
 candidate=(docker compose -p "$JL_GENERATION" -f "$archive/overlay/release/compose.yml" --profile production)
+export LIBREJUSTICE_STATE_DIR=${LIBREJUSTICE_STATE_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/librejustice}
+if [[ -z ${JL_QUERY_EMBED_URL:-} ]]; then
+    "$archive/overlay/docker/fetch-embedding-model"
+    "${edge[@]}" up -d --no-recreate --wait embed-query
+fi
 "${edge[@]}" up -d --no-recreate proxy
 "${candidate[@]}" up -d --build --wait reader
 # Check the candidate through the same network and alias the proxy will use.
