@@ -67,6 +67,7 @@ struct Subset {
 
 #[derive(Deserialize)]
 struct Sapl {
+    status: String,
     uf: String,
     unique_ids: u64,
 }
@@ -164,7 +165,10 @@ pub(super) fn state_inventory(sp_coverage: impl Fn() -> AnyView) -> impl IntoVie
         let total = unit.count.map(|count| format!("Total informado pela fonte: {count} registros."))
             .unwrap_or_else(|| "Total da fonte não informado.".into());
         let collected = sapl_reports.iter().find(|r| r.uf.eq_ignore_ascii_case(&unit.uf))
-            .map(|r| format!(" Identificadores distintos na coleta parcial: {}.", r.unique_ids));
+            .map(|r| {
+                let scope = if r.status == "complete" { "completa" } else { "parcial" };
+                format!(" Identificadores distintos na coleta {scope}: {}.", r.unique_ids)
+            });
         let sample = unit.sample.map(|sample| {
             let publisher = sample.publisher.or(unit.text_publisher).or(unit.legislation_publisher)
                 .unwrap_or_else(|| unit.publisher.clone());
@@ -227,6 +231,7 @@ mod tests {
         assert!(unit("ES").contains("Diretoria de Documentação e Informação"));
         assert!(unit("PA").contains("https://bancodeleis.alepa.pa.gov.br/api.php"));
         assert!(unit("RO").contains("Verificação pendente"));
+        assert!(unit("AC").contains("coleta completa: 3736"));
         assert!(unit("RO").contains("coleta parcial"));
         assert!(unit("RO").contains("500") && unit("RO").contains("12506"));
         assert!(unit("PR").contains("415") && unit("PR").contains("2024"));
