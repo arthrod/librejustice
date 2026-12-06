@@ -24,3 +24,6 @@ def test_statuses_match_law_identity_and_receipts_across_sixteen_pages():
     law = result["statuses"]["f63f8ef885b7ba54032565ca0080435c"]
     assert law["evidence"]["value"] == "Revogado"
     assert law["evidence"]["sha256"].startswith("11b61cb5")
+    assert law["retrieved_at"] == "2026-12-06T04:35:02.399698+00:00"
+    url = result["records"]["f63f8ef885b7ba54032565ca0080435c"]["url"]
+    assert url.lower().endswith("/f63f8ef885b7ba54032565ca0080435c?opendocument")

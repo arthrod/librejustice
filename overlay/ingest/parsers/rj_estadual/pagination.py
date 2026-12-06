@@ -43,6 +43,7 @@ def enumerate_pages(root, limit=None, client=None):
             statuses[act] = {
                 "status": verified(label) if valid_identity else "unknown",
                 "evidence": evidence(receipt, "Status", label),
+                "retrieved_at": receipt["fetched_at"],
                 **({} if valid_identity else {"reason": "missing numbered and dated law identity"}),
             }
         records.update(rows)

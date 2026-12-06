@@ -9,21 +9,7 @@ from tempfile import NamedTemporaryFile
 from overlay.ingest.parsers.state_act_capture import plain
 from overlay.ingest.core.publisher_archive import observe
 from overlay.ingest.core.publisher_http import PublisherClient
-from overlay.ingest.parsers.rj_estadual.inventory import DOC, Listing
-
-ORIGIN = "https://alerjln1.alerj.rj.gov.br"
-
-
-class Links(Listing):
-    def __init__(self):
-        super().__init__()
-        self.links = {}
-
-    def handle_starttag(self, tag, attrs):
-        super().handle_starttag(tag, attrs)
-        target = dict(attrs).get("data-role", "")
-        if tag == "a" and (match := DOC.fullmatch(target)):
-            self.links[match[1].lower()] = ORIGIN + target
+from overlay.ingest.parsers.rj_estadual.inventory import ORIGIN, Listing
 
 
 def freeze(listings, root, client):
@@ -34,13 +20,13 @@ def freeze(listings, root, client):
         page = (gzip.decompress(data) if data.startswith(b"\x1f\x8b") else data).decode()
         if not page.rstrip().lower().endswith("</html>"):
             raise ValueError("incomplete ALERJ listing")
-        parser = Links()
+        parser = Listing()
         parser.feed(page)
         parser.close()
-        if not parser.records or parser.records.keys() != parser.links.keys():
+        if not parser.records:
             raise ValueError("incomplete ALERJ links")
         for key, record in parser.records.items():
-            entry = {"url": parser.links[key], "number": record["number"], "year": record["year"]}
+            entry = {"url": record["url"], "number": record["number"], "year": record["year"]}
             if key in planned and planned[key] != entry:
                 raise ValueError("conflicting ALERJ records across pages")
             planned[key] = entry
