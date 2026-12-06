@@ -3,6 +3,7 @@ import re
 from datetime import datetime
 
 from overlay.ingest.parsers.state_act_capture import parse_capture, plain
+from overlay.ingest.parsers.rj_estadual.tables import legal_text
 from overlay.ingest.parsers.statutory_articles import start_article
 
 
@@ -65,8 +66,8 @@ def extract(body):
                             fragment, re.I)
         if chapter:
             fragment = fragment[:chapter.start()]
-        articles.append(start_article(number, plain(fragment), []))
-    return title, identity[1], date.isoformat(), articles, status, plain(section[heading.start():])
+        articles.append(start_article(number, legal_text(fragment), []))
+    return title, identity[1], date.isoformat(), articles, status, legal_text(section[heading.start():])
 
 
 def parse(raw_input, manifest):
