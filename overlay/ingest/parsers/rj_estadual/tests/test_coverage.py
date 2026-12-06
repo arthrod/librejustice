@@ -31,7 +31,10 @@ def test_extended_catalogue_matches_reader_and_its_archived_report():
     manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
     pages = len(list((archive / "receipts").glob("*.json")))
     report = reconcile(archive, REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975", manifest, pages)
-    report.pop("records")
+    records = report.pop("records")
+    original = records["f685e7fff40f410d832571d3006306af"]
+    assert (original["number"], original["year"], original["bucket"]) == ("4826", 2006, "full_text")
+    assert original["act_sha256"] == manifest["index_count_query"]["additional_captures"][0]["sha256"]
     assert report == json.loads((REPO_ROOT / reader["catalog_report"]).read_bytes())
     assert reader["partial_inventory_count"] == report["inventory_count"]
     assert all(reader[k] == v for k, v in report["buckets"].items())
