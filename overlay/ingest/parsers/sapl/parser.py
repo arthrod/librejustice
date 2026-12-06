@@ -1,5 +1,7 @@
 """Normalize a local SAPL inventory through the shared ingestion runner."""
 from collections import Counter
+from hashlib import sha256
+import json
 from pathlib import Path
 
 from overlay.ingest.core.runner import InventoryResult
@@ -8,6 +10,30 @@ from .inventory import state_tier
 from .records import survey_document, is_bill, normalize_record, original_link_status
 from .replay import replay_inventory
 
+
+
+def _acre_originals(inventory):
+    from .ac_progress import replay
+
+    results, binding, *_ = replay(inventory / "acquisition")
+    if sha256((inventory / "manifest.json").read_bytes()).hexdigest() != binding["manifest_sha256"]:
+        raise ValueError("Acre acquisitions are bound to a different inventory")
+    return {item["id"]: item for item in results if item["bucket"] == "full_text"}
+
+
+def _apply_acre_original(document, original):
+    receipt = original["receipt"]
+    if document["inventory_page"]["sha256"] != original["page_sha256"]:
+        raise ValueError("Acre capture belongs to a different inventory page")
+    media_type = {"pdf": "application/pdf", "doc": "application/msword",
+                  "rtf": "application/rtf"}.get(original["kind"], "application/octet-stream")
+    document.pop("metadata_only_reason")
+    document.update(
+        text=original["text"], availability="full_text", source_url=receipt["url"],
+        fetched_at=receipt["fetched_at"],
+        capture=dict(sha256=receipt["sha256"], media_type=media_type,
+                     role="original_text", retrieved_at=receipt["fetched_at"]),
+    )
 
 def parse_snapshot(raw_input, manifest, *, include_acquisition=True):
     uf = manifest["source_id"].removesuffix("_estadual")
@@ -32,11 +58,23 @@ def parse_snapshot(raw_input, manifest, *, include_acquisition=True):
     evidence["original_links_by_tier"] = {tier: dict(counts) for tier, counts in link_counts.items()}
     evidence["excluded"] = excluded
     evidence["eligible_observed"] = len(eligible)
-    documents = (normalize_record(uf, entry.row, entry.page, entry.page_sha256, manifest,
-                                  include_acquisition=include_acquisition)
-                 for entry in eligible)
+    inventory = Path(raw_input)
+    originals = {}
+    if uf == "ac" and include_acquisition and (inventory / "acquisition").is_dir():
+        originals = _acre_originals(inventory)
+        encoded = json.dumps(originals, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        evidence["acquisition"] = {"full_text": len(originals), "sha256": sha256(encoded).hexdigest()}
+
+    def documents():
+        for entry in eligible:
+            document = normalize_record(uf, entry.row, entry.page, entry.page_sha256, manifest,
+                                        include_acquisition=include_acquisition)
+            if entry.row["id"] in originals and document.get("availability") == "metadata_only":
+                _apply_acre_original(document, originals[entry.row["id"]])
+            yield document
+
     return InventoryResult(inventory_count=len(eligible), index_count=evidence["total_entries"],
-                           documents=documents), evidence
+                           documents=documents()), evidence
 
 
 def parse(raw_input, manifest):

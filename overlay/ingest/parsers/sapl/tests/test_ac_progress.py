@@ -31,3 +31,49 @@ def test_progress_reconciles_missing_file_and_pending_ids_offline(tmp_path):
     save(receipt, dict(response, id=row["id"], status="captured"))
     with pytest.raises(ValueError, match="status mismatch"):
         ac_progress.progress(tmp_path)
+
+
+def test_normal_parser_replays_bound_acquisition_read_only(tmp_path, monkeypatch):
+    from overlay.ingest.parsers.sapl.ac_queue import FREEZE
+    from overlay.ingest.parsers.sapl.parser import parse_snapshot
+
+    for path in FREEZE.iterdir():
+        (tmp_path / path.name).symlink_to(path)
+    root = tmp_path / "acquisition"
+    root.mkdir()
+    queue, binding = draw()
+    (root / "queue.json").write_bytes(queue)
+    save(root / "draw.json", binding)
+    row = json.loads(queue)[0]["row"]
+    url = source_url(row)
+    data = b"captured original"
+    digest = sha256(data).hexdigest()
+    (root / "blobs").mkdir()
+    (root / "blobs" / digest).write_bytes(data)
+    response = dict(url=url, bytes=len(data), sha256=digest, http_status=200,
+                    fetched_at="2026-12-06T12:00:00Z")
+    save(root / "responses" / (sha256(url.encode()).hexdigest() + ".json"), response)
+    save(root / "receipts" / f"{row['id']}.json",
+         dict(response, id=row["id"], status="captured"))
+    monkeypatch.setattr(ac_progress, "classify", lambda row, raw: dict(
+        sha256=digest, kind="pdf", bucket="full_text", text="Official text",
+        evidence={}, reason="verified_original_text",
+    ))
+
+    manifest = dict(source_id="ac_estadual", jurisdiction="br.ac.estadual",
+                    licence_note="Unverified", schema_version="1.1.0")
+    for include_acquisition, expected in [(False, "metadata_only"), (True, "full_text")]:
+        result, evidence = parse_snapshot(tmp_path, manifest, include_acquisition=include_acquisition)
+        assert ("acquisition" in evidence) == include_acquisition
+        document = next(doc for doc in result.documents
+                        if doc["id"] == f"urn:jl:ac_estadual:sapl:{row['id']}")
+        assert document["availability"] == expected
+    assert document["capture"]["sha256"] == digest
+    assert document["capture"]["retrieved_at"] == response["fetched_at"]
+    assert document["source_url"] == url
+    assert document["text"] == "Official text"
+    assert not (root / "progress.json").exists()
+
+    (root / "blobs" / digest).write_bytes(b"tampered original")
+    with pytest.raises(ValueError, match="capture bytes mismatch"):
+        parse_snapshot(tmp_path, manifest)
