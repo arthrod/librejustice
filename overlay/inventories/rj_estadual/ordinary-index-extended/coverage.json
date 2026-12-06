@@ -2,7 +2,7 @@
   "buckets": {
     "failed": 1,
     "full_text": 644,
-    "metadata_only": 9309
+    "metadata_only": 9323
   },
   "catalog_complete": false,
   "failed_records": [
@@ -14,7 +14,7 @@
       "year": null
     }
   ],
-  "inventory_count": 9954,
+  "inventory_count": 9968,
   "metadata_only_reasons": {
     "amended_fire_services_table_requires_review": 1,
     "amended_text_and_annex_tables_require_review": 1,
@@ -30,8 +30,8 @@
     "military_police_statute_consolidation_requires_review": 1,
     "missing_career_positions_annex": 1,
     "missing_commissioned_post_allocation_annex": 1,
-    "missing_detailed_budget_annexes": 7,
-    "missing_investment_budget_annexes": 4,
+    "missing_detailed_budget_annexes": 8,
+    "missing_investment_budget_annexes": 5,
     "missing_legislative_staffing_schedules": 1,
     "missing_loterj_staffing_annexes": 1,
     "missing_newsstand_model_annexes": 1,
@@ -40,21 +40,21 @@
     "missing_staffing_annexes_i_to_iii": 1,
     "missing_table_ii": 1,
     "missing_vertical_pay_scale_annex": 1,
-    "no_verified_original_in_import": 9270,
+    "no_verified_original_in_import": 9282,
     "pension_amendment_versions_require_review": 2,
     "police_gratuity_versions_require_review": 1,
     "tax_amendment_target_requires_review": 1,
     "unreadable_military_staffing_count": 1,
     "unverifiable_article_1_credit_deadline": 1
   },
-  "next_publisher_offset": 9955,
+  "next_publisher_offset": 9969,
   "publisher_aliases": {
     "ac627f1f3535910003256583006d4389": "f432d58c97d3c1e403256583006d5f0d"
   },
-  "publisher_record_count": 9955,
+  "publisher_record_count": 9969,
   "statuses": {
-    "in_force": 9105,
+    "in_force": 9118,
     "revoked": 650,
-    "unknown": 199
+    "unknown": 200
   }
 }
