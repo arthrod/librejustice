@@ -436,10 +436,13 @@
       "report": "overlay/inventories/pr_estadual/combined-ingest-report.json",
       "casa_civil_ids": 17724,
       "alep_ids": 25434,
-      "unambiguous_cross_publisher_matches": 16154,
-      "partial_inventory_count": 27004,
+      "unambiguous_cross_publisher_matches": 16887,
+      "exact_type_number_date_matches": 16154,
+      "additional_unique_type_number_ementa_matches": 733,
+      "partial_inventory_count": 26271,
       "full_text": 1,
-      "metadata_only": 26990,
+      "metadata_only": 26257,
+      "stored_status_counts": {"revoked": 2, "unknown": 26256},
       "failed": 13,
       "scope": "Combined observations for three ALEP categories and the Casa Civil ordinary-law snapshot. Ambiguous cross-authority candidate matches stay separate. The constitution, current legal status and complete official article coverage are outstanding."
     }
