@@ -164,25 +164,21 @@ mod tests {
             .split("<li>")
             .find(|item| item.contains("lista?ano=1891"))
             .unwrap();
-        assert!(
-            senate_ref
-                .split("</li>")
-                .next()
-                .unwrap()
-                .contains("05/12/2026 03:48:13")
-        );
+        assert!(senate_ref
+            .split("</li>")
+            .next()
+            .unwrap()
+            .contains("05/12/2026 03:48:13"));
         assert!(html.contains("2026-12-06"));
         let camara_row = html
             .split("<tr>")
             .find(|row| row.contains("ano=1988"))
             .unwrap();
         assert!(camara_row.contains("www.camara.leg.br"));
-        assert!(
-            camara_row
-                .split("</tr>")
-                .next()
-                .unwrap()
-                .contains("<td>2</td><td>Pendente")
-        );
+        assert!(camara_row
+            .split("</tr>")
+            .next()
+            .unwrap()
+            .contains("<td>2</td><td>Pendente"));
     }
 }
