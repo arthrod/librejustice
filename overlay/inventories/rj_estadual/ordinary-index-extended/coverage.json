@@ -1,8 +1,8 @@
 {
   "buckets": {
     "failed": 1,
-    "full_text": 643,
-    "metadata_only": 9296
+    "full_text": 644,
+    "metadata_only": 9309
   },
   "catalog_complete": false,
   "failed_records": [
@@ -14,7 +14,7 @@
       "year": null
     }
   ],
-  "inventory_count": 9940,
+  "inventory_count": 9954,
   "metadata_only_reasons": {
     "amended_fire_services_table_requires_review": 1,
     "amended_text_and_annex_tables_require_review": 1,
@@ -24,6 +24,7 @@
     "article_8_absent_from_publisher_edition": 1,
     "conflicting_promulgation_identity": 1,
     "corrupt_article_3_opening_hours": 1,
+    "duplicate_article_5_in_publisher_edition": 1,
     "financial_code_amendment_versions_require_review": 1,
     "military_pay_versions_require_review": 1,
     "military_police_statute_consolidation_requires_review": 1,
@@ -39,20 +40,20 @@
     "missing_staffing_annexes_i_to_iii": 1,
     "missing_table_ii": 1,
     "missing_vertical_pay_scale_annex": 1,
-    "no_verified_original_in_import": 9258,
+    "no_verified_original_in_import": 9270,
     "pension_amendment_versions_require_review": 2,
     "police_gratuity_versions_require_review": 1,
     "tax_amendment_target_requires_review": 1,
     "unreadable_military_staffing_count": 1,
     "unverifiable_article_1_credit_deadline": 1
   },
-  "next_publisher_offset": 9941,
+  "next_publisher_offset": 9955,
   "publisher_aliases": {
     "ac627f1f3535910003256583006d4389": "f432d58c97d3c1e403256583006d5f0d"
   },
-  "publisher_record_count": 9941,
+  "publisher_record_count": 9955,
   "statuses": {
-    "in_force": 9091,
+    "in_force": 9105,
     "revoked": 650,
     "unknown": 199
   }
