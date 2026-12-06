@@ -359,6 +359,10 @@ def parse(raw_input, manifest):
         note = "Nova redação dada pelo artigo único da Lei 326/80"
         second.update(text=second["text"].replace(" *" + note, ""), editorial_notes=[note])
         doc["consolidated"] = True
+    if digest == "9db53e0cf098a71a30d263c529e44105d38a9cc8bce836bf4ffeafb19acd9733":
+        doc.update(date_source="publisher_heading", printed_signature_date="1980-09-02",
+                   publisher_edition_note="O cabeçalho da Lei 347 indica 3 de setembro de 1980. "
+                                          "Ao final, junto à assinatura, consta 2 de setembro de 1980.")
     if digest == FUNARJ_291:
         doc["consolidated"] = True
         first = doc["articles"][0]
