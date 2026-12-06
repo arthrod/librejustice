@@ -2,6 +2,8 @@
 from collections import Counter, defaultdict
 from datetime import date
 import json
+import re
+import unicodedata
 
 from overlay.ingest.core.runner import FailedRecord, InventoryResult
 from overlay.ingest.parsers.pr_estadual.alep import validate_result, verified_response
@@ -26,7 +28,7 @@ def assembly_document(code, aid, rows, receipt, manifest):
     kind, label = KINDS[code]
     capture = {"sha256": receipt["sha256"], "media_type": "application/json", "role": "inventory",
                "retrieved_at": receipt["fetched_at"]}
-    evidence = {"publisher_id": aid, "source_url": receipt["url"], "capture": capture,
+    evidence = {"publisher_id": aid, "reported_date": str(act_date), "source_url": receipt["url"], "capture": capture,
                 "legislative_outcomes": sorted({r["conclusaoMovimentacao"] for r in rows if r["conclusaoMovimentacao"]}),
                 "movement_rows": len(rows)}
     return {
@@ -44,7 +46,8 @@ def parse_assembly(root, manifest):
     ledger = json.loads((root / "receipts.json").read_bytes())
     documents, failures = [], []
     repeal_root = root / "repeals"
-    receipts = json.loads((repeal_root / "receipts.json").read_bytes())
+    receipt_file = repeal_root / "receipts.json"
+    receipts = json.loads(receipt_file.read_bytes()) if receipt_file.exists() else {}
     seen = set()
     for code in KINDS:
         key = "all-1" if code == 1 else f"type-{code}"
@@ -76,29 +79,60 @@ def parse_assembly(root, manifest):
     return InventoryResult(len(seen), documents, failures, index_count=len(seen))
 
 
+def summary_key(doc, summary):
+    normalized = unicodedata.normalize("NFKD", summary.casefold())
+    normalized = "".join(c for c in normalized if not unicodedata.combining(c))
+    words = " ".join(re.findall(r"\w+", normalized))
+    return (doc["doc_type"], doc["number"], words) if len(words) >= 30 else None
+
+
 def combine(casa, assembly):
     documents = list(casa.documents)
-    indexed = defaultdict(list)
-    for doc in documents:
-        indexed[doc.get("publisher_law_reference", doc["id"])].append(doc)
-    occurrences = Counter(doc["id"] for doc in assembly.documents)
-    linked = 0
-    for doc in assembly.documents:
-        identity = doc["id"]
-        candidates = indexed.get(identity, [])
-        if len(candidates) == 1 and occurrences[identity] == 1:
-            candidates[0]["alep_evidence"] = doc["alep_evidence"]
-            if "status_evidence" in doc:
-                candidates[0].update(status=doc["status"], status_evidence=doc["status_evidence"])
-            linked += 1
+    exact, summaries = defaultdict(list), defaultdict(set)
+    for index, doc in enumerate(documents):
+        exact[doc.get("publisher_law_reference", doc["id"])].append(index)
+        key = summary_key(doc, doc.get("ementa", ""))
+        if key:
+            summaries[key].add(index)
+    counts = Counter(doc["id"] for doc in assembly.documents)
+    matches = {}
+    for i, doc in enumerate(assembly.documents):
+        candidates = exact.get(doc["id"], [])
+        if len(candidates) == 1 and counts[doc["id"]] == 1:
+            matches[i] = candidates[0], "type_number_date"
+    claimed = {idx for idx, _ in matches.values()}
+    proposed = {}
+    for i, doc in enumerate(assembly.documents):
+        if i in matches:
             continue
-        if candidates or occurrences[identity] > 1:
-            doc["publisher_law_reference"] = identity
-            doc["id"] = f"urn:jl:pr_estadual:{doc['doc_type']}:{doc['date']};alep-{doc['alep_evidence']['publisher_id']}"
-        documents.append(doc)
+        candidates = set().union(*(summaries.get(summary_key(doc, e), set()) for e in doc["ementas"]))
+        if len(candidates) == 1 and candidates.isdisjoint(claimed):
+            proposed[i] = candidates.pop()
+    proposals_per_target = Counter(proposed.values())
+    for i, candidate in proposed.items():
+        if proposals_per_target[candidate] == 1:
+            matches[i] = candidate, "type_number_unambiguous_ementa"
+    for i, doc in enumerate(assembly.documents):
+        evidence = doc["alep_evidence"]
+        if i in matches:
+            index, basis = matches[i]
+            existing = documents[index]
+            evidence["match_basis"] = basis
+            if doc["date"] != existing["date"]:
+                evidence["date_relationship"] = ("matches_casa_civil_publication"
+                                                 if doc["date"] == existing.get("publication_date")
+                                                 else "differs_from_casa_civil_enactment")
+            existing["alep_evidence"] = evidence
+            if "status_evidence" in doc:
+                existing.update(status=doc["status"], status_evidence=doc["status_evidence"])
+        else:
+            # ALEP's data field sometimes records publication instead of enactment.
+            doc["date_basis"] = "alep_reported_date"
+            doc["id"] = f"urn:jl:pr_estadual:{doc['doc_type']}:{doc['date']};alep-{evidence['publisher_id']}"
+            documents.append(doc)
     for doc in documents:
         mark_unverified(doc)
-    total = casa.inventory_count + assembly.inventory_count - linked
+    total = casa.inventory_count + assembly.inventory_count - len(matches)
     failures = [*casa.failures, *assembly.failures]
     if len(documents) + len(failures) != total:
         raise ValueError("combined Paraná buckets no longer reconcile")
