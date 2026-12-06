@@ -14,6 +14,7 @@ ci_workflow_path: .github/workflows/ci.yml
 allowed_core_files:
   - Cargo.toml
   - packages/lj-norm/src/jurisdictions.rs
+  - packages/lj-norm/data/legal_aliases.json
   - packages/lj-norm/src/referential_labels.rs
   - packages/lj-dtos/src/lib.rs
   - packages/lj-api/Cargo.toml
