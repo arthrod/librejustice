@@ -1,26 +1,26 @@
 {
   "source_id": "rj_estadual",
   "status": "partial",
-  "generated_at": "2026-12-06T14:50:56Z",
-  "total": 6497,
-  "valid": 6497,
+  "generated_at": "2026-12-06T14:51:37Z",
+  "total": 6511,
+  "valid": 6511,
   "invalid": 0,
   "duplicate": 0,
-  "new": 6497,
+  "new": 6511,
   "updated": 0,
-  "inventory_count": 6497,
+  "inventory_count": 6511,
   "full_text": 416,
-  "metadata_only": 6081,
+  "metadata_only": 6095,
   "failed": 0,
   "failed_records": [],
-  "store_count": 6497,
-  "non_consolidated_count": 6486,
-  "non_consolidated": 6486,
+  "store_count": 6511,
+  "non_consolidated_count": 6500,
+  "non_consolidated": 6500,
   "core_set_total": 1,
   "core_set_present": 1,
   "missing_core_set": [],
   "core_set_coverage": 1.0,
-  "index_count": 6497,
+  "index_count": 6511,
   "coverage_ratio": 1.0,
   "invalid_ratio": 0.0,
   "invalid_ratio_threshold": 0.0,
@@ -29,7 +29,7 @@
   "errors": [],
   "inventory": {
     "status": "partial",
-    "catalogue_records": 6497,
+    "catalogue_records": 6511,
     "excluded": [
       {
         "id": "99c5dfbca0b119d383257e68007a0959",
@@ -37,10 +37,10 @@
         "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/99c5dfbca0b119d383257e68007a0959?OpenDocument"
       }
     ],
-    "records_sha256": "e52d56acea7037e5aae7b1a368d59e59c057c13f3eb235047ae701d679d8db66",
-    "eligible_observed": 6497,
-    "next_start": 6497
+    "records_sha256": "6f0e1e26bd678c5bebb13dde51b9836df3c9f3120b768eba93d2256c70d2d4db",
+    "eligible_observed": 6511,
+    "next_start": 6511
   },
-  "store_path": "/tmp/lj-rj-batch-1022/partial/rj_estadual.jsonl",
+  "store_path": "/tmp/lj-rj-1023/partial/rj_estadual.jsonl",
   "inventory_scope": "Numbered ordinary laws on the frozen ALERJ catalogue pages and verified individual originals. Pagination is incomplete. Excludes the unnumbered, undated placeholder."
 }
