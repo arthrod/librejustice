@@ -972,3 +972,18 @@ def test_476_requires_readable_staffing_count_and_484_keeps_quoted_clause():
     assert [a["number"] for a in articles] == ["1", "2"]
     assert "Art. 11 - ..." in articles[0]["text"]
     assert "fundações instituídas pelo Poder Público Estadual" in articles[0]["text"]
+
+
+def test_law_489_preserves_quoted_court_cost_amendment_inside_article_one():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    digest = "a6d0bf1896daa12d09a818699510b40e7d1ceff199e79dde4a0c33730a283b6b"
+    _, number, _, articles, _, _ = extract(gzip.open(archive / (digest + ".gz")).read())
+    assert number == "489"
+    assert [a["number"] for a in articles] == ["1", "2"]
+    assert "Art. 10 - ..." in articles[0]["text"]
+    assert "8 centésimos (0,08)" in articles[0]["text"]
+    assert "2 centésimos (0,02)" in articles[0]["text"]
+    assert "Mútua dos Magistrados" in articles[0]["text"]
