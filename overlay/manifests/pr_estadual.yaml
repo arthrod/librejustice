@@ -1,5 +1,5 @@
 source_id: pr_estadual
-url: fixture://overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.tar.gz
+url: fixture://overlay/inventories/pr_estadual
 format: html
 parser: pr_estadual
 jurisdiction: br.pr.estadual
@@ -9,8 +9,9 @@ licence_status: unverified
 invalid_ratio_threshold: 0.05
 core_set:
 - urn:lex:br;parana:estadual:lei:2024-07-18;22058
-inventory_scope: 58 captured Paraná ordinary-law annual listings from 1968 through 2026, excluding 2020. Other years and act types remain outstanding.
+inventory_scope: All three ALEP API law categories, combined with 58 Casa Civil ordinary-law annual lists (1968–2026 except 2020). Independent records match only on unambiguous type, number and enactment date. Constitution, full-text acquisition and operative status remain incomplete.
 index_count_query:
+  casa_civil_archive: overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.tar.gz
   receipt_path: overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.json
   receipt_sha256: 7a3e8ed0779f459a16fdb8437b3ba9661daaf97b34b3df8765163d49ce30e991
   capture:
