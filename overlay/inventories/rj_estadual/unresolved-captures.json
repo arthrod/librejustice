@@ -66,5 +66,15 @@
     "reason": "unaligned ALERJ table cells require review",
     "capture_path": "unresolved-blobs/80dd5ab959f50918bb6234260f7df41341486be9ff6d2ccb657621c53ccca0dd.gz",
     "detail": "The annex HTML has unaligned table cells. The quantities printed for Técnico de Laboratório, Médico and the first Agente Previdenciário row also disagree with their respective printed totals."
+  },
+  {
+    "publisher_id": "def7da5b09911e0903256584006bec2a",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/def7da5b09911e0903256584006bec2a?OpenDocument",
+    "sha256": "01d63bcb2239d766e0913db74ada694f13d83882a2277751f767c71a4275f235",
+    "capture_path": "unresolved-blobs/01d63bcb2239d766e0913db74ada694f13d83882a2277751f767c71a4275f235.gz",
+    "reason": "unaligned ALERJ table cells require review",
+    "detail": "All four main annex sections are present. Ten tables fail alignment checks, and some printed ranges are ambiguous. The salary annex numbering jumps from III to V. Its Article 3 also includes superseded text and a replacement attributed to Law 701/1983.",
+    "printed_signature_date": "1982-11-30",
+    "publisher_reported_publication_date": "1982-12-01"
   }
 ]
