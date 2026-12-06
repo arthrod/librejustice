@@ -152,3 +152,26 @@ def test_state_gate_checks_publisher_keys_even_when_store_and_baseline_agree(tmp
     if swap:
         expected["mismatched_publisher_identity"] = 1
     assert result["gaps"] == expected
+
+
+def test_state_baseline_before_project_id_migration(tmp_path):
+    import gzip
+    from overlay.ingest.parsers.sp_estadual.freeze import summarize
+
+    baseline = tmp_path / "baseline"
+    old = "urn:lex:br;sao.paulo:estadual:decreto:1991-01-02;0"
+    current = "urn:jl:sp_estadual:decreto:1991-01-02;seq-alesp-42"
+    xml = b"<normas><norma><idNorma>42</idNorma><data>1991-01-02</data><idTipo>3</idTipo><numero>0</numero></norma></normas>"
+    frozen = tmp_path / "frozen"
+    frozen.mkdir()
+    (frozen / "normas.xml.gz").write_bytes(gzip.compress(xml))
+    (frozen / "summary.json").write_text(json.dumps(summarize(xml)))
+    for directory, identifier in ((baseline, old), (tmp_path, current)):
+        (directory / "reports").mkdir(parents=True)
+        (directory / "reports/sp_estadual.json").write_text(json.dumps(dict(
+            source_id="sp_estadual", status="ok", inventory_count=1, store_count=1, full_text=1,
+            metadata_only=0, failed=0, invalid=0, missing_core_set=[])))
+        doc = dict(law(), id=identifier, source_id="sp_estadual", id_norma="42")
+        (directory / "sp_estadual.jsonl").write_text(json.dumps(doc))
+    result = audit_source("sp_estadual", tmp_path, baseline, io.StringIO(), state_inventory=frozen)
+    assert result["complete"], result["gaps"]
