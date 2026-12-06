@@ -165,39 +165,61 @@ def compare_body(raw, candidate):
             source_gaps.append({"kind": "empty_or_elided_article", "number": number})
 
     observed = [row["number"] for row in indexed]
+    # Align on both the article label and original heading. A quoted "Art. 2"
+    # can otherwise impersonate the genuine Art. 2 later in the same act.
+    anchors = []
+    cursor = 0
+    for start, number in boundaries:
+        heading = compact(lines[start])
+        position = next((i for i in range(cursor, len(indexed))
+                         if indexed[i]["number"] == number and compact(indexed[i]["text"]).startswith(heading)), None)
+        if position is None:
+            break
+        anchors.append(position)
+        cursor = position + 1
     if observed != numbers:
-        findings.append({"kind": "article_sequence", "original": numbers, "candidate": observed})
-    else:
-        for j, ((start, number), row) in enumerate(zip(boundaries, indexed)):
+        category = "index_overcount" if len(anchors) == len(boundaries) else "index_mismatch"
+        findings.append({"kind": "article_sequence", "category": category,
+                         "original": numbers, "candidate": observed})
+    if observed == numbers:
+        anchors = list(range(len(numbers)))
+    if len(anchors) == len(boundaries):
+        for j, (start, number) in enumerate(boundaries):
             end = boundaries[j + 1][0] if j + 1 < len(boundaries) else len(lines)
             span = lines[start:end]
-            # Independent endpoints exclude a following structural heading or
-            # separately headed annex. The whole-document comparison covers them.
             for k, line in enumerate(span[1:], 1):
                 if ANNEX_HEADING.fullmatch(line):
                     span = span[:k]
                     break
             span = [line for line in span if not STRUCTURE.match(line)]
             expected = compact("".join(span))
-            actual = compact(row["text"])
+            stop = anchors[j + 1] if j + 1 < len(anchors) else len(indexed)
+            article_rows = indexed[anchors[j]:stop]
+            actual = compact("".join(row["text"] for row in article_rows))
             if actual != expected:
                 findings.append({"kind": "article_span", "index": j, "number": number,
                                  "source_start": span[0][:90], "source_end": span[-1][-100:],
-                                 "candidate_end": row["text"][-100:]})
+                                 "candidate_end": article_rows[-1]["text"][-100:]})
     cells = []
-    cursor = 0
-    for node in root.xpath(".//td[not(.//td or .//th)] | .//th[not(.//td or .//th)]"):
-        value = compact(node.text_content())
-        if not value:
-            continue
-        cells.append(value)
-        # Anchor the cell at its original character offset; equal figures in
-        # adjacent cells or elsewhere in the act cannot substitute for it.
-        offset = source.find(value, cursor)
-        if offset < 0 or body[offset:offset + len(value)] != value:
-            findings.append({"kind": "table_cell", "index": len(cells) - 1, "original": value[:120]})
-        if offset >= 0:
-            cursor = offset + len(value)
+    cell_starts = {}
+    position = 0
+    for event, node in etree.iterwalk(root, events=("start", "end")):
+        if event == "start":
+            if node.tag in {"td", "th"}:
+                cell_starts[node] = position
+            value = compact(node.text or "")
+        else:
+            if node in cell_starts:
+                offset = cell_starts.pop(node)
+                cell = source[offset:position]
+                if cell:
+                    cells.append(cell)
+                    if cell != body[offset:position]:
+                        findings.append({"kind": "table_cell", "index": len(cells) - 1, "original": cell[:120]})
+            value = compact(node.tail or "") if node is not root else ""
+        if position == 0:
+            value = value.lstrip("\ufeff")
+        position += len(value)
     status = "mismatch" if findings else "unreviewable" if source_gaps else "matched"
     result.update(status=status, article_count=len(numbers), source_gaps=source_gaps,
                   last_operative_line=operative,
