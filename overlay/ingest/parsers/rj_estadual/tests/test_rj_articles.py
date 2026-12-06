@@ -348,3 +348,15 @@ def test_law_249_keeps_the_budget_table_and_its_condition_in_the_quoted_article(
     assert "| 200.000.000 Parágrafo único" in budget["text"]
     assert "ao efetivo recebimento dos recursos financeiros" in budget["text"]
     assert commencement["number"] == "2" and "data de sua publicação" in commencement["text"]
+
+
+def test_july_1979_datelines_preserve_the_publishers_two_distinct_conflicts():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    corrected, = [doc for doc in docs if doc["number"] == "252"]
+    assert corrected["catalogue_date"] == "1979-06-06"
+    assert corrected["date"] == "1979-07-06" and corrected["id"].endswith(":1979-07-06;252")
+    disputed, = [doc for doc in docs if doc["number"] == "254"]
+    assert disputed["date"] == "1979-06-26" and disputed["printed_signature_date"] == "1979-07-26"
+    assert "promulgação e a assinatura" in disputed["publisher_edition_note"]

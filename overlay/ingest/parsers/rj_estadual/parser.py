@@ -201,6 +201,7 @@ def extract(body):
 
 # These archived headings and signature datelines agree against the catalogue field.
 SIGNED_DATES = {
+    "890d1d800df03e7beac92f1cc0269c05f545c1d9747ec30f45d6ab00213b7164": "1979-07-06",
     "aa778fc28ea2b7ebcd402f82e009ac9f541f9076face76fce00241f24c602329": "1975-11-13",
     "2867818f34f6ab9b7901502fb90446e38a31dd2f8f8c6ac1262a2b99f68e0dac": "1975-11-24",
     "c697ee68c55c2fadb0b8a31dfef03ec98ff450f1253d070375183ff882697a82": "1978-10-03",
@@ -240,6 +241,10 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1978-01-05",
                    publisher_edition_note="O cabeçalho da Lei 227 indica 5 de janeiro de 1979. "
                                           "Ao final, junto à assinatura, consta 5 de janeiro de 1978.")
+    if digest == "988156ca1f4aebdde142f4a2abae00baa0f2f6aa391fb9c4de4487fa19e4b8da":
+        doc.update(date_source="publisher_heading", printed_signature_date="1979-07-26",
+                   publisher_edition_note="O catálogo e o cabeçalho da Lei 254 indicam 26 de junho de 1979. "
+                                          "A promulgação e a assinatura indicam 26 de julho de 1979.")
     signed = SIGNED_DATES.get(doc["capture"]["sha256"])
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
