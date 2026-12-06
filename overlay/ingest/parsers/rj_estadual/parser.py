@@ -1055,6 +1055,15 @@ def parse(raw_input, manifest):
                 "O fecho indica 27 de dezembro de 1982."
             ),
         )
+    if digest == "4d3ada9f1366011a0a3bdcb5ab49f00fe4a85ec61c8113c1f9fd52c75247d349":
+        doc.update(
+            date_source="publisher_heading", printed_signature_date="1983-01-03",
+            publisher_edition_note=(
+                "O cabeçalho e a fórmula de promulgação indicam 30 de dezembro de 1982. "
+                "O fecho indica 3 de janeiro de 1983. A ficha técnica informa publicação em "
+                "6 de janeiro de 1982, antes da promulgação; publicação e vigência permanecem sem confirmação."
+            ),
+        )
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
     if digest in {
