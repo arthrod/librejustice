@@ -17,10 +17,11 @@ def write_checksums(output: Path):
     (output / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
 
 
-def generate(inventory: Path, candidate: Path, archive: Path, output: Path):
+def generate(inventory: Path, candidate: Path, archive: Path, output: Path, *, commit: str | None = None):
     if output.exists():
         raise FileExistsError(f"O diretório de destino já existe: {output}")
 
+    from overlay.release.gate import packet as gate_packet
     from overlay.release.q2_gate_link import write_gate_link
     from overlay.release.q2_inputs import load_inputs
     from overlay.release.q2_render import write_review
@@ -33,11 +34,16 @@ def generate(inventory: Path, candidate: Path, archive: Path, output: Path):
         frozen.mkdir()
         for name in ("normas.xml.gz", "summary.json"):
             shutil.copyfile(inventory / name, frozen / name)
-        binding, acts = load_inputs(frozen, candidate, packet, archive)
+        formal = gate_packet(candidate, commit) if commit is not None else None
+        binding, acts = load_inputs(frozen, candidate, packet, archive, formal=formal)
+        if formal is not None:
+            (packet / "sorteio-publicacao.json").write_text(
+                json.dumps(formal, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         binding["snapshot"] = candidate.parent.name
         write_gate_link(packet, corpus_sha256=binding["corpus_sha256"],
                         inventory_sha256=binding["inventory_sha256"],
-                        sampled_ids=[act["id_norma"] for act in acts])
+                        sampled_ids=[act["id_norma"] for act in acts],
+                        candidate_commit=commit)
         write_review(packet, binding, acts)
         rows = [act["candidate"] for act in acts if act["candidate"] is not None]
         receipt = dict(binding, pendentes=len(acts),
@@ -61,5 +67,6 @@ if __name__ == "__main__":
     parser.add_argument("--candidate", type=Path, required=True, help="Snapshot sp_estadual.jsonl")
     parser.add_argument("--archive", type=Path, required=True, help="ALESP capture archive")
     parser.add_argument("--output", type=Path, required=True, help="New local directory")
+    parser.add_argument("--commit", help="Full candidate commit for the publication-gate sample")
     args = parser.parse_args()
-    generate(args.inventory, args.candidate, args.archive, args.output)
+    generate(args.inventory, args.candidate, args.archive, args.output, commit=args.commit)

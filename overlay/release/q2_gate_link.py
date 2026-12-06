@@ -10,7 +10,7 @@ GATE_SOURCE = "https://github.com/arthrod/librejustice/blob/f535b2fd752ac9f3a02e
 
 
 def write_gate_link(out_dir: Path, *, corpus_sha256: str, inventory_sha256: str,
-                    sampled_ids: Sequence[str]) -> None:
+                    sampled_ids: Sequence[str], candidate_commit: str | None = None) -> None:
     ids = list(sampled_ids)
     if len(ids) != 60 or len(set(ids)) != 60:
         raise ValueError("Q2 requires 60 distinct official São Paulo act IDs")
@@ -25,6 +25,20 @@ def write_gate_link(out_dir: Path, *, corpus_sha256: str, inventory_sha256: str,
         "official_inventory_sha256": inventory_sha256,
         "official_sample_ids": ids,
     }
+    sampling = (
+        "O sorteio deste caderno parte do inventário oficial S1. O validador de publicação "
+        "`overlay.release.gate` faz seu próprio sorteio. Uma resposta sobre um ato deste caderno "
+        "só serve como evidência para o mesmo ato e a mesma versão."
+    )
+    if candidate_commit is not None:
+        if not re.fullmatch(r"[0-9a-f]{40}", candidate_commit):
+            raise ValueError("invalid Q2 candidate commit")
+        binding.update(purpose="publication_gate_sample", candidate_commit=candidate_commit)
+        sampling = (
+            f"O caderno segue a ordem do [sorteio formal](sorteio-publicacao.json) para o commit "
+            f"`{candidate_commit}`. O validador `overlay.release.gate` recompõe a amostra "
+            "com os bytes do candidato e esse commit."
+        )
     (out_dir / "vinculo-q2.json").write_text(
         json.dumps(binding, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out_dir / "vinculo-q2.md").write_text(f"""# Encaminhamento para a revisão Q2
@@ -45,11 +59,7 @@ na ordem das fichas. O SHA-256 do arquivo candidato `sp_estadual.jsonl` é
 
 ## Como a decisão chega à publicação
 
-O sorteio deste caderno parte do inventário oficial S1. O validador de publicação
-`overlay.release.gate` faz seu próprio sorteio a partir dos identificadores do
-candidato, do arquivo completo e do commit da versão a publicar. A pessoa responsável
-pela revisão deve conferir os atos efetivamente exigidos por esse validador. Uma resposta
-sobre um ato deste caderno só serve como evidência para o mesmo ato e a mesma versão.
+{sampling}
 
 Para registrar a decisão formal, o responsável pelo controle de publicação gera o pacote
 Q2 com o commit completo do candidato. A pessoa revisora registra no arquivo controlado
