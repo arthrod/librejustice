@@ -43,3 +43,21 @@ def test_pr_checks_ledger_hash_before_sampling(tmp_path):
     (tmp_path / ledger.name).write_bytes(ledger.read_bytes().replace(b'"count": 17725', b'"count": 18000'))
     with pytest.raises(ValueError, match="ledger digest"):
         q1_pr.load(tmp_path)
+
+
+def test_new_pr_freeze_accepts_independently_pinned_ledger_and_checks_origin(tmp_path):
+    from hashlib import sha256
+    from os import link
+    ledger, = PR.glob("annual_ordinary_*.json")
+    archive, = PR.glob("annual_ordinary_*.tar.gz")
+    link(archive, tmp_path / archive.name)
+    data = json.loads(ledger.read_bytes())
+    data["scope"] += " Independent replay."
+    raw = json.dumps(data).encode()
+    (tmp_path / ledger.name).write_bytes(raw)
+    assert len(q1_pr.load(tmp_path, ledger_sha256=sha256(raw).hexdigest())[1]) == 17724
+    data["years"]["1968"]["url"] = "https://example.org"
+    raw = json.dumps(data).encode()
+    (tmp_path / ledger.name).write_bytes(raw)
+    with pytest.raises(ValueError, match="publisher"):
+        q1_pr.load(tmp_path, ledger_sha256=sha256(raw).hexdigest())

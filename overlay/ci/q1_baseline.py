@@ -3,13 +3,15 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 import yaml
 
 from overlay.ci import q1_federal
 from overlay.ingest.parsers.federal import senate_acquisition
+from overlay.ci.q1_pr import read_freeze
 from overlay.ingest.parsers.pr_estadual import parser as pr_parser
+from overlay.ingest.parsers.pr_estadual.catalog import metadata
 from overlay.ingest.parsers.rj_estadual import parser as rj_parser
 from overlay.ingest.parsers.rj_estadual.pagination import enumerate_pages
 from overlay.ingest.parsers.sapl.parser import parse_snapshot
@@ -91,7 +93,7 @@ def _rj(root, manifest):
     return documents
 
 
-def load(source: str, root: Path, federal_snapshot: Path | None = None):
+def load(source: str, root: Path, federal_snapshot: Path | None = None, *, ledger_sha256=None):
     """Map publisher-qualified IDs to historical documents; textless entries retain their identity."""
     if source == "federal":
         return _federal(root, federal_snapshot)
@@ -105,9 +107,19 @@ def load(source: str, root: Path, federal_snapshot: Path | None = None):
         if evidence["status"] != "complete":
             raise ValueError("Acre historical baseline requires a complete freeze")
         return {doc["id"]: doc for doc in result.documents}
-    query = manifest["index_count_query"]
-    ledger = root / Path(query["receipt_path"]).name
-    if sha256(ledger.read_bytes()).hexdigest() != query["receipt_sha256"]:
-        raise ValueError("Paraná historical baseline requires the pinned annual ledger")
-    result = pr_parser.parse_inventory(root / Path(manifest["url"]).name, manifest)
-    return {f"pr_estadual:{doc['publisher_id']}": doc for doc in result.documents}
+    _, _, records, conflicts = read_freeze(root, ledger_sha256)
+    capture = manifest["index_count_query"]["capture"]
+    act, = pr_parser.parse(OVERLAY.parent / capture["path"], manifest)
+    act_id, = parse_qs(urlsplit(act["source_url"]).query)["codAto"]
+    documents = {}
+    for uid, (row, receipt) in records.items():
+        if uid in conflicts:
+            continue
+        try:
+            doc = metadata(uid, row, receipt, manifest)
+        except ValueError:
+            continue  # Preserve the inventory seat with an absent historical record.
+        if uid == act_id and doc["id"] == act["id"] and doc["title"] == act["title"]:
+            doc = dict(act, publisher_id=uid)
+        documents[f"pr_estadual:{uid}"] = doc
+    return documents
