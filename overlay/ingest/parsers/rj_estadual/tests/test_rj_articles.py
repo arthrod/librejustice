@@ -620,3 +620,18 @@ def test_road_tax_credit_keeps_dotted_ordinal_on_commencement():
     assert "Cr$ 930.000.000,00" in credit["text"]
     assert commencement["number"] == "3"
     assert commencement["text"].startswith("Art. 3º. - Esta Lei entrará em vigor")
+
+
+def test_police_gratuities_preserve_retroactivity_and_edition_conflict():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    laws = {doc["number"]: doc for doc in docs}
+    articles = laws["329"]["articles"]
+    assert [a["number"] for a in articles] == ["1", "2", "3", "4"]
+    assert "Art. 78" in articles[1]["text"]
+    assert "produzindo seus efeitos a partir de 1º de março de 1980" in articles[3]["text"]
+    civil = laws["330"]
+    assert civil["date"] == "1980-06-30" and civil["catalogue_date"] == "1980-07-30"
+    assert civil["metadata_only_reason"] == "police_gratuity_versions_require_review"
+    assert not civil["articles"]

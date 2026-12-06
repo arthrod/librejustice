@@ -558,7 +558,7 @@ captures:
     fetched_at: "2026-12-06T04:52:56.490495+00:00"
 
   - path: overlay/fixtures/raw/rj_estadual/1975/index.json
-    sha256: 035dc57eb65ba1298abf73442a27312fb42be98505d49cd633cd4be3f9f048c3
+    sha256: b22b711cd96d5942df7db7cfd0cda834e30239e299fbbad12dd2bdbb37407f56
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/index.json
@@ -5479,3 +5479,31 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/8d8027bec4e4f1330325659a0065a42c.json
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/blobs/378dfa57689ec336d8150e10753b91fd158a54f50c04af154026f7f609982039.gz
+    sha256: b55b268a70469bd479e2a02f31e4215a943758ffbbc825e4936c7ae41eb80272
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/a2bc53f769680bcb0325658c006c49fa?OpenDocument
+    fetched_at: "2026-12-06T12:24:25.186482+00:00"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/blobs/66a7228d1a69f065e99ad9b35b9278b02b6f360f070d3d95945cff115ac87021.gz
+    sha256: 552ff2f66fbd8b1202121d44d8b04fc56b1276dfd70817b715511aff7a33b2fa
+    media_type: text/html
+    content_encoding: gzip
+    role: act_record
+    url: https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/f46184248b13c9c90325658b0074c1b2?OpenDocument
+    fetched_at: "2026-12-06T12:25:41.323628+00:00"
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/receipts/a2bc53f769680bcb0325658c006c49fa.json
+    sha256: 190dd4ff492e7c05df4df15b8ceea33480ab83dc766e60f3728f503db8e0b0a2
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/a2bc53f769680bcb0325658c006c49fa.json
+
+  - path: overlay/fixtures/raw/rj_estadual/1975/receipts/f46184248b13c9c90325658b0074c1b2.json
+    sha256: 0380af5db4cda4ffec7c577f2abc61fb707999f337a683f4dae358622e91195d
+    media_type: application/json
+    role: generated_record
+    url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/f46184248b13c9c90325658b0074c1b2.json
