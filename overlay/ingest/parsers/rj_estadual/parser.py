@@ -1064,7 +1064,10 @@ def parse(raw_input, manifest):
                 "6 de janeiro de 1982, antes da promulgação; publicação e vigência permanecem sem confirmação."
             ),
         )
-    if digest == "2ba6b19c7d6b8ca3375ec8a347b56a79c984713dbe9bc82c9648d7525ba63f6e":
+    if digest in {
+        "2ba6b19c7d6b8ca3375ec8a347b56a79c984713dbe9bc82c9648d7525ba63f6e",
+        "b35b09d9597e1a66815d8878305342d29cb1018edf74bfe43a489578fec0b861",
+    }:
         doc.update(
             date_source="publisher_heading", printed_signature_date="1983-01-03",
             publisher_edition_note=(
