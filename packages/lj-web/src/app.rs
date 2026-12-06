@@ -17,6 +17,12 @@ use crate::pages::{
     SearchPage, Terms, TextesPage, ToolsPage,
 };
 
+#[path = "../../../overlay/web/served_state_sources.rs"]
+mod state_roster;
+pub use state_roster::served_state_sources;
+#[cfg(feature = "ssr")]
+pub use state_roster::StateSourceReader;
+
 #[cfg(feature = "ssr")]
 pub type CoverageFuture =
     std::pin::Pin<Box<dyn std::future::Future<Output = Option<String>> + Send>>;

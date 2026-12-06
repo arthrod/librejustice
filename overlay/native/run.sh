@@ -39,6 +39,7 @@ docker exec "$db" psql -U postgres -v ON_ERROR_STOP=1 -c \
     "INSERT INTO facet_value(uid,facet,label,sort) VALUES('geo:BR','geo','Brasil',0) ON CONFLICT(uid) DO NOTHING"
 docker run --rm "${opts[@]}" "$image" lj-ingest load-legal-corpus
 docker run --rm "${opts[@]}" "$image" lj-ingest precompute
+docker exec -i "$db" psql -X -U postgres -1 -v ON_ERROR_STOP=1 < "$repo/overlay/native/state_sources.sql"
 # Compact the bulk-loaded BM25 segments while this new generation is offline.
 docker exec -i "$db" psql -X -U postgres -v ON_ERROR_STOP=1 <<'SQL'
 VACUUM (INDEX_CLEANUP ON) legal_article;
