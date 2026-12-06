@@ -19,6 +19,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, classify_heading, start_article
+
 from overlay.ingest.core.state_adapter import STATE_USER_AGENT
 from overlay.ingest.core.runner import (
     FailedRecord,
@@ -81,22 +83,6 @@ _MONTHS_PT: dict[str, int] = {
     "dezembro": 12,
 }
 
-_ART_START_RE = re.compile(
-    r"^(?:Artigo|Art\.?)\s*"
-    r"(?P<num>\d+(?:\.\d{3})*)"
-    r"(?P<ord>\.?[ºo°])?"
-    r"(?P<suffix>(?:-[A-Za-z]+)*)"
-    r"(?P<rest>.*)$",
-    re.IGNORECASE,
-)
-
-_HEADING_RE = re.compile(
-    r"^(PRE[ÂA]MBULO|LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|PARTE|"
-    r"DISPOSI[ÇC][ÕO]ES\s+(?:GERAIS|FINAIS|TRANSIT[ÓO]RIAS|PRELIMINARES)|"
-    r"ATO\s+DAS\s+DISPOSI[ÇC][ÕO]ES)\b",
-    re.IGNORECASE,
-)
-
 _RETIFICACAO_RE = re.compile(r"^retifica[çc][ãa]o\b", re.IGNORECASE)
 _CLOSING_RE = re.compile(
     r"^(?:Pal[áa]cio\s+dos\s+Bandeirantes|Publicada\s+na\s+Assessoria\s+T[ée]cnico-Legislativa|"
@@ -128,10 +114,6 @@ _AMENDING_CITE_RE = re.compile(
 def _strip_accents_lower(text: str) -> str:
     nfkd = unicodedata.normalize("NFKD", text)
     return "".join(ch for ch in nfkd if not unicodedata.combining(ch)).lower()
-
-
-def _strip_accents_upper(text: str) -> str:
-    return _strip_accents_lower(text).upper()
 
 
 def _is_valid_iso_date(value: str | None) -> bool:
@@ -626,7 +608,7 @@ class _AlespHTMLParser(HTMLParser):
                 # Keep ordinary line wraps together, including quoted amendments.
                 paragraphs = []
                 for line in op_text.splitlines():
-                    if not paragraphs or _match_article_start(line) or _CLOSING_RE.match(line):
+                    if not paragraphs or ALESP.match_article_start(line) or _CLOSING_RE.match(line):
                         paragraphs.append(line)
                     else:
                         paragraphs[-1] += "\n" + line
@@ -657,63 +639,6 @@ class _AlespHTMLParser(HTMLParser):
     def finish(self) -> list[_HtmlBlock]:
         self._flush()
         return self.blocks
-
-
-def _match_article_start(para: str, *, allow_quoted: bool = False) -> str | None:
-    candidate = para.lstrip()
-    if allow_quoted and candidate.startswith(('"', "“")):
-        candidate = candidate.lstrip('"“').lstrip()
-
-    m = _ART_START_RE.match(candidate)
-    if not m:
-        return None
-
-    ord_mark = m.group("ord")
-    rest = m.group("rest") or ""
-
-    if rest.startswith("."):
-        if re.match(r"^\.\d", rest):
-            return None
-    elif rest == "" or rest[0].isspace():
-        after = rest.lstrip()
-        if after:
-            after_no_dash = re.sub(r"^[-–—]\s*", "", after)
-            if after_no_dash and not (
-                after_no_dash[0].isupper() or after_no_dash[0] in '(["“'
-            ):
-                return None
-        elif not ord_mark:
-            return None
-    else:
-        return None
-
-    raw_num = m.group("num").replace(".", "")
-    suffix = (m.group("suffix") or "").upper()
-    return f"{raw_num}{suffix}"
-
-
-def _classify_heading(para: str) -> tuple[int, str] | None:
-    single = re.sub(r"\s+", " ", para).strip()
-    if len(single) > 220 or not _HEADING_RE.match(single):
-        return None
-    upper = _strip_accents_upper(single)
-    if upper.startswith("PREAMBULO"):
-        return (0, "PREAMBULO")
-    if upper.startswith("ATO DAS DISPOSICOES"):
-        return (0, "ATO_DAS_DISPOSICOES")
-    if upper.startswith("PARTE"):
-        return (1, "PARTE")
-    if upper.startswith("LIVRO"):
-        return (1, "LIVRO")
-    if upper.startswith("TITULO"):
-        return (2, "TITULO")
-    if upper.startswith("CAPITULO"):
-        return (3, "CAPITULO")
-    if upper.startswith("SECAO"):
-        return (4, "SECAO")
-    if upper.startswith("SUBSECAO"):
-        return (5, "SUBSECAO")
-    return (6, "DISPOSICOES")
 
 
 def _extract_retificacao_pub_date(blocks: list[_HtmlBlock], start_idx: int) -> str | None:
@@ -800,36 +725,14 @@ def _extract_sp_articles(
             pending_struck.clear()
             continue
 
-        # Check heading tags (<h4> etc.)
-        if blk.tag in {"h4", "h5", "h6"}:
-            heading_text = op_single
-            heading_info = _classify_heading(heading_text)
-            if heading_info is not None:
-                rank, kind = heading_info
-                if rank >= 1:
-                    heading_stack = [item for item in heading_stack if item[1] != "PREAMBULO"]
-                while heading_stack and heading_stack[-1][0] >= rank:
-                    heading_stack.pop()
-                heading_stack.append((rank, kind, heading_text))
-                if seen_first_article:
-                    body_paragraphs.append(heading_text)
-                pending_struck.clear()
-                continue
-
-        art_num = _match_article_start(op_single, allow_quoted=allow_quoted)
+        art_num = ALESP.match_article_start(op_single, allow_quoted=allow_quoted)
         if art_num is not None:
             seen_first_article = True
             if current_art is not None:
                 articles.append(current_art)
                 article_segments.append(current_segs)
             art_text = op if "\n" in op else op_single
-            current_art = {
-                "number": art_num,
-                "text": art_text,
-                "history": "unavailable",
-            }
-            if heading_stack:
-                current_art["title_path"] = " > ".join(t for _, _, t in heading_stack)
+            current_art = start_article(art_num, art_text, heading_stack)
             seg = _ParaSegment(
                 text=art_text,
                 struck_alternatives=list(pending_struck),
@@ -843,14 +746,9 @@ def _extract_sp_articles(
             body_paragraphs.append(art_text)
             continue
 
-        heading_info = _classify_heading(op_single)
-        if heading_info is not None and not op_single.endswith("."):
-            rank, kind = heading_info
-            if rank >= 1:
-                heading_stack = [item for item in heading_stack if item[1] != "PREAMBULO"]
-            while heading_stack and heading_stack[-1][0] >= rank:
-                heading_stack.pop()
-            heading_stack.append((rank, kind, op_single))
+        heading_info = classify_heading(op_single)
+        if heading_info is not None and (blk.tag in {"h4", "h5", "h6"} or not op_single.endswith(".")):
+            ALESP.push_heading(heading_stack, op_single, heading_info)
             if seen_first_article:
                 body_paragraphs.append(op_single)
             pending_struck.clear()
@@ -858,7 +756,7 @@ def _extract_sp_articles(
 
         if current_art is not None:
             para_text = op if "\n" in op else op_single
-            current_art["text"] = f"{current_art['text']}\n{para_text}"
+            append_paragraph(current_art, para_text)
             if blk.inline_editorial_notes:
                 current_art.setdefault("editorial_notes", []).extend(blk.inline_editorial_notes)
             current_segs.append(
