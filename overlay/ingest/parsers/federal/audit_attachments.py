@@ -143,6 +143,16 @@ def _survey_source(line, mark):
     ))
 
 
+def _joined_proceeding(line, mark):
+    if mark[0].casefold() != "apenso":
+        return False
+    docket = r"n[º°]\s*\d{2}\.\d{3}\.\d{6}/\d{2,4}"
+    return bool(
+        re.search(rf"\bprocessos [a-z]{{2,8}} {docket} e, em $", line[:mark.start()], re.I)
+        and re.match(rf", {docket}(?=[,.;\s]|$)", line[mark.end():], re.I)
+    )
+
+
 def _external(line, marks):
     """Close only references with an explicit external instrument or custodian."""
     patterns = (
@@ -159,8 +169,11 @@ def _external(line, marks):
         r"aprovadas? mediante ato do diretor da divisão\b",
         r"^plantas? de situação[^.;]{0,140}(?:aprovad[oa]s? mediante ato|constantes? do processo)",
     )
-    return all(_map_sheet_source(line, m) or _survey_source(line, m) or any(re.search(pattern, line[m.start():], re.I) for pattern in patterns)
-               for m in marks)
+    return all(
+        _joined_proceeding(line, m) or _map_sheet_source(line, m) or _survey_source(line, m)
+        or any(re.search(pattern, line[m.start():], re.I) for pattern in patterns)
+        for m in marks
+    )
 
 
 def _missing_lines(lines, body, start):
