@@ -47,3 +47,55 @@ class RondoniaPublication(unittest.TestCase):
         appended = selected.replace("Protocolo ", "ANEXO I\nProtocolo ")
         with self.assertRaisesRegex(ValueError, "Unreviewed material"):
             extract(appended, record)
+
+    def test_replay_rejects_incomplete_poppler_extraction(self):
+        from unittest.mock import patch
+        from overlay.verification.ro_publication import replay
+
+        proof = json.loads(PROOF.read_bytes())
+        truncated = proof["act_text"].replace("e as regras inerentes à responsabilidade fiscal.", "")
+        page = "\n".join(("Porto Velho, 4 de junho de 2024 Edição 100", truncated,
+                          "LEI COMPLEMENTAR N° 1.232, DE 4 DE JUNHO DE 2024."))
+        with patch("overlay.verification.ro_publication.subprocess.run") as poppler:
+            poppler.return_value.stdout = page.encode()
+            with self.assertRaisesRegex(ValueError, "reviewed"):
+                replay(ROOT)
+
+    def test_reject_conflicting_specimen(self):
+        from overlay.verification.ro_publication import verified_publication
+
+        proof = json.loads(PROOF.read_bytes())
+        records = json.loads((ROOT / proof["sources"]["sapl_page"]["path"]).read_bytes())["results"]
+        record, = [row for row in records if row["id"] == 12085]
+        for changes in ({"id": 12086, "link_detail_backend": "/norma/12086"},
+                        {"veiculo_publicacao": "D.O.E nº 101"}, {"ano": 2025},
+                        {"pagina_inicio_publicacao": 8}, {"observacao": "Ver Anexo II"}):
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, "identity"):
+                verified_publication({**record, **changes}, ROOT)
+
+    def test_swapped_pdf_and_matching_replacement_receipt_are_rejected(self):
+        from hashlib import sha256
+        from tempfile import TemporaryDirectory
+        from overlay.verification.ro_publication import replay
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            proof = root / PROOF.relative_to(ROOT)
+            proof.parent.mkdir(parents=True)
+            proof.write_bytes(PROOF.read_bytes())
+            manifest = Path("overlay/manifests/state-sources.json")
+            survey = json.loads((ROOT / manifest).read_bytes())
+            source, = [row for row in survey if row["uf"] == "RO"]
+            original = source["sample"]
+            pdf = root / original["path"]
+            pdf.parent.mkdir(parents=True)
+            pdf.write_bytes((ROOT / "overlay/fixtures/raw/sapl/ac/sample.pdf").read_bytes())
+            (root / manifest.parent).mkdir(parents=True)
+            (root / source["sapl_page"]["path"]).write_bytes((ROOT / source["sapl_page"]["path"]).read_bytes())
+            (root / manifest).write_text(json.dumps(survey))
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                replay(root)
+            original["sha256"] = sha256(pdf.read_bytes()).hexdigest()
+            (root / manifest).write_text(json.dumps(survey))
+            with self.assertRaisesRegex(ValueError, "reviewed gazette"):
+                replay(root)
