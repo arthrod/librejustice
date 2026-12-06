@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 
+from .ac_audit import audit
 from .ac_identity import classify, fallback
 from .ac_queue import draw
 from .acquire_ac import source_url
@@ -74,6 +75,8 @@ def progress(root):
     summary = dict(binding, buckets=dict(counts), acquisition=dict(statuses), source_kinds=dict(kinds),
                    results_sha256=sha256(lines).hexdigest(),
                    q2=[{k:v for k,v in item.items() if k not in {"text","receipt"}} for item in acts[:20]])
+    if (root / "requests.jsonl").exists():
+        summary["request_audit"] = audit(root)
     save(root / "progress.json", summary)
     return summary
 
