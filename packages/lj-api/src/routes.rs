@@ -3511,3 +3511,7 @@ mod tests {
         assert_eq!(lu("/norm/code-civil/1240").await, "-|code-civil|1240");
     }
 }
+
+#[cfg(test)]
+#[path = "../../../overlay/config/norm_search_tests.rs"]
+mod norm_search_tests;
