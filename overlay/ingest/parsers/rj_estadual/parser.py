@@ -333,6 +333,11 @@ def parse(raw_input, manifest):
         first["text"] = re.sub(r" \*\( [^)]*Lei 310/80\)", "", first["text"])
         # Keep the exception attached to the museum item in article 3 so that
         # consumers displaying article text also see the limit on the transfer.
+    if digest == "eebd94cc0dcdc12c133f38a7892f846e2280b9f92d259332e50850b4ec4b4293":
+        first = doc["articles"][0]
+        wording, note = first["text"].split("*( ", 1)
+        first.update(text=wording.rstrip(), editorial_notes=[note.rstrip(" )")])
+        doc["consolidated"] = True
     if digest == TAX_CONTEST_283:
         first = doc["articles"][0]
         wording, note = first["text"].split("*(Parágrafo acrescentado pelo ")

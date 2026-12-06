@@ -565,3 +565,16 @@ def test_ugah_name_and_military_statute_quotations_preserve_outer_articles():
         assert provision in laws["323"]["articles"][0]["text"]
     assert laws["324"]["date"] == "1980-06-18"
     assert "18 de junho de 1990" in laws["324"]["text"]
+
+
+def test_planhap_guarantee_remains_in_the_consolidated_edition():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = (doc for doc in docs if doc["number"] == "318")
+    assert law["consolidated"]
+    assert [a["number"] for a in law["articles"]] == ["1", "2", "3", "4"]
+    first = law["articles"][0]
+    assert "Em garantia dos empréstimos" in first["text"]
+    assert "Parágrafo acrescentado" not in first["text"]
+    assert first["editorial_notes"] == ["Parágrafo acrescentado pelo artigo 2º da Lei nº 540/82"]
