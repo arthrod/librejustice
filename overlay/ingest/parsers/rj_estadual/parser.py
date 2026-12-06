@@ -10,6 +10,9 @@ from overlay.ingest.parsers.statutory_articles import start_article
 
 
 AMENDMENT_SEQUENCES = {
+    # Law 155 quotes the leave provisions; Law 163 quotes the tax provision.
+    "ee3a7c963e998787e374024ed821d2c9bf64ae232ad01993d8fa3133264bfe84": [1, 1, 2, 3, 2],
+    "257f14a4d4ba4feba3bcb7f98b91c2472086a8181b3a84aef15c01c02ce29755": [1, 76, 2, 3],
     # Law 138/1977 quotes three amended articles before its second article.
     "249bf937f8e68264a201b562191635f27c89fbb22e0f7099092646572abe0d28": [1, 3, 6, 13, 2, 3, 4],
     # Laws 144, 149, 150, 153 and 175 of 1977, respectively.
@@ -130,7 +133,7 @@ def extract(body):
     for line in filter(None, lines):
         lead = re.match(r"^Art\.\s*(\d+)", line, re.I) or re.match(r"^At (\d+)\.º\s*[-–—]", line)
         if reviewed_sequence:
-            lead = re.match(r'^"?Art\.\s*(\d+)', line, re.I)
+            lead = re.match(r'^["“]?Art\.\s*(\d+)', line, re.I)
             if lead:
                 visible.append(int(lead[1]))
             continue
@@ -149,6 +152,11 @@ def extract(body):
             elif not target or lead[1] != target[1]:
                 visible.append(int(lead[1]))
         previous_line = line
+    if digest == "ee3a7c963e998787e374024ed821d2c9bf64ae232ad01993d8fa3133264bfe84":
+        # The publisher also bolds the placeholder and last article inside the quotation.
+        if [n for _, n in markers] != ["1", "2", "3", "2"]:
+            raise ValueError("unexpected quoted articles in ALERJ Law 155")
+        markers = [markers[0], markers[-1]]
     expected = list(range(1, len(markers) + 1))
     if replacement_articles:
         raise ValueError("incomplete quoted ALERJ amendment")
