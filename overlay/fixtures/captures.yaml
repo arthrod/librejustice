@@ -2661,7 +2661,7 @@ captures:
     fetched_at: "2026-12-06T08:12:55.346043+00:00"
 
   - path: overlay/fixtures/raw/sapl/am/transcriptions.json
-    sha256: ab046c89f46884778fa09b9d7b920bb02c7c83823f8a76e4328026683a24820d
+    sha256: 12e4882cec01800c1a5696498d782e0909ce0fae3b6a771529a692483f6a8b7d
     role: generated_record
     media_type: application/json
     url: fixture://overlay/fixtures/raw/sapl/am/transcriptions.json
@@ -3113,3 +3113,10 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/fa38a0238a7dde290325659f0076bedf.json
+
+  - path: overlay/fixtures/raw/sapl/am/13766.pdf
+    sha256: 5741e8a8a4ef99656ae7a8ec68d1d6dba902195076bb5c01a45b42d8b0483aa4
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2025/13766/7347.pdf
+    fetched_at: "2026-12-06T08:24:55.701966+00:00"
