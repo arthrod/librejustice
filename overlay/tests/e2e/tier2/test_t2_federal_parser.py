@@ -231,6 +231,8 @@ def test_t2_f3_failed_core_set_recorded_in_failed_bucket(
     tarball = make_tar_gz(tmp_path, {"legalize-br-main/br/000787952.md": enacted})
 
     manifest = _load_federal_manifest(repo_root)
+    # This fixture supplies publisher captures only for the core lookup.
+    manifest["index_count_query"]["hydrate_discovered"] = False
     manifest["url"] = f"file://{tarball}"
     manifest["core_set"] = [lgpd_urn, fail_urn]
     manifest["invalid_ratio_threshold"] = 0.5

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import html as html_lib
 import http.client
@@ -11,10 +12,14 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+import yaml
+
+from .annexes import References, SEAL_DIGESTS, text_gaps
 from overlay.ingest.parsers.federal.legalize_br import (
     DATE_RE,
     LEXML_URN_RE,
@@ -28,13 +33,6 @@ from overlay.ingest.parsers.statutory_articles import (
 
 SENADO_URN_URL = "https://legis.senado.leg.br/dadosabertos/legislacao/urn?urn={urn}"
 SENADO_PUB_URL = "https://legis.senado.leg.br/norma/{doc_id}/publicacao/{id_binario}"
-CAMARA_CONSOLIDATED_FALLBACKS: dict[str, str] = {
-    "urn:lex:br:federal:lei:2018-08-14;13709": (
-        "https://www2.camara.leg.br/legin/fed/lei/2018/"
-        "lei-13709-14-agosto-2018-787077-normaatualizada-pl.html"
-    ),
-}
-
 _MONTHS_PT: dict[str, int] = {
     "janeiro": 1,
     "fevereiro": 2,
@@ -85,7 +83,7 @@ class _ParagraphHTMLParser(HTMLParser):
             return
         if t in _BLOCK_TAGS:
             self._flush()
-        elif t == "br":
+        elif t in {"br", "td", "th"}:
             self._buf.append(" ")
 
     def handle_endtag(self, tag: str) -> None:
@@ -139,6 +137,16 @@ def _extract_articles_from_paragraphs(
             body_paragraphs.append(para)
             continue
 
+        if seen_first_article and re.fullmatch(
+            r"ANEX[OA]S?(?:\s+[IVXLCDM0-9]+)?(?:\s*[-—–:]\s*.+)?", para, re.I
+        ):
+            if current_art is not None:
+                articles.append(current_art)
+                current_art = None
+            heading_stack = [(0, "ANEXO", para)]
+            body_paragraphs.append(para)
+            continue
+
         heading_info = classify_heading(para)
         if heading_info is not None:
             FEDERAL.push_heading(heading_stack, para, heading_info)
@@ -163,14 +171,39 @@ def _extract_articles_from_paragraphs(
     return full_text, articles
 
 
+def _publication_body(html_text: str) -> tuple[str, bool]:
+    roots = list(re.finditer(r"<html\b", html_text, re.I))
+    if len(roots) == 2:
+        return re.split(r"</html\s*>", html_text[roots[1].start():], maxsplit=1, flags=re.I)[0], True
+    return html_text, False
+
+
+def _publication_gaps(html_text, text, articles):
+    if not articles:
+        return [{"reason": "no_official_articles"}]
+    gaps = text_gaps(text)
+    if re.search(r"<html\b", html_text, re.I) and not _is_complete_html(html_text):
+        gaps.append({"reason": "incomplete_html"})
+    if articles[0]["number"] != "1" and re.search(r"republica[çc][ãa]o", html_text, re.I):
+        gaps.append({"reason": "partial_republication"})
+    refs = References()
+    refs.feed(_publication_body(html_text)[0])
+    refs.close()
+    for role, ref in refs.assets:
+        if ref.startswith("data:") and ";base64," in ref:
+            try:
+                data = base64.b64decode(re.sub(r"\s", "", ref.split(",", 1)[1]), validate=True)
+            except ValueError:
+                data = b""
+            if hashlib.sha256(data).hexdigest() in SEAL_DIGESTS:
+                continue
+        gaps.append({"reason": "unverified_attachment", "role": role})
+    return gaps
+
+
 def extract_articles_from_html(html_text: str) -> tuple[str, list[dict[str, Any]]]:
     """Parse statutory HTML into (full_text, articles[]) with number, text, and title_path."""
-    # Senado embeds the official document inside a second HTML root, surrounded
-    # by site navigation. Keep the preamble and annexes inside that document.
-    roots = list(re.finditer(r"<html\b", html_text, re.I))
-    embedded = len(roots) == 2
-    if embedded:
-        html_text = re.split(r"</html\s*>", html_text[roots[1].start():], maxsplit=1, flags=re.I)[0]
+    html_text, embedded = _publication_body(html_text)
     parser = _ParagraphHTMLParser()
     parser.feed(html_text)
     parser.close()
@@ -693,7 +726,8 @@ def parse_camara_html_document(
         or "revogada pela" in lower_html
     )
     consolidated = bool(articles) and has_consolidation_markers and not is_republicacao
-    availability = "full_text" if articles else "metadata_only"
+    gaps = _publication_gaps(html_text, full_text, articles)
+    availability = "metadata_only" if gaps else "full_text"
     pub_date = publication_date or _extract_dou_publication_date(html_text)
 
     doc_fetched_at = (fetched_at or "").strip() or now_iso_utc()
@@ -730,6 +764,8 @@ def parse_camara_html_document(
         },
         "schema_version": "1.1.0",
     }
+    if gaps:
+        doc["publication_gaps"] = gaps
     if pub_date is not None:
         doc["publication_date"] = pub_date
     return doc
@@ -819,7 +855,8 @@ def parse_senado_document(
     if not full_text:
         full_text = ementa or title
 
-    availability = "full_text" if articles else "metadata_only"
+    gaps = _publication_gaps(html_body, full_text, articles)
+    availability = "metadata_only" if gaps else "full_text"
     status = _derive_senado_status(doc_el) if doc_el is not None else "unknown"
     if not source_url:
         source_url = SENADO_URN_URL.format(urn=urn)
@@ -872,6 +909,8 @@ def parse_senado_document(
         },
         "schema_version": "1.1.0",
     }
+    if gaps:
+        doc["publication_gaps"] = gaps
     if pub_date is not None:
         doc["publication_date"] = pub_date
     if doc_el is not None:
@@ -883,6 +922,27 @@ def parse_senado_document(
         if commencement := _act_commencement(articles, original_date, doc_type):
             doc["commencement_date"] = commencement
     return doc
+
+
+@cache
+def _camara_publications(root: Path = Path(__file__).resolve().parents[4]) -> dict[str, str]:
+    """Discover alternative editions by the act heading in a verified capture."""
+    registry = root / "overlay/fixtures/captures.yaml"
+    publications = {}
+    if not registry.is_file():
+        return publications
+    for entry in yaml.safe_load(registry.read_text())["captures"]:
+        url = entry["url"]
+        if (entry["role"] != "consolidated_text"
+                or not url.startswith("https://www2.camara.leg.br/legin/fed/")):
+            continue
+        raw = (root / entry["path"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+            raise ValueError(f"Invalid Câmara capture digest for {url}")
+        doc = parse_camara_html_document(raw, {}, source_url=url)
+        if doc["consolidated"] and doc["availability"] == "full_text":
+            publications[doc["id"]] = url
+    return publications
 
 
 def fetch_and_parse_urn(
@@ -903,9 +963,11 @@ def fetch_and_parse_urn(
     capture_media_type = "application/xml"
     capture_role = "act_record"
 
-    if not is_consolidated and urn in CAMARA_CONSOLIDATED_FALLBACKS:
-        camara_url = CAMARA_CONSOLIDATED_FALLBACKS[urn]
+    if not is_consolidated and (camara_url := _camara_publications().get(urn)):
         html_text, capture_bytes = fetch_camara_html(camara_url, cache_dir=cache_dir)
+        edition = parse_camara_html_document(capture_bytes, manifest, source_url=camara_url)
+        if edition["id"] != urn or not edition["consolidated"] or edition["availability"] != "full_text":
+            raise ValueError(f"Câmara edition disagrees with requested publication {urn}")
         is_consolidated = True
         pub_url = camara_url
         capture_media_type = "text/html"
