@@ -709,3 +709,15 @@ def test_tax_settlement_edition_keeps_replacement_and_following_paragraphs():
     assert third["text"].startswith("Art. 3º - O requerimento do interessado deverá")
     assert "§ 3º" in third["text"] and "corrente exercício" not in third["text"]
     assert first["editorial_notes"] == third["editorial_notes"] == ["Nova redação dada pela Lei nº 555/1982."]
+
+
+def test_tax_code_quotations_remain_inside_the_amending_articles():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law = next(doc for doc in docs if doc["number"] == "372")
+    assert [a["number"] for a in law["articles"]] == ["1", "2", "3"]
+    first, second, third = law["articles"]
+    assert "Art. 192 -" in first["text"] and "§ 4º" in first["text"]
+    assert "Art. 257 -" in second["text"] and "Parágrafo único" in second["text"]
+    assert "entrará em vigor" in third["text"]
