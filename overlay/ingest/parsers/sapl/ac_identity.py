@@ -53,16 +53,19 @@ def _assess_text(row, text):
         return "unverified_jurisdiction_identity", evidence
     if len(list(HEADING.finditer(folded))) > 1:
         return "multiple_source_headings", evidence
+    articles = list(ARTICLE.finditer(folded, heading.end()))
+    if not articles:
+        return "missing_operative_articles", evidence
+    preamble = folded[heading.end():articles[0].start()]
+    if not re.search(r"\b(?:governador(?:a)? do estado|assembleia legislativa)\b", preamble):
+        return "unverified_issuing_authority_identity", evidence
+    evidence["identity_verified"] = True
     if re.search(r"\b(?:anex[oa]s?|apendices?|tabelas?|quadros? anexos?)\b|\ufffc", folded):
         return "attachment_or_table_requires_review", evidence
     if "\ufffd" in text or "\x00" in text:
         return "damaged_transcription", evidence
-    articles = list(ARTICLE.finditer(folded, heading.end()))
-    if not articles or [int(m[1]) for m in articles] != list(range(1, len(articles) + 1)):
+    if [int(m[1]) for m in articles] != list(range(1, len(articles) + 1)):
         return "incomplete_or_ambiguous_article_sequence", evidence
-    preamble = folded[heading.end():articles[0].start()]
-    if not re.search(r"\b(?:governador(?:a)? do estado|assembleia legislativa)\b", preamble):
-        return "unverified_issuing_authority_identity", evidence
     end = CLOSING.search(folded, articles[-1].end())
     if not end or not all(
         len(re.findall(r"[a-z]{2,}", folded[m.end():stop])) >= 3
@@ -132,3 +135,39 @@ def classify(row: dict, path: Path) -> dict:
     elif reason == "verified_original_text":
         result.update(bucket="full_text", text=text.strip())
     return result
+
+
+def fallback(row: dict, result: dict) -> dict:
+    """Return publisher-supplied publication locators and capture-backed fallback evidence."""
+    fields = {"veiculo_publicacao": "vehicle", "data_publicacao": "date",
+              "pagina_inicio_publicacao": "first_page", "pagina_fim_publicacao": "last_page"}
+    publication = {label: row[key] for key, label in fields.items() if row.get(key) not in (None, "")}
+    # A DOI or gazette citation identifies a publication only when actually supplied.
+    # A date, act number or source file name never resolves to an edition or page by itself.
+    if isinstance(row.get("doi"), str) and re.fullmatch(r"10\.\d{4,9}/\S+", row["doi"]):
+        publication["doi"] = row["doi"]
+    original = {"status": "no_verified_capture"}
+    output = {"publication": publication, "original": original}
+    receipt = result.get("receipt", {})
+    url = (row.get("texto_integral") or "").replace("http://", "https://", 1)
+    if (result.get("status") != "captured" or receipt.get("id") != row["id"]
+            or not url.startswith("https://sapl.al.ac.leg.br/media/") or receipt.get("url") != url
+            or not re.fullmatch("[0-9a-f]{64}", result.get("sha256", ""))
+            or receipt.get("sha256") != result["sha256"]):
+        return output
+    kind = result.get("kind")
+    evidence = result.get("evidence", {})
+    assessment = evidence.get("text_assessment", result.get("reason"))
+    original.update(kind=kind, sha256=result["sha256"])
+    if evidence.get("identity_verified") is True and kind in {"pdf", "doc", "rtf"}:
+        original.update(status="identity_verified_facsimile" if kind == "pdf" else "identity_verified_original",
+                        url=url)
+    elif assessment == "mismatched_source_identity":
+        original["status"] = "identity_mismatch"
+    elif assessment == "attachment_or_other_publication":
+        original["status"] = "attachment_or_other_publication"
+    elif result.get("reason") == "scan_without_reviewed_transcription":
+        original["status"] = "unverified_scan"
+    else:
+        original["status"] = "unverified_original"
+    return output

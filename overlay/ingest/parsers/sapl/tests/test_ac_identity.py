@@ -106,3 +106,41 @@ def test_pdf_embedded_attachment_is_not_lost(tmp_path, monkeypatch):
     result = identity.classify(ROW, path)
     assert result["reason"] == "pdf_embedded_attachment"
     assert result["text"] == ""
+
+
+def test_fallback_never_derives_publication_date_or_gazette_url():
+    from overlay.ingest.parsers.sapl.ac_identity import fallback
+    row = ROW | {"veiculo_publicacao": "D.O.E", "data_publicacao": None}
+    evidence = fallback(row, {"status": "missing_url"})
+    assert evidence == {"original": {"status": "no_verified_capture"},
+                        "publication": {"vehicle": "D.O.E"}}
+    assert fallback(ROW, {"status": "pending"})["publication"] == {}
+
+
+def test_fallback_preserves_exact_explicit_publication_locator():
+    from overlay.ingest.parsers.sapl.ac_identity import fallback
+    row = ROW | {"veiculo_publicacao": "Diário Oficial", "data_publicacao": "1999-03-12",
+                 "pagina_inicio_publicacao": 3, "pagina_fim_publicacao": 4}
+    publication = fallback(row, {"status": "missing_url"})["publication"]
+    assert publication == {"vehicle": "Diário Oficial", "date": "1999-03-12",
+                           "first_page": 3, "last_page": 4}
+
+
+def test_fallback_only_attests_matched_facsimile(tmp_path, monkeypatch):
+    import overlay.ingest.parsers.sapl.ac_identity as identity
+    path = tmp_path / "captured"
+    path.write_bytes(b"%PDF-mocked-fixture")
+    url = "https://sapl.al.ac.leg.br/media/sapl/public/normajuridica/1999/17/17.pdf"
+    answers = {"pdftotext": "\n".join(LAW) + "\f", "pdfimages": "  1  0  image  100 100\n",
+               "pdfdetach": "0 embedded files\n"}
+    monkeypatch.setattr(identity, "_run", lambda command: answers[command[0]])
+    for number, label in [("1234", "identity_verified_facsimile"), ("9999", "identity_mismatch")]:
+        row = ROW | {"numero": number, "texto_integral": url}
+        assessment = identity.classify(row, path)
+        record = assessment | {"status": "captured", "receipt": {"id": 17, "sha256": assessment["sha256"],
+                                                                  "url": url}}
+        original = identity.fallback(row, record)["original"]
+        assert original["status"] == label
+        assert ("url" in original) == (number == "1234")
+        record["receipt"]["id"] = 1
+        assert identity.fallback(row, record)["original"] == {"status": "no_verified_capture"}
