@@ -422,3 +422,16 @@ def test_judiciary_code_amendments_and_district_schedule_stay_in_article_one():
     assert "QUADRO ANEXO" in articles[0]["text"]
     assert "Miguel Pereira" in articles[0]["text"]
     assert articles[1]["text"].startswith("Art. 2ª")
+
+
+def test_budget_for_1980_uses_signed_date_and_discloses_missing_annexes():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "277"]
+    assert law["date"] == "1979-11-26" and law["id"].endswith("1979-11-26;277")
+    assert law["catalogue_date"] == "1979-12-26"
+    assert law["date_source"] == "signed_original"
+    assert law["availability"] == "metadata_only"
+    assert law["metadata_only_reason"] == "missing_detailed_budget_annexes"
+    assert not law.get("articles")
