@@ -223,3 +223,7 @@ An offline check of 790 distinct Senate details and their paired text captures f
 | Decreto 95.728/1988, Senate 518368 | `855740db51f7739b2eace318159d199f399ac3390be7e96b25f4e2d7a4ecf9e5` | Permanent repeal published 21 September 1994, followed by permanent revival published 5 November 1997 |
 
 Run `python -m overlay.ingest.parsers.federal.senate_inventory FROZEN_DIRECTORY --tier-a-status` to emit one JSONL row per Tier A act in a completed F1 generation. Replay checks the frozen manifest, annual list, detail receipt, original XML digest and act identity. Its output uses the plan vocabulary, including `not_verified`. The detail's publisher update date bounds the evidence in this offline report.
+
+## Revalidation of the originating federal pilot (F3)
+
+The [per-ID ledger and reproduction instructions](../../../inventories/federal/pilot/README.md) compare all 790 baseline records against isolated, archive-only replays of their primary editions. The report includes the historical acquisition window, original and compiled edition evidence, article changes by tier, and reasons for withholding full-text credit.

@@ -81,9 +81,16 @@ def text_gaps(text):
         gaps.append({"reason": "heading_without_content", "label": last})
     # An act may name its own annexes in an article yet stop at the signatures.
     # Count a printed heading or body after signature as evidence to inspect.
-    split = re.split(r"(?im)^Brasília, [^\n]{1,150}(?:República|Republica)\.", text)
-    if len(split) > 1 and len([line for line in split[-1].splitlines() if line.strip()]) <= 4:
-        matches = re.findall(r"(?i)\b(?:anexo\s+[IVXLCDM]+\s+(?:a este|deste)\s+decreto|tabela anexa(?=, organizada))", text)
+    split = re.split(r"(?im)^Brasília,?\s+[^\n]{1,150}(?:República|Republica)\.", text)
+    if (len(split) > 1 and len([line for line in split[-1].splitlines() if line.strip()]) <= 4
+            and not re.search(r"(?im)^\s*ANEX[OA]\b", split[-1])):
+        matches = re.findall(
+            r"\b(?:anexo\s+[IVXLCDM]+\s+(?:a este|deste)\s+decreto"
+            r"|(?:conforme indicado no|segundo especificado no|de acordo com a distribuição do"
+            r"|programas de trabalho constantes do)\s+anexo\s+[IVXLCDM]+\b"
+            r"(?!\s+(?:[àa]\s+|d[oa]\s+)(?:lei|decreto|regulamento))"
+            r"|tabela anexa(?=, organizada))", split[0], re.I,
+        )
         for label in sorted(set(matches)):
             gaps.append({"reason": "referenced_annex_absent_after_signature", "label": label})
     return gaps
@@ -274,7 +281,8 @@ def main():
                     doc["articles"].append(article)
                     doc["text"] += "\n\n" + text
             remaining = [gap for gap in doc.get("publication_gaps", [])
-                         if gap["reason"] in {"partial_republication", "no_official_articles", "incomplete_html"}]
+                         if gap["reason"] not in {"publisher_placeholder", "heading_without_content",
+                                                  "referenced_annex_absent_after_signature", "unverified_attachment"}]
             remaining.extend(receipt["gaps"])
             if remaining:
                 doc["publication_gaps"] = remaining
