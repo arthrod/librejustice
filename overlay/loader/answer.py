@@ -4,9 +4,10 @@ import json
 import re
 import unicodedata
 from datetime import date
+from functools import cache
 
-from overlay.ingest.core.store import now_iso_utc
-from .corpus import CONFIG, OVERLAY, SCHEMA, articles, documents, observed_topic, transcription_note
+from overlay.ingest.core.store import now_iso_utc, resolve_store_dir
+from .corpus import CONFIG, OVERLAY, SCHEMA, VALIDATOR, articles, documents, observed_topic, transcription_note
 
 MESSAGES = json.loads((OVERLAY / "locales/pt-BR/jl.json").read_text())["jl"]
 STOP = set(
@@ -79,6 +80,73 @@ def requested_kind(text):
     return {"lei organica": "lei_organica"}.get(match[0], re.sub("[- ]", ".", match[0]))
 
 
+ARTICLE_REFERENCE = re.compile(
+    r"\b(?:arts?\.?|artigos?)\s*(\d+(?:-[a-z]+)?)o?\b(?:,\s*(?:inciso\s+)?([ivxlcdm]+)\b)?"
+)
+LAW_REFERENCE = re.compile(
+    r"\b(?:lei(?:[ -]complementar| municipal| estadual| federal)?|decreto(?:-lei)?|"
+    r"resolucao(?: cvm)?|instrucao(?: cvm)?)\s+(?:n(?:o|umero)?[.°]?\s*)?([0-9]+(?:\.[0-9]+)*)"
+    r"(?:\s*/\s*(\d{4})\b)?"
+)
+
+
+@cache
+def federal_aliases():
+    registry = OVERLAY.parent / "packages/lj-norm/data/legal_aliases.json"
+    return {
+        fold(row["alias"]): row["canonical_text_uid"]
+        for row in json.loads(registry.read_text(encoding="utf-8"))
+        if row.get("canonical_text_uid", "").startswith("urn:lex:br:federal:")
+    }
+
+
+def partial_observation(text, article_number, store_dir, jurisdiction):
+    """Read an explicitly named federal republication without indexing its passages."""
+    if jurisdiction not in (None, "br.federal") or not article_number:
+        return None
+    text = re.sub(r"(?<=\d)\.(?=\d)", "", text)
+    identifiers = {uid for alias, uid in federal_aliases().items()
+                   if re.search(r"\b" + re.escape(alias) + r"\b", text)}
+    references = list(LAW_REFERENCE.finditer(text))
+    if len(identifiers) > 1 or len(references) > 1 or not (identifiers or references):
+        return None
+    reference = references[0] if references else None
+    if re.search(r"\b(?:municipal|estadual)\b", text):
+        return None
+    path = resolve_store_dir(store_dir) / "federal.jsonl"
+    if not path.is_file():
+        return None
+    match = None
+    seen = False
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            doc = json.loads(line)
+            if identifiers and doc["id"] not in identifiers:
+                continue
+            if reference and (doc["number"].replace(".", "") != reference[1]
+                              or doc["doc_type"] != requested_kind(reference[0])
+                              or (reference[2] and doc["date"][:4] != reference[2])):
+                continue
+            if seen:
+                return None
+            seen = True
+            VALIDATOR.validate(doc)
+            if (doc["availability"] != "metadata_only" or doc["jurisdiction"] != "br.federal"
+                    or doc["source_id"] != "federal"
+                    or doc.get("capture", {}).get("role") != "original_text"
+                    or {"reason": "partial_republication"} not in doc.get("publication_gaps", [])):
+                continue
+            for art in doc["articles"]:
+                if (isinstance(art, dict) and art["number"] == article_number
+                        and art.get("history") == "unavailable" and not art.get("versions")):
+                    if match is not None:
+                        return None
+                    match = doc, art
+    return match
+
+
 def retrieve(question, jurisdiction, store_dir, *, current_query=True):
     text = fold(question)
     words = tokens(question)
@@ -102,15 +170,16 @@ def retrieve(question, jurisdiction, store_dir, *, current_query=True):
         )
     if "zoneamento" in words:
         words.update(("parcelamento", "ocupacao", "solo"))
-    article_num = re.search(
-        r"\b(?:art\.?|artigo)\s*(\d+(?:-[a-z]+)?)o?\b(?:,\s*(?:inciso\s+)?([ivxlcdm]+)\b)?",
-        text,
-    )
-    law_reference = re.search(
-        r"\b(?:lei(?:[ -]complementar| municipal| estadual| federal)?|decreto(?:-lei)?|"
-        r"resolucao(?: cvm)?|instrucao(?: cvm)?)\s+(?:n(?:o|umero)?[.°]?\s*)?([0-9][0-9.]*)",
-        text,
-    )
+    article_num = ARTICLE_REFERENCE.search(text)
+    if "republicacao parcial" in text:
+        if (current_query or not article_num or len(ARTICLE_REFERENCE.findall(text)) != 1
+                or re.match(r"\s*(?:,|e|a|ao|até|ate|-)\s*\d", text[article_num.end():])):
+            return None
+        article = article_num[1]
+        if article_num[2]:
+            article += ", " + article_num[2].upper()
+        return partial_observation(text, article, store_dir, jurisdiction)
+    law_reference = LAW_REFERENCE.search(text)
     query = concepts(words)
     stated_scope = set(re.findall(r"\b(?:estadual|municipal|federal)\b", text))
     best = None

@@ -96,7 +96,8 @@ def test_t1_f4_sample_constituicao_sp_1989_and_capture_sha256(repo_root: Path) -
     assert ce["jurisdiction"] == "br.sp.estadual"
     assert ce["date"] == "1989-10-05"
     assert ce["consolidated"] is True
-    assert ce["status"] == "in_force"
+    # Consolidated wording in the capture does not establish present legal force.
+    assert ce["status"] == "unknown"
     assert ce.get("availability") == "full_text"
     assert (
         ce.get("capture", {}).get("sha256")

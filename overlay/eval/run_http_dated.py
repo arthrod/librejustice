@@ -74,6 +74,17 @@ def validate_unavailable(row, case, source_url, observed):
 
 def verify_case(base, key, case, question, doc):
     day = case["as_of"]
+    excluded = case["id"] == "DL-7"
+    if excluded:
+        if not (
+            doc["availability"] == "metadata_only"
+            and {"reason": "partial_republication"} in doc.get("publication_gaps", [])
+            and case["expected_status"] == "unknown"
+            and case["expected_history"] == "unavailable"
+        ):
+            raise ValueError("DL-7 requires a metadata-only partial republication with unavailable history")
+    elif doc["availability"] != "full_text":
+        raise ValueError("Expected a full-text publication for the native dated check")
     reply = request(base, "/api/overlay/answer", payload={
         "question": question, "jurisdiction": case["expected_jurisdiction"], "as_of": day,
     })
@@ -87,7 +98,13 @@ def verify_case(base, key, case, question, doc):
 
     path = "/api/norm/br/" + ARTICLE_PATHS[doc["id"]] + "?"
     dated_path = path + urlencode({"as_of": day})
-    if case["expected_history"] == "unavailable":
+    if excluded:
+        # The partial observation may explain uncertainty, but produces no native article.
+        for date in (day, doc["fetched_at"][:10]):
+            row = request(base, path + urlencode({"as_of": date}), key, expected=404)
+            if row != {"detail": "not_found"}:
+                raise ValueError(f"Expected an absent native document on {date}, got {row!r}")
+    elif case["expected_history"] == "unavailable":
         observed = doc["fetched_at"][:10]
         validate_unavailable(request(base, dated_path, key), case, doc["source_url"], observed)
         # The later source observation remains retrievable through its own dated route.

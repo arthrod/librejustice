@@ -1,0 +1,17 @@
+source_id: pe_estadual
+url: fixture://overlay/fixtures/raw/pe_e1/lei_11514_1997.pdf
+text_source: https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/Legislacao/44650/Para%20Download/Lei11514_97.pdf
+inventory_scope: "Lei nº 11.514 de 1997-12-29. Single frozen E1 survey act."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.pe.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  SEFAZ robots.txt declares search=yes, ai-train=no, use=reference. Bulk redistribution terms remain unresolved.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:pe_estadual:lei:1997-12-29;11514
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"

@@ -1,5 +1,5 @@
 //! JSON bridge to the overlay's dated, citation-bearing answer interface.
-use std::{process::Stdio, time::Duration};
+use std::{process::Stdio, sync::LazyLock, time::Duration};
 
 use crate::state::AppState;
 use axum::{extract::State, Json};
@@ -17,6 +17,17 @@ use crate::error::ApiError;
 
 static CAPACITY: Semaphore = Semaphore::const_new(4);
 
+// Use the same jurisdiction contract as overlay.loader, independent of which
+// publishers currently have readable documents.
+static JURISDICTIONS: LazyLock<Vec<String>> = LazyLock::new(|| {
+    let schema: Value = serde_json::from_str(include_str!(
+        "../../../overlay/contracts/normalized-document.schema.json"
+    ))
+    .expect("invalid normalized document schema");
+    serde_json::from_value(schema["properties"]["jurisdiction"]["enum"].clone())
+        .expect("invalid jurisdiction enum")
+});
+
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Question {
@@ -30,12 +41,11 @@ impl Question {
         if self.question.trim().is_empty() || self.question.len() > 16384 {
             return Err(ApiError::BadRequest("invalid question".into()));
         }
-        if !matches!(
-            self.jurisdiction.as_deref(),
-            None | Some(
-                "br.federal" | "br.sp.estadual" | "br.sp.municipal.sao_paulo" | "br.federal.cvm"
-            )
-        ) {
+        if self
+            .jurisdiction
+            .as_ref()
+            .is_some_and(|tag| !JURISDICTIONS.contains(tag))
+        {
             return Err(ApiError::BadRequest("unknown jurisdiction".into()));
         }
         if let Some(raw) = &self.as_of {
@@ -260,11 +270,20 @@ mod tests {
             serde_json::json!({"question":" "}),
             serde_json::json!({"question":"Q", "as_of":"2023-02-29"}),
             serde_json::json!({"question":"Q", "as_of":"2024-2-9"}),
-            serde_json::json!({"question":"Q", "jurisdiction":"br.rj.estadual"}),
+            serde_json::json!({"question":"Q", "jurisdiction":"br.zz.estadual"}),
         ] {
             let request: Question = serde_json::from_value(payload).unwrap();
             assert!(matches!(request.validate(), Err(ApiError::BadRequest(_))));
         }
+    }
+
+    #[test]
+    fn accepts_regional_jurisdictions() {
+        let request: Question = serde_json::from_value(serde_json::json!({
+            "question": "Q", "jurisdiction": "br.rj.estadual"
+        }))
+        .unwrap();
+        assert!(request.validate().is_ok());
     }
 
     #[tokio::test]
@@ -323,7 +342,8 @@ mod tests {
             .header("content-type", "application/json")
             .body(Body::from(
                 serde_json::json!({
-                    "question": "Devo processar meu vizinho hoje?", "as_of": "2024-02-29"
+                    "question": "Devo processar meu vizinho hoje?", "as_of": "2024-02-29",
+                    "jurisdiction": "br.rj.estadual"
                 })
                 .to_string(),
             ))

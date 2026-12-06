@@ -136,7 +136,18 @@ def test_t2_f4_original_html_unconsolidated_and_unknown_history(repo_root: Path)
     assert res["history"] == "unavailable"
 
 
+@pytest.mark.parametrize(
+    ("invalid_row", "threshold", "expected_exit"),
+    [
+        pytest.param(True, 0.5, 0, id="invalid-row-at-threshold"),
+        pytest.param(True, 0.1, 1, id="invalid-row-above-threshold"),
+        pytest.param(False, 0.6, 1, id="official-fetch-fatal-below-threshold"),
+    ],
+)
 def test_t2_f4_failed_act_fetch_bucket_and_threshold_store_preservation(
+    invalid_row: bool,
+    threshold: float,
+    expected_exit: int,
     repo_root: Path,
     tmp_path: Path,
     isolated_store_dir: Path,
@@ -160,7 +171,7 @@ def test_t2_f4_failed_act_fetch_bucket_and_threshold_store_preservation(
     seed_path = write_manifest_yaml(tmp_path, seed_manifest, filename="sp_seed_fail.yaml")
     assert core.run_ingest(manifest_path=seed_path, store_dir=isolated_store_dir)[0] == 0
     store_file = isolated_store_dir / "sp_estadual.jsonl"
-    assert store_file.is_file()
+    prior_bytes = store_file.read_bytes()
 
     two_normas_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -174,6 +185,8 @@ def test_t2_f4_failed_act_fetch_bucket_and_threshold_store_preservation(
         "<urlFicha>https://www.al.sp.gov.br/norma/2035</urlFicha></norma>\n"
         "</normas>\n"
     ).encode("utf-8")
+    if invalid_row:
+        two_normas_xml = two_normas_xml.replace(b"<data>2003-06-26", b"<data>2003-02-30")
     lc863_html = raw_fixture_path("sp_estadual/lc863_1999_versioned.html").read_bytes()
 
     def _fake_urlopen(req: Any, *_args: Any, **_kwargs: Any) -> _BytesResp:
@@ -189,38 +202,38 @@ def test_t2_f4_failed_act_fetch_bucket_and_threshold_store_preservation(
     monkeypatch.setattr(urllib.request, "urlopen", _fake_urlopen)
 
     xml_url = "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/normas.xml"
-    base_icq = (
-        manifest.get("index_count_query")
-        if isinstance(manifest.get("index_count_query"), dict)
-        else {}
-    )
-    tolerant_manifest = {
+    selected_urls = manifest["index_count_query"]["full_text_acts"]
+    run_manifest = {
         **manifest,
         "url": xml_url,
-        "invalid_ratio_threshold": 0.6,
-        "core_set": ["urn:lex:br;sao.paulo:estadual:lei.complementar:1999-12-29;863"],
-        "index_count_query": {**base_icq, "fetch_acts": True},
+        "invalid_ratio_threshold": threshold,
+        "core_set": seed_manifest["core_set"],
+        "index_count_query": {**manifest["index_count_query"], "fetch_acts": True},
     }
-    inv = parse_inventory(xml_url, tolerant_manifest)
+    inv = parse_inventory(xml_url, run_manifest)
     assert inv.inventory_count == 2
-    assert len(list(inv.failures)) == 1
+    failure, = inv.failures
+    assert failure.fatal is (not invalid_row)
+    if invalid_row:
+        assert "2003-02-30" in failure.error
+    else:
+        assert failure.source_url == selected_urls["2035"]
+        assert "500" in failure.error
 
-    tol_path = write_manifest_yaml(tmp_path, tolerant_manifest, filename="sp_tol.yaml")
-    exit_ok, rep_ok = core.run_ingest(manifest_path=tol_path, store_dir=isolated_store_dir)
-    assert exit_ok == 0
-    assert rep_ok["inventory_count"] == 2
-    assert rep_ok["failed"] == 1
-    assert rep_ok["full_text"] >= 1
-    assert_three_bucket_invariants(rep_ok)
-
-    # Exceeding invalid_ratio_threshold (0.5 > 0.1) must fail and preserve store byte-identically
-    updated_prior = store_file.read_bytes()
-    strict_manifest = {**tolerant_manifest, "invalid_ratio_threshold": 0.1}
-    strict_path = write_manifest_yaml(tmp_path, strict_manifest, filename="sp_strict.yaml")
-    exit_err, rep_err = core.run_ingest(manifest_path=strict_path, store_dir=isolated_store_dir)
-    assert exit_err == 1
-    assert rep_err["status"] == "error"
-    assert store_file.read_bytes() == updated_prior
+    manifest_path = write_manifest_yaml(tmp_path, run_manifest)
+    code, report = core.run_ingest(manifest_path=manifest_path, store_dir=isolated_store_dir)
+    assert code == expected_exit
+    assert report["inventory_count"] == 2
+    assert report["invalid_ratio"] == 0.5
+    assert (report["full_text"], report["metadata_only"], report["failed"]) == (1, 0, 1)
+    assert_three_bucket_invariants(report)
+    if expected_exit:
+        assert report["status"] == "error"
+        assert store_file.read_bytes() == prior_bytes
+    else:
+        doc, = read_jsonl_store(isolated_store_dir, "sp_estadual")
+        assert doc["id"] == seed_manifest["core_set"][0]
+        assert doc["status_evidence"]["capture"]["role"] == "inventory"
 
 
 def test_t2_f4_vacatio_off_by_one_boundaries_and_invalid_as_of(repo_root: Path) -> None:

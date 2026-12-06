@@ -81,5 +81,77 @@
     "article_count": 2,
     "skip_lines": [],
     "body_sha256": "467e3ffd48f78fc51901b7f9a1189daa07c81f5d77d990f74a48a3c0e92233f6"
+  },
+  "MA": {
+    "number": "12265",
+    "date": "2024-05-08",
+    "pages": 2,
+    "page_start": 1,
+    "page_end": 2,
+    "regions": [
+      [1, 0, 65, 297, 740],
+      [1, 298, 65, 297, 740],
+      [2, 0, 67, 297, 350],
+      [2, 298, 67, 297, 350]
+    ],
+    "heading": "LEI Nº 12.265 DE 08 DE MAIO DE 2024",
+    "last_line": "TOTAL 02",
+    "article_last_line": "Art. 10. Esta Lei entra em vigor na data de sua publicação.",
+    "skip_lines": [],
+    "article_count": 10,
+    "body_sha256": "372a98fdadd1f55c1cf977ab88b6046610091292c347c43b9a508ac581fbeef0"
+  },
+  "RN": {
+    "number": "12029",
+    "date": "2024-12-30",
+    "pages": 1,
+    "page_start": 1,
+    "page_end": 1,
+    "heading": "LEI Nº 12.029, DE 30 DE DEZEMBRO DE 2024.",
+    "last_line": "Governadora",
+    "article_count": 2,
+    "skip_lines": [],
+    "body_sha256": "60b7e9fa4a3ea25dfea2cf0b5b4bb0c89b19d5505ea2744499f115596e6eeecc",
+    "article_last_line": "Art. 2º Esta Lei entra em vigor na data de sua publicação."
+  },
+  "SE": {
+    "number": "8173",
+    "date": "2016-12-21",
+    "pages": 1,
+    "page_start": 1,
+    "page_end": 1,
+    "heading": "LEI Nº. 8.173 DE 21 DE DEZEMBRO DE 2016",
+    "identity_method": "visually_verified_official_pdf_heading",
+    "locator": "Diário Oficial de Sergipe nº 27607, p. 3, 28 de dezembro de 2016",
+    "metadata_only_reason": "The one-page official gazette scan has no text layer. The signed act is retained in the facsimile.",
+    "visually_verified_sha256": "db1c5c6cf5b0ccf2164337ac3effe6145f70c582632be4a896f4c325f29e08b0"
+  },
+  "PE": {
+    "number": "11514",
+    "date": "1997-12-29",
+    "pages": 43,
+    "page_start": 7,
+    "page_end": 43,
+    "heading": "LEI Nº 11.514, DE 29 DE DEZEMBRO DE 1997",
+    "last_line": "pela Lei nº 11.903/2000.",
+    "skip_lines": [],
+    "metadata_only_reason": "SEFAZ interleaves historical wording with amended provisions. The complete compilation preserves these distinctions and the signed closing, followed by the annex repeal under Lei nº 11.903/2000.",
+    "consolidated": true,
+    "body_sha256": "db6bac01c8fbdd2445861c1965f20097dbd2b2f022b7145711b7d79003f7f1fe"
+  },
+  "PI": {
+    "number": "8561",
+    "date": "2024-12-26",
+    "pages": 2,
+    "page_start": 1,
+    "page_end": 2,
+    "heading": "LEI Nº 8561, DE 26 DE DEZEMBRO",
+    "last_line": "Secretário de Governo",
+    "skip_lines": [
+      "LEI 8561 (015988138) SEI 00002.011795/2024-47 / pg. 1"
+    ],
+    "article_count": 5,
+    "body_sha256": "669ebbd8c659d4b88991c8f71192ebd8f44458e018e1d7af0ab8bed026e4604a",
+    "article_last_line": "janeiro de 2025."
   }
 }
