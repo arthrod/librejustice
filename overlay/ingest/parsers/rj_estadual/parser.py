@@ -160,7 +160,11 @@ def extract(body):
     if digest == PAY_CEILING_374:
         # The publisher places a standalone footnote marker before article 5.
         content = content.replace('<b><font color="#0000FF" face="Arial">*</font></b><b><s>', '<b><s>', 1)
-    if digest == "e0363e3b367ed6b3cb280c0063c3f9ade8aa8ae991c4081dfbf40522b834e70b":
+    if digest in {
+        "e0363e3b367ed6b3cb280c0063c3f9ade8aa8ae991c4081dfbf40522b834e70b",
+        "417ce0f970c02b071af7528d9b4c95a6a50c76ff2d9b6326519c1e462293842f",
+        "a499a944df2fd021b8fb12362262c3056899d0a042b162e7e705f6a711c6df7e",
+    }:
         # The publisher prints a stray hyphen before the first article number.
         content = content.replace("Art. -1", "Art. 1", 1)
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
