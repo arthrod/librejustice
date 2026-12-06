@@ -529,10 +529,10 @@
       "count": 232
     },
     "verified_ingest": {
-      "scope_pt": "Leis tributárias da SEF/MG. A coleta abrange as nove leis do índice de 2024 e vinte e sete leis selecionadas de 2020, 2021, 2022, 2023, 2025 e 2026. O total estadual permanece desconhecido.",
-      "partial_inventory_count": 36,
+      "scope_pt": "Índice cronológico fiscal da SEF/MG. A coleta abrange 231 leis estaduais, incluindo as nove leis do índice de 2024. O total estadual permanece desconhecido.",
+      "partial_inventory_count": 231,
       "full_text": 36,
-      "metadata_only": 0,
+      "metadata_only": 195,
       "failed": 0
     }
   },
