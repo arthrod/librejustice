@@ -1,0 +1,17 @@
+source_id: se_estadual
+url: fixture://overlay/fixtures/raw/se_e1/lei_8173_2016.pdf
+text_source: https://al.se.leg.br/download/lei-no-8-173-de-21-de-dezembro-de-2016/?wpdmdl=154192&refresh=6b12c51b12dbf1796392219
+inventory_scope: "Lei nº 8.173 de 2016-12-21. Single frozen E1 survey act."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.se.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  The Assembly collection displays an Assembly copyright notice. The government describes LegisOn consultation as free. Bulk access and redistribution terms remain unresolved.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:se_estadual:lei:2016-12-21;8173
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"

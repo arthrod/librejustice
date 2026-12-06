@@ -1,0 +1,16 @@
+source_id: ma_estadual
+url: fixture://overlay/fixtures/raw/ma_e1/lei_12265_2024.pdf
+text_source: https://seplan.ma.gov.br/uploads/seplan/docs/Lei_Ordinaria_n__12.265__de_08_de_maio_de_2024___Criacao_SEGERF_.pdf
+inventory_scope: One surveyed SEPLAN facsimile of Lei 12.265/2024 and its annex on gazette pages 36–37.
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.ma.estadual
+update_cadence: frozen
+licence_status: unverified
+licence_note: SEPLAN links CC BY 4.0 for its catalog. Terms for the attached gazette remain unverified.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:ma_estadual:lei:2024-05-08;12265
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"
