@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8807
-    assert report["inventory_count"] == 8806
+    assert report["inventory"]["catalogue_records"] == 8821
+    assert report["inventory_count"] == 8820
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -1405,3 +1405,20 @@ def test_development_program_amendments_keep_dotted_context_in_article_one():
     assert [article["number"] for article in articles] == ["1", "2", "3"]
     assert all(label in articles[0]["text"] for label in ("Art. 6º", "Art. 1º", "Art. 2º", "PRODI", "PRODECOM"))
     assert "Cr$ 100.000.000,00" in articles[1]["text"]
+
+
+def test_property_transfer_tax_amendments_stay_inside_article_one():
+    import gzip
+
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    captures = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    raw = gzip.decompress(
+        (captures / "c333e1b1ed8958590ec961cb76b69d84ce6f5010d0f2943e851adb5c18024501.gz").read_bytes()
+    )
+    _, number, date, articles, _, _ = extract(raw)
+
+    assert (number, date) == ("615", "1982-11-30")
+    assert [article["number"] for article in articles] == ["1", "2", "3"]
+    assert all(f"Art. {number} -" in articles[0]["text"] for number in (83, 87, 99))
+    assert "base de cálculo" in articles[0]["text"]
