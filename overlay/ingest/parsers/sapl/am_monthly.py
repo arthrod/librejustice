@@ -13,7 +13,7 @@ from .replay import replay_inventory
 
 ORIGIN = "https://legisla.imprensaoficial.am.gov.br"
 MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
-TITLE = re.compile(r"LEI\s+N[.\sº°]*([\d.]+(?:-[A-Z]+)?),\s*DE\s+(\d{1,2})\s+DE\s+(\w+)\s+DE\s+(\d{4})\.?", re.I)
+TITLE = re.compile(r"LEI\s+N[.\sº°]*([\d.]+(?:-[A-Z]+)?),?\s+DE\s+(\d{1,2})\s+DE\s+(\w+)\s+DE\s+(\d{4})\.?", re.I)
 
 
 def matches(listing, receipt, inventory):
