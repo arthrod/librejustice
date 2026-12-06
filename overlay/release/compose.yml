@@ -42,6 +42,8 @@ services:
     environment:
       LIBREJUSTICE_DB_URL: postgresql://postgres@database/postgres
       LIBREJUSTICE_API_VERSION: ${JL_BUILD_COMMIT}
+      LIBREJUSTICE_EMBED_BACKEND: openai-http
+      LIBREJUSTICE_EMBED_URL: ${JL_QUERY_EMBED_URL:-http://embed-query:8080/v1/embeddings}
       TMPDIR: /var/lib/jl-snapshot/ingest
       LEPTOS_SITE_ADDR: 0.0.0.0:8300
     volumes:
