@@ -185,7 +185,7 @@ def extract(body):
         if lead:
             # The amending text can quote an explicitly identified article of
             # another law without enclosing it in quotation marks (Lei 14/1975).
-            target = re.search(r"\bart(?:\.|igo)\s*(\d+)\s+d[ao] (?:Decreto-lei|Lei)\b.*passa a (?:vigor(?:ar)? com|ter) a seguinte redação:\s*$",
+            target = re.search(r"\bart(?:\.|igo)\s*(\d+)(?: e seu parágrafo único)?\s+d[ao] (?:Decreto-lei|Lei)\b.*passa a (?:vigor(?:ar)? com|ter) a seguinte redação:\s*$",
                                previous_line, re.I)
             paired = re.search(r"\bart\.\s*(\d+) e (\d+) do Decreto-lei\b.*passam a ter a seguinte redação:\s*$",
                                previous_line, re.I)
@@ -202,6 +202,11 @@ def extract(body):
         if [n for _, n in markers] != ["1", "2", "3", "2"]:
             raise ValueError("unexpected quoted articles in ALERJ Law 155")
         markers = [markers[0], markers[-1]]
+    if digest == "4765077837d48103bb86869a28ffa956dd91e7583809d764f05f656e58d8d1aa":
+        # Law 372 bolds both quoted Tax Code provisions as well as its own articles.
+        if [number for _, number in markers] != ["1", "192", "2", "257", "3"]:
+            raise ValueError("unexpected quoted articles in ALERJ Law 372")
+        markers = markers[::2]
     if digest == POLICE_STAFFING_312:
         # The publisher bolds the quoted article above the medical staffing table.
         if [number for _, number in markers] != ["1", "9", "2"]:
