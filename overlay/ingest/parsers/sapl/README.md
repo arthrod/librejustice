@@ -6,7 +6,7 @@ From the repository root, replay a frozen inventory without network access:
 python -m overlay.ingest.parsers.sapl.inventory replay ac overlay/inventories/sapl/ac
 ```
 
-The adapter accepts Acre (`ac`), Alagoas (`al`), Amazonas (`am`), and Rondônia (`ro`). The report gives the publisher total, unique observed IDs, counts by year and tipo (including their intersection), SHA-256 of each uncompressed page, and missing pages. A partial replay exits 1. The AC, AM and AL reports also count rows by state publication tier. Tier A covers constitutions, constitutional amendments, ordinary laws, and complementary laws. Tier B covers numbered decrees and decree-laws. Remaining norms count toward tier C. The count describes inventory records, regardless of whether their full text has been acquired.
+The adapter accepts Acre (`ac`), Alagoas (`al`), Amazonas (`am`), and Rondônia (`ro`). The report gives the publisher total, unique observed IDs, counts by year and tipo (including their intersection), SHA-256 of each uncompressed page, and missing pages. A partial replay exits 1. All four reports also count rows by state publication tier. Tier A covers constitutions, constitutional amendments, ordinary laws, and complementary laws. Tier B covers numbered decrees and decree-laws. Remaining norms count toward tier C. The count describes inventory records, regardless of whether their full text has been acquired.
 
 For a new observation, use a new cache directory. With the overlay Python dependencies installed:
 

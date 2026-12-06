@@ -112,7 +112,7 @@ Disallow: /files/*.pdf$
         def data(n):
             return json.dumps(dict(pagination=dict(page=n, total_entries=2, total_pages=2,
                                                    start_index=n, end_index=n),
-                                   results=[dict(id=n, ano=2020, tipo=1)])).encode()
+                                   results=[dict(id=n, ano=2020, tipo=1, __str__=f"Lei ordinária nº {n}, de 2020")])).encode()
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             read.side_effect = [data(1), TimeoutError("timeout")]
