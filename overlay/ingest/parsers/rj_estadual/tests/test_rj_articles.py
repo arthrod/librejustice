@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8821
-    assert report["inventory_count"] == 8820
+    assert report["inventory"]["catalogue_records"] == 8835
+    assert report["inventory_count"] == 8834
     for number, articles, status in [
         ("603", ["1", "2", "3", "4"], "revoked"),
         ("604", ["1", "2"], "in_force"),
@@ -244,6 +244,10 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     newsstands, = [d for d in docs if d["number"] == "596" and d["date"] == "1982-11-03"]
     assert newsstands["availability"] == "metadata_only"
     assert newsstands["metadata_only_reason"] == "missing_newsstand_model_annexes"
+    lottery, = [d for d in docs if d["number"] == "616" and d["date"] == "1982-11-30"]
+    assert lottery["availability"] == "metadata_only"
+    assert lottery["metadata_only_reason"] == "missing_loterj_staffing_annexes"
+    assert lottery["publication_date"] == "1982-12-01"
     assert not newsstands["articles"]
     association, = [d for d in docs if d["number"] == "597" and d["date"] == "1982-11-03"]
     assert [a["number"] for a in association["articles"]] == ["1", "2"]

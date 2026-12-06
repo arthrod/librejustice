@@ -649,6 +649,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 616 Article 1 incorporates two staffing annexes omitted from the page.
+    "5e506633a2f802ccc34d0057da587f2f57756ac1cca3cd6965ce8f144551b114": "missing_loterj_staffing_annexes",
     # Article 6 announces two teaching areas, but the capture ends its list after item I.
     "b5049155b0a6cbe19f24da3fa11d638a508f7968944a86407679065cf2266789": "article_6_item_ii_absent_from_publisher_edition",
     # Law 596 gives dimensions but omits the newsstand models required by Article 8.
