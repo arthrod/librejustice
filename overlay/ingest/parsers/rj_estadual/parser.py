@@ -921,13 +921,6 @@ def parse(raw_input, manifest):
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
         if not doc["consolidated"]:
             doc.update(publication_clause(doc["articles"], publication))
-    if digest == HAZARD_PAY_581:
-        if doc["articles"][-1]["text"] != (
-            "Art. 4º - Esta Lei entrará em vigor em 1º de novembro de 1982, "
-            "revogadas as disposições em contrário."
-        ):
-            raise ValueError("unexpected commencement clause in ALERJ Law 581")
-        doc["commencement_date"] = "1982-11-01"
     label = doc["status"]
     doc["status"] = verified(label)
     if label:
