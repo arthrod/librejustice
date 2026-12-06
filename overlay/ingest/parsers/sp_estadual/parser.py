@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import json
 from collections.abc import Iterable
 from pathlib import Path
@@ -53,6 +54,15 @@ def _parse_raw_bytes(
 def _parse_path_inventory(path: Path, manifest: dict[str, Any]) -> InventoryResult:
     if not path.exists():
         raise FileNotFoundError(f"sp_estadual raw input path not found: {path}")
+    if path.name.endswith(".xml.gz"):
+        from .constitutions import with_constitution
+
+        with gzip.open(path, "rb") as stream:
+            raw = stream.read()
+        size = alesp.count_alesp_xml_inventory(raw)
+        index = alesp.parse_alesp_normas_xml(raw, manifest, inventory_only=True)
+        return InventoryResult(index.inventory_count, (with_constitution(doc) for doc in index.documents),
+                               index.failures, index_count=size)
     raw_bytes = path.read_bytes()
     return _parse_raw_bytes(
         raw_bytes,
@@ -166,6 +176,9 @@ def count_inventory(
     if isinstance(raw_input, Path):
         if not raw_input.exists():
             raise FileNotFoundError(f"sp_estadual raw input path not found: {raw_input}")
+        if raw_input.name.endswith(".xml.gz"):
+            with gzip.open(raw_input, "rb") as stream:
+                return alesp.count_alesp_xml_inventory(stream.read())
         raw_bytes = raw_input.read_bytes()
         text = raw_bytes.decode("utf-8", errors="replace").lstrip()
         if not text:

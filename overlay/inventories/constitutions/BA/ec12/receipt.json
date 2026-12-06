@@ -23,13 +23,13 @@
       "first": 1,
       "last": 291,
       "from_line": 228,
-      "through_line": 3451
+      "through_line": 3449
     },
     "transitional": {
       "first": 1,
       "last": 66,
-      "from_line": 3452,
-      "through_line": 3759
+      "from_line": 3454,
+      "through_line": 3760
     }
   },
   "representation": "pdf_layout_text",

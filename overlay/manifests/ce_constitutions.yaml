@@ -1,0 +1,16 @@
+source_id: ce_constitutions
+url: fixture://overlay/inventories/constitutions/CE
+inventory_scope: Retained constitutional edition observations in CE. The publisher's total inventory is unknown.
+format: edition_receipts
+parser: constitutional_editions
+jurisdiction: br.ce.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms for the edition remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:ce_constitutions:constituicao_estadual:1989-10-05;f0e84e410d6a07bf076497ba55c56b9d0685ccc3e6eb6e7029fda0598c3740aa
+index_count_query:
+  receipts:
+    receipt.json: b408abf7bba59c19404bc6c55d919732fb56e92defbc227f2768e7bd0a6d323f
+schema_version: "1.1.0"

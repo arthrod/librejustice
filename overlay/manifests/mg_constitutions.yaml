@@ -1,0 +1,16 @@
+source_id: mg_constitutions
+url: fixture://overlay/inventories/constitutions/MG
+inventory_scope: Retained constitutional edition observations in MG. The publisher's total inventory is unknown.
+format: edition_receipts
+parser: constitutional_editions
+jurisdiction: br.mg.estadual
+update_cadence: frozen
+licence_note: Official legislative text. Publisher access terms for the edition remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:mg_constitutions:constituicao_estadual:1989-09-21;23ee7a1e42c53a89fe1e9d9d5ef6d41bb49a40eeda7d3f45da15e7f33e4f9c36
+index_count_query:
+  receipts:
+    receipt.json: 676953bdb7ea1a9a81faf758320108809260f01d2a875c1912ed20307907767e
+schema_version: "1.1.0"

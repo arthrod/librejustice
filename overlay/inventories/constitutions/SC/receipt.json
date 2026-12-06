@@ -12,5 +12,22 @@
   "artifact": "edition.txt.gz",
   "artifact_sha256": "fbe211e46749c73f694b0eb3b6b33f12bab867493d66c7cf2430fdb9c3a6c3a0",
   "representation": "pdf_layout_text",
-  "retained_scope": "whole_file"
+  "retained_scope": "whole_file",
+  "article_sections": {
+    "main": {
+      "first": 1,
+      "last": 196,
+      "from_line": 343,
+      "through_line": 7891
+    },
+    "transitional": {
+      "first": 1,
+      "last": 61,
+      "from_line": 7899,
+      "through_line": 8503
+    }
+  },
+  "promulgated_on": "1989-10-05",
+  "promulgation_witness": "Texto constitucional promulgado em 5 de outubro de 1989",
+  "amendment_cutoff": 101
 }
