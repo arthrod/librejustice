@@ -27,7 +27,7 @@ def _read_edition(uid, entry):
     end = paragraphs.index(entry["signature"], start)
     articles = []
     for paragraph in paragraphs[start:end]:
-        marker = re.match(r"Art\. (\d+)[º°.] ", paragraph)
+        marker = re.match(r"Art\. (\d+)(?:\.?[º°]|\.) ", paragraph)
         if marker:
             articles.append(start_article(marker[1], paragraph, []))
         else:

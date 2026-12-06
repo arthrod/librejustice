@@ -190,3 +190,16 @@ def test_amazonas_repeal_is_bound_to_the_target_identity_and_official_text():
         other = dict(publisher_record={**row, key: value}, status="unknown")
         apply_reviewed_edition(other)
         assert other["status"] == "unknown"
+
+
+def test_aseel_promulgation_and_publication_supersede_the_catalogue_dates():
+    from overlay.ingest.parsers.sapl.am_legisla import apply_reviewed_edition
+    row = dict(id=10693, tipo=1, numero="4971", ano=2019, data="2019-10-18",
+               data_publicacao="2019-10-18")
+    doc = dict(publisher_record=row, metadata_only_reason="unverified",
+               publication_date=row["data_publicacao"])
+    apply_reviewed_edition(doc)
+    assert doc["catalogue_date"] == row["data"]
+    assert doc["date"] == "2019-11-13" and doc["publication_date"] == "2019-11-28"
+    assert "DOE de 28 de novembro de 2019" in doc["publisher_edition_note"]
+    assert len(doc["articles"]) == 2 and "ASEEL" in doc["articles"][0]["text"]

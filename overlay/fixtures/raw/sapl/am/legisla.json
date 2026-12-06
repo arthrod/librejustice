@@ -74,5 +74,18 @@
     "articles": 2,
     "catalogue_date": "2019-10-18",
     "publication_date": "2019-11-28"
+  },
+  "967": {
+    "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/2016/6/1353",
+    "sha256": "c99761bc224b09eb487bf004346e06803f5cb4fe92d0740706078662b34ce984",
+    "fetched_at": "2026-12-06T09:12:24.278407+00:00",
+    "number": "4347",
+    "date": "2016-06-15",
+    "heading": "LEI Nº 4.347 DE 15 DE JUNHO DE 2016",
+    "signature": "GABINETE DO GOVERNADOR DO ESTADO DO AMAZONAS, em Manaus, 15 de junho de 2016.",
+    "articles": 5,
+    "catalogue_date": "2016-05-24",
+    "publication_date": "2016-06-15",
+    "edition_note": "O SAPL registra publicação em 15 de junho de 2016 e reprodução no DOE nº 33.313, de 29 de junho de 2016."
   }
 }
