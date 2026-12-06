@@ -29,3 +29,33 @@ def test_1975_revoked_acts_with_annexes_and_item_boundaries():
     assert [a["number"] for a in second["articles"]] == ["1", "2", "3"]
     assert "ANEXO I" in first["text"] and "Chefe de Gabinete" in first["text"]
     assert "ANEXO I" not in first["articles"][-1]["text"]
+
+
+def test_chapter_and_article_boundaries_hold_when_typography_changes():
+    import gzip
+    import pytest
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+    cap = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/lei_10387_2024.html.gz"
+    body = gzip.open(cap).read()
+    no_bold = body.replace(b'<b><font face="Arial">Art. 2\xba</font></b>',
+                           b'<font face="Arial">Art. 2\xba</font>')
+    with pytest.raises(ValueError, match="boundar"):
+        extract(no_bold)
+    quoted = body.replace(b"23 DE OUTUBRO", b'23 DE OUTUBRO<br><b>Art. 12</b> texto citado')
+    with pytest.raises(ValueError, match="boundar"):
+        extract(quoted)
+    arch = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    first = next(d for d in resolve_parser("rj_estadual").parse_inventory(arch, manifest).documents
+                 if d["number"] == "1")
+    assert "CAPÍTULO II" not in first["articles"][4]["text"]
+
+
+def test_annex_pairs_every_office_with_its_published_grade_and_headcount():
+    arch = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    first = next(d for d in resolve_parser("rj_estadual").parse_inventory(arch, manifest).documents
+                 if d["number"] == "1")
+    assert "DAS 6 | Inspetor Regional | 9" in first["text"]
+    assert "DAS 6 | Diretor de Divisão | 6" in first["text"]
+    assert "DAS 6 | Assistente | 10" in first["text"]
