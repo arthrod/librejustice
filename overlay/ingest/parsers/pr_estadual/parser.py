@@ -32,16 +32,23 @@ def extract(body):
     title = plain(re.search(r"<h3>(.*?)</h3>", content, re.I | re.S)[1])
     articles = []
     paragraphs = re.findall(r"<p\b[^>]*>(.*?)</p>", content, re.I | re.S)
+    in_articles = False
     for paragraph in paragraphs:
+        text = plain(paragraph)
+        if re.match(r"^(Palácio do Governo|Curitiba,|Palácio Iguaçu)", text, re.I):
+            in_articles = False
+            continue
         label = re.search(r'<b\b[^>]*class="labelAto"[^>]*>(.*?)</b>', paragraph, re.I | re.S)
         if label:
             number = ALESP.match_article_start(plain(label[1]))
             if number:
-                articles.append(start_article(number, plain(paragraph), []))
+                in_articles = True
+                articles.append(start_article(number, text, []))
+                continue
             elif plain(label[1]).lower().startswith("art"):
                 raise ValueError("unrecognized Paraná article label")
-            elif articles and plain(label[1]):
-                raise ValueError("additional labeled Paraná provision requires review")
+        if in_articles and text:
+            articles[-1]["text"] += "\n" + text
     return title, inputs.values["nroAto"], date, articles, "unknown", "\n\n".join(plain(p) for p in paragraphs if plain(p))
 
 
