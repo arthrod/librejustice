@@ -19,7 +19,10 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def cli(*args, **kwargs):
-    return subprocess.run(args, check=True, text=True, capture_output=True, **kwargs).stdout.strip()
+    result = subprocess.run(args, text=True, capture_output=True, **kwargs)
+    if result.returncode:
+        raise RuntimeError(f"{args} failed ({result.returncode}): {result.stderr}")
+    return result.stdout.strip()
 
 
 def seed(directory, commit, versions, approved):
@@ -65,7 +68,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         address = "http://127.0.0.1:8300"
         def search(term):
             url = address + "/internal/search-textes?" + urlencode({"query": term})
-            return bool(json.loads(cli("docker", "exec", edge, "wget", "-qO-", url))["hits"])
+            return bool(json.loads(cli("docker", "exec", edge, "wget", "-SO-", url))["hits"])
 
         def start(label, terms, approvals, *, wait=True):
             name = prefix + "-" + label
@@ -142,6 +145,11 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         activate(name)
         assert search("girassol") and search("manjericao") and not search("madressilva")
         print("Pending source rejected, interrupted native load preserved prior service, independent source refreshed.")
+    except Exception:
+        for compose, env in generations:
+            print(cli(*compose, "logs", "--tail", "6", "reader", env=env), flush=True)
+        print(cli("docker", "logs", "--tail", "10", edge), flush=True)
+        raise
     finally:
         for compose, env in reversed(generations):
             subprocess.run([*compose, "down", "-v"], env=env, capture_output=True)
