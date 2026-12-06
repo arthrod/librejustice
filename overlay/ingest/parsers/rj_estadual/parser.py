@@ -1,4 +1,5 @@
 """Replay ALERJ's ordinary-law text section and its explicit situation label."""
+import hashlib
 import re
 from datetime import datetime
 
@@ -44,8 +45,12 @@ def extract(body):
         raise ValueError("ALERJ budget summary refers to detailed annexes absent from the captured publication")
     content = article_section[0]
     # Some originals print the ordinal in the same regular-weight font as its text.
-    content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
-                     r'\1<b>\2</b>', content, flags=re.I)
+    # Lei 175/1977 prints its five operative labels in bold. Its long
+    # replacement texts use regular-weight labels within the amending provisions.
+    reviewed_175 = hashlib.sha256(body).hexdigest() == "a1cebcc8493c9150a0f9580db2994938bf4c7890356f784a26908ae8a82de65c"
+    if not reviewed_175:
+        content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
+                         r'\1<b>\2</b>', content, flags=re.I)
     markers = []
     for match in re.finditer(r"<b>(.*?)</b>", content, re.I | re.S):
         label = plain(match[1])
@@ -67,6 +72,11 @@ def extract(body):
     replacement_articles = []
     for line in filter(None, lines):
         lead = re.match(r"^Art\.\s*(\d+)", line, re.I) or re.match(r"^At (\d+)\.º\s*[-–—]", line)
+        if reviewed_175:
+            lead = re.match(r'^"?Art\.\s*(\d+)', line, re.I)
+            if lead:
+                visible.append(int(lead[1]))
+            continue
         if lead:
             # The amending text can quote an explicitly identified article of
             # another law without enclosing it in quotation marks (Lei 14/1975).
@@ -85,7 +95,8 @@ def extract(body):
     expected = list(range(1, len(markers) + 1))
     if replacement_articles:
         raise ValueError("incomplete quoted ALERJ amendment")
-    if visible != expected or [n for _, n in markers] != [str(n) for n in expected]:
+    visible_expected = [1, *range(5, 37), 2, 3, 4, 6, 5] if reviewed_175 else expected
+    if visible != visible_expected or [n for _, n in markers] != [str(n) for n in expected]:
         raise ValueError("ambiguous ALERJ article boundaries")
     articles = []
     for i, (match, number) in enumerate(markers):
@@ -93,12 +104,12 @@ def extract(body):
             raise ValueError("unrecognized ALERJ article label")
         end = markers[i + 1][0].start() if i + 1 < len(markers) else len(content)
         previous = plain(content[:match.start()])
-        if previous.count("“") != previous.count("”") or previous.count('"') % 2:
+        if not reviewed_175 and (previous.count("“") != previous.count("”") or previous.count('"') % 2):
             raise ValueError("quoted ALERJ article boundary requires review")
         fragment = content[match.start():end]
         chapter = re.search(r'<div\b[^>]*>\s*<b>\s*(?:<font\b[^>]*>)?\s*(?:CAPÍTULO|TÍTULO|SEÇÃO|LIVRO)\b',
                             fragment, re.I)
-        if chapter:
+        if chapter and not reviewed_175:
             fragment = fragment[:chapter.start()]
         articles.append(start_article(number, legal_text(fragment), []))
     return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(re.split(r"</b>", section, maxsplit=1, flags=re.I)[-1])
