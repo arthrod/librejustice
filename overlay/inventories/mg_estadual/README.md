@@ -10,6 +10,18 @@ python3 overlay/inventories/mg_estadual/replay.py | diff - overlay/inventories/m
 
 The replay checks the decompressed capture hash, reads every table cell, validates every printed enactment date, and compares the law number and year with the first link when present. One printed law, 24.470/2023, has no link. The CSV retains that row and each identity's occurrence count. The federal flag records an explicit label. The remaining identities have no such label. A separate capture of Lei 9.520/1987 contains articles 23 and 32 separated by printed omission markers. The SEF page includes the signature but supplies only an excerpt. It is registered as an act record and excluded from full-text coverage. The compressed capture's URL, time and stored-byte digest are registered in [captures.yaml](../../fixtures/captures.yaml).
 
+## Archived fiscal publications
+
+Of 232 directory identities, 216 have a frozen same-origin response in `chronological/`. Each receipt records the requested URL, retrieval time and SHA-256 of the decompressed response. Nine other acts belong to the existing 2024 annual import. Five entries link to the Assembly, one is labelled federal and one lacks a link.
+
+Run the directory replay above, then verify the receipts and page titles from the repository root.
+
+```sh
+PYTHONPATH=. uv run --with pyyaml --with jsonschema python overlay/inventories/mg_estadual/verify_archive.py
+```
+
+Two responses require checking the body to identify the act. The browser title of Lei 13.438/1999 omits its number. The page for Lei 14.559/2002 displays 14.366 in the browser title and outer heading, while the statutory text opens with 14.559 and the date 30 December 2002. The archive count measures retrieved pages. Completeness, editions and annexes require separate text review.
+
 ## Statewide candidates
 
 The ALMG documents a statewide CSV beginning in 1947. Previous probes timed out. A third-party coverage note reported a robots exclusion; the current robots check also timed out. The Assembly dataset remains unverified. The executive open-data catalogue returned an administrative HTTP 403 on its robots request. Activity on both sources ended at preflight. [Assembly documentation recorded in the survey](https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira) · [Prior robots observation](https://precedentes.com.br/cobertura)
