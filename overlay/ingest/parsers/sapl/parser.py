@@ -7,7 +7,7 @@ from .records import al_survey_document, is_bill, normalize_record
 from .replay import replay_inventory
 
 
-def parse_snapshot(raw_input, manifest):
+def parse_snapshot(raw_input, manifest, *, include_acquisition=True):
     uf = manifest["source_id"].removesuffix("_estadual")
     if uf == "al" and Path(raw_input).is_file():
         doc = al_survey_document(manifest, raw_input)
@@ -27,7 +27,8 @@ def parse_snapshot(raw_input, manifest):
             eligible.append(entry)
     evidence["excluded"] = excluded
     evidence["eligible_observed"] = len(eligible)
-    documents = (normalize_record(uf, entry.row, entry.page, entry.page_sha256, manifest)
+    documents = (normalize_record(uf, entry.row, entry.page, entry.page_sha256, manifest,
+                                  include_acquisition=include_acquisition)
                  for entry in eligible)
     return InventoryResult(inventory_count=len(eligible), index_count=evidence["total_entries"],
                            documents=documents), evidence

@@ -103,7 +103,7 @@ def load(source: str, root: Path, federal_snapshot: Path | None = None, *, ledge
     if source == "rj":
         return _rj(root, manifest)
     if source == "ac":
-        result, evidence = parse_snapshot(root, manifest)
+        result, evidence = parse_snapshot(root, manifest, include_acquisition=False)
         if evidence["status"] != "complete":
             raise ValueError("Acre historical baseline requires a complete freeze")
         return {doc["id"]: doc for doc in result.documents}

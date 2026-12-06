@@ -72,6 +72,35 @@ def _ro_body(doc, proof):
     )
 
 
+def _apply_reviewed_acre_budget(doc, row):
+    reviewed = Path(__file__).with_name("ac_reviewed")
+    originals = ROOT / "overlay/verification/q1-651/observations/ac"
+    receipt = json.loads((originals / "1513.json").read_bytes())["receipt"]
+    digest = receipt["sha256"]
+    entry = json.loads((reviewed / "reviews.json").read_bytes())[digest]
+    if any(row.get(key) != value for key, value in entry["inventory"].items()):
+        return
+    review = entry["review"]
+    transcript = (reviewed / "1513.txt").read_bytes()
+    if (sha256(transcript).hexdigest() != review["text_sha256"]
+            or sha256((originals / digest).read_bytes()).hexdigest() != digest
+            or receipt["url"] != row["texto_integral"].replace("http://", "https://", 1)):
+        raise ValueError("Acre law 502 source or transcription differs from the reviewed evidence")
+    text = transcript.decode("utf-8")
+    provisions = text.split("Rio Branco, 3 de setembro de 1973,", 1)[0]
+    parts = re.split(r"(?m)^[ \t]*(?=Art\. [123]º)", provisions)
+    if len(parts) != 4:
+        raise ValueError("Acre law 502 provision boundaries differ from the review")
+    articles = [start_article(str(i), part.strip(), []) for i, part in enumerate(parts[1:], 1)]
+    doc.pop("metadata_only_reason")
+    doc.update(text=text, articles=articles, availability="full_text", date_source="original_text",
+               source_url=receipt["url"], fetched_at=receipt["fetched_at"],
+               capture={"sha256": digest, "media_type": receipt["content_type"],
+                        "role": "original_text", "retrieved_at": receipt["fetched_at"]},
+               facsimile={"capture_path": str((originals / digest).relative_to(ROOT)),
+                          "transcription_sha256": review["text_sha256"], "pages": 3})
+
+
 def al_survey_document(manifest, raw_input=None):
     from overlay.ingest.parsers.regional_facsimile.parser import parse_inventory
 
@@ -80,7 +109,7 @@ def al_survey_document(manifest, raw_input=None):
     return parse_inventory(raw_input or path, survey).documents[0]
 
 
-def normalize_record(uf, row, page, page_sha256, manifest):
+def normalize_record(uf, row, page, page_sha256, manifest, *, include_acquisition=True):
     if (uf not in ("ac", "al", "ro") or manifest["source_id"] != f"{uf}_estadual"
             or manifest["jurisdiction"] != f"br.{uf}.estadual"):
         raise ValueError("SAPL record and manifest jurisdiction differ")
@@ -122,6 +151,8 @@ def normalize_record(uf, row, page, page_sha256, manifest):
             raise ValueError("Alagoas inventory conflicts with the verified law")
         doc.update(original)
         doc.pop("metadata_only_reason", None)
+    if uf == "ac" and identity == 1513 and include_acquisition:
+        _apply_reviewed_acre_budget(doc, row)
     if uf == "ac" and identity == 2508:
         verified = _acre_body(row, record_url)
         if verified is None:
