@@ -15,7 +15,9 @@ JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea
 
 PAY_CEILING_374 = "e028b4a4277c1646b36707b24cc92c9fb91d0192fdbb33066895756e025fafa2"
 POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
+TAX_FEES_383 = "0bb666936f4812db6952d15feaa4fdd90b5f2a69d6a5fa70cae7b8091deaa82e"
 AMENDMENT_SEQUENCES = {
+    TAX_FEES_383: [1, 2, 112, 113, 114, 118, 123, 124, 125, 129, 130, 133, 134, 136, 3],
     # Law 378 quotes article 3 of each of two council decree-laws.
     "b16ecb027ddba8cc38e023a70e35ba12186ec6a3bf786b703f151013b256d211": [1, 3, 2, 3, 3, 4],
     # Law 339 reproduces the former state law’s first article inside its own first article.
@@ -223,6 +225,11 @@ def extract(body):
         # feminine ordinal resumes the outer act after its district schedule.
         second, = (i for i, (match, _) in enumerate(markers) if plain(match[1]) == "Art. 2ª")
         markers = [markers[0], *markers[second:]]
+    if digest == TAX_FEES_383:
+        # Article 2 quotes twelve Tax Code provisions in bold.
+        if [int(number) for _, number in markers] != reviewed_sequence:
+            raise ValueError("unexpected quoted articles in ALERJ Law 383")
+        markers = [*markers[:2], markers[-1]]
     expected = list(range(1, len(markers) + 1))
     if replacement_articles:
         raise ValueError("incomplete quoted ALERJ amendment")
