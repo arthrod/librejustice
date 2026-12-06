@@ -637,12 +637,13 @@ def test_police_gratuities_preserve_retroactivity_and_edition_conflict():
     assert not civil["articles"]
 
 
-def test_capecap_law_preserves_three_distinct_printed_dates():
+def test_assembly_designations_preserve_three_distinct_printed_dates():
     manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
     archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
     docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
-    law, = (doc for doc in docs if doc["number"] == "331")
-    assert law["date"] == "1980-06-30" and law["id"].endswith(":1980-06-30;331")
-    assert law["date_source"] == "publisher_heading"
-    assert law["printed_signature_date"] == "1980-07-03"
-    assert law["catalogue_date"] == "1980-07-30"
+    for number in ("331", "334"):
+        law, = (doc for doc in docs if doc["number"] == number)
+        assert law["date"] == "1980-06-30" and law["id"].endswith(f":1980-06-30;{number}")
+        assert law["date_source"] == "publisher_heading"
+        assert law["printed_signature_date"] == "1980-07-03"
+        assert law["catalogue_date"] == "1980-07-30"

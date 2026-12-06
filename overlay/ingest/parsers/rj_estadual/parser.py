@@ -271,6 +271,8 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 279 interleaves decades of replacements for military pay provisions.
+    "d96f99fbf2bcac07f934a21251fd4757aba140bfd4a8ff6c1da6c7fc8048b5ee": "military_pay_versions_require_review",
     # Article 1 of Law 276 approves programs, projects and activities for
     # 1980–83. The captured edition contains only the three approving articles.
     "4649967476fabd5a5e1c743f8af8aca808da74bec4900539e1c41b8831c014ce": "approved_development_plan_not_in_capture",
@@ -366,7 +368,10 @@ def parse(raw_input, manifest):
         doc["consolidated"] = True
     date_source = "signed_original"
     signed = SIGNED_DATES.get(digest)
-    if digest == "e85440a55e24e345faae4e3e2a6c1606728e5426b077a1f737629a1dce923556":
+    if digest in {
+        "e85440a55e24e345faae4e3e2a6c1606728e5426b077a1f737629a1dce923556",
+        "d030ba639af8a0a6191e5d8b6bdd8d2d8ec89e63f677f27bb9a7adf837fe2ab6",
+    }:
         # Both the promulgation and the heading identify the act as June 30.
         signed = "1980-06-30"
         date_source = "publisher_heading"
