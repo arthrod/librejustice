@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8401
-    assert report["inventory_count"] == 8400
+    assert report["inventory"]["catalogue_records"] == 8429
+    assert report["inventory_count"] == 8428
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -197,6 +197,12 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert residency["publication_date"] == "1982-10-22"
     assert residency["commencement_date"] == "1982-11-01"
     assert [a["number"] for a in residency["articles"]] == ["1", "2", "3"]
+    code, = [d for d in docs if d["number"] == "585" and d["date"] == "1982-10-21"]
+    assert [a["number"] for a in code["articles"]] == ["1", "2"]
+    assert all(marker in code["articles"][0]["text"] for marker in ("Art. 3", "Art. 29", "Art. 115"))
+    media, = [d for d in docs if d["number"] == "586" and d["date"] == "1982-10-21"]
+    assert media["printed_signature_date"] == "1980-10-21"
+    assert media["date_source"] == "publisher_heading"
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
