@@ -13,14 +13,15 @@ from overlay.ingest.parsers.pr_estadual.alep import ENDPOINT, TYPES, complete_ty
 
 def refresh(root, client):
     root = Path(root)
+    root.mkdir(parents=True, exist_ok=False)
     ledger = {}
     for code in TYPES:
-        def read(key, limit, complete):
+        def read(key, limit, expected=None):
             fields = {"codigoTipoNormaLegal": code, "numeroMaximoRegistro": limit}
             def validate(raw):
                 payload = json.loads(raw)
-                validate_result(payload, code, require_complete=complete)
-                if complete and payload["totalRegistrosSemLimitador"] != limit:
+                validate_result(payload, code, require_complete=expected is not None)
+                if expected is not None and payload["totalRegistrosSemLimitador"] != expected:
                     raise ValueError("publisher count changed during acquisition; start a new snapshot")
                 return payload["totalRegistrosSemLimitador"]
             count = observe(root, key, ENDPOINT, fields, validate, client)
@@ -28,8 +29,8 @@ def refresh(root, client):
             receipt["request"] = receipt.pop("form")
             ledger[key] = receipt
             return count
-        total = read(f"total-{code}", 1, False)
-        read("all-1" if code == 1 else f"type-{code}", total, True)
+        total = read(f"total-{code}", 1)
+        read("all-1" if code == 1 else f"type-{code}", max(1, total), total)
     with NamedTemporaryFile(dir=root, mode="w", delete=False) as out:
         json.dump(ledger, out, ensure_ascii=False, indent=2)
         out.write("\n")

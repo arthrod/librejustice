@@ -40,9 +40,13 @@ def test_refresh_matches_frozen_api_and_diff_detects_republications(tmp_path):
         calls.append(fields)
         meta = next(x for x in ledger.values() if x["request"] == fields and x["url"] == url)
         return gzip.decompress((fixture / "blobs" / (meta["sha256"] + ".gz")).read_bytes())
-    refresh(tmp_path, source)
-    assert len(calls) == 6 and audit(tmp_path) == audit(fixture)
-    assert changes(fixture, tmp_path) == {"added": [], "removed": [], "changed": {}}
+    output = tmp_path / "new-observation"
+    refresh(output, source)
+    assert len(calls) == 6 and audit(output) == audit(fixture)
+    with pytest.raises(FileExistsError):
+        refresh(output, source)
+    assert len(calls) == 6
+    assert changes(fixture, output) == {"added": [], "removed": [], "changed": {}}
 
 
 def test_movement_diff_retains_changed_fields_and_pairings():
