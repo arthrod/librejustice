@@ -219,6 +219,11 @@ def audit_attachments(html: bytes, candidate: dict, *, source_url: str,
             numbered = list(ANNEX_IDS.finditer(line))
             ids = [n.casefold() for m in numbered
                    for n in re.findall(rf"\b{NUMBER}\b", m[1], re.I)]
+            if all(m[0].casefold() == "quadros" and re.search(
+                r"(?:integrantes de seus|pessoas estranhas aos) $", line[:m.start()], re.I
+            ) for m in marks):
+                entry["kind"] = "staff_membership"
+                continue
             if _external(line, marks):
                 entry["kind"] = "external_reference"
                 continue
