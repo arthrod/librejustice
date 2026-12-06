@@ -1,5 +1,6 @@
 """Serial same-origin requests for documented public publisher read operations."""
 from http.cookiejar import CookieJar
+import json
 import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -16,10 +17,12 @@ class PublisherClient:
     agent = "JusticaLivre"
     user_agent = "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues/453)"
 
-    def __init__(self, origin):
+    def __init__(self, origin, *, public_http=False, json_body=False):
         parsed = urlsplit(origin)
-        if parsed.scheme != "https" or not parsed.hostname or parsed.netloc != parsed.hostname or parsed.path:
-            raise ValueError("publisher origin must be an HTTPS hostname")
+        schemes = {"http", "https"} if public_http else {"https"}
+        if parsed.scheme not in schemes or not parsed.hostname or parsed.netloc != parsed.hostname or parsed.path:
+            raise ValueError("invalid publisher origin or unsupported protocol")
+        self.json_body = json_body
         self.origin = origin
         self.open = build_opener(NoRedirect(), HTTPCookieProcessor(CookieJar())).open
         self.last_request = None
@@ -31,11 +34,19 @@ class PublisherClient:
             time.sleep(max(0, self.last_request + self.interval - time.monotonic()))
         self.last_request = time.monotonic()
         payload = urlencode(fields).encode("ascii") if fields is not None else None
-        request = Request(url, data=payload, headers={"User-Agent": self.user_agent})
+        headers = {"User-Agent": self.user_agent}
+        if fields is not None and self.json_body:
+            payload = json.dumps(fields).encode("utf-8")
+            headers["Content-Type"] = "application/json"
+        request = Request(url, data=payload, headers=headers)
         with self.open(request, timeout=90) as response:
             if response.status != 200:
                 raise ValueError(f"unexpected HTTP {response.status}")
-            return response.read()
+            limit = 64 * 1024 * 1024
+            data = response.read(limit + 1)
+            if len(data) > limit:
+                raise ValueError("publisher response exceeds 64 MiB")
+            return data
 
     def __call__(self, url, fields=None):
         if not url.startswith(self.origin + "/"):
