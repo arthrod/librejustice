@@ -1,0 +1,22 @@
+{
+  "10333": {
+    "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/1995/12/7753",
+    "sha256": "c900a5615a764381af31fb1e71ba44f6f1c4731efbe015fc72d5a3aa1e3af693",
+    "fetched_at": "2026-12-06T08:52:45+00:00",
+    "number": "2368-D",
+    "date": "1995-12-22",
+    "heading": "LEI N.º 2.368-D, DE 22 DE DEZEMBRO DE 1995",
+    "signature": "GABINETE DO GOVERNADOR DO ESTADO DO AMAZONAS, em Manaus, 22 de dezembro de 1995.",
+    "articles": 5
+  },
+  "2207": {
+    "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/1958/10/12906",
+    "sha256": "853659ae8a15d617992d8a9a214bfed86d47803c235e3494e62d1519b3813508",
+    "fetched_at": "2026-12-06T08:55:50.862401+00:00",
+    "number": "36",
+    "date": "1958-10-31",
+    "heading": "LEI N. º 36, DE 31 DE OUTUBRO DE 1958",
+    "signature": "PALÁCIO DO GOVERNO DO ESTADO DO AMAZONAS, em Manaus, 31 de outubro de 1958.",
+    "articles": 2
+  }
+}
