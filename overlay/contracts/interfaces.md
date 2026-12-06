@@ -16,7 +16,7 @@ Source manifests, normalized documents, sentinels, dated lookups, and evaluation
 Every document `id` MUST match either the LexML URN grammar (preferred when a LexML URN exists) or the synthetic `urn:jl:` grammar for publisher records without LexML coverage:
 
 - lexml_urn_regex: `^urn:lex:br([;:][a-z0-9._-]+)+:[0-9]{4}(-[0-9]{2}-[0-9]{2})?;[a-z0-9._-]+$`
-- synthetic_urn_regex: `^urn:jl:(?:[a-z0-9_]+:[a-z0-9._-]+:[0-9]{4}-[0-9]{2}-[0-9]{2};[a-zA-Z0-9._-]+|(?:ac|al|ro)_estadual:sapl:[1-9][0-9]*)$`
+- synthetic_urn_regex: `^urn:jl:(?:[a-z0-9_]+:[a-z0-9._-]+:[0-9]{4}-[0-9]{2}-[0-9]{2};[a-zA-Z0-9._-]+|(?:ac|al|am|ro)_estadual:sapl:[1-9][0-9]*)$`
 
 Acre and Rondônia SAPL records use `urn:jl:<source_id>:sapl:<publisher ID>`. The signature date may be null when the source supplies only a year.
 

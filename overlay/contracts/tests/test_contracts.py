@@ -501,6 +501,8 @@ def test_sapl_publisher_id_and_unknown_signature_date():
                id="urn:jl:ac_estadual:sapl:1671", date=None)
     assert runner._validate_document(doc, schema, *grammars) is None
     assert runner._validate_document(dict(_sample_valid_document(), date=None), schema, *grammars)
+    am = dict(doc, source_id="am_estadual", jurisdiction="br.am.estadual", id="urn:jl:am_estadual:sapl:15280")
+    assert runner._validate_document(am, schema, *grammars) is None
     assert not grammars[1].fullmatch("urn:jl:cvm:sapl:1671")
 
 
