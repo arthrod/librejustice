@@ -9,9 +9,12 @@ from overlay.ingest.parsers.rj_estadual.status import evidence, verified
 from overlay.ingest.parsers.statutory_articles import start_article
 
 
+TAX_CONTEST_283 = "3a80d9e4d78de77cab53db9387abbd96017c758fa4c9332378361a16b7d8616e"
 JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea56ce57"
 
 AMENDMENT_SEQUENCES = {
+    # Law 284 quotes articles 3 and 5 of each of two separate decree-laws.
+    "8cb640335c0bdef3617e33dc7645641ada8885f41d79fe0f0a17772197d9b58f": [1, 3, 5, 2, 3, 5, 3, 4],
     # Article 1 of Law 272 reproduces amendments and the new judicial district schedule.
     JUDICIARY_CODE_272: [
         1, *range(10, 24), *range(30, 34), 41, 42, *range(44, 50), 30,
@@ -86,6 +89,10 @@ def extract(body):
     if hashlib.sha256(body).hexdigest() == "cd81f1234992f8dd5bf608a535185fe7437b990831208979b6d4fb890ce412c0":
         section = re.sub(r"<s>.*?</s>", "", section, flags=re.I | re.S)
         section = re.sub(r'<font color="#0000FF" face="Arial">\*\s*</font>', "", section)
+
+    if hashlib.sha256(body).hexdigest() == TAX_CONTEST_283:
+        section = section.replace('<b><font color="#0000FF" face="Arial">*</font></b>', "")
+        section = section.replace("*Parágrafo único", "Parágrafo único")
 
     identity = re.search(r"Lei nº\s*(\d+)\s*/\s*(\d{4})", plain(header), re.I)
     act_date = re.search(r"Data da Lei\s*(\d{2}/\d{2}/\d{4})", plain(header), re.I)
@@ -235,6 +242,8 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 285 interleaves superseded and replacement pension provisions.
+    "e15139c5203bf1be6cbada020ff2a500ea30678434c09a4ef0c6eaac2337a925": "pension_amendment_versions_require_review",
     # Law 278 incorporates the three-year allocation schedules in article 2.
     "1f3aa71103628729d2876dff32e06a20e2875ea5aac4058fe0afede39439ce99": "missing_investment_budget_annexes",
     # Law 289 article 2 incorporates Table II. The archived text ends at the signature.
@@ -293,6 +302,11 @@ def parse(raw_input, manifest):
             "O cabeçalho e a assinatura indicam 24 de novembro de 1979. "
             "A ficha técnica informa publicação em 25 de setembro de 1979."
         )
+    if digest == TAX_CONTEST_283:
+        first = doc["articles"][0]
+        wording, note = first["text"].split("*(Parágrafo acrescentado pelo ")
+        first.update(text=wording.rstrip(), editorial_notes=["Parágrafo acrescentado pelo " + note.rstrip(")")])
+        doc["consolidated"] = True
     signed = SIGNED_DATES.get(doc["capture"]["sha256"])
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
