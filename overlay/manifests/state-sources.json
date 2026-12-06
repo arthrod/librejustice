@@ -757,6 +757,16 @@
       "sha256": "f28f33fc66e173ed4d50533734262c5726e42f14b0ac1c3cdf7543bc376aaae5",
       "fetched_at": "2026-12-06T04:39:13.949130+00:00",
       "scope_pt": "Leis ordinárias no filtro de 2024 do Sistema Estadual de Legislação"
+    },
+    "verified_ingest": {
+      "scope": "58 ordinary-law annual catalog pages from 1968–2026 except 2020. Other years and act types remain outstanding.",
+      "capture_ledger": "overlay/fixtures/raw/pr_estadual/annual_ordinary_1968_2026.json",
+      "report": "overlay/inventories/pr_estadual/ingest-report.json",
+      "partial_inventory_count": 17724,
+      "full_text": 1,
+      "metadata_only": 17722,
+      "failed": 1,
+      "unresolved": "One portal ID has conflicting years of enactment. Collection stopped on HTTP 403; official bulk-access request pending."
     }
   },
   {
