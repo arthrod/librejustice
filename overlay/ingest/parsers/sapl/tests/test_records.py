@@ -177,3 +177,16 @@ def test_libermorro_signature_and_publication_are_separate_from_the_sapl_date():
     changed = dict(publisher_record={**row, "numero": "150"}, availability="metadata_only")
     apply_reviewed_edition(changed)
     assert changed["availability"] == "metadata_only"
+
+
+def test_amazonas_repeal_is_bound_to_the_target_identity_and_official_text():
+    from overlay.ingest.parsers.sapl.am_legisla import apply_reviewed_edition
+    row = dict(id=4083, numero="273", ano=1965, data="1965-08-24", tipo=1)
+    doc = dict(publisher_record=row, availability="metadata_only", status="unknown")
+    apply_reviewed_edition(doc)
+    assert doc["status"] == "revoked" and doc["availability"] == "metadata_only"
+    assert doc["status_evidence"]["effective_from"] == "1965-10-06"
+    for key, value in (("id", 4084), ("numero", "274"), ("data", "1965-08-25"), ("tipo", 2)):
+        other = dict(publisher_record={**row, key: value}, status="unknown")
+        apply_reviewed_edition(other)
+        assert other["status"] == "unknown"
