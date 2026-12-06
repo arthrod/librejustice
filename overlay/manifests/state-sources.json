@@ -108,13 +108,13 @@
         "observed_at": "2026-12-06T04:39:46+00:00"
       }
     ],
-    "enumeration": "https://sapl.al.am.leg.br/norma/pesquisar?salvar=Pesquisar",
+    "enumeration": "https://sapl.al.am.leg.br/api/norma/normajuridica/?page_size=500&page=1&ordering=id",
     "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": "SAPL labels this record as having no subsequent changes.",
     "access_terms": "Footer names Creative Commons 4.0 and share-alike but links to CC BY 4.0. Exact grant unresolved. robots.txt requests a 60-second crawl delay.",
     "count": 15044,
-    "count_source": "overlay/fixtures/raw/am_estadual_e1/search-page.html.gz",
+    "count_source": "overlay/inventories/sapl/am/report.json",
     "sample": {
       "title": "Lei Ordinária nº 8.637",
       "law_date": "2026-11-30",
@@ -124,7 +124,15 @@
       "path": "overlay/fixtures/raw/am_estadual_e1/lei_8637_2026.pdf",
       "sha256": "a57b4eb1c7f28463ec71fd7072d1efe544a7f9b873f992811165c6cd4b387939"
     },
-    "inventory_scope": "Paginated SAPL search across norm types. The unfiltered response reports 15,044 norms."
+    "inventory_scope": "Paginated SAPL search across norm types. The unfiltered response reports 15,044 norms.",
+    "publication": "pending",
+    "verified_ingest": {
+      "scope_pt": "Catálogo SAPL completo em 151 páginas.",
+      "partial_inventory_count": 15044,
+      "full_text": 1,
+      "metadata_only": 15043,
+      "failed": 0
+    }
   },
   {
     "uf": "AP",

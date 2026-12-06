@@ -1,11 +1,11 @@
 source_id: am_estadual
-url: fixture://overlay/fixtures/raw/am_estadual_e1/lei_8637_2026.pdf
+url: fixture://overlay/inventories/sapl/am
 text_source: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15281/8637.pdf
-inventory_scope: "Lei Ordinária nº 8.637. Single frozen E1 survey act."
-format: pdf
-parser: regional_facsimile
+inventory_scope: "Complete 151-page SAPL publisher catalogue."
+format: json
+parser: sapl
 jurisdiction: br.am.estadual
-update_cadence: frozen E1 survey
+update_cadence: offline replay
 licence_status: unverified
 licence_note: >-
   Footer names Creative Commons 4.0 and share-alike but links to CC BY 4.0. Exact
@@ -14,5 +14,5 @@ invalid_ratio_threshold: 0
 core_set:
   - urn:jl:am_estadual:lei:2026-11-30;8637
 index_count_query:
-  inventory_count: 1
+  inventory_count: 15044
 schema_version: "1.1.0"
