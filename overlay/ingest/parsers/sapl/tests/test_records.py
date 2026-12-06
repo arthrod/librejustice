@@ -163,3 +163,17 @@ def test_metadata_reason_preserves_what_the_publisher_reported_about_the_origina
         doc = normalize("ro", entry, digest)
         assert doc["metadata_only_reason"] == reason
         assert doc["capture"]["sha256"] == digest and doc["articles"] == []
+
+
+def test_libermorro_signature_and_publication_are_separate_from_the_sapl_date():
+    row = dict(id=1870, numero="15", ano=1963, data="1963-06-20", tipo=1)
+    from overlay.ingest.parsers.sapl.am_legisla import apply_reviewed_edition
+
+    doc = dict(publisher_record=row, metadata_only_reason="no_link")
+    apply_reviewed_edition(doc)
+    assert doc["date"] == "1963-06-19" and "19 DE JUNHO" in doc["title"]
+    assert doc["publication_date"] == doc["catalogue_date"] == row["data"]
+    assert "DOE de 20 de junho" in doc["publisher_edition_note"]
+    changed = dict(publisher_record={**row, "numero": "150"}, availability="metadata_only")
+    apply_reviewed_edition(changed)
+    assert changed["availability"] == "metadata_only"

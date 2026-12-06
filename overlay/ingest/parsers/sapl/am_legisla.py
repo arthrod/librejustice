@@ -21,7 +21,7 @@ def apply_reviewed_edition(doc):
     row = doc["publisher_record"]
     entry = reviewed_editions().get(str(row["id"]))
     if not entry or (row["numero"], row["ano"], row["data"], row["tipo"]) != (
-            entry["number"], int(entry["date"][:4]), entry["date"], 1):
+            entry["number"], int(entry["date"][:4]), entry.get("catalogue_date", entry["date"]), 1):
         return
     raw = (ROOT / f'{row["id"]}-legisla.html').read_bytes()
     if sha256(raw).hexdigest() != entry["sha256"]:
@@ -40,6 +40,10 @@ def apply_reviewed_edition(doc):
     if [a["number"] for a in articles] != [str(i) for i in range(1, entry["articles"] + 1)]:
         raise ValueError("unexpected article sequence in Legisla.AM edition")
     note = next(p for p in paragraphs[end:] if p.startswith("Este texto não substitui o "))
+    if "catalogue_date" in entry:
+        doc.update(catalogue_date=row["data"], date=entry["date"], date_source="signed_original",
+                   publication_date=entry["publication_date"],
+                   title=entry["heading"])
     doc.pop("metadata_only_reason")
     doc.update(articles=articles, text="\n".join(a["text"] for a in articles),
                availability="full_text", source_url=entry["url"], fetched_at=entry["fetched_at"],
