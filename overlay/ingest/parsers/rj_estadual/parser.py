@@ -886,6 +886,7 @@ def parse(raw_input, manifest):
     if digest in {
         "7427d1027bee43794f94231fee7deb5e602952cc247d9dc598a6701dadc06295",
         "c90fc2607e8ccbf467890fe2e91629dcc38b7db085d329547963dce234a152d7",
+        "8b1a76c7fd1a42d5fd5afa9f455881c20f96be59b569e3308c5d9e308fc24981",
     }:
         doc.update(date_source="publisher_heading", printed_signature_date="1982-09-29",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 28 de setembro de 1982. "
