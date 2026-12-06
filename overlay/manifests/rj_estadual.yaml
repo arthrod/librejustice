@@ -1,0 +1,19 @@
+source_id: rj_estadual
+url: fixture://overlay/fixtures/raw/rj_estadual/lei_10387_2024.html.gz
+format: html
+parser: rj_estadual
+jurisdiction: br.rj.estadual
+update_cadence: manual
+licence_note: Official statutory text, Lei Federal 9.610/1998 art. 8º IV.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+- urn:lex:br;rio.de.janeiro:estadual:lei:2024-05-23;10387
+inventory_scope: One captured ordinary-law act, separate from the statewide inventory.
+index_count_query:
+  expected_count: 1
+  capture:
+    url: https://alerjln1.alerj.rj.gov.br/contlei.nsf/c8aa0900025feef6032564ec0060dfff/b9743798cdbd663203258b2b00639e8e
+    sha256: 070acaa0d8ce620ee8855cf90fed4cccf54868ec0b78bdc7b83db150f172d667
+    fetched_at: '2026-12-06T04:33:48.009523+00:00'
+schema_version: 1.1.0
