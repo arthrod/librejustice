@@ -13,7 +13,9 @@ FUNARJ_291 = "adcaeb7e996bae57f51affddd55d3ff4beb58e39104f8700801767a3b737b09f"
 TAX_CONTEST_283 = "3a80d9e4d78de77cab53db9387abbd96017c758fa4c9332378361a16b7d8616e"
 JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea56ce57"
 
+POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
 AMENDMENT_SEQUENCES = {
+    POLICE_STAFFING_312: [1, 9, 2],
     # Law 284 quotes articles 3 and 5 of each of two separate decree-laws.
     "8cb640335c0bdef3617e33dc7645641ada8885f41d79fe0f0a17772197d9b58f": [1, 3, 5, 2, 3, 5, 3, 4],
     # Article 1 of Law 272 reproduces amendments and the new judicial district schedule.
@@ -190,6 +192,11 @@ def extract(body):
         # The publisher also bolds the placeholder and last article inside the quotation.
         if [n for _, n in markers] != ["1", "2", "3", "2"]:
             raise ValueError("unexpected quoted articles in ALERJ Law 155")
+        markers = [markers[0], markers[-1]]
+    if digest == POLICE_STAFFING_312:
+        # The publisher bolds the quoted article above the medical staffing table.
+        if [number for _, number in markers] != ["1", "9", "2"]:
+            raise ValueError("unexpected quoted article in ALERJ Law 312")
         markers = [markers[0], markers[-1]]
     if digest == JUDICIARY_CODE_272:
         # Both the enacted and quoted provisions are bold. The unique printed

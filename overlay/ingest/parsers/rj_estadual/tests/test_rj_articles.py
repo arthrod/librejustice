@@ -525,3 +525,15 @@ def test_1980_pay_tables_and_distinct_metro_authorizations():
     assert "integralização do Capital Social" in credit[1]["text"]
     assert "as ações de sua propriedade" in shares[0]["text"]
     assert "operação do sistema metroviário" in shares[1]["text"]
+
+
+def test_police_staffing_table_stays_with_its_amending_article():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = (doc for doc in docs if doc["number"] == "312")
+    first, second = law["articles"]
+    assert [first["number"], second["number"]] == ["1", "2"]
+    for provision in ("Art. 9º", "Coronel PM Médico", "Capitão PM Médico", "Quadro Suplementar"):
+        assert provision in first["text"]
+    assert "data de sua publicação" in second["text"]
