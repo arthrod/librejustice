@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8303
-    assert report["inventory_count"] == 8302
+    assert report["inventory"]["catalogue_records"] == 8317
+    assert report["inventory_count"] == 8316
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -175,6 +175,10 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
         assert law["date_source"] == "publisher_heading"
         assert law["printed_signature_date"] == law["publication_date"] == "1982-09-29"
         assert [a["number"] for a in law["articles"]] == articles
+    pension_review, = [d for d in docs if d["number"] == "579" and d["date"] == "1982-10-18"]
+    assert [a["number"] for a in pension_review["articles"]] == list("12345678")
+    assert pension_review["publication_date"] == "1982-10-19"
+    assert "1º de março de 1983" in pension_review["articles"][6]["text"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
