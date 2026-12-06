@@ -111,7 +111,7 @@ def extract(body):
         raise ValueError("unrecognized ALERJ signature boundary")
     if hashlib.sha256(body).hexdigest() in INCOMPLETE_EDITION_REASONS:
         return title, identity[1], date.isoformat(), [], publisher_status, ""
-    if ((identity[1], identity[2]) == ("176", "1977")
+    if ((identity[1], identity[2]) in {("176", "1977"), ("277", "1979")}
             and re.search(r"discriminação dos anexos.*?desdobramento sintético", plain(article_section[0]), re.I)
             and not re.search(r"\bANEXO\s+(?:I|1)\b", plain(article_section[1]), re.I)):
         if hashlib.sha256(body).hexdigest() in INCOMPLETE_BUDGET_CAPTURES:
@@ -214,7 +214,10 @@ def extract(body):
 
 
 # These archived headings and signature datelines agree against the catalogue field.
+BUDGET_1980_CAPTURE = "fe87b291852f1e9203dc9f006d2ec2444f71bcd2f1c8868f9ef0c028357d0c56"
+
 SIGNED_DATES = {
+    BUDGET_1980_CAPTURE: "1979-11-26",
     "890d1d800df03e7beac92f1cc0269c05f545c1d9747ec30f45d6ab00213b7164": "1979-07-06",
     "aa778fc28ea2b7ebcd402f82e009ac9f541f9076face76fce00241f24c602329": "1975-11-13",
     "2867818f34f6ab9b7901502fb90446e38a31dd2f8f8c6ac1262a2b99f68e0dac": "1975-11-24",
@@ -244,6 +247,7 @@ INCOMPLETE_EDITION_REASONS = {
 
 # The captured budget summaries end at the signatures, before the detailed annexes.
 INCOMPLETE_BUDGET_CAPTURES = {
+    BUDGET_1980_CAPTURE,
     "d5c4525826d748775be2e7dfe789ca876580fef95f5674d852fb1f80b57fd49d",
     "b1a5f92204455e4f5fd43535cf2d2962d3ff043848e06e3231fdf4c16e7fee85",
     "7f45e34ecf88cbe98486d9981d6f2ffd7753454b5efecbc85c1c697b9b6add83",
