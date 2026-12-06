@@ -33,6 +33,8 @@ CENTERED_DATELINES = {
 VETERANS_DAY_390 = "40bc94dbc3b61082a8574de9f81298a28007436472272eb3e0903c10e9e07ba2"
 POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
 AMENDMENT_SEQUENCES = {
+    # Law 484 prints the quoted provision in regular weight before the new paragraph.
+    "5308c223a447831937d6b375f553ae65a34db2b14bdf69c35056d2c7ad3bed72": [1, 11, 2],
     # Law 385 quotes three regular-weight provisions from two decree-laws.
     "c56e80f4cdd1ec8052b2663f41b831b9de58e64d96c97e068aa9692aa96599fc": [1, 6, 1, 2, 2, 3],
     BAND_OFFICERS_457: [1, 6, 15, 18, 2],
@@ -438,6 +440,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Article 3, item I has a corrupt character where its staffing count should appear.
+    "1710a765f45e8100366b1627c2c997a30c6043ca92332966d8b0e8d2baba808d": "unreadable_military_staffing_count",
     # The 1982 budget includes a summary, but ends before the detailed schedules.
     "afe63c331f9f55be1746dffedd15eb4790f9d8ddd3a3b96a8a20171c1b7eaac6": "missing_detailed_budget_annexes",
     # The three-year investment law ends at its signature, without integral annexes.
