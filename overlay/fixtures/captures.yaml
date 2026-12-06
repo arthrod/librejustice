@@ -3672,3 +3672,10 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/0caa8251815e2746032565a30072ff76.json
+
+  - path: overlay/fixtures/raw/sapl/am/828.pdf
+    sha256: 81b44705dacb1e7b9ffb64431ddeea111922c844f7870e9940312989d6493b4c
+    media_type: application/pdf
+    role: original_text
+    url: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2004/828/828_texto_integral.pdf
+    fetched_at: "2026-12-06T08:13:55.833036+00:00"

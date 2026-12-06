@@ -11,7 +11,7 @@ from overlay.ingest.parsers.commencement import publication_clause
 from overlay.ingest.parsers.statutory_articles import start_article
 from overlay.verification.ro_publication import verified_publication
 
-from .am_fees import apply_fee_facsimile
+from .am_fees import apply_fee_facsimile, apply_tax_code_facsimile
 from .am_legisla import apply_reviewed_edition
 from .inventory import integer, origin, page_url
 
@@ -209,6 +209,8 @@ def normalize_record(uf, row, page, page_sha256, manifest, *, include_acquisitio
         apply_reviewed_edition(doc)
         if identity == 12944:
             apply_fee_facsimile(doc)
+        elif identity == 828:
+            apply_tax_code_facsimile(doc)
     if uf == "ac" and identity in (1196, 1513) and include_acquisition:
         _apply_reviewed_acre_budget(doc, row)
     if uf == "ac" and identity == 2508:
