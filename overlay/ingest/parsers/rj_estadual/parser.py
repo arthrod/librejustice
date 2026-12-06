@@ -1139,6 +1139,16 @@ def parse(raw_input, manifest):
                 "O fecho indica 30 de junho de 1983."
             ),
         )
+    if digest == "724969d945f415e337477437aa634747af803cf6c4be3d362f5fb08caf4dc382":
+        signed = "1983-09-06"
+        date_source = "publisher_heading"
+        doc.update(
+            printed_signature_date="1983-09-08",
+            publisher_edition_note=(
+                "O cadastro indica 30 de agosto de 1983. O cabeçalho indica 6 de setembro "
+                "de 1983, e o fecho indica 8 de setembro de 1983."
+            ),
+        )
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
         doc["date_source"] = date_source
