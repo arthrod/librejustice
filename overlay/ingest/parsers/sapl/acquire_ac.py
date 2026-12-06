@@ -15,13 +15,13 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import Request, build_opener
 
 from ..federal.senate_transport import NoRedirect
-from .inventory import atomic, inspect, origin, save, state_tier
+from .ac_queue import draw
+from .inventory import atomic, origin, save
 from .robots import Policy
 from .transport import STATE_USER_AGENT
 
 ORIGIN = origin("ac")
 DATA = Path.home() / "_data/librejustice"
-FREEZE = Path(__file__).resolve().parents[3] / "inventories/sapl/ac"
 DAY = 86400
 MAX_BYTES = 128 * 1024 * 1024
 
@@ -79,10 +79,12 @@ class Host:
             receipt = load(path) if path.exists() else {}
             if any(receipt.get(k) != attempt[k] for k in ("url", "started")):
                 raise RuntimeError(f"unresolved attempt: inspect {self.pending} before restart")
+            response_bytes(self.evidence, receipt, attempt["url"])
             # The atomic response commit proves that the server finished. A crash
             # between that commit and the clock update must not reset the delay.
-            save(self.clock_path, dict(finished=receipt["finished"],
-                                       interval=max(60, attempt["interval"])))
+            prior = load(self.clock_path) if self.clock_path.exists() else {}
+            save(self.clock_path, dict(finished=receipt["finished"], interval=max(
+                60, attempt.get("interval", 60), prior.get("interval", 60))))
             self.pending.unlink()
 
     def request(self, url, *, max_bytes=MAX_BYTES):
@@ -176,6 +178,19 @@ def recent(ts):
     return 0 <= time.time() - ts < DAY
 
 
+def response_bytes(root, receipt, url):
+    fingerprint = receipt["sha256"]
+    if (receipt["url"] != url or receipt["http_status"] not in (200, 404, 410)
+            or not re.fullmatch(r"[0-9a-f]{64}", fingerprint)
+            or not math.isfinite(receipt["started"]) or not math.isfinite(receipt["finished"])
+            or receipt["finished"] < receipt["started"]):
+        raise ValueError("invalid cached response")
+    raw = (root / "blobs" / fingerprint).read_bytes()
+    if digest(raw) != fingerprint or len(raw) != receipt["bytes"]:
+        raise ValueError("cached bytes mismatch")
+    return raw
+
+
 def cached(host, url, *, policy=False):
     path = host.evidence / "responses" / (digest(url.encode()) + ".json")
     if path.exists():
@@ -183,10 +198,7 @@ def cached(host, url, *, policy=False):
         if receipt["url"] != url:
             raise ValueError("cached URL mismatch")
         if not policy or recent(receipt["finished"]):
-            raw = (host.evidence / "blobs" / receipt["sha256"]).read_bytes()
-            if digest(raw) != receipt["sha256"] or len(raw) != receipt["bytes"]:
-                raise ValueError("cached bytes mismatch")
-            return receipt, raw
+            return receipt, response_bytes(host.evidence, receipt, url)
     return host.request(url, max_bytes=4*1024*1024 if policy else MAX_BYTES)
 
 
@@ -241,28 +253,43 @@ def policy(host):
             item["sha256"] = digest(raw)
         links[target] = item
     bundle = dict(robots_sha256=digest(robot_bytes), home_text=page.fragments, links=links)
-    fingerprint = digest(json.dumps(bundle, ensure_ascii=False, sort_keys=True).encode())
+    stable_text = [re.sub(r"^Informações foram atualizadas em \d{2}/\d{2}/\d{4}$",
+                          "Informações foram atualizadas em [data]", text)
+                   for text in page.fragments]
+    fingerprint = digest(json.dumps(dict(bundle, home_text=stable_text), ensure_ascii=False,
+                                    sort_keys=True).encode())
     save(directory / "current.json", dict(sha256=fingerprint, checked_at=checked,
                                           home_sha256=digest(html), **bundle))
     return rules, checked, fingerprint
 
 
 def read_queue(root):
-    path = root / "queue.json"
-    raw = path.read_bytes()
-    if digest(raw) != load(root / "draw.json")["queue_sha256"]:
-        raise ValueError("pre-acquisition queue digest mismatch")
-    queue = json.loads(raw)
-    report, rows = inspect("ac", FREEZE, verify_origin=True)
-    expected = {k for k, row in rows.items() if state_tier(row) == "A"}
-    if report["errors"] or len(queue) != len(expected) or len(expected) != 2366:
-        raise ValueError("incomplete Tier A freeze or queue")
+    expected, binding = draw()
+    raw = (root / "queue.json").read_bytes()
+    if raw != expected or binding != load(root / "draw.json"):
+        raise ValueError("queue or Q2 draw differs from the complete Acre freeze")
+    return json.loads(raw)
+
+
+def pending_rows(root, queue):
+    pending = []
     for entry in queue:
         row = entry["row"]
-        if row != rows[row["id"]]:
-            raise ValueError("queue row differs from official inventory")
-        expected.remove(row["id"])
-    return queue
+        path = root / "receipts" / f"{row['id']}.json"
+        if not path.exists():
+            pending.append(row)
+            continue
+        url = source_url(row)
+        expected = dict(id=row["id"], url=url)
+        if url is None:
+            expected["status"] = "unsupported_url" if row.get("texto_integral") else "missing_url"
+        else:
+            response = load(root / "responses" / (digest(url.encode()) + ".json"))
+            response_bytes(root, response, url)
+            expected.update(response, status="captured" if response["http_status"] == 200 else "not_found")
+        if load(path) != expected:
+            raise ValueError(f"row {row['id']} receipt differs from source response")
+    return pending
 
 
 def acquire(root, limit, *, policy_only=False, approve=None):
@@ -271,7 +298,7 @@ def acquire(root, limit, *, policy_only=False, approve=None):
     with locked(state / "worker.lock"):
         host = Host(state, evidence=root)
         host.available()
-        pending = [e["row"] for e in queue if not (root / "receipts" / f"{e['row']['id']}.json").exists()]
+        pending = pending_rows(root, queue)
         if not pending and not policy_only and not approve:
             return
         rules, checked, fingerprint = policy(host)
