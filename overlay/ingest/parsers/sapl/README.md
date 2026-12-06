@@ -42,10 +42,9 @@ Acre act 2508 has a reviewed one-page transcription tied to the official PDF's S
 | Capture | Verified pages | Observed IDs / publisher total | Full text | Metadata only | Excluded bills | Failed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Acre, final manifest | 38 / 38 | 3,736 / 3,736 | 1 | 3,734 | 1 | 0 |
-| Rondônia, partial | 53 / 126 | 5,300 / 12,506 | 1 | 5,299 | 0 | 0 |
+| Rondônia, complete | 12,506 / 12,506 | 1 | 12,505 | 0 | 0 |
 
-The Acre exclusion was SAPL ID 3772 on page 3. The Rondônia measurement used a copy of numbered pages 1–53 from `/tmp/lj-plan2-sapl-bulk/ro` while collection was in progress. Page 24 matched the checked-in SAPL specimen (SHA-256 `d5c2e74893ea22cb202412fd49ce50f0315fd5a75044e33ae324751db2247483`). The partial store includes the observed rows only. The publisher total remains 12,506.
-The Acre exclusion was SAPL ID 3772 on page 3. The 67 Rondônia summaries mentioning annexes in this capture contributed zero verified attachments. Counts describe these local freezes of the collector, which include more pages than the checked-in samples.
+The Acre exclusion was SAPL ID 3772 on page 3. The complete Rondônia freeze contains all 126 numbered pages. Its 12,506 distinct publisher IDs yield one verified full text and 12,505 metadata-only records with no exclusions or failures. Page 24 matches the separately frozen SAPL specimen. The complete inventory establishes catalogue coverage only. The individual gazette remains the source of the three verified articles.
 
 ## Acre Tier A capture (issue 645)
 

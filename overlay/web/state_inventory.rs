@@ -323,7 +323,7 @@ mod tests {
         assert!(unit("MT").contains("IOMAT") && unit("MT").contains("2024-03-01"));
         assert!(unit("PA").contains("https://bancodeleis.alepa.pa.gov.br/api.php"));
         assert!(unit("AC").contains("coleta completa: 3736"));
-        assert!(unit("RO").contains("coleta parcial: 500"));
+        assert!(unit("RO").contains("coleta completa: 12506"));
         assert!(unit("RO").contains("Total informado pela fonte: 12506 registros"));
         assert!(unit("RO").contains("Publicação do inventário SAPL pendente"));
         assert!(unit("PA").contains("30515"));
