@@ -95,7 +95,7 @@ def _missing_accompanying_document(split):
     act, closing = split
     references = re.findall(
         r"\b(?:estatutos?,?\s+que\s+acompanham?\s+este\s+decreto"
-        r"|apens[oa]\s+por\s+cópia\s+ao\s+presente\s+decreto)\b",
+        r"|apens[oa]\s+por\s+cópia\s+ao\s+presente\s+decreto|que\s+com\s+este\s+baixam?)\b",
         act, re.I,
     )
     if not references:
