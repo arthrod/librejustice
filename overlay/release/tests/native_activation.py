@@ -56,6 +56,12 @@ def seed(directory, commit, versions, approved):
     return store, review
 
 
+def contains_fixture_article(hits, source, term):
+    phrase = f"{term} da geração de teste"
+    return any(hit["source"] == source and phrase in hit["snippet"].replace("<mark>", "").replace("</mark>", "")
+               for hit in hits)
+
+
 def exercise(image, pg_image, root, *, repository=ROOT):
     commit = cli("docker", "run", "--rm", "--entrypoint", "cat", image, "/etc/jl-candidate")
     prefix = "jl-test-" + uuid4().hex[:10]
@@ -71,9 +77,10 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         cli("docker", "run", "-d", "--name", edge, "--network", edge,
             "caddy:2.11.4-alpine", "caddy", "run", "--resume", "--config", "/etc/caddy/Caddyfile")
         address = "http://127.0.0.1:8300"
-        def search(term):
-            url = address + "/internal/search-textes?" + urlencode({"query": term})
-            return bool(json.loads(cli("docker", "exec", edge, "wget", "-SO-", url))["hits"])
+        def search(source, term):
+            url = address + "/internal/search-textes?" + urlencode({"query": term, "source": source})
+            hits = json.loads(cli("docker", "exec", edge, "wget", "-SO-", url))["hits"]
+            return contains_fixture_article(hits, source, term)
 
         def start(label, terms, approvals, *, wait=True):
             name = prefix + "-" + label
@@ -121,13 +128,13 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         if result.returncode:
             raise RuntimeError(result.stderr + cli(*compose, "logs", "reader", env=env))
         activate(name)
-        assert search("girassol") and search("madressilva")
+        assert search("mg_estadual", "girassol") and search("ba_estadual", "madressilva")
         cli(*compose, "restart", "reader", env=env)
         cli(*compose, "up", "-d", "--no-build", "--wait", "reader", env=env)
-        assert search("girassol") and search("madressilva")
+        assert search("mg_estadual", "girassol") and search("ba_estadual", "madressilva")
         name, result, compose, env = start("pending", dict(old, mg_estadual="orquidea"), {"ba_estadual"})
         assert result.returncode and "source review pending" in cli(*compose, "logs", "reader", env=env)
-        assert search("girassol") and not search("orquidea")
+        assert search("mg_estadual", "girassol") and not search("mg_estadual", "orquidea")
         cli(*compose, "stop", "database", env=env)
         name, result, compose, env = start("interrupted", old, old, wait=False)
         assert result.returncode == 0, result.stderr
@@ -140,19 +147,19 @@ def exercise(image, pg_image, root, *, repository=ROOT):
                 count = int(cli(*compose, "exec", "-T", "database", "psql", "-U", "postgres", "-Atc",
                                 "SELECT count(*) FROM legal_text", env=env))
                 assert 0 < count < 40, count
-                assert search("girassol") and search("madressilva")
+                assert search("mg_estadual", "girassol") and search("ba_estadual", "madressilva")
                 cli("docker", "kill", reader)
                 break
             time.sleep(0.5)
         else:
             raise AssertionError("native loader never observed before termination")
-        assert search("girassol") and search("madressilva")
+        assert search("mg_estadual", "girassol") and search("ba_estadual", "madressilva")
         cli(*compose, "stop", "database", env=env)
         name, result, compose, env = start("second", dict(old, ba_estadual="manjericao"), old)
         if result.returncode:
             raise RuntimeError(result.stderr + cli(*compose, "logs", "reader", env=env))
         activate(name)
-        assert search("girassol") and search("manjericao") and not search("madressilva")
+        assert search("mg_estadual", "girassol") and search("ba_estadual", "manjericao") and not search("ba_estadual", "madressilva")
         print("Pending source rejected, interrupted native load preserved prior service, independent source refreshed.")
     except Exception:
         for compose, env in generations:
