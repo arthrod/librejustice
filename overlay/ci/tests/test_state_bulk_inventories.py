@@ -27,8 +27,12 @@ class StateBulkInventories(unittest.TestCase):
                     year_paths = {act["first_href"] for act in acts if act["year"] == "2024"}
                     self.assertEqual(year_paths, set(row["partial_inventory"]["act_paths"]))
                 elif state == "BA":
-                    self.assertEqual(json.loads(result)["numbered_entries"], row["partial_inventory"]["count"])
+                    directory = json.loads(result)
+                    self.assertEqual(directory["numbered_entries"], row["partial_inventory"]["count"])
+                    self.assertEqual(directory["directory_entries"], row["filtered_result"]["count"])
                 else:
-                    self.assertEqual(len(json.loads(result)["gazette"]["acts"]), row["partial_inventory"]["count"])
+                    summary = json.loads(result)
+                    self.assertEqual(len(summary["gazette"]["acts"]), row["partial_inventory"]["count"])
+                    self.assertEqual(summary["archive"]["unique_shelf_ids"], row["filtered_result"]["count"])
                 self.assertIsNone(row["count"])
                 self.assertIsNone(row["count_source"])
