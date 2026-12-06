@@ -1,0 +1,127 @@
+{
+  "jsonschema": "4.26.0",
+  "phases": [
+    {
+      "delta_from_previous": {},
+      "fts_bytes": 196710400,
+      "fts_docsize_rows": 129451,
+      "indexed_full_rows": {
+        "federal": 790,
+        "sp_estadual": 128661
+      },
+      "inputs": {
+        "federal": {
+          "availability": {
+            "full_text": {
+              "jsonl_bytes": 17346339,
+              "rows": 790,
+              "text_utf8_bytes": 7919279
+            }
+          },
+          "sha256": "c5c76020bca6fd8a270efd2be47561d5f1a84f3e5ee08a157f06330ff72176ad"
+        },
+        "sp_estadual": {
+          "availability": {
+            "full_text": {
+              "jsonl_bytes": 886636932,
+              "rows": 128661,
+              "text_utf8_bytes": 432089805
+            },
+            "metadata_only": {
+              "jsonl_bytes": 125012307,
+              "rows": 52699,
+              "text_utf8_bytes": 5897079
+            }
+          },
+          "sha256": "b03162454ff499eea38a09551af4a84722313db09ff767a460f46bd61b9c0e29"
+        }
+      },
+      "object_bytes": {
+        "by_kind": 4411392,
+        "by_number": 4005888,
+        "docs": 1028046848,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 9183232,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 194686976,
+        "terms_docsize": 1654784,
+        "terms_idx": 364544
+      },
+      "observed_peak_state_file_bytes": 1245999104,
+      "publisher_peak_rss_bytes": 320274432,
+      "publisher_seconds": 143.28650479204953,
+      "snapshot": "20261204T124042Z-13d77e6796a2",
+      "sqlite_file_bytes": 1245999104,
+      "subprocess_wall_seconds": 143.81450908404076
+    },
+    {
+      "delta_from_previous": {
+        "federal": {
+          "added": 0,
+          "changed_serialized_rows": 4,
+          "removed": 0
+        },
+        "sp_estadual": {
+          "added": 0,
+          "changed_serialized_rows": 26,
+          "removed": 0
+        }
+      },
+      "fts_bytes": 196681728,
+      "fts_docsize_rows": 129477,
+      "indexed_full_rows": {
+        "federal": 790,
+        "sp_estadual": 128687
+      },
+      "inputs": {
+        "federal": {
+          "availability": {
+            "full_text": {
+              "jsonl_bytes": 17351573,
+              "rows": 790,
+              "text_utf8_bytes": 7921136
+            }
+          },
+          "sha256": "189c37501d9f3c742a644367cfa7002931e08b3948adc2728e4913beba6a66f2"
+        },
+        "sp_estadual": {
+          "availability": {
+            "full_text": {
+              "jsonl_bytes": 886897338,
+              "rows": 128687,
+              "text_utf8_bytes": 432208652
+            },
+            "metadata_only": {
+              "jsonl_bytes": 124974983,
+              "rows": 52673,
+              "text_utf8_bytes": 5894032
+            }
+          },
+          "sha256": "4141571c3ab6f5c54d23606e19b9fbf013d92c34e8859c31c0048ccedb522c83"
+        }
+      },
+      "object_bytes": {
+        "by_kind": 4526080,
+        "by_number": 3985408,
+        "docs": 1028345856,
+        "snapshot": 4096,
+        "sqlite_autoindex_docs_1": 9183232,
+        "sqlite_schema": 4096,
+        "terms_config": 4096,
+        "terms_data": 194666496,
+        "terms_docsize": 1654784,
+        "terms_idx": 356352
+      },
+      "observed_peak_state_file_bytes": 2491700736,
+      "publisher_peak_rss_bytes": 485621760,
+      "publisher_seconds": 85.64009258302394,
+      "snapshot": "20261204T140218Z-db99040b0b9f",
+      "sqlite_file_bytes": 1245691904,
+      "subprocess_wall_seconds": 86.13402279198635
+    }
+  ],
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.18",
+  "sqlite": "3.54.1"
+}
