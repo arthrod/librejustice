@@ -28,6 +28,8 @@ COURT_COSTS_489 = "a6d0bf1896daa12d09a818699510b40e7d1ceff199e79dde4a0c33730a283
 BAND_OFFICERS_457 = "74e0fe648d1d5df1d9f630b41d606b14eeef535b11a6564ed3c865505e9395b9"
 ASSEMBLY_PROMULGATION_400 = "053a68e332c72a39124aec82f05d7fc14861a265590f3893c0c4779fabcc55b1"
 CENTERED_DATELINES = {
+    "3439a429999a8e2743f6d4b4998f0e927d9be5277ef40a205e53a1480162e957":
+        "Assembléia Legislativa do estado do Rio de Janeiro, em dezembro de 1983.",
     "dd3f769d6840bc2ea70061251d37314ecefe3126cdbc3b8beba78ec5445995e0": "Rio de Janeiro 04 de dezembro de 1980",
     ASSEMBLY_PROMULGATION_400: "Rio de Janeiro 6 de janeiro de 1981",
     "8fbf7f2badbc4455087a94b48d3dfcfd49e843d9b511d4b601b36081ca01306f": "Rio de Janeiro , 20 de outubro de 1981",
@@ -1218,6 +1220,13 @@ def parse(raw_input, manifest):
                 "O cabeçalho e a fórmula de promulgação indicam 13 de dezembro de 1983. "
                 "O fecho indica 14 de dezembro de 1983."
             ),
+        )
+    if digest == "3439a429999a8e2743f6d4b4998f0e927d9be5277ef40a205e53a1480162e957":
+        signed = "1983-12-14"
+        date_source = "publisher_heading"
+        doc["publisher_edition_note"] = (
+            "O cabeçalho indica 14 de dezembro de 1983. A fórmula de promulgação indica "
+            "13 de dezembro, e o cadastro, 7 de dezembro. O fecho informa apenas o mês e o ano."
         )
     if signed and signed != doc["date"]:
         doc["catalogue_date"] = doc["date"]
