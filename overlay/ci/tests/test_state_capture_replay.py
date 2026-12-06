@@ -130,3 +130,29 @@ def test_unclosed_deletion_during_link_discovery_rejects_only_this_capture(tmp_p
     row = claim(tmp_path, BODY.replace(b"</body>", b"<del>texto</body>"))
     with CaptureVerifier(tmp_path) as verifier, pytest.raises(ValueError, match="unclosed deletion"):
         verifier.replay(BASE, row)
+
+
+def test_reviewed_same_day_number_collision_recovers_only_presidente_wenceslau(tmp_path):
+    from pathlib import Path
+
+    overlay = Path(__file__).resolve().parents[2]
+    review = next(r for r in json.loads((overlay / "inventories/sp_estadual/recovery-572-reviewed.json")
+                                        .read_text())["captures"] if r["id_norma"] == "71564")
+    base = {**BASE, "id_norma": "71564", "id": "urn:jl:sp_estadual:lei:1925-12-12;71564",
+            "number": "2083", "date": "1925-12-12", "text": "Cria o distrito de paz de Presidente Wenceslau."}
+    compressed = (overlay / "fixtures/raw/sp_estadual/s3/lei-2083A.html.gz").read_bytes()
+    blob = tmp_path / "blobs" / review["sha256"][:2] / (review["sha256"] + ".gz")
+    blob.parent.mkdir(parents=True)
+    blob.write_bytes(compressed)
+    listing = tmp_path / "listing"
+    listing.mkdir()
+    record = dict(idNorma="71564", nuNorma="2083", dsComplementoNorma="A", urlIntegraListaPesquisa=review["url"])
+    (listing / "0171.json.gz").write_bytes(gzip.compress(json.dumps({"content": [record]}).encode()))
+    claim = dict(id_norma="71564", source_url=review["url"], capture=dict(
+        sha256=review["sha256"], media_type="text/html", retrieved_at="2026-12-04T01:00:00Z"))
+    with CaptureVerifier(tmp_path) as verifier:
+        result = verifier.replay(base, claim)
+        assert hashlib.sha256(result["text"].encode()).hexdigest() == review["text_sha256"]
+        assert len(result["articles"]) == 3
+        with pytest.raises(ValueError, match="identity"):
+            verifier.replay({**base, "text": "Concessão à Companhia Brasital."}, claim)

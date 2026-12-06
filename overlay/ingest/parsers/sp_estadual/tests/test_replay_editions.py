@@ -47,3 +47,15 @@ def test_malformed_unwanted_rows_are_not_silently_skipped(tmp_path):
     (edition,) = discover_editions(state, unified)
     with pytest.raises(ValueError, match="row 1 has invalid id_norma"):
         list(stream_rows(edition, {"19"}))
+
+
+def test_changed_edition_is_rejected_even_if_still_valid_json(tmp_path):
+    state, unified = tmp_path / "state", tmp_path / "unified"
+    state.mkdir()
+    unified.mkdir()
+    path = state / "sp_estadual.jsonl"
+    path.write_text('{"id_norma":"1"}\n')
+    edition, = discover_editions(state, unified)
+    path.write_text('{"id_norma":"2"}\n')
+    with pytest.raises(ValueError, match="changed during replay"):
+        list(stream_rows(edition))

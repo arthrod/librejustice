@@ -92,14 +92,23 @@ def discover_editions(state: Path, unified: Path) -> list[Edition]:
 
 def _records(edition: Edition) -> Iterator[dict]:
     if edition.kind == "jsonl":
+        digest = hashlib.sha256()
         with edition.path.open("rb") as source:
             for line in source:
+                digest.update(line)
                 yield json.loads(line)
+        if digest.hexdigest() != edition.sha256:
+            raise ValueError(f"Edition changed during replay: {edition.path}")
     elif edition.kind == "cache":
+        digest = hashlib.sha256()
         for path in _cache_files(edition.path):
-            with gzip.open(path, "rb") as source:
-                document, _status = json.load(source)
+            compressed = path.read_bytes()
+            digest.update(path.relative_to(edition.path).as_posix().encode() + b"\0")
+            digest.update(hashlib.sha256(compressed).digest())
+            document, _status = json.loads(gzip.decompress(compressed))
             yield document
+        if digest.hexdigest() != edition.sha256:
+            raise ValueError(f"Parser cache changed during replay: {edition.path}")
     elif edition.kind == "acquisition":
         _check_wal(edition.path)
         uri = edition.path.resolve().as_uri() + "?mode=ro&immutable=1"
@@ -107,6 +116,9 @@ def _records(edition: Edition) -> Iterator[dict]:
             db.row_factory = sqlite3.Row
             for row in db.execute("SELECT * FROM acts ORDER BY id"):
                 yield dict(row)
+        _check_wal(edition.path)
+        if _digest(edition.path) != edition.sha256:
+            raise ValueError(f"Ledger changed during replay: {edition.path}")
     else:
         raise ValueError(f"Unknown edition kind {edition.kind}")
 
