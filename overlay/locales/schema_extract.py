@@ -1000,6 +1000,8 @@ def _analyze_field_impls(
                         tok = part.strip()
                         if re.fullmatch(r"-?\d+", tok):
                             keys.add(tok)
+        if dotted_path == "NormUi.article_status":
+            keys.update({"IN_FORCE", "NOT_YET_IN_FORCE", "SUPERSEDED", "REVOKED", "UNKNOWN"})
         field_schema["match_keys"] = sorted(keys)
         return
 
