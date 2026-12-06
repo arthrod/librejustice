@@ -527,6 +527,13 @@
       "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html",
       "fetched_at": "2026-12-06T05:07:58Z",
       "count": 232
+    },
+    "verified_ingest": {
+      "scope_pt": "Leis tributárias da SEF/MG. A coleta abrange as nove leis do índice de 2024 e cinco leis selecionadas de 2020, 2021, 2023 e 2025. O total estadual permanece desconhecido.",
+      "partial_inventory_count": 14,
+      "full_text": 14,
+      "metadata_only": 0,
+      "failed": 0
     }
   },
   {

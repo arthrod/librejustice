@@ -9,6 +9,13 @@ def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     code, report = run_ingest(source_id="mg_estadual", store_dir=tmp_path)
     assert code == 0, report["errors"]
     assert (report["inventory_count"], report["index_count"], report["full_text"]) == (14, 14, 14)
+    registry_path = Path(__file__).resolve().parents[4] / "manifests/state-sources.json"
+    state = next(row for row in json.loads(registry_path.read_bytes()) if row["uf"] == "MG")
+    coverage = state["verified_ingest"]
+    assert state["count"] is None
+    assert coverage["partial_inventory_count"] == report["inventory_count"]
+    for field in ("full_text", "metadata_only", "failed"):
+        assert coverage[field] == report[field]
     store = tmp_path / "mg_estadual.jsonl"
     rows = {row["number"]: row for line in store.read_text().splitlines() if (row := json.loads(line))}
     assert "2024 SEF tax-law directory" in report["inventory_scope"]
