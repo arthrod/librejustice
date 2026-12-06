@@ -1,0 +1,41 @@
+{
+  "uf": "RR",
+  "publisher": "Secretaria de Estado da Fazenda de Roraima",
+  "requests": [
+    {
+      "role": "catalogue",
+      "url": "https://www.sefaz.rr.gov.br/downloads/legislacao?dir=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024",
+      "http_status": 200,
+      "media_type": "text/html",
+      "at": "2026-12-06T04:56:40+00:00",
+      "path": "overlay/fixtures/raw/rr_estadual_e1/sefaz-ordinary-laws-2024.html",
+      "bytes": 44397,
+      "sha256": "2f13e25b2b70a40cbb1e8c242e8dfee2ac72a1c598da9349b9f17af978bc7148"
+    },
+    {
+      "role": "law",
+      "url": "https://www.sefaz.rr.gov.br/downloads/legislacao?file=02%20-%20LEGISLACAO%20ESTADUAL%2F06%20-%20LEIS%2FLEIS%20ORDIN%20RIAS%2F2024%2FLei%201.956_24%20Institui%20isen%20o%20do%20ITCD%20para%20Programa%20Federal%20Minha%20Casa%20Minha%20Vida.pdf",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "at": "2026-12-06T04:56:47+00:00",
+      "path": "overlay/fixtures/raw/rr_estadual_e1/lei_1956_2024.pdf",
+      "bytes": 112775,
+      "sha256": "10a24815becb4a874404804aa7dded8ee616a0be98dc807fcad4420626f4c7a1"
+    }
+  ],
+  "scope": "SEFAZ state legislation download catalogue. Its 2024 ordinary-law folder lists nine individual tax-related PDFs.",
+  "verification": "Lei nº 1.956, 13 March 2024, cites D.O.E. 4638 of the same date. Page 1 sets the ITCMD exemption for Minha Casa, Minha Vida in articles 1–2 and commencement in article 3.",
+  "bulk_access": {
+    "catalogue": "Individual file links. The folder does not advertise a bulk export.",
+    "api_docs": "https://api2.transparencia.rr.gov.br/transparencia/redoc.html",
+    "openapi": "https://api2.transparencia.rr.gov.br/transparencia/v2/api-docs?group=default",
+    "openapi_sha256": "917cbf3192bc93187da409cc2a1d036eb190e8c2e4d7a79235d6e83fa3e84615",
+    "assessment": "The transparency API documents 142 paths, including financial CSV and JSON downloads. No state-law or gazette export endpoint was identified."
+  },
+  "assembly_access": {
+    "prior_evidence": "overlay/fixtures/raw/rr_estadual_e1/access.json",
+    "contact": "ALE-RR Serviço de Informação ao Cidadão (e-SIC)",
+    "contact_source": "https://transparencia.al.rr.leg.br/",
+    "next_evidence": "Check existing requests first. If needed, request a dated public SAPL export, document URLs, update schedule and reuse conditions through the Assembly’s e-SIC."
+  }
+}
