@@ -31,7 +31,14 @@
       "display_title": "Portaria nº 55/2006",
       "law_date": "2006-04-20"
     },
-    "publication": "pending"
+    "publication": "pending",
+    "verified_ingest": {
+      "scope_pt": "Catálogo SAPL completo em 38 páginas. Dos 3.736 registros, um projeto de lei foi excluído da importação.",
+      "partial_inventory_count": 3735,
+      "full_text": 3,
+      "metadata_only": 3732,
+      "failed": 0
+    }
   },
   {
     "uf": "AL",
