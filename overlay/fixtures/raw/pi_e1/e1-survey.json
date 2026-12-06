@@ -1,0 +1,42 @@
+{
+  "uf": "PI",
+  "user_agent": "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues)",
+  "requests": [
+    {
+      "at": "2026-12-06T04:37:56.381497+00:00",
+      "url": "https://sia.pi.gov.br/robots.txt",
+      "http_status": null,
+      "bytes": 0,
+      "error": "curl: (28) Connection timed out after 25009 milliseconds"
+    },
+    {
+      "at": "2026-12-06T04:38:34.650454+00:00",
+      "url": "https://sapl.al.pi.leg.br/robots.txt",
+      "http_status": 200,
+      "bytes": 19871
+    },
+    {
+      "at": "2026-12-06T04:39:35.614292+00:00",
+      "url": "https://sapl.al.pi.leg.br/norma/pesquisar?tipo=&numero=&ano=2024",
+      "http_status": 200,
+      "bytes": 61649
+    },
+    {
+      "at": "2026-12-06T04:40:47.212027+00:00",
+      "url": "https://sapl.al.pi.leg.br/media/sapl/public/normajuridica/2024/6431/sei_00002.011795_2024_47_1.pdf",
+      "http_status": 200,
+      "bytes": 81313
+    },
+    {
+      "at": "2026-12-06T04:42:01.433402+00:00",
+      "url": "https://sapl.al.pi.leg.br/norma/6431?display",
+      "http_status": 200,
+      "bytes": 20795
+    }
+  ],
+  "scope_sources": [
+    "https://sapl.al.pi.leg.br/norma/pesquisar",
+    "https://www.al.pi.leg.br/comunicacao/noticias/tutorial-saiba-como-acessar-uma-lei-no-site-na-alepi"
+  ],
+  "verification": "Art. 1 institutes the operational performance allowance for military police. The SEI signature block identifies the governor and secretary, verification code 015988138."
+}

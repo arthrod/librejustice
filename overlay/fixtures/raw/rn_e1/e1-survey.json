@@ -1,0 +1,28 @@
+{
+  "uf": "RN",
+  "user_agent": "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues)",
+  "requests": [
+    {
+      "at": "2026-12-06T04:37:56.398118+00:00",
+      "url": "https://www.al.rn.leg.br/robots.txt",
+      "http_status": 200,
+      "bytes": 24
+    },
+    {
+      "at": "2026-12-06T04:37:59.459813+00:00",
+      "url": "https://www.al.rn.leg.br/legislacao/leis-ordinarias",
+      "http_status": 200,
+      "bytes": 2123456
+    },
+    {
+      "at": "2026-12-06T04:38:17.361482+00:00",
+      "url": "https://www.al.rn.leg.br/storage/legislacao/2025/ppqoa0ei9fnla4yyiroq0tjfpon5zt.pdf",
+      "http_status": 200,
+      "bytes": 118249
+    }
+  ],
+  "scope_sources": [
+    "https://www.al.rn.leg.br/legislacao/leis-ordinarias"
+  ],
+  "verification": "Governor sanctions recognition of APROFAM in art. 1. The PDF identifies DOE 15.822, p. 1."
+}

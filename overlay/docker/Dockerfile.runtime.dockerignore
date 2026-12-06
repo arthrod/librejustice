@@ -20,3 +20,12 @@
 **/tests
 !overlay/release
 !overlay/release/*.py
+!overlay/ci
+!overlay/ci/state_tier_coverage.py
+!overlay/ci/alesp_sample.py
+!overlay/ci/full_content.py
+!overlay/ci/annex_inventory.py
+!overlay/inventories
+!overlay/inventories/sp_estadual
+!overlay/inventories/sp_estadual/summary.json
+!overlay/inventories/sp_estadual/normas.xml.gz
