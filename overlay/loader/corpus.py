@@ -118,6 +118,7 @@ def gazette_table_note(doc, article):
 
 
 def corpus_document(doc):
+    commencement = doc.get("commencement_date")
     output = []
     for article in articles(doc):
         entry = {"num": article["number"], "title_path": article.get("title_path", "")}
@@ -145,6 +146,10 @@ def corpus_document(doc):
             )
             if topic := observed_topic(article):
                 entry["nota"] += f" A cópia consultada menciona {topic}."
+        if commencement:
+            entry["nota"] = "\n".join(filter(None, (
+                entry.get("nota"), f"Início de vigência do ato: {commencement}."
+            )))
         if note := gazette_table_note(doc, article):
             entry["nota"] = "\n".join(filter(None, (entry.get("nota"), note)))
         output.append(entry)
