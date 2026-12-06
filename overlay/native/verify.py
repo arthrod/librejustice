@@ -66,7 +66,14 @@ def check_inputs(conn, state, paths):
                 )
                 if uid != native["text_uid"] or doc["title"] != native["title"]:
                     raise ValueError(f"wrong native document for {uid}")
-                body = native["articles"][-1]
+                # Archival evidence has separate capture identity and wording.
+                from overlay.native.export import ORIGINAL_CATALOGUE, original_publication_pieces
+                evidence = ORIGINAL_CATALOGUE.get(uid)
+                archived = list(original_publication_pieces(doc, evidence)) if evidence else []
+                if archived and native["articles"][-len(archived):] != archived:
+                    raise ValueError(f"original publication differs from capture for {uid}")
+                pieces = native["articles"][:-len(archived)] if archived else native["articles"]
+                body = pieces[-1]
                 exact = (
                     body["texte"] if "texte" in body else body["versions"][0]["texte"]
                 )
@@ -79,7 +86,7 @@ def check_inputs(conn, state, paths):
                 ):
                     source_articles = doc["articles"]
                     for original, article in zip(
-                        source_articles, native["articles"][:-1], strict=True
+                        source_articles, pieces[:-1], strict=True
                     ):
                         original_versions = original.get("versions") or [
                             {"text": original["text"]}

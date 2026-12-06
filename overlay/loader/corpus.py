@@ -135,7 +135,7 @@ def observed_topic(article):
 
 
 def transcription_note(doc, article):
-    methods = {"ocr_por", "pdf_with_ocr_por"}
+    methods = {"ocr_por", "pdf_with_ocr_por", "publisher_budget_grid"}
     transcription = doc.get("transcription") or {}
     if (doc.get("extraction_method") in methods
             or article.get("extraction_method") in methods
@@ -204,6 +204,8 @@ def corpus_document(doc):
         if note := gazette_table_note(doc, article):
             entry["nota"] = "\n".join(filter(None, (entry.get("nota"), note)))
         output.append(entry)
+    publisher = urlsplit(doc["source_url"]).hostname or ""
+    official = publisher.endswith((".leg.br", ".gov.br", ".jus.br")) or publisher == "www.imprensaoficial.com.br"
     return dict(
         text_uid=doc["id"],
         title=doc["title"],
@@ -211,11 +213,7 @@ def corpus_document(doc):
         jurisdiction=CONFIG["jurisdiction"],
         source=doc["source_id"],
         language=CONFIG["locale"].split("-")[0],
-        translation=doc.get("translation") or (
-            "officiel" if (urlsplit(doc["source_url"]).hostname or "").endswith(
-                (".leg.br", ".gov.br", ".jus.br")
-            ) else "non_officiel"
-        ),
+        translation=doc.get("translation") or ("officiel" if official else "non_officiel"),
         articles=output,
         date_texte=doc["date"],
         # lj-ingest uses this only for mono-version articles. The snapshot
