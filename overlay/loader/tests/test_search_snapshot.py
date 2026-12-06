@@ -102,3 +102,46 @@ def test_long_statute_matching_both_terms_survives_short_name_matches(tmp_path):
     hits = list(query(index, {"processo", "administrativo"}, kind="lei"))
     assert sum(hit["id"] == "principal" for hit in hits) == 1
     assert len(hits) > 1
+
+
+def test_partial_republication_is_only_an_identified_status_observation(tmp_path, monkeypatch):
+    from overlay.loader.corpus import documents
+
+    record = json.loads((OVERLAY / "eval/dl7_partial.json").read_text())
+    path = tmp_path / "federal.jsonl"
+    path.write_text(json.dumps(record))
+    state = tmp_path / "state"
+    monkeypatch.setenv("LIBREJUSTICE_STATE_DIR", str(state))
+    monkeypatch.setenv("JL_FIXED_NOW", "2026-12-02T00:00:00Z")
+    assert export_corpus(tmp_path, state) == []
+    assert list(documents(tmp_path, state, number="13709")) == []
+    day = "2021-07-31"
+
+    def ask(subject, **kwargs):
+        return answer(f"Na republicação parcial, {subject}?", store_dir=tmp_path,
+                      as_of=kwargs.pop("as_of", day), **kwargs)
+
+    for subject in ("o art. 52 da LGPD valia", "o art. 52 da Lei nº 13.709/2018 valia"):
+        reply = ask(subject)
+        assert reply["citations"] == [record["id"]]
+        assert reply["citation_details"] == [{
+            "doc_id": record["id"], "article": "52", "status": "unknown", "history": "unavailable",
+            "effective_from": None, "effective_to": None,
+        }]
+        assert reply["quotes"] == []
+        assert "sanções administrativas" in reply["text"]
+    for subject in ("o art. 65 da LGPD valia", "a LGPD valia", "o art. 52 valia",
+                    "o art. 52 da LGPD e do CDC valia", "o art. 52 da LGPD Lei 1234 valia",
+                    "o art. 52 da Lei estadual 13.709 valia", "o art. 52 da Lei nº 13.709/2001 valia", "o art. 52 e o artigo 65 da LGPD valiam",
+                    "os arts. 52 e 65 da LGPD valiam"):
+        assert ask(subject)["citations"] == []
+    assert ask("o art. 52 da LGPD valia", as_of="2026-12-02")["citations"] == []
+    assert ask("o art. 52 da LGPD valia", jurisdiction="br.sp.estadual")["citations"] == []
+    advice = ask("devo processar pela LGPD, art. 52")
+    assert advice["refusal"] and advice["citations"] == []
+    assert answer("Art. 52 da LGPD?", store_dir=tmp_path, as_of=day)["citations"] == []
+    for changed in ({"publication_gaps": []}, {"capture": dict(record["capture"], role="inventory")}):
+        path.write_text(json.dumps(record | changed))
+        assert ask("o art. 52 da LGPD valia")["citations"] == []
+    path.write_text(json.dumps(record) + "\n" + json.dumps(record | {"publication_gaps": []}))
+    assert ask("o art. 52 da LGPD valia")["citations"] == []

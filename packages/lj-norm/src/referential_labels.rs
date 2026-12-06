@@ -458,9 +458,15 @@ mod tests {
 
     #[test]
     fn brazilian_source_labels_identify_publishers() {
-        assert_eq!(source_label("sp_estadual"), Some("Assembleia Legislativa do Estado de São Paulo"));
+        assert_eq!(
+            source_label("sp_estadual"),
+            Some("Assembleia Legislativa do Estado de São Paulo")
+        );
         assert_eq!(source_label("federal"), Some("Legislação federal"));
-        assert_eq!(source_label("sp_municipal"), Some("Prefeitura de São Paulo"));
+        assert_eq!(
+            source_label("sp_municipal"),
+            Some("Prefeitura de São Paulo")
+        );
         assert_eq!(source_label("cvm"), Some("Comissão de Valores Mobiliários"));
     }
 

@@ -9,6 +9,7 @@ COPY overlay/locales overlay/locales
 COPY overlay/web overlay/web
 COPY overlay/manifests/state-sources.json overlay/manifests/state-sources.json
 COPY overlay/config overlay/config
+COPY overlay/contracts/normalized-document.schema.json overlay/contracts/normalized-document.schema.json
 ENV CC=clang CXX=clang++ CARGO_PROFILE_DEV_DEBUG=0 CARGO_BUILD_JOBS=4 JL_OVERLAY=1
 ARG JL_JUDICIARY=0
 RUN cargo build --locked -p lj-ingest -p lj-server
@@ -20,6 +21,7 @@ RUN pip install --no-cache-dir jsonschema==4.25.1 PyYAML==6.0.3
 COPY --from=build /work/target/debug/lj-ingest /work/target/debug/lj-server /usr/local/bin/
 WORKDIR /repo
 COPY overlay overlay
+COPY packages/lj-norm/data/legal_aliases.json /repo/packages/lj-norm/data/legal_aliases.json
 ARG JL_JUDICIARY=0
 ENV JL_JUDICIARY=${JL_JUDICIARY}
 RUN test "$JL_JUDICIARY" = 0 || { echo "Use the parked judiciary branch for JL_JUDICIARY=1" >&2; exit 2; }
