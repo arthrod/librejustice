@@ -10,7 +10,7 @@ from overlay.native.export import native_document
 def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     code, report = run_ingest(source_id="mg_estadual", store_dir=tmp_path)
     assert code == 0, report["errors"]
-    assert (report["inventory_count"], report["index_count"], report["full_text"]) == (27, 27, 27)
+    assert (report["inventory_count"], report["index_count"], report["full_text"]) == (32, 32, 32)
     registry_path = Path(__file__).resolve().parents[4] / "manifests/state-sources.json"
     state = next(row for row in json.loads(registry_path.read_bytes()) if row["uf"] == "MG")
     coverage = state["verified_ingest"]
@@ -21,12 +21,19 @@ def test_all_2024_sef_originals_replay_through_store_and_native(tmp_path):
     store = tmp_path / "mg_estadual.jsonl"
     rows = {row["number"]: row for line in store.read_text().splitlines() if (row := json.loads(line))}
     assert "2024 SEF tax-law directory" in report["inventory_scope"]
-    assert len(rows) == 27
+    assert len(rows) == 32
     for number, count in {"23705": 6, "23869": 7, "24612": 8, "25359": 22, "25525": 10}.items():
         law = rows[number]
         assert [article["number"] for article in law["articles"]] == [str(i) for i in range(1, count + 1)]
         assert law["publication_date"] >= law["date"]
         assert "ROMEU ZEMA NETO" in law["text"]
+    for number, count in {"23801": 35, "23894": 6, "24632": 20, "25367": 9, "25378": 18}.items():
+        law = rows[number]
+        assert [article["number"] for article in law["articles"]] == [str(i) for i in range(1, count + 1)]
+    assert rows["23894"]["articles"][0]["text"] == "Art. 1º - VETADO"
+    assert "433,95 | 136,48 | 570,43" in rows["24632"]["text"]
+    assert "ANEXO (a que se refere o art. 8º" in rows["25367"]["text"]
+    assert "relativamente ao art. 5º" in rows["25378"]["articles"][-1]["text"]
     assert "nota XII" in rows["23705"]["articles"][2]["text"]
     assert "Art. 33" in rows["24612"]["text"]
     telecom = rows["25525"]
