@@ -360,3 +360,13 @@ def test_july_1979_datelines_preserve_the_publishers_two_distinct_conflicts():
     disputed, = [doc for doc in docs if doc["number"] == "254"]
     assert disputed["date"] == "1979-06-26" and disputed["printed_signature_date"] == "1979-07-26"
     assert "promulgação e a assinatura" in disputed["publisher_edition_note"]
+
+
+def test_law_250_publisher_edition_skips_article_eight():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "250"]
+    assert law["availability"] == "metadata_only"
+    assert law["metadata_only_reason"] == "article_8_absent_from_publisher_edition"
+    assert law["articles"] == [] and law["capture"]["role"] == "act_record"
