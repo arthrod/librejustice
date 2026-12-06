@@ -1,0 +1,18 @@
+source_id: ce_estadual
+url: fixture://overlay/fixtures/raw/ce_e1/lei_19136_2024.pdf
+text_source: https://belt.al.ce.gov.br/index.php/legislacao-do-ceara/organizacao-tematica/meio-ambiente-e-desenvolvimento-do-semiarido/item/download/10602_0ad2db20bd87f8b56a323e50e316c49b
+inventory_scope: "Lei nº 19.136 de 2024-12-20. Single frozen E1 survey act."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.ce.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  BELT footer reserves rights to the Assembly. Bulk access and reuse of attached
+  texts remain unresolved.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:ce_estadual:lei:2024-12-20;19136
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"

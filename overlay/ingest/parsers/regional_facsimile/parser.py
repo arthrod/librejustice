@@ -1,0 +1,116 @@
+"""Replay only the individual acts identified by the frozen E1 PDF survey."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+
+from overlay.ingest.core.runner import InventoryResult, MANIFESTS_DIR
+from overlay.ingest.core.state_adapter import StateCapture
+from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, start_article
+
+
+def verified_body(content, profile):
+    # Keep form feeds: RS is a complete gazette and several acts cross pages.
+    output = subprocess.run(
+        ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
+        input=content, capture_output=True, check=True, timeout=60,
+    ).stdout.decode("utf-8")
+    pages = output.split("\f")
+    if pages.pop() != "" or len(pages) != profile["pages"]:
+        raise ValueError("Incomplete PDF page extraction")
+    selected = pages[profile["page_start"] - 1:profile["page_end"]]
+    lines = [" ".join(line.split()) for page in selected for line in page.splitlines()]
+    if lines.count(profile["heading"]) != 1:
+        raise ValueError("Expected unique official act heading")
+    first = lines.index(profile["heading"])
+    end = lines.index(profile["last_line"], first) + 1
+    body = [line for line in lines[first:end] if line and line not in profile["skip_lines"]]
+    text = "\n".join(body)
+    if sha256(text.encode()).hexdigest() != profile["body_sha256"]:
+        raise ValueError("Extracted statutory text differs from verified transcription")
+
+    articles = []
+    for line in body:
+        number = ALESP.match_article_start(line)
+        if number is not None:
+            articles.append(start_article(number, line, []))
+        elif articles:
+            append_paragraph(articles[-1], line)
+    expected = [str(n) for n in range(1, profile["article_count"] + 1)]
+    if [article["number"] for article in articles] != expected:
+        raise ValueError("Official article boundaries differ from frozen evidence")
+    return text, articles
+
+
+class StateAdapter:
+    def __init__(self, raw_input, manifest):
+        self.raw_input = raw_input
+        self.manifest = manifest
+        uf = manifest["source_id"].removesuffix("_estadual")
+        profiles = json.loads(Path(__file__).with_name("evidence.json").read_bytes())
+        self.profile = profiles[uf.upper()]
+        survey = json.loads((MANIFESTS_DIR / "state-sources.json").read_bytes())
+        row, = [row for row in survey if row["uf"] == uf.upper()]
+        self.sample = row["sample"]
+        profile = self.profile
+        self.identifier = f"urn:jl:{uf}_estadual:lei:{profile['date']};{profile['number']}"
+        if (manifest["source_id"] != f"{uf}_estadual"
+                or manifest["jurisdiction"] != f"br.{uf}.estadual"
+                or manifest["core_set"] != [self.identifier]
+                or manifest["url"] != "fixture://" + self.sample["path"]
+                or manifest["text_source"] != self.sample["url"]
+                or self.sample.get("law_date", profile["date"]) != profile["date"]):
+            raise ValueError("Manifest identity differs from the frozen state sample")
+
+    def inventory(self):
+        return InventoryResult(1, [self.sample])
+
+    def fetch(self, act):
+        raw = self.raw_input
+        content = raw if isinstance(raw, bytes) else Path(raw).read_bytes()
+        return StateCapture(act, act["url"], content, act["fetched_at"])
+
+    def status(self, act):
+        # Neither original publication nor a commencement clause verifies current force.
+        return "unknown"
+
+    def parse(self, capture):
+        sample, profile = self.sample, self.profile
+        if (capture.act != sample or capture.url != sample["url"]
+                or capture.fetched_at != sample["fetched_at"] or capture.sha256 != sample["sha256"]):
+            raise ValueError("PDF capture differs from the frozen official sample")
+        text, articles = verified_body(capture.content, profile)
+        reason = profile.get("metadata_only_reason")
+        doc = {
+            "id": self.identifier, "source_id": self.manifest["source_id"],
+            "jurisdiction": self.manifest["jurisdiction"], "doc_type": "lei",
+            "number": profile["number"], "date": profile["date"], "title": sample["title"],
+            "text": "" if reason else text, "articles": [] if reason else articles,
+            "availability": "metadata_only" if reason else "full_text",
+            "consolidated": False, "status": self.status(sample),
+            "licence": self.manifest["licence_note"], "source_url": capture.url,
+            "fetched_at": capture.fetched_at, "schema_version": self.manifest["schema_version"],
+            "capture": {"sha256": sample["sha256"], "media_type": "application/pdf",
+                        "role": "original_text", "retrieved_at": capture.fetched_at},
+            "facsimile": {"source_url": capture.url, "capture_path": sample["path"],
+                          "pages": profile["pages"], "article_page_start": profile["page_start"],
+                          "article_page_end": profile["page_end"], "identity_method": "official_pdf_heading"},
+            "record_url": sample["record_url"],
+        }
+        if publication := sample.get("publication_date") or sample.get("published_on"):
+            doc["publication_date"] = publication
+        if reason:
+            doc["metadata_only_reason"] = reason
+        return doc
+
+
+def parse_inventory(raw_input, manifest):
+    adapter = StateAdapter(raw_input, manifest)
+    inventory = adapter.inventory()
+    return InventoryResult(inventory.inventory_count, [
+        adapter.parse(adapter.fetch(act)) for act in inventory.documents
+    ])
+
+
+def parse(raw_input, manifest):
+    return parse_inventory(raw_input, manifest).documents
