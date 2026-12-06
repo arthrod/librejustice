@@ -594,3 +594,17 @@ def test_single_article_amends_the_medical_residency_rule():
     assert "§ 2º" in target["text"]
     assert "Nova redação" not in target["text"]
     assert target["editorial_notes"] == ["Nova redação dada pelo artigo único da Lei 326/80"]
+
+
+def test_tax_amendment_review_and_rubber_program_credit():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    laws = {doc["number"]: doc for doc in docs}
+    assert laws["288"]["metadata_only_reason"] == "tax_amendment_target_requires_review"
+    assert not laws["288"]["articles"]
+    appropriations, funding, commencement = laws["327"]["articles"]
+    for amount in ("1.916.240,00", "600.000,00", "1.226.240,00", "90.000,00"):
+        assert amount in appropriations["text"]
+    assert "Convênio nº 03/80" in funding["text"]
+    assert "data de sua publicação" in commencement["text"]

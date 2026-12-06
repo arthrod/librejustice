@@ -270,6 +270,9 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 288, article 2: the price-base provision between items II and IV
+    # has no distinct amended article identified in the captured text.
+    "3061d09ce2d459fe51adf7b2323a127adbbaa10c95fe6bb0c71ccb64187727da": "tax_amendment_target_requires_review",
     # Law 320 combines the original IPALERJ rules, later replacements, and editorial notes.
     "e22b382381b9e11b06bf883699a1c51a961852ec43b885aed80413937aea6a9c": "pension_amendment_versions_require_review",
     # Law 285 interleaves superseded and replacement pension provisions.
