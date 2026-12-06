@@ -709,6 +709,7 @@ OLDER_PERSON_DAY_682 = "81b31023ee4ecb717ab20b849c81a45a6c7a9abcec8d04e36b3f0983
 PAYROLL_LEVELING_680 = "f04560468cf7103477ab21d7a4f9429793c466b3590b1053bc19375fb296e536"
 
 SIGNED_DATES = {
+    "88c3376ab556107f3e62480b4b469a88b596f68e5564a80f7c7f2723c975f082": "1983-12-21",
     PAYROLL_LEVELING_680: "1983-11-08",
     "bb665fb90811911de400d468dbce586dd611bd0facfb2a49245a9e5748ae1ec6": "1983-07-21",
     "9c28bbc7fbe86a5f37a39e47cc749baa9608020e820c964cb3b564608e74a6af": "1983-05-23",
@@ -1278,6 +1279,11 @@ def parse(raw_input, manifest):
     if digest == "ad58bc2b401151c307247ab38ab2dfa8f1ae7fa91d48f93ed2015895d671f47f":
         doc["publisher_edition_note"] = (
             "O art. 1º fixa 450 segundos-tenentes. As lotações impressas no art. 2º somam 449."
+        )
+    if digest == "88c3376ab556107f3e62480b4b469a88b596f68e5564a80f7c7f2723c975f082":
+        doc["publisher_edition_note"] = (
+            "A captura contém os artigos da lei. O Plano de Desenvolvimento Econômico e Social "
+            "de 1984 a 1987, referido no art. 1º, não consta da edição."
         )
     label = doc["status"]
     doc["status"] = verified(label)
