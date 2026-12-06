@@ -342,7 +342,8 @@ mod tests {
             .header("content-type", "application/json")
             .body(Body::from(
                 serde_json::json!({
-                    "question": "Devo processar meu vizinho hoje?", "as_of": "2024-02-29"
+                    "question": "Devo processar meu vizinho hoje?", "as_of": "2024-02-29",
+                    "jurisdiction": "br.rj.estadual"
                 })
                 .to_string(),
             ))
