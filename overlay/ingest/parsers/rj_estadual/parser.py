@@ -43,7 +43,9 @@ FIRE_BRIGADE_558 = "81417e11c8ebb280aa4fc6b9d530a4882f1e6c8b9e10b4fb219c5f6ef4dd
 BUDGET_REVISIONS_559 = "03533aaba8b7cf05f8f0d7128966483dc49e8b2c1f59d455729e14dab47f2624"
 IPALERJ_BENEFITS_491 = "bb030874fac9adfcecca32d257079e13645cf892858067f1ebb4370814bfb540"
 MUNICIPAL_SEATS_541 = "f7545fdeab863832632262c6ef54c347d08117da51c28c48ac63f98fbe59783b"
+ADMIN_APPEALS_598 = "6538588683f63d4dd19b7503e0bca84032e79203195bd21e782877c765230acf"
 AMENDMENT_SEQUENCES = {
+    ADMIN_APPEALS_598: [1, 2, 3, 4, 5, 8, 15, 16, 17, 2, 3],
     # Law 585 quotes three articles of the judicial code in regular weight.
     "bb2b6f62e20ea0011b1bea0e80317c49cc8d838dec2141cdcb729e305f064087": [1, 3, 29, 115, 2],
     # Law 570 quotes Article 166 to replace its third paragraph.
@@ -352,7 +354,7 @@ def extract(body):
     if digest in {
         LAND_DISCRIMINATION_508, MILITARY_STAFFING_544, PENSION_REVIEW_579,
         HAZARD_PAY_581, SPECIAL_PENSION_588, FULL_TIME_589, TRAFFIC_FINES_591, DRIVER_PAY_593,
-        PUBLIC_SERVICE_RETURN_595,
+        PUBLIC_SERVICE_RETURN_595, ADMIN_APPEALS_598,
     }:
         paragraph_tags += "|p"
     parts = re.split(rf"(</ul\s*>|<(?:{paragraph_tags})\b[^>]*>)", content, flags=re.I)
@@ -953,6 +955,11 @@ def parse(raw_input, manifest):
             doc.update(publication_clause(doc["articles"], publication))
     if digest == SPECIAL_PENSION_588:
         doc.update(commencement_date="1982-10-22", retroactive_effects_from="1975-07-17")
+    if digest == ADMIN_APPEALS_598:
+        doc["publisher_edition_note"] = (
+            "O art. 3º imprime «Esta Lei entrará em vigor. 1º de janeiro de 1983», "
+            "com ponto entre a fórmula de vigência e a data."
+        )
     label = doc["status"]
     doc["status"] = verified(label)
     if label:
