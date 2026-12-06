@@ -105,7 +105,7 @@ def extract(body):
     publisher_status = situation[1].strip() if situation else None
     # The dateline precedes the governor's signature after the last provision.
     dateline = (r'(?:(?:<div\b[^>]*>|<b>|<font\b[^>]*>)\s*)+'
-                r'(?:Rio\s+de\s+Janeiro,\s*(?:em\s+)?\d|Assembl[eé]ia Legi{1,2}slativa do Estado do Rio de Janeiro,?\s+(?:em\s+)?\d)')
+                r'(?:Rio\s+de\s+Janeiro,\s*(?:(?:em|de)\s+)?\d|Assembl[eé]ia Legi{1,2}slativa do Estado do Rio de Janeiro,?\s+(?:em\s+)?\d)')
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
@@ -235,6 +235,8 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 278 incorporates the three-year allocation schedules in article 2.
+    "1f3aa71103628729d2876dff32e06a20e2875ea5aac4058fe0afede39439ce99": "missing_investment_budget_annexes",
     # Law 289 article 2 incorporates Table II. The archived text ends at the signature.
     "2dbf43624e16dfbe59bf5c5009d212dfcafe5cdf68b29100c13a65892a74344f": "missing_table_ii",
     # Article 1 of Law 269 refers to its own staffing annex as well as Decree-Law 416.

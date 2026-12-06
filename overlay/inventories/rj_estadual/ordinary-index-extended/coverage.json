@@ -21,9 +21,10 @@
     "missing_career_positions_annex": 1,
     "missing_commissioned_post_allocation_annex": 1,
     "missing_detailed_budget_annexes": 4,
+    "missing_investment_budget_annexes": 1,
     "missing_pay_tables_i_and_ii": 1,
     "missing_table_ii": 1,
-    "no_verified_original_in_import": 4100
+    "no_verified_original_in_import": 4099
   },
   "next_publisher_offset": 4383,
   "statuses": {
