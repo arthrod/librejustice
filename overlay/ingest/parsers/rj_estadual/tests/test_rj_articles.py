@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8513
-    assert report["inventory_count"] == 8512
+    assert report["inventory"]["catalogue_records"] == 8527
+    assert report["inventory_count"] == 8526
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -219,6 +219,10 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert [a["number"] for a in fines["articles"]] == list("123456")
     assert fines["publication_date"] == fines["commencement_date"] == "1982-10-28"
     assert "30 de setembro de 1982" in fines["articles"][1]["text"]
+    driver_pay, = [d for d in docs if d["number"] == "593" and d["date"] == "1982-11-03"]
+    assert [a["number"] for a in driver_pay["articles"]] == ["1", "2", "3"]
+    assert driver_pay["publication_date"] == "1982-11-03"
+    assert driver_pay["commencement_date"] == "1983-01-01"
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
