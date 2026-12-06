@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from overlay.ingest.parsers.sapl.ac_queue import draw
 
 
-def build(archive, output):
+def build(archive, output, candidate=None):
     _, binding = draw("ac")
     report = json.loads((archive / "progress.json").read_bytes())
     if any(report[key] != value for key, value in binding.items()):
@@ -24,11 +24,26 @@ def build(archive, output):
     with TemporaryDirectory(dir=output.parent) as scratch:
         stage = Path(scratch) / "packet"
         stage.mkdir()
-        write_packet(archive, stage, report, binding)
+        write_packet(archive, stage, report, binding, candidate)
         stage.rename(output)
 
 
-def write_packet(archive, output, report, binding):
+def write_packet(archive, output, report, binding, candidate=None):
+    documents = {}
+    if candidate is not None:
+        data = candidate.read_bytes()
+        sample = set(binding["ids"])
+        for line in data.splitlines():
+            doc = json.loads(line)
+            uid = doc["publisher_record"]["id"]
+            if uid in sample:
+                if uid in documents or doc["id"] != f"urn:jl:ac_estadual:sapl:{uid}":
+                    raise ValueError(f"invalid candidate identity for SAPL {uid}")
+                documents[uid] = doc
+        if documents.keys() != sample:
+            raise ValueError("candidate lacks sampled Acre records")
+        (output / "corpus.sha256").write_text(hashlib.sha256(data).hexdigest() + "\n")
+
     originals = output / "originais"
     originals.mkdir()
     sections = []
@@ -46,9 +61,23 @@ def write_packet(archive, output, report, binding):
         (originals / name).write_bytes(body)
         title = html.escape(row["title"])
         availability = {"full_text": "texto integral", "metadata_only": "somente metadados"}[row["bucket"]]
+        comparison = ""
+        if candidate is not None:
+            doc = documents[uid]
+            if doc["record_url"] != row["record_url"] or doc["inventory_page"]["sha256"] != row["page_sha256"]:
+                raise ValueError(f"candidate catalogue provenance differs for SAPL {uid}")
+            if doc["availability"] == "full_text":
+                if doc["capture"]["sha256"] != digest or not doc["text"].strip():
+                    raise ValueError(f"candidate original differs for SAPL {uid}")
+                comparison = (f'<details><summary>Texto integral no corpus</summary>'
+                              f'<pre>{html.escape(doc["text"])}</pre></details>')
+            elif doc["availability"] == "metadata_only":
+                comparison = "<p>O corpus contém somente os metadados deste ato.</p>"
+            else:
+                raise ValueError(f"unexpected candidate availability for SAPL {uid}")
         sections.append(f'<li><strong>{title}</strong><p>Extração: {availability}. '
                         f'<a href="originais/{name}">Original capturado</a> · '
-                        f'<a href="{html.escape(row["record_url"], quote=True)}">Registro SAPL {uid}</a></p></li>')
+                        f'<a href="{html.escape(row["record_url"], quote=True)}">Registro SAPL {uid}</a></p>{comparison}</li>')
 
     (output / "sorteio.json").write_text(json.dumps(binding, indent=2) + "\n")
     (output / "caderno.html").write_text(
@@ -69,5 +98,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--candidate", type=Path, help="normalized Acre JSONL store")
     args = parser.parse_args()
-    build(args.archive, args.output)
+    build(args.archive, args.output, args.candidate)
