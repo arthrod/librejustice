@@ -100,7 +100,7 @@ def extract(body):
     article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
-    if hashlib.sha256(body).hexdigest() in {MISSING_CAREER_ANNEX_CAPTURE, MISSING_ARTICLE_8_CAPTURE, MISSING_PAY_SCHEDULES}:
+    if hashlib.sha256(body).hexdigest() in INCOMPLETE_EDITION_REASONS:
         return title, identity[1], date.isoformat(), [], publisher_status, ""
     if ((identity[1], identity[2]) == ("176", "1977")
             and re.search(r"discriminação dos anexos.*?desdobramento sintético", plain(article_section[0]), re.I)
@@ -217,6 +217,15 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 # Articles 11 and 39 of Law 58/1976 refer to a staffing table absent from the capture.
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
+INCOMPLETE_EDITION_REASONS = {
+    MISSING_ARTICLE_8_CAPTURE: "article_8_absent_from_publisher_edition",
+    MISSING_PAY_SCHEDULES: "missing_pay_tables_i_and_ii",
+    MISSING_CAREER_ANNEX_CAPTURE: "missing_career_positions_annex",
+    # Law 256 includes all three annexes, but several pay and transfer tables
+    # have unequal cell line counts, and article 1 mixes superseded and amended text.
+    "21188444d5e104e3769ad760145f37cbb6458ee22c0732ea63240e611688b7d3": "amended_text_and_annex_tables_require_review",
+}
+
 # The captured budget summaries end at the signatures, before the detailed annexes.
 INCOMPLETE_BUDGET_CAPTURES = {
     "d5c4525826d748775be2e7dfe789ca876580fef95f5674d852fb1f80b57fd49d",
@@ -228,12 +237,7 @@ INCOMPLETE_BUDGET_CAPTURES = {
 def parse(raw_input, manifest):
     digest = manifest["index_count_query"]["capture"]["sha256"]
     reason = "missing_detailed_budget_annexes" if digest in INCOMPLETE_BUDGET_CAPTURES else None
-    if digest == MISSING_CAREER_ANNEX_CAPTURE:
-        reason = "missing_career_positions_annex"
-    if digest == MISSING_PAY_SCHEDULES:
-        reason = "missing_pay_tables_i_and_ii"
-    if digest == MISSING_ARTICLE_8_CAPTURE:
-        reason = "article_8_absent_from_publisher_edition"
+    reason = INCOMPLETE_EDITION_REASONS.get(digest, reason)
     doc, = parse_capture(raw_input, manifest, "alerjln1.alerj.rj.gov.br", "rio.de.janeiro", extract,
                          metadata_only_reason=reason)
     if digest == "f097ab1225382794aa27316d5f369f3d4934fab890088f5360e194594de4b582":

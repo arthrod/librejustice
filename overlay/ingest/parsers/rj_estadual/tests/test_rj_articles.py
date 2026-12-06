@@ -379,3 +379,13 @@ def test_law_255_requires_both_pay_tables_named_by_article_three():
     law, = [doc for doc in docs if doc["number"] == "255"]
     assert law["availability"] == "metadata_only" and law["articles"] == []
     assert law["metadata_only_reason"] == "missing_pay_tables_i_and_ii"
+
+
+def test_law_256_retains_the_amended_edition_for_table_review():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law, = [doc for doc in docs if doc["number"] == "256"]
+    assert law["availability"] == "metadata_only" and law["articles"] == []
+    assert law["metadata_only_reason"] == "amended_text_and_annex_tables_require_review"
+    assert law["capture"]["role"] == "act_record"
