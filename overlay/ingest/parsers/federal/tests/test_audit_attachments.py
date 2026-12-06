@@ -1,0 +1,96 @@
+from unittest import TestCase
+
+from overlay.ingest.parsers.federal.audit_attachments import audit_attachments
+
+
+class AttachmentAuditTest(TestCase):
+    def audit(self, source, text=""):
+        return audit_attachments(source.encode(), {"text": text, "articles": []},
+                                 source_url="https://legis.senado.leg.br/norma/1/publicacao/2")
+
+    def test_missing_inline_annex_tail(self):
+        source = "<p>Art. 1º Conforme o anexo I.</p><p>ANEXO I</p><p>Limite 40.</p><p>Total 50.</p>"
+        result = self.audit(source, "Art. 1º Conforme o anexo I. ANEXO I Limite 40.")
+        self.assertEqual(result["status"], "defect")
+        self.assertIn("Total 50.", str(result["defects"]))
+
+    def test_keeps_each_image_link_and_absent_second_annex(self):
+        source = ('<p>Conforme os anexos I e II.</p><p>ANEXO I</p><p>Limite 40.</p>'
+                  '<a href="scan.pdf">Original</a><img src="figura.png">'
+                  '<object data="form.tif"></object><p>&lt;&lt;Anexo II&gt;</p>')
+        result = self.audit(source, "ANEXO I Limite 40.")
+        self.assertEqual(result["status"], "unreviewable")
+        for text in ["scan.pdf", "figura.png", "form.tif", "Anexo II"]:
+            self.assertIn(text, str(result["references"]))
+
+    def test_multiple_references_with_only_one_heading(self):
+        result = self.audit("<p>Aplicam-se os Anexos I e II.</p><p>ANEXO I</p><p>Cota 5.</p>",
+                            "Aplicam-se os Anexos I e II. ANEXO I Cota 5.")
+        self.assertEqual(result["status"], "unreviewable")
+
+    def test_intact_inline_annex(self):
+        result = self.audit("<p>Vide Anexo I.</p><p>ANEXO I</p><p>Limite 40.</p>",
+                            "Vide Anexo I. ANEXO I Limite 40.")
+        self.assertEqual(result["status"], "reviewed")
+
+    def test_decorative_wrapper_does_not_add_references(self):
+        source = '<html><body><img src="logo.png"><html><body><p>Art. 1º.</p></body></html></body></html>'
+        self.assertEqual(self.audit(source)["references"], [])
+
+    def test_own_numbered_annex_absent_at_signature(self):
+        src = ("<p>Art. 1º Aplicam-se os Anexos I e II deste decreto.</p>"
+               "<p>Brasília, 2 de maio de 1988; 100º da República.</p><p>Ministro</p>")
+        self.assertEqual(self.audit(src)["status"], "defect")
+
+    def test_table_slot_followed_by_certification(self):
+        src = ("<p>ANEXO II</p><p>TABELAS.</p>"
+               "<p>A Secretaria-Geral da Associação será depositária deste Protocolo.</p>")
+        result = self.audit(src, "A Secretaria-Geral da Associação será depositária deste Protocolo.")
+        self.assertEqual(result["status"], "defect")
+
+    def test_external_annex_is_recorded(self):
+        src = "<p>Aplicam-se os valores do Anexo II da Lei nº 7.624, de 1987.</p>"
+        result = self.audit(src)
+        self.assertEqual(result["status"], "reviewed")
+        self.assertEqual(result["references"][0]["kind"], "external_reference")
+
+    def test_repeated_inline_cell_requires_second_occurrence(self):
+        src = "<p>ANEXO I</p><table><tr><td>Linha</td><td>100</td><td>100</td></tr></table>"
+        self.assertEqual(self.audit(src, "ANEXO I Linha 100")["status"], "defect")
+
+    def test_one_numbered_annex_does_not_discharge_other_terms(self):
+        for other in ["o anexo técnico", "os anexos complementares", "a tabela"]:
+            with self.subTest(other=other):
+                sentence = f"O Anexo I e {other} integram esta Lei."
+                source = f"<p>{sentence}</p><p>ANEXO I</p><p>Limite 40.</p>"
+                result = self.audit(source, f"{sentence} ANEXO I Limite 40.")
+                self.assertEqual(result["status"], "unreviewable")
+
+    def test_accompanying_instrument_requires_printed_material(self):
+        opening = ("<p>Art. 1º Seus estatutos, que acompanham este Decreto, terão validade.</p>"
+                   "<p>Brasília, 2 de maio de 1988; 100º da República.</p><p>Ministro</p>")
+        self.assertEqual(self.audit(opening)["status"], "defect")
+        complete = opening + "<p>ESTATUTOS DA ASSOCIAÇÃO</p><p>Art. 1º A associação terá sede no Brasil.</p>"
+        result = self.audit(complete, "ESTATUTOS DA ASSOCIAÇÃO Art. 1º A associação terá sede no Brasil.")
+        self.assertEqual(result["status"], "reviewed")
+
+    def test_alternative_reference_words_are_recorded(self):
+        for label in ["desenho", "planilha", "leiaute", "documento em apenso", "parte integrante"]:
+            with self.subTest(label=label):
+                result = self.audit(f"<p>O {label} contém a especificação.</p>")
+                self.assertEqual(result["status"], "unreviewable")
+
+    def test_protocol_named_in_decree_and_retained_after_signatures(self):
+        body = "<p>Art. 1º O Protocolo apenso por cópia ao presente decreto vigorará.</p>"
+        signed = body + "<p>Brasília, 2 de maio de 1988; 100º da República.</p><p>Ministro</p>"
+        self.assertEqual(self.audit(signed)["status"], "defect")
+        src = signed + "<p>Quarto Protocolo Adicional</p><p>Normas de importação.</p>"
+        self.assertEqual(self.audit(src, "Quarto Protocolo Adicional Normas de importação.")["status"], "reviewed")
+        self.assertNotEqual(self.audit(src, "Quarto Protocolo Adicional")["status"], "reviewed")
+
+    def test_regulation_issued_with_decree(self):
+        decree = ("<p>Art. 1º Fica aprovado o Regulamento que com este baixa.</p>"
+                  "<p>Brasília, 2 de maio de 1988; 100º da República.</p><p>Ministro</p>")
+        self.assertEqual(self.audit(decree)["status"], "defect")
+        complete = decree + "<p>REGULAMENTO</p><p>Art. 1º Regras gerais.</p>"
+        self.assertEqual(self.audit(complete, "REGULAMENTO Art. 1º Regras gerais.")["status"], "reviewed")

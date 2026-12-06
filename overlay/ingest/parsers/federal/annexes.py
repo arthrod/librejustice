@@ -72,8 +72,46 @@ def official(url):
     return parts.scheme == "https" and host.endswith((".gov.br", ".leg.br", ".jus.br", ".mp.br"))
 
 
-def text_gaps(text):
+def _empty_printed_tables(text):
+    # A schedule marker followed immediately by the next annex or by the
+    # treaty's depositary clause has no cells. A terminal marker already has
+    # its own resolvable heading_without_content label below.
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
     gaps = []
+    occurrence = 0
+    for heading, following in zip(lines, lines[1:]):
+        if not re.fullmatch(r"TABELAS?\.?", heading, re.I):
+            continue
+        occurrence += 1
+        if (re.fullmatch(r"ANEXO\s+(?:[IVXLCDM]+|\d+)\.?", following, re.I)
+                or re.match(r"A Secretaria[- ]Geral da Associação será depositária\b", following, re.I)):
+            gaps.append({"reason": "empty_printed_table", "label": heading, "occurrence": occurrence})
+    return gaps
+
+
+def _missing_accompanying_document(split):
+    if len(split) != 2:
+        return []
+    act, closing = split
+    references = re.findall(
+        r"\b(?:estatutos?,?\s+que\s+acompanham?\s+este\s+decreto"
+        r"|apens[oa]\s+por\s+cópia\s+ao\s+presente\s+decreto|que\s+com\s+este\s+baixam?)\b",
+        act, re.I,
+    )
+    if not references:
+        return []
+    # Only conclude omission at a bare decree closing. Appended statutes and
+    # treaty protocols can have translated titles, so do not require one title.
+    lines = [line.strip() for line in closing.splitlines() if line.strip()]
+    signature = r"[A-ZÀ-Ý][A-Za-zÀ-ÿ'-]+(?: (?:d[aeo]s? |e )?[A-ZÀ-Ý][A-Za-zÀ-ÿ'-]+){1,8}"
+    if (not 1 <= len(lines) <= 4 or not lines[0].isupper()
+            or any(not re.fullmatch(signature, line) for line in lines)):
+        return []
+    return [{"reason": "accompanying_document_absent", "label": label} for label in sorted(set(references))]
+
+
+def text_gaps(text):
+    gaps = _empty_printed_tables(text)
     for match in sorted(set(re.findall(r"<<[^<>\n]{1,160}>>", text))):
         gaps.append({"reason": "publisher_placeholder", "label": match})
     last = text.rstrip().split("\n")[-1].strip()
@@ -82,10 +120,12 @@ def text_gaps(text):
     # An act may name its own annexes in an article yet stop at the signatures.
     # Count a printed heading or body after signature as evidence to inspect.
     split = re.split(r"(?im)^Brasília,?\s+[^\n]{1,150}(?:República|Republica)\.", text)
+    gaps.extend(_missing_accompanying_document(split))
     if (len(split) > 1 and len([line for line in split[-1].splitlines() if line.strip()]) <= 4
             and not re.search(r"(?im)^\s*ANEX[OA]\b", split[-1])):
         matches = re.findall(
             r"\b(?:anexo\s+[IVXLCDM]+\s+(?:a este|deste)\s+decreto"
+            r"|anexos\s+[IVXLCDM]+(?:\s*(?:,|\be\b)\s*[IVXLCDM]+)+\s+(?:a este|deste)\s+decreto\b"
             r"|(?:conforme indicado no|segundo especificado no|de acordo com a distribuição do"
             r"|programas de trabalho constantes do)\s+anexo\s+[IVXLCDM]+\b"
             r"(?!\s+(?:[àa]\s+|d[oa]\s+)(?:lei|decreto|regulamento))"
