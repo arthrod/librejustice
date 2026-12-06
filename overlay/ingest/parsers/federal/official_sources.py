@@ -7,7 +7,6 @@ import os
 import re
 import tempfile
 import time
-import unicodedata
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -21,6 +20,10 @@ from overlay.ingest.parsers.federal.legalize_br import (
     LEXML_URN_RE,
     now_iso_utc,
     resolve_cache_dir,
+)
+
+from overlay.ingest.parsers.statutory_articles import (
+    FEDERAL, append_paragraph, classify_heading, start_article, strip_accents_upper,
 )
 
 SENADO_URN_URL = "https://legis.senado.leg.br/dadosabertos/legislacao/urn?urn={urn}"
@@ -48,18 +51,6 @@ _MONTHS_PT: dict[str, int] = {
     "dezembro": 12,
 }
 
-_ART_START_RE = re.compile(
-    r"^(?i:art(?:igo)?)\.?\s*"
-    r"(?P<num>(?:[lL](?=\d)|\d)(?:\d{0,2}(?:\.\d{3})+|\d*))"
-    r"(?P<ord>[ºo°])?"
-    r"(?P<suffix>(?:-[A-Za-z]+)*)"
-    r"(?P<rest>.*)$"
-)
-_HEADING_RE = re.compile(
-    r"^(LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|PARTE|PRE[ÂA]MBULO|"
-    r"DISPOSI[ÇC][ÕO]ES\s+(?:GERAIS|FINAIS|TRANSIT[ÓO]RIAS|PRELIMINARES)|ATO\s+DAS\s+DISPOSI[ÇC][ÕO]ES)\b",
-    re.IGNORECASE,
-)
 _BLOCK_TAGS = frozenset({"p", "div", "dir", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr"})
 _SKIP_TAGS = frozenset({"head", "script", "style", "noscript", "strike", "del", "s", "nav", "header", "footer"})
 
@@ -127,70 +118,6 @@ class _ParagraphHTMLParser(HTMLParser):
         return self.paragraphs
 
 
-def _strip_accents_upper(text: str) -> str:
-    nfkd = unicodedata.normalize("NFKD", text)
-    return "".join(ch for ch in nfkd if not unicodedata.combining(ch)).upper()
-
-
-def _match_article_start(para: str, *, allow_quoted: bool = False) -> str | None:
-    """Return normalized article number if paragraph starts an article, else None."""
-    candidate = para.lstrip()
-    if allow_quoted and candidate.startswith(('"', "“")):
-        candidate = candidate.lstrip('"“').lstrip()
-
-    m = _ART_START_RE.match(candidate)
-    if not m:
-        return None
-
-    ord_mark = m.group("ord")
-    rest = m.group("rest") or ""
-
-    if rest.startswith("."):
-        if re.match(r"^\.\d", rest):
-            return None
-    elif rest == "" or rest[0].isspace():
-        after = rest.lstrip()
-        if after:
-            after_no_dash = re.sub(r"^[-–—]\s*", "", after)
-            if after_no_dash and not (
-                after_no_dash[0].isupper() or after_no_dash[0] in '(["“'
-            ):
-                return None
-        elif not ord_mark:
-            return None
-    else:
-        return None
-
-    raw_num = m.group("num").replace(".", "")
-    if raw_num.startswith(("l", "L")):
-        raw_num = "1" + raw_num[1:]
-    suffix = (m.group("suffix") or "").upper()
-    return f"{raw_num}{suffix}"
-
-
-def _classify_heading(para: str) -> tuple[int, str] | None:
-    if len(para) > 220 or not _HEADING_RE.match(para):
-        return None
-    upper = _strip_accents_upper(para)
-    if upper.startswith("PREAMBULO"):
-        return (0, "PREAMBULO")
-    if upper.startswith("ATO DAS DISPOSICOES"):
-        return (0, "ATO_DAS_DISPOSICOES")
-    if upper.startswith("PARTE"):
-        return (1, "PARTE")
-    if upper.startswith("LIVRO"):
-        return (1, "LIVRO")
-    if upper.startswith("TITULO"):
-        return (2, "TITULO")
-    if upper.startswith("CAPITULO"):
-        return (3, "CAPITULO")
-    if upper.startswith("SECAO"):
-        return (4, "SECAO")
-    if upper.startswith("SUBSECAO"):
-        return (5, "SUBSECAO")
-    return (6, "DISPOSICOES")
-
-
 def _extract_articles_from_paragraphs(
     paragraphs: list[str],
     *,
@@ -203,40 +130,18 @@ def _extract_articles_from_paragraphs(
     seen_first_article = False
 
     for para in paragraphs:
-        art_num = _match_article_start(para, allow_quoted=allow_quoted)
+        art_num = FEDERAL.match_article_start(para, allow_quoted=allow_quoted)
         if art_num is not None:
             seen_first_article = True
             if current_art is not None:
                 articles.append(current_art)
-            current_art = {
-                "number": art_num,
-                "text": para,
-                "history": "unavailable",
-            }
-            if heading_stack:
-                current_art["title_path"] = " > ".join(t for _, _, t in heading_stack)
+            current_art = start_article(art_num, para, heading_stack)
             body_paragraphs.append(para)
             continue
 
-        heading_info = _classify_heading(para)
+        heading_info = classify_heading(para)
         if heading_info is not None:
-            rank, kind = heading_info
-            if rank >= 1:
-                heading_stack = [item for item in heading_stack if item[1] != "PREAMBULO"]
-            if kind in {"PARTE", "LIVRO"}:
-                existing_idx = next(
-                    (idx for idx, (_, existing_kind, _) in enumerate(heading_stack) if existing_kind == kind),
-                    None,
-                )
-                if existing_idx is not None:
-                    del heading_stack[existing_idx:]
-                else:
-                    while heading_stack and heading_stack[-1][0] > rank:
-                        heading_stack.pop()
-            else:
-                while heading_stack and heading_stack[-1][0] >= rank:
-                    heading_stack.pop()
-            heading_stack.append((rank, kind, para))
+            FEDERAL.push_heading(heading_stack, para, heading_info)
             if seen_first_article:
                 body_paragraphs.append(para)
             continue
@@ -244,7 +149,7 @@ def _extract_articles_from_paragraphs(
         if current_art is not None:
             if _looks_like_portal_chrome(para):
                 continue
-            current_art["text"] = f"{current_art['text']}\n{para}"
+            append_paragraph(current_art, para)
             body_paragraphs.append(para)
         elif seen_first_article:
             body_paragraphs.append(para)
@@ -370,7 +275,7 @@ def fetch_senado_urn_xml(urn: str, cache_dir: Path | None = None) -> bytes:
 def corrected_discovery_identity(record: dict[str, Any], xml: bytes) -> str | None:
     """Match an archive entry against the Senate's descriptions independently of its date."""
     def words(text: str) -> set[str]:
-        text = re.sub(r"\bART\.?(?=\s|$)", "ARTIGO", _strip_accents_upper(text))
+        text = re.sub(r"\bART\.?(?=\s|$)", "ARTIGO", strip_accents_upper(text))
         text = re.sub(r"\bN[Oº°]\.?\s+(?=\d)", "", text)
         text = re.sub(r"(?<=\d)[Oº°]\b", "", text)
         return set(re.findall(r"[A-Z0-9]+", text))
@@ -741,7 +646,7 @@ def parse_camara_html_document(
 
     m_hdr = _CAMARA_HEADER_RE.search(head_plain)
     if m_hdr:
-        kind_norm = re.sub(r"\s+", " ", _strip_accents_upper(m_hdr.group(1))).lower()
+        kind_norm = re.sub(r"\s+", " ", strip_accents_upper(m_hdr.group(1))).lower()
         doc_type = _HEADER_KIND_TO_DOC_TYPE.get(kind_norm, "lei")
         number = m_hdr.group(2).replace(".", "").strip() or "0"
         parsed_dt = _parse_pt_date_parts(m_hdr.group(3), m_hdr.group(4), m_hdr.group(5))
