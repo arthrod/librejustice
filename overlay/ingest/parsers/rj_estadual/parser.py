@@ -271,6 +271,9 @@ MISSING_ARTICLE_8_CAPTURE = "8ca70dc33df4cd146c88b8256df0c7420ab577dafd659b295d8
 MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3dc8d955f561a73cc"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Article 1 of Law 276 approves programs, projects and activities for
+    # 1980–83. The captured edition contains only the three approving articles.
+    "4649967476fabd5a5e1c743f8af8aca808da74bec4900539e1c41b8831c014ce": "approved_development_plan_not_in_capture",
     # Law 330 combines its original 40% annex with later compensation rules
     # and both versions of article 3 governing continued payment during leave.
     "66a7228d1a69f065e99ad9b35b9278b02b6f360f070d3d95945cff115ac87021": "police_gratuity_versions_require_review",
