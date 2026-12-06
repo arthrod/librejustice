@@ -30,5 +30,16 @@
     "heading": "LEI N. º 15, DE 19 DE JUNHO DE 1963",
     "signature": "PALÁCIO DO GOVERNO DO ESTADO DO AMAZONAS, em Manaus,19 de junho de 1963",
     "articles": 2
+  },
+  "3637": {
+    "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/1965/3/9907",
+    "sha256": "a8d5aaad675b106e64a7330309430527ef4e65869101f01f8c951f1fa9700e0d",
+    "fetched_at": "2026-12-06T08:57:54.367844+00:00",
+    "number": "182",
+    "date": "1965-03-27",
+    "heading": "LEI N. º 182, DE 27 DE MARÇO DE 1965",
+    "signature": "PALÁCIO DO GOVERNO DO ESTADO DO AMAZONAS, em Manaus, 27 de março de 1965.",
+    "articles": 12,
+    "edition_note": "Redação original de 1965. A Lei nº 704/1968 e a Lei nº 1.076/1973 alteraram dispositivos desta lei."
   }
 }
