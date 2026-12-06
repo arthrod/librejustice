@@ -60,7 +60,7 @@ def link_identity(href):
     raise ValueError(f"Unrecognized publisher link: {href}")
 
 
-def replay():
+def directory_rows():
     source = gzip.decompress(CAPTURE.read_bytes())
     if hashlib.sha256(source).hexdigest() != "bbd3e3d0c22a2d35dfbaff4288392127978da5994bd333a2390291b7062d43b2":
         raise ValueError("Chronological index differs from the frozen capture")
@@ -89,10 +89,13 @@ def replay():
             raise ValueError(f"Conflicting directory entries: {key}")
         count = records[key][1] + 1 if key in records else 1
         records[key] = fields, count
+    return [(*fields, count) for fields, count in sorted(records.values(), key=lambda item: (item[0][2], item[0][1]))]
+
+
+def replay():
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(("type", "number", "year", "date", "labelled_federal", "first_href", "index_rows"))
-    for fields, count in sorted(records.values(), key=lambda item: (item[0][2], item[0][1])):
-        writer.writerow((*fields, count))
+    writer.writerows(directory_rows())
 
 
 if __name__ == "__main__":

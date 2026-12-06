@@ -11,6 +11,11 @@ import yaml
 
 from overlay.ingest.core.runner import FailedRecord, InventoryResult, MANIFESTS_DIR, REPO_ROOT
 from overlay.ingest.parsers.regional_html import RegionalHtmlAdapter
+from overlay.ingest.parsers.regional_html.mg import CHRONOLOGICAL_URL
+from overlay.inventories.mg_estadual.replay import CAPTURE, directory_rows
+
+
+REVIEWED = {"2020-23653", "2021-23954", "2023-24613", "2025-25298", "2025-25618"}
 
 
 class AnnualLinks(HTMLParser):
@@ -27,12 +32,18 @@ class AnnualLinks(HTMLParser):
 def parse_inventory(raw_input, manifest):
     survey = json.loads((MANIFESTS_DIR / "state-sources.json").read_bytes())
     directory = next(row["partial_inventory"] for row in survey if row["uf"] == "MG")
-    if manifest["url"] != directory["url"]:
+    if manifest["url"] not in (directory["url"], CHRONOLOGICAL_URL):
         raise ValueError("SEF annual directory URL differs from the publisher capture")
     register = yaml.safe_load((REPO_ROOT / "overlay/fixtures/captures.yaml").read_bytes())
     by_url = {row["url"]: row for row in register["captures"]}
     with (REPO_ROOT / "overlay/inventories/mg_estadual/acts.csv").open() as source:
-        annual = [row for row in csv.DictReader(source) if row["year"] == str(directory["year"])]
+        rows = list(csv.DictReader(source))
+    if [tuple(row.values()) for row in rows] != [tuple(map(str, row)) for row in directory_rows()]:
+        raise ValueError("SEF identity list differs from the frozen chronological directory")
+    chronological = raw_input == CHRONOLOGICAL_URL or (
+        isinstance(raw_input, Path) and raw_input.resolve() == CAPTURE
+    ) or (isinstance(raw_input, bytes) and raw_input in (CAPTURE.read_bytes(), gzip.decompress(CAPTURE.read_bytes())))
+    annual = [row for row in rows if row["year"] == str(directory["year"])]
     index = gzip.decompress((REPO_ROOT / directory["path"]).read_bytes())
     if hashlib.sha256(index).hexdigest() != directory["sha256"]:
         raise ValueError("SEF annual directory capture digest differs")
@@ -43,10 +54,24 @@ def parse_inventory(raw_input, manifest):
     if sorted(a["first_href"] for a in annual) != expected or len(annual) != directory["count"]:
         raise ValueError("SEF chronological and annual directories disagree")
     annual_path = REPO_ROOT / directory["path"]
-    is_directory = raw_input == manifest["url"] or (
+    is_directory = chronological or raw_input == directory["url"] or (
         isinstance(raw_input, Path) and raw_input.resolve() == annual_path
     ) or (isinstance(raw_input, bytes) and raw_input in (index, annual_path.read_bytes()))
     single = not is_directory
+    if single or chronological:
+        archive = Path("overlay/inventories/mg_estadual/chronological")
+        reviewed = {f"{row['year']}-{row['number']}": row for row in rows
+                    if f"{row['year']}-{row['number']}" in REVIEWED}
+        if reviewed.keys() != REVIEWED:
+            raise ValueError("Reviewed SEF identities differ from the chronological directory")
+        for key, row in reviewed.items():
+            receipt = json.loads((REPO_ROOT / archive / "receipts" / f"{key}.json").read_bytes())
+            url = urljoin(CHRONOLOGICAL_URL, row["first_href"])
+            if receipt["url"] != url or receipt["form"] is not None:
+                raise ValueError("Reviewed SEF capture differs from the indexed request")
+            by_url[url] = {**receipt, "raw_sha256": receipt["sha256"],
+                           "path": str(archive / "blobs" / (receipt["sha256"] + ".gz"))}
+            annual.append(row)
     if single:
         # Keep explicit fixture replay bound to the requested publisher identity.
         selected = []
@@ -70,16 +95,18 @@ def parse_inventory(raw_input, manifest):
         try:
             receipt = by_url[url]
             stored = (REPO_ROOT / receipt["path"]).read_bytes()
-            if hashlib.sha256(stored).hexdigest() != receipt["sha256"]:
+            if "raw_sha256" not in receipt and hashlib.sha256(stored).hexdigest() != receipt["sha256"]:
                 raise ValueError("SEF stored capture digest differs")
             raw = gzip.decompress(stored)
+            if "raw_sha256" in receipt and hashlib.sha256(raw).hexdigest() != receipt["raw_sha256"]:
+                raise ValueError("SEF chronological capture digest differs")
             act = {**receipt, "id": uid, "law_date": row["date"], "title": f"Lei {row['number']}",
                    "sha256": hashlib.sha256(raw).hexdigest()}
             adapter = RegionalHtmlAdapter(raw, manifest, indexed_act=act)
             documents.append(adapter.parse(adapter.fetch(act)))
         except (OSError, EOFError, KeyError, ValueError) as exc:
             failures.append(FailedRecord(uid, str(exc), url, fatal=True))
-    return InventoryResult(len(annual), documents, failures, index_count=None if single else len(expected))
+    return InventoryResult(len(annual), documents, failures, index_count=None if single else len(annual))
 
 
 def parse(raw_input, manifest):

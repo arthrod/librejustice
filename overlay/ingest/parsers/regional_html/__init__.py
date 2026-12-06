@@ -31,7 +31,8 @@ class RegionalHtmlAdapter:
         self.sample = row["sample"] if indexed_act is None else indexed_act
         publisher_urls = {self.sample["url"]}
         if uf == "mg":
-            publisher_urls.add(row["partial_inventory"]["url"])
+            from .mg import CHRONOLOGICAL_URL
+            publisher_urls.update((row["partial_inventory"]["url"], CHRONOLOGICAL_URL))
         if manifest["jurisdiction"] != f"br.{uf}.estadual" or manifest["url"] not in publisher_urls:
             raise ValueError("State manifest and surveyed publisher disagree")
         self.extract = import_module(f"{__name__}.{uf}").extract

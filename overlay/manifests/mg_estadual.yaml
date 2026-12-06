@@ -1,6 +1,6 @@
 source_id: mg_estadual
-url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/leis_ordinarias_2024.html
-inventory_scope: All nine laws in the 2024 SEF tax-law directory. Statewide denominator unknown.
+url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html
+inventory_scope: All nine laws in the 2024 SEF tax-law directory and five reviewed laws from 2020, 2021, 2023 and 2025. Statewide denominator unknown.
 format: html
 parser: mg_sef
 jurisdiction: br.mg.estadual
@@ -10,5 +10,5 @@ licence_status: unverified
 invalid_ratio_threshold: 0
 core_set:
   - urn:jl:mg_estadual:lei:2024-12-23;25087
-index_count_query: Verified SEF 2024 directory count
+index_count_query: Reviewed chronological subset plus the verified 2024 directory count
 schema_version: "1.1.0"
