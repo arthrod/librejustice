@@ -1,0 +1,15 @@
+source_id: pb_estadual
+url: https://sefaz.pb.gov.br/legislacao/34-leis/66-itcd/17952-lei-n-14-679-de-16-de-setembro-de-2026
+inventory_scope: One surveyed SEFAZ-PB ITCD law, Lei 14.679/2026.
+format: html
+parser: regional_html
+jurisdiction: br.pb.estadual
+update_cadence: frozen
+licence_note: SEFAZ-PB digital service terms apply. Bulk access and redistribution rights remain unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:pb_estadual:lei:2026-09-16;14679
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"

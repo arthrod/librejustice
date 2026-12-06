@@ -1,4 +1,4 @@
-"""Replay the six surveyed state HTML samples through the state ingestion contract."""
+"""Replay the surveyed state HTML samples through the state ingestion contract."""
 
 import gzip
 import json
@@ -22,7 +22,7 @@ class RegionalHtmlAdapter:
         source_id = manifest["source_id"]
         uf = source_id.removesuffix("_estadual")
         if (
-            uf not in {"ap", "ba", "df", "mg", "ms", "sc"}
+            uf not in {"ap", "ba", "df", "mg", "ms", "pb", "sc"}
             or source_id != f"{uf}_estadual"
         ):
             raise ValueError(f"Unsupported regional HTML source {source_id}")
@@ -76,13 +76,10 @@ class RegionalHtmlAdapter:
         if not (fields["text"].strip() and fields["articles"]):
             raise ValueError("Full text requires a law body and articles")
         role = "consolidated_text" if consolidated else "original_text"
+        publication = act.get("publication_date") or act.get("published_on")
         return {
             "title": act["title"],
-            **(
-                {"publication_date": act["publication_date"]}
-                if "publication_date" in act
-                else {}
-            ),
+            **({"publication_date": publication} if publication else {}),
             **fields,
             "id": uid,
             "source_id": source,
