@@ -51,6 +51,8 @@ def extract(content: bytes) -> dict:
     day, month, year = folded(written_date).split(" de ")
     enacted = date(int(year), MONTHS.index(month) + 1, int(day)).isoformat()
     published = datetime.strptime(published, "%d/%m/%Y").date().isoformat()
+    if published < enacted:
+        raise ValueError("MG gazette date precedes the signed enactment")
     articles = []
     title_path = []
     for line in lines[1:signature - 1]:
