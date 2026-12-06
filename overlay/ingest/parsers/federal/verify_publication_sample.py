@@ -24,6 +24,25 @@ def visible_characters(document):
     return re.sub(r"\s+", "", unescape(re.sub(r"</?[a-zA-Z!][^>]*>", "", document)))
 
 
+def verify_visible_body(body, embedded, text, articles, urn):
+    """Check retained text against the independently stripped publisher character stream."""
+    expected = visible_characters(body)
+    actual = re.sub(r"\s+", "", text)
+    if not embedded:
+        # Locate the statutory title independently on single-root pages.
+        start = expected.find(re.sub(r"\s+", "", articles[0]["text"].splitlines()[0]))
+        if start < 0:
+            raise ValueError(f"Missing first article in capture for {urn}")
+        headings = list(re.finditer(
+            r"(?:LEI(?:COMPLEMENTAR|DELEGADA)?|DECRETO(?:-LEI|LEGISLATIVO)?|MEDIDAPROVISÓRIA|"
+            r"EMENDACONSTITUCIONAL)N[ºO°]?[\d.]+,DE\d{1,2}[ºO°]?DE[A-ZÇ]+DE\d{4}",
+            expected[:start], re.I,
+        ))
+        expected = expected[headings[-1].start() if headings else start:]
+    if actual != expected:
+        raise ValueError(f"Visible publication text differs for {urn}")
+
+
 def verify(store, cache, size):
     with store.open() as stream:
         records = {doc["id"]: doc for doc in map(json.loads, stream)}
@@ -51,16 +70,7 @@ def verify(store, cache, size):
         structures["annex_mentions"] += bool(re.search(r"\bANEXO\b", text, re.I))
         structures["parentheticals"] += "(" in text
         if not gaps:
-            expected = visible_characters(body)
-            actual = re.sub(r"\s+", "", text)
-            if not embedded:
-                # Single-root Câmara captures include the masthead before article one.
-                start = expected.find(re.sub(r"\s+", "", articles[0]["text"].splitlines()[0]))
-                if start < 0:
-                    raise ValueError(f"Missing first article in capture for {urn}")
-                expected = expected[start:]
-            if actual != expected:
-                raise ValueError(f"Visible publication text differs for {urn}")
+            verify_visible_body(body, embedded, text, articles, urn)
     return dict(buckets=buckets, gap_reasons=reasons, types=kinds, structures=structures)
 
 

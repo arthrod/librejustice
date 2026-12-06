@@ -1,0 +1,268 @@
+{
+  "acts_with_reviewed_passages": 25,
+  "annex_receipts_sha256": "6edb641d00ca9a6d73a6b4ad459e274d5070b9f12d4f02d9acb6e788f7783f49",
+  "archive_discoveries": 778,
+  "archive_discovery_date_range": [
+    "1988-01-05",
+    "2014-11-03"
+  ],
+  "baseline_sha256": "93d3867a8a50362040c09398b6887d3481901a7acd1a690a2b73ae2c500c4765",
+  "canonical_act_years": {
+    "1940": 1,
+    "1941": 1,
+    "1943": 1,
+    "1966": 1,
+    "1988": 766,
+    "1990": 2,
+    "1991": 3,
+    "1992": 1,
+    "1994": 1,
+    "1995": 1,
+    "1996": 1,
+    "2002": 1,
+    "2011": 1,
+    "2013": 2,
+    "2014": 5,
+    "2015": 1,
+    "2018": 1
+  },
+  "comparisons": {
+    "all": {
+      "acts": 790,
+      "acts_with_articles_added": 66,
+      "acts_with_articles_annotation_changed": 0,
+      "acts_with_articles_provenance_changed": 0,
+      "acts_with_articles_removed": 0,
+      "acts_with_articles_text_changed": 27,
+      "acts_with_articles_title_path_changed": 0,
+      "acts_with_changed_provenance": 0,
+      "acts_with_changed_text": 26,
+      "articles_added": 177,
+      "articles_annotation_changed": 0,
+      "articles_provenance_changed": 0,
+      "articles_removed": 0,
+      "articles_text_changed": 31,
+      "articles_title_path_changed": 0,
+      "baseline_article_versions": 6,
+      "baseline_articles": 10296,
+      "baseline_availability": {
+        "full_text": 790
+      },
+      "baseline_nonempty_articles": 10296,
+      "baseline_verified_history_articles": 3,
+      "baseline_with_publication_provenance": 790,
+      "candidate_article_versions": 6,
+      "candidate_articles": 10473,
+      "candidate_availability": {
+        "full_text": 667,
+        "metadata_only": 123
+      },
+      "candidate_nonempty_articles": 10473,
+      "candidate_verified_history_articles": 3,
+      "candidate_with_partial_articles": 123,
+      "candidate_with_publication_provenance": 790,
+      "demotions": 123,
+      "promotions": 0,
+      "transitions": {
+        "full_text->full_text": 667,
+        "full_text->metadata_only": 123
+      }
+    },
+    "by_tier": {
+      "A": {
+        "acts": 71,
+        "acts_with_articles_added": 6,
+        "acts_with_articles_annotation_changed": 0,
+        "acts_with_articles_provenance_changed": 0,
+        "acts_with_articles_removed": 0,
+        "acts_with_articles_text_changed": 7,
+        "acts_with_articles_title_path_changed": 0,
+        "acts_with_changed_provenance": 0,
+        "acts_with_changed_text": 2,
+        "articles_added": 8,
+        "articles_annotation_changed": 0,
+        "articles_provenance_changed": 0,
+        "articles_removed": 0,
+        "articles_text_changed": 9,
+        "articles_title_path_changed": 0,
+        "baseline_article_versions": 6,
+        "baseline_articles": 6927,
+        "baseline_availability": {
+          "full_text": 71
+        },
+        "baseline_nonempty_articles": 6927,
+        "baseline_verified_history_articles": 3,
+        "baseline_with_publication_provenance": 71,
+        "candidate_article_versions": 6,
+        "candidate_articles": 6935,
+        "candidate_availability": {
+          "full_text": 69,
+          "metadata_only": 2
+        },
+        "candidate_nonempty_articles": 6935,
+        "candidate_verified_history_articles": 3,
+        "candidate_with_partial_articles": 2,
+        "candidate_with_publication_provenance": 71,
+        "demotions": 2,
+        "promotions": 0,
+        "transitions": {
+          "full_text->full_text": 69,
+          "full_text->metadata_only": 2
+        }
+      },
+      "B": {
+        "acts": 706,
+        "acts_with_articles_added": 58,
+        "acts_with_articles_annotation_changed": 0,
+        "acts_with_articles_provenance_changed": 0,
+        "acts_with_articles_removed": 0,
+        "acts_with_articles_text_changed": 20,
+        "acts_with_articles_title_path_changed": 0,
+        "acts_with_changed_provenance": 0,
+        "acts_with_changed_text": 22,
+        "articles_added": 165,
+        "articles_annotation_changed": 0,
+        "articles_provenance_changed": 0,
+        "articles_removed": 0,
+        "articles_text_changed": 22,
+        "articles_title_path_changed": 0,
+        "baseline_article_versions": 0,
+        "baseline_articles": 3328,
+        "baseline_availability": {
+          "full_text": 706
+        },
+        "baseline_nonempty_articles": 3328,
+        "baseline_verified_history_articles": 0,
+        "baseline_with_publication_provenance": 706,
+        "candidate_article_versions": 0,
+        "candidate_articles": 3493,
+        "candidate_availability": {
+          "full_text": 588,
+          "metadata_only": 118
+        },
+        "candidate_nonempty_articles": 3493,
+        "candidate_verified_history_articles": 0,
+        "candidate_with_partial_articles": 118,
+        "candidate_with_publication_provenance": 706,
+        "demotions": 118,
+        "promotions": 0,
+        "transitions": {
+          "full_text->full_text": 588,
+          "full_text->metadata_only": 118
+        }
+      },
+      "C": {
+        "acts": 13,
+        "acts_with_articles_added": 2,
+        "acts_with_articles_annotation_changed": 0,
+        "acts_with_articles_provenance_changed": 0,
+        "acts_with_articles_removed": 0,
+        "acts_with_articles_text_changed": 0,
+        "acts_with_articles_title_path_changed": 0,
+        "acts_with_changed_provenance": 0,
+        "acts_with_changed_text": 2,
+        "articles_added": 4,
+        "articles_annotation_changed": 0,
+        "articles_provenance_changed": 0,
+        "articles_removed": 0,
+        "articles_text_changed": 0,
+        "articles_title_path_changed": 0,
+        "baseline_article_versions": 0,
+        "baseline_articles": 41,
+        "baseline_availability": {
+          "full_text": 13
+        },
+        "baseline_nonempty_articles": 41,
+        "baseline_verified_history_articles": 0,
+        "baseline_with_publication_provenance": 13,
+        "candidate_article_versions": 0,
+        "candidate_articles": 45,
+        "candidate_availability": {
+          "full_text": 10,
+          "metadata_only": 3
+        },
+        "candidate_nonempty_articles": 45,
+        "candidate_verified_history_articles": 0,
+        "candidate_with_partial_articles": 3,
+        "candidate_with_publication_provenance": 13,
+        "demotions": 3,
+        "promotions": 0,
+        "transitions": {
+          "full_text->full_text": 10,
+          "full_text->metadata_only": 3
+        }
+      }
+    }
+  },
+  "core_records": 12,
+  "date_range": [
+    "1940-12-07",
+    "2018-08-14"
+  ],
+  "discovery_archive_sha256": "0abaa2e47a444f7e56bc0b13335c80e080fc57ad1d2ee6f03fa9ac4fba55257f",
+  "distinct_acts_with_captured_edition_role": {
+    "compiled": 32,
+    "original": 760,
+    "republication": 9
+  },
+  "distinct_assets": {
+    "presidency_image_sha256": 21,
+    "presidency_pdf_sha256": 118,
+    "reviewed_asset_sha256": 27,
+    "unreviewed_ocr_source_sha256": 123
+  },
+  "historical_1988_discoveries": {
+    "count": 765,
+    "first": "1988-01-05",
+    "last": "1988-07-06"
+  },
+  "nationwide_denominator": null,
+  "originating_records": 790,
+  "pilot_html_used": 799,
+  "primary_acts_with_gap": {
+    "heading_without_content": 90,
+    "incomplete_roman_article_sequence": 2,
+    "publisher_placeholder": 109,
+    "referenced_annex_absent_after_signature": 22,
+    "unnumbered_article_in_sequence": 2,
+    "unreconciled_printed_total": 1,
+    "unsupported_attachment_format": 1,
+    "unverified_attachment": 1
+  },
+  "primary_annotation_checks": {
+    "retained_annotation_markers": 4640,
+    "visible_annotation_markers": 4640,
+    "xml_publications": 862,
+    "xml_vides": 2405
+  },
+  "primary_status": {
+    "in_force": 1,
+    "revoked": 588,
+    "unknown": 201
+  },
+  "publication_to_annex_checked_by_tier": {
+    "A": {
+      "full_text->full_text": 68,
+      "metadata_only->full_text": 1,
+      "metadata_only->metadata_only": 2
+    },
+    "B": {
+      "full_text->full_text": 568,
+      "metadata_only->full_text": 20,
+      "metadata_only->metadata_only": 118
+    },
+    "C": {
+      "full_text->full_text": 8,
+      "metadata_only->full_text": 2,
+      "metadata_only->metadata_only": 3
+    }
+  },
+  "reviewed_passages": 40,
+  "scope": "archived legalize-br federal discoveries and official core acts",
+  "sha256": {
+    "editions.jsonl": "872e4323a886848c551bf8d8f4c89bf1a71f99a81ff268f8a3627098e53745dd",
+    "federal.jsonl": "081aa54b3f6d4ba4e63ef6f74430fe285ce314401f6e3774f34757dce0aa7bee",
+    "ledger.jsonl": "22df14b13654cf6bfa7563f737584748ee03a5aa19f85512aec8fbb9042007e4"
+  },
+  "unassigned_pilot_html": []
+}
