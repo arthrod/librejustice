@@ -706,6 +706,8 @@ MISSING_CAREER_ANNEX_CAPTURE = "71b41358c55a76fad9d4100c91ffed849b50b7c52edd1bb3
 INVESTMENT_BUDGET_376 = "095b9e5d1d79feb1cbba912bd4eb48106ef55a24600f918dbbe77f084f42ccca"
 
 INCOMPLETE_EDITION_REASONS = {
+    # Law 675 opens with the promulgation formula and bill number of Law 673.
+    "e9f145e1339959d6a484c70106d4b1f8f7e902c167073b2d64e3eafc8d55dfc7": "conflicting_promulgation_identity",
     # Law 674 Article 1 ends with a detached deadline fragment.
     "c7fc1c990cc89de1bed10d0c7a0d30104d38df384c64ae3b7926ce80d3d4cc25": "unverifiable_article_1_credit_deadline",
     # Law 673 Article 3 repeats the age limit from Article 2 in place of closing hours.
