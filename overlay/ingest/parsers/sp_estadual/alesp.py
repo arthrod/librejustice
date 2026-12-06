@@ -795,7 +795,7 @@ def _extract_sp_articles(
             continue
 
         annex = _ANNEX_LABEL.match(op.strip())
-        if annex and blk.tag in {"h1", "h2", "h3", "h4", "h5", "h6", "p"}:
+        if annex and seen_first_article and blk.tag in {"h1", "h2", "h3", "h4", "h5", "h6", "p"}:
             if current_art is not None:
                 articles.append(current_art)
                 article_segments.append(current_segs)
