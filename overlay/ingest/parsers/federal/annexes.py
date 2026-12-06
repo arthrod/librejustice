@@ -86,6 +86,7 @@ def text_gaps(text):
             and not re.search(r"(?im)^\s*ANEX[OA]\b", split[-1])):
         matches = re.findall(
             r"\b(?:anexo\s+[IVXLCDM]+\s+(?:a este|deste)\s+decreto"
+            r"|anexos\s+[IVXLCDM]+(?:\s*(?:,|\be\b)\s*[IVXLCDM]+)+\s+(?:a este|deste)\s+decreto\b"
             r"|(?:conforme indicado no|segundo especificado no|de acordo com a distribuição do"
             r"|programas de trabalho constantes do)\s+anexo\s+[IVXLCDM]+\b"
             r"(?!\s+(?:[àa]\s+|d[oa]\s+)(?:lei|decreto|regulamento))"
