@@ -423,6 +423,10 @@ def parse(raw_input, manifest):
             article["text"] = article["text"].replace(" * " + note, "")
             article["editorial_notes"] = [note]
         doc["consolidated"] = True
+    if digest == "b82aafcf82a88fdea4abb5e95319703b99dd7fdc65a20c044379f6a76fe07a67":
+        doc.update(date_source="publisher_heading", printed_signature_date="1980-03-26",
+                   publisher_edition_note="O cabeçalho indica 4 de dezembro de 1980. A assinatura indica "
+                                          "26 de março e a ficha técnica registra publicação em 5 de dezembro.")
     if digest == INVESTMENT_BUDGET_376:
         doc.update(date_source="publisher_heading", printed_signature_date="1980-11-20",
                    publisher_edition_note="O cabeçalho indica 27 de novembro de 1980. A assinatura indica 20 de novembro "
