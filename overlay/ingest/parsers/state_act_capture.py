@@ -16,7 +16,7 @@ class VisibleText(HTMLParser):
         self.parts.append(data)
 
     def handle_starttag(self, tag, attrs):
-        if tag == "br":
+        if tag in {"br", "div", "td", "tr", "p"}:
             self.parts.append(" ")
 
 
@@ -38,14 +38,14 @@ def parse_capture(raw, manifest, host, locality, extract):
     url = urlparse(receipt["url"])
     if url.scheme != "https" or url.hostname != host:
         raise ValueError("act source differs from the official publisher")
-    title, number, date, articles, status = extract(body)
+    title, number, date, articles, status, text = extract(body)
     if not articles or len({article["number"] for article in articles}) != len(articles):
         raise ValueError("missing or ambiguous article boundaries")
     return [{
         "id": f"urn:lex:br;{locality}:estadual:lei:{date};{number}",
         "source_id": manifest["source_id"], "jurisdiction": manifest["jurisdiction"],
         "doc_type": "lei", "number": number, "date": date, "title": title,
-        "text": "\n\n".join(article["text"] for article in articles),
+        "text": text,
         "articles": articles, "consolidated": False, "availability": "full_text",
         "status": status, "licence": manifest["licence_note"], "source_url": receipt["url"],
         "fetched_at": receipt["fetched_at"], "schema_version": "1.1.0",
