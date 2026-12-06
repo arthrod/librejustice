@@ -1,0 +1,17 @@
+source_id: go_estadual
+url: fixture://overlay/fixtures/raw/go_estadual/lei-22941-2024.pdf
+text_source: https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/109402/pdf
+inventory_scope: "Lei nº 22.941, de 2024-08-23. Single frozen E1 survey act."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.go.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  Bulk access and reuse terms were not verified in the frozen survey.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:go_estadual:lei:2024-08-23;22941
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"
