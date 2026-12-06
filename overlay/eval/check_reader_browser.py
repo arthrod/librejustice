@@ -11,12 +11,14 @@ STATE = "lei-n-6-374"
 
 def check(base, browser):
     page = browser.new_page()
+
     def read(path):
         response = page.goto(base.rstrip("/") + path, wait_until="networkidle")
         assert response and response.status == 200, path
         return page.locator("body").inner_text()
 
-    query = urlencode({"query": "arrependimento", "as_of": "2020-01-01", "code": CDC})
+
+    query = urlencode({"query": "arrependimento", "as_of": "2020-01-01"})
     response = page.request.get(base + "/internal/search-textes?" + query)
     assert response.ok
     hits = [h for h in response.json()["hits"] if h["code"] == CDC]
