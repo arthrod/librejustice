@@ -23,6 +23,7 @@ FIRST_INSTANCE_420 = "4f2d741c621484be3bfda0abdf9bab23c1d2bd6fa36a9bea77888edd1f
 DEVELOPMENT_COUNCIL_421 = "33b7f1c9a4a8638c735264a637d56ef83b93135f0489f73d1f9b26dc062d667c"
 PUBLIC_PROSECUTORS_382 = "69aa846b278394bafd6918f1610b4603583769b4e7dc7701b1bec30b831ca1c5"
 MILITARY_AGE_LIMITS_467 = "03beaa25851733aaa400cccf74bd4b0a720dd1db969a092845123e500f028b47"
+COURT_COSTS_489 = "a6d0bf1896daa12d09a818699510b40e7d1ceff199e79dde4a0c33730a283b6b"
 BAND_OFFICERS_457 = "74e0fe648d1d5df1d9f630b41d606b14eeef535b11a6564ed3c865505e9395b9"
 ASSEMBLY_PROMULGATION_400 = "053a68e332c72a39124aec82f05d7fc14861a265590f3893c0c4779fabcc55b1"
 CENTERED_DATELINES = {
@@ -38,6 +39,7 @@ AMENDMENT_SEQUENCES = {
     # Law 385 quotes three regular-weight provisions from two decree-laws.
     "c56e80f4cdd1ec8052b2663f41b831b9de58e64d96c97e068aa9692aa96599fc": [1, 6, 1, 2, 2, 3],
     BAND_OFFICERS_457: [1, 6, 15, 18, 2],
+    COURT_COSTS_489: [1, 10, 2],
     MILITARY_AGE_LIMITS_467: [1, 96, 2],
     # Laws 386 and 454 print the quoted provisions in regular weight.
     "dd3f769d6840bc2ea70061251d37314ecefe3126cdbc3b8beba78ec5445995e0": [1, 65, 2],
@@ -321,10 +323,10 @@ def extract(body):
         if [int(number) for _, number in markers] != reviewed_sequence:
             raise ValueError("unexpected quoted ALERJ provisions")
         markers = [markers[0], *markers[-14:]]
-    if digest == BAND_OFFICERS_457:
-        # ALERJ bolds the three provisions quoted inside article 1.
+    if digest in {BAND_OFFICERS_457, COURT_COSTS_489}:
+        # ALERJ bolds the provisions quoted inside article 1.
         if [int(number) for _, number in markers] != reviewed_sequence:
-            raise ValueError("unexpected quoted articles in ALERJ Law 457")
+            raise ValueError("unexpected quoted ALERJ articles inside article 1")
         markers = [markers[0], markers[-1]]
     if digest == TAX_FEES_383:
         # Article 2 quotes twelve Tax Code provisions in bold.
