@@ -1,0 +1,17 @@
+source_id: rn_estadual
+url: fixture://overlay/fixtures/raw/rn_e1/lei_12029_2024.pdf
+text_source: https://www.al.rn.leg.br/storage/legislacao/2025/ppqoa0ei9fnla4yyiroq0tjfpon5zt.pdf
+inventory_scope: "Lei nº 12.029 de 2024-12-30. Single frozen E1 survey act."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.rn.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  Public catalog and individual PDF responded to GET. Bulk access and reuse terms remain unresolved.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:rn_estadual:lei:2024-12-30;12029
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"

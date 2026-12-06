@@ -1,0 +1,17 @@
+source_id: pi_estadual
+url: fixture://overlay/fixtures/raw/pi_e1/lei_8561_2024.pdf
+text_source: https://sapl.al.pi.leg.br/media/sapl/public/normajuridica/2024/6431/sei_00002.011795_2024_47_1.pdf
+inventory_scope: "Lei nº 8.561 de 2024-12-26. Single frozen E1 survey act."
+format: pdf
+parser: regional_facsimile
+jurisdiction: br.pi.estadual
+update_cadence: frozen E1 survey
+licence_status: unverified
+licence_note: >-
+  SAPL footer describes attribution and share-alike but links CC BY 4.0. Attachment licensing and bulk access remain unresolved.
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:pi_estadual:lei:2024-12-26;8561
+index_count_query:
+  inventory_count: 1
+schema_version: "1.1.0"
