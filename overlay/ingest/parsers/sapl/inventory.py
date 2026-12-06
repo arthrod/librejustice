@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import unicodedata
 import zlib
 from tempfile import NamedTemporaryFile
 
@@ -74,12 +75,13 @@ def state_tier(row):
     if not isinstance(title, str) or not title.strip():
         raise ValueError("missing SAPL type label")
     kind = re.split(r"\s+n[º°]\s*|,\s+de\b", title.casefold(), maxsplit=1)[0]
+    kind = "".join(ch for ch in unicodedata.normalize("NFD", kind) if not unicodedata.combining(ch))
     kind = " ".join(kind.split())
     if kind in {
-        "constituição", "constituição estadual", "constituição do estado",
-        "constituição do estado do amazonas", "constituição do estado de alagoas",
-        "emenda constitucional", "emenda à constituição", "emenda à constituição estadual",
-        "lei", "lei ordinária", "lei complementar",
+        "constituicao", "constituicao estadual", "constituicao do estado",
+        "constituicao do estado do amazonas", "constituicao do estado de alagoas",
+        "emenda constitucional", "emenda a constituicao", "emenda a constituicao estadual",
+        "lei", "lei ordinaria", "lei complementar",
     }:
         return "A"
     number = str(row.get("numero") or "").strip().replace(".", "")

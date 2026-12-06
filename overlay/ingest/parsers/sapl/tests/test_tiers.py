@@ -10,6 +10,8 @@ class TierTests(unittest.TestCase):
     def test_publisher_labels_drive_tiers_and_survive_replay(self):
         labels = (
             ("Lei Ordinária", "3", "A"),
+            ("LEI ORDINARIA", "9.974", "A"),
+            ("EMENDA A CONSTITUICAO", "14", "A"),
             ("Lei", "4", "A"),
             ("Lei Complementar", "5", "A"),
             ("Constituição Estadual", "1", "A"),
@@ -38,7 +40,7 @@ class TierTests(unittest.TestCase):
                 # A partial observation has tier counts for the records on disk.
                 archive = root / "frozen"
                 report, records = inspect(uf, root, freeze=archive)
-                self.assertEqual(report.get("by_tier"), {"A": 6, "B": 2, "C": 4})
+                self.assertEqual(report.get("by_tier"), {"A": 8, "B": 2, "C": 4})
                 self.assertEqual(inspect(uf, archive), (report, records))
                 for row, (_, _, expected_tier) in zip(rows, labels):
                     single = json.loads(path.read_bytes())
