@@ -92,7 +92,7 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     code, report = run_ingest(manifest_path=path, store_dir=tmp_path)
     assert code == 0, report
     assert report["full_text"] >= 5
-    assert report["store_count"] == report["full_text"] == report["inventory_count"]
+    assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "rj_estadual.jsonl").read_text().splitlines()]
     assert {"10387", "1", "2", "8", "9"} <= {doc["number"] for doc in docs}
 
@@ -151,3 +151,13 @@ def test_budget_table_keeps_parenthetical_label_with_its_only_amount():
     from overlay.ingest.parsers.rj_estadual.tables import legal_text
     row = "<table><tr><td>RECEITAS DE AUTARQUIAS<br>(Excluídas as Transferências do Tesouro)</td><td>1.455.931.000</td></tr></table>"
     assert legal_text(row) == "RECEITAS DE AUTARQUIAS (Excluídas as Transferências do Tesouro) | 1.455.931.000"
+
+def test_summarized_budgets_without_detailed_annexes_are_metadata_only():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    budgets = {d["number"]: d for d in docs if d["number"] in {"106", "210"}}
+    assert set(budgets) == {"106", "210"}
+    for d in budgets.values():
+        assert d["availability"] == "metadata_only" and d["articles"] == [] and not d["text"]
+        assert d["capture"]["sha256"] and d["metadata_only_reason"] == "missing_detailed_budget_annexes"
