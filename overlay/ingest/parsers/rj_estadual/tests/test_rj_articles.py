@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8233
-    assert report["inventory_count"] == 8232
+    assert report["inventory"]["catalogue_records"] == 8247
+    assert report["inventory_count"] == 8246
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -170,6 +170,10 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     veto, = [d for d in docs if d["number"] == "573" and d["date"] == "1982-09-27"]
     assert veto["publication_date"] == "1982-09-28"
     assert "8 de julho de 1999" in veto["publisher_edition_note"]
+    law574, = [d for d in docs if d["number"] == "574" and d["date"] == "1982-09-28"]
+    assert law574["date_source"] == "publisher_heading"
+    assert law574["printed_signature_date"] == law574["publication_date"] == "1982-09-29"
+    assert [a["number"] for a in law574["articles"]] == ["1", "2"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
