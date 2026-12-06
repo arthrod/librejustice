@@ -123,3 +123,15 @@ def test_unreviewed_gazette_schedules_identify_only_their_source_pages(tmp_path)
     assert "OCR" not in first["nota"]
     assert "OCR" in second["nota"] and "page/65" in second["nota"] and "page/64" not in second["nota"]
     assert all(f"page/{n}" in body["nota"] for n in (64, 65))
+
+
+def test_cdc_reader_carries_source_commencement_separately_from_capture_date():
+    from overlay.ingest.parsers.federal.official_sources import parse_senado_document
+    from overlay.native.export import native_document
+
+    capture = json.loads((OVERLAY / "fixtures/raw/federal/sample.json").read_bytes())
+    record = parse_senado_document(capture, {})
+    article = next(a for a in native_document(record)["articles"] if a["num"] == "49")
+    assert "Início de vigência do ato: 1991-03-11." in article["nota"]
+    assert record["fetched_at"][:10] in article["nota"]
+    assert "histórico" in article["nota"]
