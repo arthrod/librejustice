@@ -172,3 +172,17 @@ def test_law_179_preserves_entity_corrections_after_heading_list():
     assert "Casa da Mãe Pobre" in articles[0]["text"]
     assert "Izabel a Redentora" in articles[1]["text"]
     assert "revogadas as disposições em contrário" in articles[2]["text"]
+
+
+def test_law_175_keeps_two_decree_law_amendments_in_their_parent_articles():
+    import re
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents
+    law = next(d for d in docs if d["number"] == "175")
+    articles = law["articles"]
+    assert [a["number"] for a in articles] == ["1", "2", "3", "4", "5"]
+    assert all(re.search(rf"Art\.\s*{n}\b", articles[0]["text"].replace("º", " ")) for n in range(5, 37))
+    assert "Ao Conselho Penitenciário compete" in articles[3]["text"]
+    assert "livramento condicional." in articles[3]["text"]
+    assert " ".join(a["text"] for a in articles) in law["text"]
