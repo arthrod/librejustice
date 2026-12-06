@@ -8,7 +8,7 @@ import unicodedata
 
 
 MONTHS = "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split()
-DATE = r"(\d{1,2})(?:o|º)?\s+de\s+(" + "|".join(MONTHS) + r")\s+de\s+(\d{4})"
+DATE = r"(\d{1,2})(?:o|º)?\s+de\s+(" + "|".join(MONTHS) + r")\s+(?:de\s+)?(\d{4})\b"
 HEADING = re.compile(
     r"^[ \t]*(lei(?:\s+complementar(?:\s+consolidada)?|\s+ordinaria)?|emenda\s+constitucional)"
     r"\s+(?:n(?:umero|ro)?[.°ºo\s]*)?([\d.]*\d)\s*[,–-]?\s*(?:de\s+)?" + DATE,

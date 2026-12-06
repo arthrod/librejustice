@@ -144,3 +144,8 @@ def test_fallback_only_attests_matched_facsimile(tmp_path, monkeypatch):
         assert ("url" in original) == (number == "1234")
         record["receipt"]["id"] = 1
         assert identity.fallback(row, record)["original"] == {"status": "no_verified_capture"}
+
+
+def test_official_heading_can_omit_de_before_year(tmp_path):
+    lines = [LAW[0].replace("MARCO DE 1999", "MARCO 1999")] + LAW[1:]
+    assert assess(tmp_path, lines)["evidence"]["identity_verified"]
