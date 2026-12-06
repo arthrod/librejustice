@@ -3,6 +3,7 @@ x-build: &overlay-build
   context: ..
   dockerfile: overlay/docker/Dockerfile.runtime
   args:
+    JL_JUDICIARY: ${JL_JUDICIARY:-0}
     UPSTREAM_IMAGE: jl-brazil-upstream:${JL_BUILD_COMMIT:?set JL_BUILD_COMMIT to the packaged revision}
 services:
   app:

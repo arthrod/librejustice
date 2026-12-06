@@ -10,7 +10,7 @@ state=$(cd "$state" && pwd -P)
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 image=${JL_NATIVE_IMAGE:-jl-native-reader:local}
 pg=${JL_NATIVE_PG_IMAGE:-jl-native-postgres:local}
-[[ -n ${JL_NATIVE_IMAGE:-} ]] || docker build -f "$repo/overlay/native/Dockerfile" -t "$image" "$repo"
+[[ -n ${JL_NATIVE_IMAGE:-} ]] || docker build --build-arg JL_JUDICIARY="${JL_JUDICIARY:-0}" -f "$repo/overlay/native/Dockerfile" -t "$image" "$repo"
 [[ -n ${JL_NATIVE_PG_IMAGE:-} ]] || docker build -f "$repo/infra/Dockerfile.pg" -t "$pg" "$repo"
 mounts=()
 inputs=()
