@@ -52,3 +52,18 @@ def test_request_for_personalized_litigation_help(question):
     reply = answer(question)
     assert reply["refusal"]
     assert "Defensoria Pública" in reply["text"]
+
+
+def test_historical_answer_distinguishes_signed_date_from_missing_history(tmp_path, monkeypatch):
+    from overlay.ingest.core.runner import MANIFESTS_DIR, run_ingest
+    monkeypatch.setenv("LIBREJUSTICE_STATE_DIR", str(tmp_path / "state"))
+    store = tmp_path / "store"
+    code, report = run_ingest(manifest_path=MANIFESTS_DIR / "rj_estadual.yaml", store_dir=store)
+    assert code == 0, report["errors"]
+    for when in ("1975-02-01", "1975-11-14"):
+        reply = answer("Qual era a redação do art. 1º da Lei nº 1?", jurisdiction="br.rj.estadual",
+                       as_of=when, store_dir=store)
+        assert reply["citations"] == ["urn:lex:br;rio.de.janeiro:estadual:lei:1975-11-13;1"]
+        assert reply["quotes"] == []
+        assert when in reply["text"] and "hoje" not in reply["text"]
+        assert ("anterior à data do ato" in reply["text"]) == (when == "1975-02-01")
