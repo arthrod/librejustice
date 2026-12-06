@@ -363,6 +363,10 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-09-02",
                    publisher_edition_note="O cabeçalho da Lei 347 indica 3 de setembro de 1980. "
                                           "Ao final, junto à assinatura, consta 2 de setembro de 1980.")
+    if digest == "6971eff8c4cf44d3b743313eb28ad8ff9df4ce748c26c4770d07e18dd3af39d7":
+        doc.update(date_source="publisher_heading",
+                   publisher_edition_note="A fórmula de promulgação menciona 25 de setembro de 1980. "
+                                          "O cabeçalho e a assinatura indicam 26 de setembro de 1980.")
     if digest == FUNARJ_291:
         doc["consolidated"] = True
         first = doc["articles"][0]
