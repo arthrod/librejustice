@@ -28,6 +28,8 @@ class StateSources(unittest.TestCase):
                 if row["sample"]:
                     sample = row["sample"]
                     data = (ROOT / sample["path"]).read_bytes()
+                    if sample["path"].endswith(".gz"):
+                        data = gzip.decompress(data)
                     self.assertEqual(hashlib.sha256(data).hexdigest(), sample["sha256"])
 
     def test_sp_inventory_and_original_law(self):
@@ -45,3 +47,25 @@ class StateSources(unittest.TestCase):
         self.assertEqual(sample["record_url"], law.findtext("urlFicha"))
         self.assertEqual(sample["sha256"], "c3921b4f0ca53ce003d3100744100868ad9babf0232a88433ac710fd39a12de0")
         self.assertIn(b"Artigo 1&#176;", (ROOT / sample["path"]).read_bytes())
+
+    def test_mg_partial_inventory_matches_the_official_tax_law_listing(self):
+        mg = next(r for r in self.rows if r["uf"] == "MG")
+        self.assertIsNone(mg["count"])
+        self.assertIn("partial_inventory", mg)
+        partial = mg["partial_inventory"]
+        capture = gzip.decompress((ROOT / partial["path"]).read_bytes())
+        self.assertEqual(hashlib.sha256(capture).hexdigest(), partial["sha256"])
+        from html.parser import HTMLParser
+
+        class Links(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                if tag == "a":
+                    url = dict(attrs).get("href", "")
+                    if "/leis/2024/l" in url:
+                        links.add(url)
+
+        links = set()
+        Links().feed(capture.decode("cp1252"))
+        self.assertEqual(len(links), 9)
+        self.assertEqual(sorted(links), partial["act_paths"])
+        self.assertIn("/empresas/legislacao_tributaria/leis/2024/l25087_2024.html", links)
