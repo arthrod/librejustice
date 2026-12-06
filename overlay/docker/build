@@ -11,6 +11,7 @@ container=$(docker create -i \
     -v jl-brazil-rustup:/root/.rustup \
     -v jl-brazil-cargo:/root/.cargo/registry \
     -v jl-brazil-target:/src/target \
+    -e JL_JUDICIARY="${JL_JUDICIARY:-0}" \
     -e CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-3}" \
     "$builder" bash -ec '
     exec 9>/cache/build.lock

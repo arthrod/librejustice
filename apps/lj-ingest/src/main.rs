@@ -2623,6 +2623,9 @@ impl Command {
 #[tokio::main]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
+    if matches!(cli.command, Command::LoadStj { .. }) && option_env!("JL_JUDICIARY") != Some("1") {
+        anyhow::bail!("load-stj requires a build with JL_JUDICIARY=1");
+    }
     let settings = Settings::from_env()?;
 
     let _telemetry_guard = init_telemetry(&cli.log_level, &settings)?;
