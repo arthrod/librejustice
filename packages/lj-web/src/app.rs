@@ -495,7 +495,7 @@ pub fn App() -> impl IntoView {
                     // redirected by the server, never routed here. ──
                     <Route
                         path=(StaticSegment("norm"), ParamSegment("juris"), ParamSegment("code"))
-                        view=LawCodePage
+                        view=|| view! { <LawCodePage /> <crate::pages::law_page::LawReaderNotice /> }
                     />
                     // Every node of a text: an article, at a date or compared, a
                     // section path; `NormNodePage` reads the segments.
@@ -506,7 +506,7 @@ pub fn App() -> impl IntoView {
                             ParamSegment("code"),
                             WildcardSegment("rest"),
                         )
-                        view=NormNodePage
+                        view=|| view! { <NormNodePage /> <crate::pages::law_page::LawReaderNotice /> }
                         ssr=SsrMode::PartiallyBlocked
                     />
                     // ── Pages auth et compte : formulaires rendus serveur, sans JS.
