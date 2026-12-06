@@ -17,7 +17,9 @@ PAY_CEILING_374 = "e028b4a4277c1646b36707b24cc92c9fb91d0192fdbb33066895756e025fa
 POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
 CRAFT_WEEK_403 = "573e1691f86ad68cfe863915d1f2a4ba02bafcbfc8fee89daccd3bc32695279c"
 TAX_FEES_383 = "0bb666936f4812db6952d15feaa4fdd90b5f2a69d6a5fa70cae7b8091deaa82e"
+ICM_PRODUCTIVITY_415 = "fbb6854b439af7a9a869737102f87f99e50d85dd92a9aa66563a9af0243b13ef"
 AMENDMENT_SEQUENCES = {
+    ICM_PRODUCTIVITY_415: [1, 1, 2, 3],
     TAX_FEES_383: [1, 2, 112, 113, 114, 118, 123, 124, 125, 129, 130, 133, 134, 136, 3],
     # Law 378 quotes article 3 of each of two council decree-laws.
     "b16ecb027ddba8cc38e023a70e35ba12186ec6a3bf786b703f151013b256d211": [1, 3, 2, 3, 3, 4],
@@ -238,6 +240,11 @@ def extract(body):
         # feminine ordinal resumes the outer act after its district schedule.
         second, = (i for i, (match, _) in enumerate(markers) if plain(match[1]) == "Art. 2ª")
         markers = [markers[0], *markers[second:]]
+    if digest == ICM_PRODUCTIVITY_415:
+        # The quoted article 1 introduces the four inserted paragraphs.
+        if [int(number) for _, number in markers] != reviewed_sequence:
+            raise ValueError("unexpected quoted articles in ALERJ Law 415")
+        del markers[1]
     if digest == TAX_FEES_383:
         # Article 2 quotes twelve Tax Code provisions in bold.
         if [int(number) for _, number in markers] != reviewed_sequence:
