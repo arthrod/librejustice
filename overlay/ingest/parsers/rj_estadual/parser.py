@@ -3,7 +3,7 @@ import re
 from datetime import datetime
 
 from overlay.ingest.parsers.state_act_capture import parse_capture, plain
-from overlay.ingest.parsers.statutory_articles import ALESP, start_article
+from overlay.ingest.parsers.statutory_articles import start_article
 
 
 def extract(body):
@@ -21,30 +21,38 @@ def extract(body):
     date = datetime.strptime(act_date[1], "%m/%d/%Y").date()
     if date.year != int(identity[2]):
         raise ValueError("conflicting ALERJ identity years")
-    title = next((plain(fragment) for fragment in re.findall(r"<b>(.*?)</b>", section, re.I | re.S)
-                  if re.match(r"^LEI\s+N[º°]", plain(fragment), re.I)), None)
-    if not title or identity[1] != re.search(r"\d[\d.]*", title)[0].rstrip(".").replace(".", ""):
+    heading = next((tag for tag in re.finditer(r"<b>(.*?)</b>", section, re.I | re.S)
+                    if re.match(r"^LEI\s+N[º°]", plain(tag[1]), re.I)), None)
+    title = plain(heading[1]) if heading else ""
+    heading_number = re.search(r"\d[\d.]*", title)
+    if not heading_number or int(identity[1]) != int(heading_number[0].replace(".", "")):
         raise ValueError("ALERJ text heading and catalog number disagree")
 
     situation = re.search(r"Texto da Lei\s*\[\s*([^\]]+?)\s*\]", plain(section), re.I)
-    status = {"em vigor": "in_force", "revogada": "revoked"}.get(
+    status = {"em vigor": "in_force", "revogada": "revoked", "revogado": "revoked"}.get(
         situation[1].casefold() if situation else "", "unknown")
     # The dateline precedes the governor's signature after the last provision.
-    article_section = re.split(r'<div\b[^>]*>\s*(?:<font\b[^>]*>)?\s*Rio\s+de\s+Janeiro,\s*\d',
+    article_section = re.split(r'<div\b[^>]*>\s*(?:<(?:b|font)\b[^>]*>\s*)*\s*Rio\s+de\s+Janeiro,\s*\d',
                                section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
     content = article_section[0]
-    markers = [(m, ALESP.match_article_start(plain(m[1]))) for m in
-               re.finditer(r"<b>(.*?)</b>", content, re.I | re.S) if
-               re.fullmatch(r"Art\.\s*[\d.]+[º°]?(?:-[A-Z]+)?", plain(m[1]), re.I)]
+    markers = []
+    for match in re.finditer(r"<b>(.*?)</b>", content, re.I | re.S):
+        label = plain(match[1])
+        if not re.match(r"^Art\.\s*\d", label, re.I):
+            continue
+        article = re.fullmatch(r"Art\.\s*([\d.]+(?:-[A-Z]+)?)[º°]?\s*[-–—]?", label, re.I)
+        if not article:
+            raise ValueError(f"unrecognized ALERJ article label: {label}")
+        markers.append((match, article[1].replace(".", "")))
     articles = []
     for i, (match, number) in enumerate(markers):
         if not number:
             raise ValueError("unrecognized ALERJ article label")
         end = markers[i + 1][0].start() if i + 1 < len(markers) else len(content)
         articles.append(start_article(number, plain(content[match.start():end]), []))
-    return title, identity[1], date.isoformat(), articles, status
+    return title, identity[1], date.isoformat(), articles, status, plain(section[heading.start():])
 
 
 def parse(raw_input, manifest):

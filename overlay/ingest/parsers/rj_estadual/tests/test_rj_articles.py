@@ -16,3 +16,16 @@ def test_captured_alerj_law(tmp_path):
     assert "23 DE OUTUBRO" in doc["articles"][1]["text"]
     assert "CLAUDIO CASTRO" not in doc["articles"][2]["text"]
     assert doc["capture"]["sha256"].startswith("070acaa0")
+
+
+def test_1975_revoked_acts_with_annexes_and_item_boundaries():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    parser = resolve_parser("rj_estadual")
+    result = parser.parse_inventory(REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975", manifest)
+    assert not result.failures
+    first, second = sorted(result.documents, key=lambda d: d["number"])
+    assert first["status"] == second["status"] == "revoked"
+    assert [a["number"] for a in first["articles"]] == [str(i) for i in range(1, 40)]
+    assert [a["number"] for a in second["articles"]] == ["1", "2", "3"]
+    assert "ANEXO I" in first["text"] and "Chefe de Gabinete" in first["text"]
+    assert "ANEXO I" not in first["articles"][-1]["text"]

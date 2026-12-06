@@ -31,7 +31,8 @@ def extract(body):
     date = datetime.strptime(inputs.values["dataAto"], "%d/%m/%Y").date().isoformat()
     title = plain(re.search(r"<h3>(.*?)</h3>", content, re.I | re.S)[1])
     articles = []
-    for paragraph in re.findall(r"<p\b[^>]*>(.*?)</p>", content, re.I | re.S):
+    paragraphs = re.findall(r"<p\b[^>]*>(.*?)</p>", content, re.I | re.S)
+    for paragraph in paragraphs:
         label = re.search(r'<b\b[^>]*class="labelAto"[^>]*>(.*?)</b>', paragraph, re.I | re.S)
         if label:
             number = ALESP.match_article_start(plain(label[1]))
@@ -41,7 +42,7 @@ def extract(body):
                 raise ValueError("unrecognized Paraná article label")
             elif articles and plain(label[1]):
                 raise ValueError("additional labeled Paraná provision requires review")
-    return title, inputs.values["nroAto"], date, articles, "unknown"
+    return title, inputs.values["nroAto"], date, articles, "unknown", "\n\n".join(plain(p) for p in paragraphs if plain(p))
 
 
 def parse(raw_input, manifest):
