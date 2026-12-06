@@ -1,0 +1,38 @@
+{
+  "source_id": "pr_estadual",
+  "status": "ok",
+  "generated_at": "2026-12-06T05:04:47Z",
+  "total": 17724,
+  "valid": 17723,
+  "invalid": 1,
+  "duplicate": 0,
+  "new": 17723,
+  "updated": 0,
+  "inventory_count": 17724,
+  "full_text": 1,
+  "metadata_only": 17722,
+  "failed": 1,
+  "failed_records": [
+    {
+      "id": "258039",
+      "error": "conflicting published identity across annual catalogs",
+      "source_url": "https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=listarAtos&anoAto=2021&isPaginado=false"
+    }
+  ],
+  "store_count": 17723,
+  "non_consolidated_count": 17723,
+  "non_consolidated": 17723,
+  "core_set_total": 1,
+  "core_set_present": 1,
+  "missing_core_set": [],
+  "core_set_coverage": 1.0,
+  "index_count": 17724,
+  "coverage_ratio": 0.999944,
+  "invalid_ratio": 5.6e-05,
+  "invalid_ratio_threshold": 0.05,
+  "licence_status": "unverified",
+  "licence_warning": true,
+  "errors": [
+    "item[17723] ('258039'): conflicting published identity across annual catalogs"
+  ]
+}
