@@ -920,3 +920,24 @@ def test_law_467_keeps_quoted_age_limits_in_article_one():
     assert "Cabo PM e Soldado PM" in articles[0]["text"]
     assert "1º de junho de 1981" in articles[1]["text"]
     assert "21 de Outubro de 1981" in body
+
+
+def test_law_382_keeps_consolidated_articles_and_staffing_annex():
+    import gzip
+    from overlay.ingest.parsers.rj_estadual.parser import extract
+
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975/blobs"
+    digest = "69aa846b278394bafd6918f1610b4603583769b4e7dc7701b1bec30b831ca1c5"
+    _, number, date, articles, _, body = extract(gzip.open(archive / (digest + ".gz")).read())
+    assert (number, date) == ("382", "1980-12-01")
+    assert [a["number"] for a in articles] == [*map(str, range(1, 33)), "anexo"]
+    assert "20 (vinte)" in articles[8]["text"]
+    assert "artigo 26 da Lei 1103/86" in articles[8]["editorial_notes"][0]
+    assert "II - (Revogado)" in articles[22]["text"]
+    assert "artigo 221 da Lei Complementar 28/82" in articles[22]["editorial_notes"][0]
+    assert "bacharel" in articles[29]["text"].lower()
+    assert "artigo 27 da Lei 1103/86" in articles[29]["editorial_notes"][0]
+    assert "ANEXO I" not in articles[31]["text"]
+    assert "Procurador 20" in articles[32]["text"]
+    assert "artigo 28 da Lei 1103/86" in articles[32]["editorial_notes"][0]
+    assert "26 de dezembro de 1980" in body
