@@ -1,0 +1,83 @@
+import gzip
+import hashlib
+import json
+
+import pytest
+
+from overlay.ci.state_capture_replay import CaptureVerifier
+
+
+URL = "https://www.al.sp.gov.br/repositorio/legislacao/lei/2020/lei-1-01.02.2020.html"
+BASE = dict(id="urn:jl:sp_estadual:lei:2020-02-01;1", id_norma="42", number="1", doc_type="lei",
+            date="2020-02-01", status="unknown", text="Autoriza a despesa.", title="Lei 1",
+            availability="metadata_only")
+BODY = ("<html><body><a href='/norma/42'>Ficha informativa</a>"
+        "<h1>LEI Nº 1, DE 1 DE FEVEREIRO DE 2020</h1>"
+        "<p>Artigo 1º - Fica autorizada a despesa pública para o atendimento de saúde.</p>"
+        "</body></html>").encode()
+
+
+def claim(root, raw=BODY):
+    sha = hashlib.sha256(raw).hexdigest()
+    path = root / "blobs" / sha[:2] / (sha + ".gz")
+    path.parent.mkdir(parents=True)
+    path.write_bytes(gzip.compress(raw))
+    listing = root / "listing"
+    listing.mkdir()
+    record = dict(idNorma="42", tipo="Lei", nuNorma="1", data="01/02/2020", urlIntegraListaPesquisa=URL)
+    (listing / "0000.json.gz").write_bytes(gzip.compress(json.dumps({"content": [record]}).encode()))
+    return {**BASE, "source_url": URL, "text": "invented edition text",
+            "capture": {"sha256": sha, "retrieved_at": "2026-12-03T01:01:01+00:00", "media_type": "text/html"}}
+
+
+def test_reconstructs_text_from_captured_bytes(tmp_path):
+    with CaptureVerifier(tmp_path) as verifier:
+        row = verifier.replay(BASE, claim(tmp_path))
+    assert "despesa pública" in row["text"]
+    assert "invented" not in row["text"]
+
+
+@pytest.mark.parametrize(("change", "reason"), [
+    ("wrong_url", "unverified_source_url"), ("wrong_id", "edition_identity_conflict"),
+    ("wrong_bytes", "source_digest_mismatch"), ("missing_blob", "missing_capture_file"),
+    ("wrong_ficha", "identity"), ("truncated", "completeness"),
+    ("missing_annex", "linked_content_requires_extraction"),
+    ("wrong_kind", "identity"), ("wrong_mime", "capture_media_mismatch"),
+])
+def test_refuses_unverified_gain(tmp_path, change, reason):
+    raw = BODY
+    if change == "wrong_ficha":
+        raw = raw.replace(b"/norma/42", b"/norma/24")
+    if change == "wrong_kind":
+        raw = raw.replace(b"<h1>LEI", b"<h1>DECRETO")
+    if change == "truncated":
+        raw = raw.split(b"</body>")[0]
+    if change == "missing_annex":
+        raw = raw.replace(b"</body>", b"<img src='anexo.png'></body>")
+    row = claim(tmp_path, raw)
+    if change == "wrong_url":
+        row["source_url"] = URL.replace("lei-1-", "lei-2-")
+    if change == "wrong_id":
+        row["id_norma"] = "24"
+    if change == "wrong_mime":
+        row["capture"]["media_type"] = "application/pdf"
+    blob = next((tmp_path / "blobs").glob("*/*.gz"))
+    if change == "wrong_bytes":
+        blob.write_bytes(gzip.compress(BODY + b" "))
+    if change == "missing_blob":
+        blob.unlink()
+    with CaptureVerifier(tmp_path) as verifier, pytest.raises(ValueError, match=reason):
+        verifier.replay(BASE, row)
+
+
+def test_repeal_notice_with_operative_looking_abstract_is_not_the_law(tmp_path):
+    raw = BODY.replace("Artigo 1º -".encode(), b"").replace(b"</p>", b"</p><p>Revogada pela Lei 2.</p>")
+    with CaptureVerifier(tmp_path) as verifier, pytest.raises(ValueError, match="no_verified_operative_provision"):
+        verifier.replay(BASE, claim(tmp_path, raw))
+
+
+def test_provincial_orthography_without_modern_dash(tmp_path):
+    raw = BODY.replace("Artigo 1º -".encode(), "Art. 1.º".encode())
+    with CaptureVerifier(tmp_path) as verifier:
+        row = verifier.replay(BASE, claim(tmp_path, raw))
+    assert "Fica autorizada" in row["text"]
