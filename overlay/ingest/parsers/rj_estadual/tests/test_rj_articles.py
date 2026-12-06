@@ -23,7 +23,8 @@ def test_1975_revoked_acts_with_annexes_and_item_boundaries():
     parser = resolve_parser("rj_estadual")
     result = parser.parse_inventory(REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975", manifest)
     assert not result.failures
-    first, second = sorted(result.documents, key=lambda d: d["number"])
+    by_number = {d["number"]: d for d in result.documents}
+    first, second = by_number["1"], by_number["2"]
     assert first["status"] == second["status"] == "revoked"
     assert [a["number"] for a in first["articles"]] == [str(i) for i in range(1, 40)]
     assert [a["number"] for a in second["articles"]] == ["1", "2", "3"]
@@ -66,5 +67,20 @@ def test_status_contains_literal_publisher_value_and_byte_receipt():
     origin = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
     result = resolve_parser("rj_estadual").parse_inventory(origin, m)
     for doc in result.documents:
+        if doc["number"] not in {"1", "2"}:
+            continue
         assert doc["status_evidence"] == {"source_url": doc["source_url"], "sha256": doc["capture"]["sha256"],
                                           "field": "Texto da Lei", "value": "Revogado"}
+
+
+def test_assembly_promulgation_is_preserved_outside_the_articles():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_text())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    result = resolve_parser("rj_estadual").parse_inventory(archive, manifest)
+    docs = {d["number"]: d for d in result.documents}
+    for number in ("8", "9"):
+        doc = docs[number]
+        assert doc["status"] == "in_force"
+        assert len(doc["articles"]) == 2
+        assert "O Presidente da Assembléia Legislativa" in doc["text"]
+        assert "JOSÉ PINTO" not in doc["articles"][-1]["text"]

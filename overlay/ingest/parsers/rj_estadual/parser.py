@@ -33,8 +33,9 @@ def extract(body):
     situation = re.search(r"Texto da Lei\s*\[\s*([^\]]+?)\s*\]", plain(section), re.I)
     publisher_status = situation[1].strip() if situation else None
     # The dateline precedes the governor's signature after the last provision.
-    article_section = re.split(r'<div\b[^>]*>\s*(?:<(?:b|font)\b[^>]*>\s*)*\s*Rio\s+de\s+Janeiro,\s*\d',
-                               section, maxsplit=1, flags=re.I)
+    dateline = (r'(?:(?:<div\b[^>]*>|<b>|<font\b[^>]*>)\s*)+'
+                r'(?:Rio\s+de\s+Janeiro,\s*\d|Assembl[eé]ia Legislativa do Estado do Rio de Janeiro,\s*em\s+\d)')
+    article_section = re.split(dateline, section, maxsplit=1, flags=re.I)
     if len(article_section) != 2:
         raise ValueError("unrecognized ALERJ signature boundary")
     content = article_section[0]
@@ -67,7 +68,7 @@ def extract(body):
         if chapter:
             fragment = fragment[:chapter.start()]
         articles.append(start_article(number, legal_text(fragment), []))
-    return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(section[heading.start():])
+    return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(re.split(r"</b>", section, maxsplit=1, flags=re.I)[-1])
 
 
 def parse(raw_input, manifest):
