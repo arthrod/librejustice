@@ -156,6 +156,7 @@ PUBLIC_SERVICE_RETURN_595 = "f897ac99d819638f3897d984126b97dd0dcc879a7cb19023933
 DRIVER_PAY_593 = "530fd33fd401351a45c784b6ccb7bbb6031a8923977170ecc4faf42a73b88fcb"
 JUSTICE_FINANCE_625 = "5f4add4ca79ec14c8a6a635569d6f559d90421b5a84b1cfe045c313c1f633260"
 PROSECUTOR_FINANCE_624 = "3ff98f5ebe22cca3249866e3bd6e2c06ae63f07419830ca006c5fac26ddaeb19"
+MEIER_LODGE_639 = "ab87684ffacdf1f2c7253dee41452e70e66c279cb3e0f68cbdc87cd95226815c"
 FIRE_SERVICE_FUND_622 = "ffaa2333755e0ec099d89083129d4b66eacafb3b3236657c779719c13ed311ba"
 TAX_STAFF_619 = "88f61dafc4c0ebd878d26515717f2c14d8cfc8ecba3e1845813fbb8ff803d6be"
 POLICE_FUND_600 = "1364e8ffc520c12b9cfd54570417ab618431761ce5982f7df93ce4b5d2edd8fd"
@@ -595,6 +596,13 @@ def extract(body):
         if not third["text"].endswith(note):
             raise ValueError("missing repeal attribution in ALERJ Law 588")
         third.update(text="Art. 3º - (Revogado)", editorial_notes=[note])
+    if digest == MEIER_LODGE_639:
+        first = articles[0]
+        _, marker, revised = first["text"].partition(" * Art. 1º - ")
+        wording, attribution, note = revised.partition(" * ")
+        if not marker or not wording or not attribution or note != "Nova redação dada pela Lei nº 693/1983.":
+            raise ValueError("missing replacement or amendment attribution in ALERJ Law 639")
+        first.update(text="Art. 1º - " + wording, editorial_notes=[note])
     if digest == FIRE_SERVICE_FUND_622:
         attribution = re.compile(r" *(?:\* )?\(([^()]+Lei 10167/(?:2023|023))\)")
         for index, count in ((0, 1), (1, 3), (5, 1)):
@@ -976,7 +984,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
@@ -1037,6 +1045,7 @@ def parse(raw_input, manifest):
     if digest in {
         "47d0e1afb9003c4c4fec0a0a2a20ab190459e9741fce8cf016b5a823ddac4bc6",
         "03db617a430d8462520c2f4b042633950cb982d662c79a13ff05d2473a901403",
+        MEIER_LODGE_639,
     }:
         doc.update(
             date_source="publisher_heading", printed_signature_date="1982-12-27",
@@ -1062,7 +1071,7 @@ def parse(raw_input, manifest):
         doc["date"] = signed
     if publication and publication >= doc["date"]:
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
-        if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622}:
+        if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622, MEIER_LODGE_639}:
             doc.update(publication_clause(doc["articles"], publication))
         if digest == PROSECUTOR_FINANCE_624:
             # Article 7 follows the fixed commencement date with a separate repeal.
