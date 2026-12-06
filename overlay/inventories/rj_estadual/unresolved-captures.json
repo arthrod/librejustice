@@ -58,5 +58,13 @@
     "printed_signature_date": "1982-10-26",
     "publisher_reported_publication_date": "1980-10-27",
     "detail": "The heading and catalogue give 16 October 1982. The signature reads 26 October 1982, and the technical sheet reports publication on 27 October 1980."
+  },
+  {
+    "publisher_id": "f1ea994228df74cd032565db006d7c7d",
+    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/f1ea994228df74cd032565db006d7c7d?OpenDocument",
+    "sha256": "80dd5ab959f50918bb6234260f7df41341486be9ff6d2ccb657621c53ccca0dd",
+    "reason": "unaligned ALERJ table cells require review",
+    "capture_path": "unresolved-blobs/80dd5ab959f50918bb6234260f7df41341486be9ff6d2ccb657621c53ccca0dd.gz",
+    "detail": "The annex HTML has unaligned table cells. The quantities printed for Técnico de Laboratório, Médico and the first Agente Previdenciário row also disagree with their respective printed totals."
   }
 ]
