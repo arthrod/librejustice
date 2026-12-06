@@ -16,8 +16,8 @@ class CapturedRow:
 
 def replay_inventory(uf: str, root: Path) -> tuple[dict, list[CapturedRow]]:
     """Replay a numbered collector cache or its gzip freeze without modifying either."""
-    if uf not in ("ac", "ro"):
-        raise ValueError("normalized SAPL replay supports ac and ro")
+    if uf not in ("ac", "al", "ro"):
+        raise ValueError("normalized SAPL replay supports ac, al and ro")
     captured = []
 
     def bind_page(number, digest, rows):
