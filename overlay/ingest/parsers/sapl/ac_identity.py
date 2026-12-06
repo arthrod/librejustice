@@ -1,6 +1,7 @@
 """Assess bytes from a frozen Acre original-text link, without network or OCR."""
 from datetime import date
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -83,7 +84,7 @@ def _run(command):
     return subprocess.run(command, check=True, capture_output=True, timeout=60).stdout.decode("utf-8")
 
 
-def classify(row: dict, path: Path) -> dict:
+def _classify(row: dict, path: Path) -> dict:
     path = Path(path).resolve()
     raw = path.read_bytes()
     result = {"bucket": "metadata_only", "kind": "unknown", "sha256": sha256(raw).hexdigest(),
@@ -138,6 +139,28 @@ def classify(row: dict, path: Path) -> dict:
     elif reason == "verified_original_text":
         result.update(bucket="full_text", text=text.strip())
     return result
+
+
+REVIEW_DIR = Path(__file__).with_name("ac_reviewed")
+REVIEWS = json.loads((REVIEW_DIR / "reviews.json").read_bytes())
+
+
+def _reviewed(row, result):
+    receipt = REVIEWS.get(result["sha256"])
+    if receipt is None or any(row.get(k) != v for k, v in receipt["inventory"].items()):
+        return result
+    review = receipt["review"]
+    result["evidence"] = dict(result["evidence"], identity_verified=True, visual_review=review)
+    if "text_sha256" in review:
+        transcript = (REVIEW_DIR / f"{row['id']}.txt").read_bytes()
+        if sha256(transcript).hexdigest() != review["text_sha256"]:
+            raise ValueError("reviewed Acre transcription digest mismatch")
+        result.update(text=transcript.decode("utf-8"), bucket="full_text", reason="visually_verified_transcription")
+    return result
+
+
+def classify(row: dict, path: Path) -> dict:
+    return _reviewed(row, _classify(row, path))
 
 
 def fallback(row: dict, result: dict) -> dict:

@@ -158,3 +158,19 @@ def test_external_table_reference_is_not_a_missing_annex_of_this_act(tmp_path):
     assert "tabela anexa" in result["text"]
     result = assess(tmp_path, LAW[:2] + [article + " Aprova-se o anexo desta lei."] + LAW[3:])
     assert result["bucket"] == "metadata_only"
+
+
+def test_reviewed_annex_bound_to_exact_original_and_official_row():
+    import json
+    import overlay.ingest.parsers.sapl.ac_identity as identity
+    directory = Path(identity.__file__).with_name("ac_reviewed")
+    receipt = next(v for v in json.loads((directory / "reviews.json").read_bytes()).values()
+                   if v["inventory"]["id"] == 1513)
+    record = {"sha256": next(k for k,v in json.loads((directory / "reviews.json").read_bytes()).items()
+                            if v == receipt), "bucket": "metadata_only", "text": "", "evidence": {}}
+    result = identity._reviewed(receipt["inventory"], record.copy())
+    assert result["bucket"] == "full_text"
+    assert "2.14.03.13.07.1.54" in result["text"]
+    assert sum(receipt["review"]["budget_items_cruzeiros"]) == receipt["review"]["total_cruzeiros"]
+    assert identity._reviewed(receipt["inventory"] | {"numero": "501"}, record) == record
+    assert identity._reviewed(receipt["inventory"], record | {"sha256": "0" * 64})["text"] == ""
