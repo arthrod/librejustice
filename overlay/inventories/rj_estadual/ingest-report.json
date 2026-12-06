@@ -1,7 +1,7 @@
 {
   "source_id": "rj_estadual",
   "status": "partial",
-  "generated_at": "2026-12-06T19:52:07Z",
+  "generated_at": "2026-12-06T19:53:04Z",
   "total": 9744,
   "valid": 9744,
   "invalid": 0,
@@ -9,8 +9,8 @@
   "new": 9744,
   "updated": 0,
   "inventory_count": 9744,
-  "full_text": 631,
-  "metadata_only": 9113,
+  "full_text": 632,
+  "metadata_only": 9112,
   "failed": 0,
   "failed_records": [],
   "store_count": 9744,
@@ -43,10 +43,10 @@
         "canonical_id": "urn:lex:br;rio.de.janeiro:estadual:lei:1982-03-23;535"
       }
     ],
-    "records_sha256": "f2b8a886e36aaa4d6fd241141ebd26868cd9663536af8fe99fcdda26cd1740d7",
+    "records_sha256": "22280e526654792a094c32c8ad1b914e2a3c0493c0e151042cf51e35231778e4",
     "eligible_observed": 9744,
     "next_start": 9745
   },
-  "store_path": "/private/tmp/lj-rj-test-1257/test_normal_source_replays_cur0/partial/rj_estadual.jsonl",
+  "store_path": "/private/tmp/lj-rj-test-1258/test_normal_source_replays_cur0/partial/rj_estadual.jsonl",
   "inventory_scope": "Numbered ordinary laws on the frozen ALERJ catalogue pages and verified individual originals. Pagination is incomplete. Excludes the unnumbered, undated placeholder."
 }
