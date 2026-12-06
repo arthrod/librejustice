@@ -6,12 +6,6 @@
     "reason": "ALERJ budget summary refers to detailed annexes absent from the captured publication"
   },
   {
-    "publisher_id": "c919dcded22d28ea032565a2006d51ff",
-    "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/c919dcded22d28ea032565a2006d51ff?OpenDocument",
-    "sha256": "b8dabf81df337e9599da5b822bc54ec677bc8baa74dd325ac40909945ac017bb",
-    "reason": "ambiguous ALERJ article boundaries"
-  },
-  {
     "publisher_id": "d751bc0076db962d032565ae0068732c",
     "source_url": "https://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/d751bc0076db962d032565ae0068732c?OpenDocument",
     "sha256": "a1cebcc8493c9150a0f9580db2994938bf4c7890356f784a26908ae8a82de65c",

@@ -61,7 +61,7 @@ def extract(body):
             raise ValueError(f"unrecognized ALERJ article label: {label}")
         markers.append((match, article[1].replace(".", "")))
     # Compare independently against visible line starts. Reject unsupported hierarchy.
-    lines = [plain(part) for part in re.split(r"<(?:br|div)\b[^>]*>", content, flags=re.I)]
+    lines = [plain(part) for part in re.split(r"</ul\s*>|<(?:br|div)\b[^>]*>", content, flags=re.I)]
     visible = []
     previous_line = ""
     replacement_articles = []
