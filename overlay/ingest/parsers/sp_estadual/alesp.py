@@ -27,6 +27,8 @@ from overlay.ingest.core.runner import (
     now_iso_utc,
 )
 
+from .strike import StrikeMarkup
+
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
@@ -104,7 +106,13 @@ _CLOSING_RE = re.compile(
     re.IGNORECASE,
 )
 
-_STRIKE_TAGS = frozenset({"s", "strike", "del"})
+_REPEALED_ARTICLE = re.compile(
+    r"^(?:Artigo|Art\.?)\s*\d+(?:\.?[º°o])?(?:-[A-Z]+)?\s*[.–—-]?\s*"
+    r"(?:\(?Revogad[oa](?:\s+pel[ao]\s+[^)]+)?[.)]*|"
+    r"[^§\n]+?\s*\(Revogad[oa]\s+pel[ao]\s+[^)]+\)\.?)$",
+    re.I,
+)
+_ANNEX_LABEL = re.compile(r"^(ANEXO(?:\s+(?:[IVXLCDM]+|[0-9]+|[ÚU]NICO))?)(?:\n|$)", re.I)
 _EM_TAGS = frozenset({"em", "i"})
 _BLOCK_TAGS = frozenset({"p", "div", "dir", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr"})
 _SKIP_TAGS = frozenset({"script", "style", "noscript", "nav", "header", "footer"})
@@ -403,7 +411,7 @@ class _AlespHTMLParser(HTMLParser):
         self._capture_meta_buf: list[str] = []
 
         self._skip_stack: list[str] = []
-        self._strike_depth = 0
+        self.strikes = StrikeMarkup()
         self._em_depth = 0
         self._cur_tag: str | None = None
         self._op_buf: list[str] = []
@@ -421,6 +429,7 @@ class _AlespHTMLParser(HTMLParser):
         t = tag.lower()
         attr_map = {k.lower(): (v or "") for k, v in attrs}
         elem_id = attr_map.get("id", "")
+        self.strikes.start(t, attr_map)
 
         if self._scope_id is not None:
             if self._scope_depth is not None:
@@ -477,10 +486,7 @@ class _AlespHTMLParser(HTMLParser):
         if not self._in_scope():
             return
 
-        if t in _STRIKE_TAGS:
-            self._strike_depth += 1
-            self.has_strike_tags = True
-            return
+        self.has_strike_tags |= self.strikes.struck
         if t in _EM_TAGS:
             self._em_depth += 1
             return
@@ -488,12 +494,14 @@ class _AlespHTMLParser(HTMLParser):
         if t in _BLOCK_TAGS:
             self._flush()
             self._cur_tag = t
+        elif t in {"td", "th"}:
+            self.handle_data(" ")
         elif t == "br":
             if self.paragraph_breaks:
                 self._flush()
                 self._cur_tag = "p"
                 return
-            if self._strike_depth > 0:
+            if self.strikes.struck:
                 self._struck_buf.append("\uE000")
             else:
                 self._op_buf.append("\uE000")
@@ -528,15 +536,13 @@ class _AlespHTMLParser(HTMLParser):
                 idx = len(self._skip_stack) - 1 - self._skip_stack[::-1].index(t)
                 del self._skip_stack[idx:]
         elif self._in_scope():
-            if t in _STRIKE_TAGS:
-                if self._strike_depth > 0:
-                    self._strike_depth -= 1
-            elif t in _EM_TAGS:
+            if t in _EM_TAGS:
                 if self._em_depth > 0:
                     self._em_depth -= 1
             elif t in _BLOCK_TAGS:
                 self._flush()
 
+        self.strikes.end(t)
         if self._scope_id is not None and self._scope_depth is not None:
             self._scope_depth -= 1
             if self._scope_depth <= 0:
@@ -548,9 +554,11 @@ class _AlespHTMLParser(HTMLParser):
             self._title_buf.append(data)
         if self._capture_meta_id is not None:
             self._capture_meta_buf.append(data)
+        if self._skip_stack and self._skip_stack[-1] == "style":
+            self.strikes.stylesheet(data)
         if self._skip_stack or not self._in_scope():
             return
-        if self._strike_depth > 0:
+        if self.strikes.struck:
             self._struck_buf.append(data)
         else:
             self._op_buf.append(data)
@@ -786,10 +794,27 @@ def _extract_sp_articles(
             pending_struck.clear()
             continue
 
+        annex = _ANNEX_LABEL.match(op.strip())
+        if annex and blk.tag in {"h1", "h2", "h3", "h4", "h5", "h6", "p"}:
+            if current_art is not None:
+                articles.append(current_art)
+                article_segments.append(current_segs)
+            label = annex[1].upper()
+            in_closing = False
+            seen_first_article = True
+            heading_stack = [(0, "ANEXO", label)]
+            current_art = {"number": label, "text": op.strip(), "title_path": label, "history": "unavailable"}
+            current_segs = [_ParaSegment(text=op.strip())]
+            pending_struck.clear()
+            body_paragraphs.append(op.strip())
+            continue
+
         if in_closing:
             continue
 
-        if blk.is_editorial:
+        # Annex forms carry operative italic captions and parenthesized fields.
+        form_text = heading_stack and heading_stack[0][1] == "ANEXO"
+        if blk.is_editorial and (not form_text or _INLINE_EM_EDITORIAL_RE.match(op_single)):
             note_clean = re.sub(r"^\s*-\s*", "", op_single).strip()
             if current_art is not None and note_clean:
                 notes = current_art.setdefault("editorial_notes", [])
@@ -828,6 +853,8 @@ def _extract_sp_articles(
                 "text": art_text,
                 "history": "unavailable",
             }
+            if _REPEALED_ARTICLE.fullmatch(op_single):
+                current_art["status"] = "revoked"
             if heading_stack:
                 current_art["title_path"] = " > ".join(t for _, _, t in heading_stack)
             seg = _ParaSegment(
@@ -858,6 +885,13 @@ def _extract_sp_articles(
 
         if current_art is not None:
             para_text = op if "\n" in op else op_single
+            # A repealed caput can have paragraphs that still operate. Never
+            # apply the caput observation to surviving provisions.
+            if current_art.get("status") == "revoked" and not re.fullmatch(
+                r"(?:§\s*\d+\s*[º°o]?|Parágrafo único|[IVXLCDM]+)\s*[-.–—]?\s*Revogad[oa]\.?",
+                para_text, re.I,
+            ):
+                current_art.pop("status")
             current_art["text"] = f"{current_art['text']}\n{para_text}"
             if blk.inline_editorial_notes:
                 current_art.setdefault("editorial_notes", []).extend(blk.inline_editorial_notes)
@@ -1107,7 +1141,7 @@ def _reconstruct_article_versions(
                 "text": art["text"],
                 "effective_from": amending_act.effective_from,
                 "effective_to": None,
-                "status": "in_force",
+                "status": art.get("status", "in_force"),
                 "amended_by": amending_act.urn,
                 "evidence": amending_act.evidence,
             },
@@ -1782,6 +1816,14 @@ def resolve_article_at(
             "evidence": None,
             "effective_from": None,
             "effective_to": None,
+            "amended_by": None,
+        }
+
+    if matched_art.get("status") == "revoked" and as_of == (doc.get("fetched_at") or "")[:10]:
+        return {
+            "doc_id": doc.get("id"), "article": matched_art["number"], "as_of": as_of,
+            "text": matched_art["text"], "status": "revoked", "history": "unavailable",
+            "evidence": "publisher_note", "effective_from": None, "effective_to": None,
             "amended_by": None,
         }
 

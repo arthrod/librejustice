@@ -1,0 +1,17 @@
+[
+  {
+    "file": "ato-115.html.gz",
+    "sha256": "c5c8297ed7912445f6b56e77e74a563803dc3b99200891ce32491ca1786cbf5c",
+    "source_url": "https://www.al.sp.gov.br/repositorio/legislacao/ato.do.presidente/2024/ato.do.presidente-115-13.11.2024.html"
+  },
+  {
+    "file": "decreto-65846.html.gz",
+    "sha256": "a3f0c71a58c875eb717683630c931e62f2b72209d38e394d925dc3bdcf16a024",
+    "source_url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2021/decreto-65846-02.07.2021.html"
+  },
+  {
+    "file": "lc-1193.html.gz",
+    "sha256": "de96c7bb92302f9c765635989d73f79dd2ed2adb93f05731bca5d278d97302f6",
+    "source_url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2013/lei.complementar-1193-02.01.2013.html"
+  }
+]
