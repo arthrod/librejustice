@@ -16,7 +16,7 @@ from overlay.ingest.core.state_adapter import Act, StateCapture
 
 
 class RegionalHtmlAdapter:
-    def __init__(self, raw_input, manifest):
+    def __init__(self, raw_input, manifest, *, indexed_act=None):
         self.raw_input = raw_input
         self.manifest = manifest
         source_id = manifest["source_id"]
@@ -28,11 +28,11 @@ class RegionalHtmlAdapter:
             raise ValueError(f"Unsupported regional HTML source {source_id}")
         survey = json.loads((MANIFESTS_DIR / "state-sources.json").read_bytes())
         (row,) = (row for row in survey if row["uf"] == uf.upper())
-        self.sample = row["sample"]
-        if (
-            manifest["jurisdiction"] != f"br.{uf}.estadual"
-            or manifest["url"] != self.sample["url"]
-        ):
+        self.sample = row["sample"] if indexed_act is None else indexed_act
+        publisher_urls = {self.sample["url"]}
+        if uf == "mg":
+            publisher_urls.add(row["partial_inventory"]["url"])
+        if manifest["jurisdiction"] != f"br.{uf}.estadual" or manifest["url"] not in publisher_urls:
             raise ValueError("State manifest and surveyed publisher disagree")
         self.extract = import_module(f"{__name__}.{uf}").extract
 
@@ -68,7 +68,7 @@ class RegionalHtmlAdapter:
         source = manifest["source_id"]
         uid = f"urn:jl:{source}:lei:{fields['date']};{fields['number']}"
         if (
-            manifest["core_set"] != [uid]
+            ([uid] != manifest["core_set"] if "id" not in act else uid != act["id"])
             or act.get("law_date", fields["date"]) != fields["date"]
         ):
             raise ValueError("Extracted law identity disagrees with the frozen sample")
