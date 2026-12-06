@@ -15,7 +15,7 @@ from overlay.ingest.parsers.regional_html.mg import CHRONOLOGICAL_URL
 from overlay.inventories.mg_estadual.replay import CAPTURE, directory_rows
 
 
-REVIEWED = {"2020-23653", "2021-23954", "2023-24613", "2025-25298", "2025-25618"}
+REVIEWED = {"2020-23653", "2021-23840", "2021-23954", "2022-24215", "2023-24613", "2025-25298", "2025-25618"}
 
 
 class AnnualLinks(HTMLParser):
