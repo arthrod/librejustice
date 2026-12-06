@@ -99,8 +99,8 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["store_count"] == report["full_text"] + report["metadata_only"] == report["inventory_count"]
     docs = [json.loads(line) for line in (tmp_path / "partial" / "rj_estadual.jsonl").read_text().splitlines()]
     assert report["inventory"]["status"] == "partial"
-    assert report["inventory"]["catalogue_records"] == 8583
-    assert report["inventory_count"] == 8582
+    assert report["inventory"]["catalogue_records"] == 8597
+    assert report["inventory_count"] == 8596
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
@@ -243,6 +243,11 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert "em vigor. 1º de janeiro" in appeals["articles"][2]["text"]
     assert "1º de janeiro de 1983" in appeals["publisher_edition_note"]
     assert appeals["publication_date"] == "1982-11-10"
+    fire_education, = [d for d in docs if d["number"] == "599" and d["date"] == "1982-11-09"]
+    assert fire_education["publication_date"] == "1982-11-10"
+    assert fire_education["availability"] == "metadata_only"
+    assert fire_education["metadata_only_reason"] == "article_6_item_ii_absent_from_publisher_edition"
+    assert not fire_education["articles"]
     year_only = [d for d in docs if d["date"] is None]
     assert len(year_only) > 2000
     assert all(d["id"].endswith(d["publisher_id"]) and d["capture"]["role"] == "inventory"
