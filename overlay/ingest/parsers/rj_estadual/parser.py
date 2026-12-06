@@ -1046,6 +1046,7 @@ def parse(raw_input, manifest):
         "47d0e1afb9003c4c4fec0a0a2a20ab190459e9741fce8cf016b5a823ddac4bc6",
         "03db617a430d8462520c2f4b042633950cb982d662c79a13ff05d2473a901403",
         MEIER_LODGE_639,
+        "c84996db410d44d3bc61df511c046137a872d4d3d3a1584ec67c31f2e16e6037",
     }:
         doc.update(
             date_source="publisher_heading", printed_signature_date="1982-12-27",
