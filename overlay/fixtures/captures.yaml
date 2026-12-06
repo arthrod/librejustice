@@ -886,3 +886,11 @@ captures:
     media_type: application/json
     role: generated_record
     url: fixture://overlay/fixtures/raw/rj_estadual/1975/receipts/c25002129cd663d10325660a00004ff5.json
+
+  - path: overlay/fixtures/raw/sp_estadual/s4/decreto-lei-72588.html.gz
+    sha256: f82155f6a76695dddba69de375b736df5613497db940e5542d0ed602341e8ec6
+    media_type: text/html
+    content_encoding: gzip
+    role: original_text
+    url: https://www.al.sp.gov.br/repositorio/legislacao/decreto.lei/1969/decreto.lei-0B-28.10.1969.html
+    fetched_at: "2026-12-04T01:21:14.946366+00:00"

@@ -31,3 +31,16 @@ esac
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(active.read_text(), "previous")
             self.assertTrue((root / "active.interrupted").exists())
+
+    def test_candidate_search_probe_rejects_bad_responses(self):
+        import json
+        from overlay.release.search_ready import wait_for_search
+        responses = iter([RuntimeError("HTTP 500"), {}, {"hits": []}])
+        def fetch():
+            response = next(responses)
+            if isinstance(response, Exception):
+                raise response
+            return json.dumps(response)
+        wait_for_search(fetch, attempts=3, sleep=lambda _: None)
+        with self.assertRaises(RuntimeError):
+            wait_for_search(lambda: '{"error":"offline"}', attempts=2, sleep=lambda _: None)

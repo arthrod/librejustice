@@ -111,6 +111,8 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         def activate(name):
             health = json.loads(cli("docker", "exec", edge, "wget", "-qO-", f"http://{name}:8300/internal/health"))
             assert health["status"] == "ok" and health["version"] == commit
+            from overlay.release.search_ready import probe
+            probe(["docker", "exec", edge], name)
             cli("docker", "exec", "-i", edge, "caddy", "reload", "--config", "-", "--adapter", "caddyfile",
                 input=f":8300 {{\n reverse_proxy {name}:8300\n}}\n")
 
@@ -126,6 +128,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         name, result, compose, env = start("pending", dict(old, mg_estadual="orquidea"), {"ba_estadual"})
         assert result.returncode and "source review pending" in cli(*compose, "logs", "reader", env=env)
         assert search("girassol") and not search("orquidea")
+        cli(*compose, "stop", "database", env=env)
         name, result, compose, env = start("interrupted", old, old, wait=False)
         assert result.returncode == 0, result.stderr
         # Interrupt after a partial native commit and confirm the old reader is still serving.
@@ -144,6 +147,7 @@ def exercise(image, pg_image, root, *, repository=ROOT):
         else:
             raise AssertionError("native loader never observed before termination")
         assert search("girassol") and search("madressilva")
+        cli(*compose, "stop", "database", env=env)
         name, result, compose, env = start("second", dict(old, ba_estadual="manjericao"), old)
         if result.returncode:
             raise RuntimeError(result.stderr + cli(*compose, "logs", "reader", env=env))

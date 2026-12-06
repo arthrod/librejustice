@@ -19,6 +19,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+from overlay.ingest.parsers.commencement import publication_clause
 from overlay.ingest.parsers.statutory_articles import ALESP, append_paragraph, classify_heading, start_article
 
 from overlay.ingest.core.state_adapter import STATE_USER_AGENT
@@ -1297,6 +1298,7 @@ def parse_act_html(
     }
     if pub_date is not None:
         doc["publication_date"] = pub_date
+        doc.update(publication_clause(articles, pub_date))
     commencement = _extract_commencement_from_articles(articles, pub_date)
     if commencement:
         doc["commencement_date"] = commencement[0]

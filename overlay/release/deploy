@@ -26,6 +26,7 @@ fi
 # Check the candidate through the same network and alias the proxy will use.
 "${edge[@]}" exec -T proxy wget -qO- "http://$JL_GENERATION:8300/internal/health" |
     python3 -c 'import json,os,sys; h=json.load(sys.stdin); sys.exit(h.get("status") != "ok" or h.get("version") != os.environ["JL_BUILD_COMMIT"])'
+python3 "$archive/overlay/release/search_ready.py" "$JL_GENERATION" "${edge[@]}" exec -T proxy
 # Caddy validates and atomically loads the new configuration. Its autosave
 # lives on the stable proxy volume. Keep both projects on ambiguous failures.
 printf ':8300 {\n reverse_proxy %s:8300\n}\n' "$JL_GENERATION" |

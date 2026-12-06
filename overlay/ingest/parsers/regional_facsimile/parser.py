@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
+from overlay.ingest.parsers.commencement import publication_clause
 from overlay.ingest.core.runner import InventoryResult, MANIFESTS_DIR, REPO_ROOT
 from overlay.ingest.core.state_adapter import StateCapture
 from .tocantins import annotated_body
@@ -155,6 +156,8 @@ class StateAdapter:
             doc["facsimile"].update(sha256=body_capture.sha256, fetched_at=body_capture.fetched_at)
         if publication := sample.get("publication_date") or sample.get("published_on"):
             doc["publication_date"] = publication
+            if capture_role == "original_text" and not reason:
+                doc.update(publication_clause(doc["articles"], publication))
         if reason:
             doc["metadata_only_reason"] = reason
         return doc
