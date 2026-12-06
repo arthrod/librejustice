@@ -199,6 +199,12 @@
       "url": "https://www.al.ba.gov.br/transparencia/legislacao-transp",
       "fetched_at": "2026-12-06T05:07:02+00:00",
       "count": 32
+    },
+    "filtered_result": {
+      "scope_pt": "Todas as entradas nas duas páginas de legislação interna da ALBA, incluindo anexos e relatórios",
+      "url": "https://www.al.ba.gov.br/transparencia/legislacao-transp",
+      "count": 39,
+      "fetched_at": "2026-12-06T05:07:02+00:00"
     }
   },
   {
@@ -1118,6 +1124,12 @@
       "url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
       "fetched_at": "2026-12-06T04:33:10.939304+00:00",
       "count": 12
+    },
+    "filtered_result": {
+      "scope_pt": "Referências de localização distintas na seção 3.1.2 do Fundo Legislação do Arquivo Histórico do RS",
+      "url": "https://cultura.rs.gov.br/upload/arquivos/carga20211050/27135049-legislacao-merged.pdf",
+      "count": 266,
+      "fetched_at": "2026-12-06T05:08:34+00:00"
     }
   },
   {
