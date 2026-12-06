@@ -10,7 +10,7 @@ from .blocks import read_blocks
 
 CHRONOLOGICAL_URL = "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html"
 
-HEADING = re.compile(r"(LEI Nº (\d{2}\.\d{3}), DE (\d{1,2} DE [A-ZÇ]+ DE \d{4})) \(MG de (\d{2}/\d{2}/\d{4})\)")
+HEADING = re.compile(r"(LEI Nº (\d{2}\.\d{3}), DE (\d{1,2} DE [A-ZÇ]+ DE \d{4})) \(MG de ?(\d{2}/\d{2}/\d{4})\)")
 
 
 def table_rows(table):
@@ -63,12 +63,21 @@ def extract(content: bytes) -> dict:
     html = re.sub(r"<table\b[^>]*>.*?</table>", table_rows, html, flags=re.I | re.S)
     lines = [b.text for b in read_blocks(html, "class", "WordSection1")]
     heading = HEADING.fullmatch(lines[0])
-    if not heading or lines.count("ROMEU ZEMA NETO") != 1:
-        raise ValueError("missing MG law heading, gazette date or signature")
+    if not heading:
+        raise ValueError("missing MG law heading or gazette date")
     title, number, written_date, published = heading.groups()
-    signature = lines.index("ROMEU ZEMA NETO")
+    signatures = []
+    for i, line in enumerate(lines[1:], 1):
+        signer = re.fullmatch(r"(ROMEU ZEMA NETO|MATEUS SIMÕES DE ALMEIDA)( ANEXO VETADO)?", line)
+        if signer:
+            signatures.append((i, signer))
+    if len(signatures) != 1:
+        raise ValueError("missing or ambiguous MG signature")
+    signature, signer = signatures[0]
     if not lines[signature - 1].lower().startswith(f"belo horizonte, aos {written_date.lower()};"):
         raise ValueError("MG signature date disagrees with heading")
+    if signer[2]:
+        lines[signature:signature + 1] = [signer[1], signer[2].strip()]
     if signature + 1 < len(lines) and not lines[signature + 1].startswith("ANEXO"):
         raise ValueError("unexpected text after MG signature")
     day, month, year = folded(written_date).split(" de ")
