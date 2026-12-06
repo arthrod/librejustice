@@ -1,0 +1,227 @@
+{
+  "id_norma": "37092",
+  "engine": "RapidOCR PP-OCRv5 Latin mobile recognition, server detection",
+  "ocr_images": 58,
+  "image_count": 58,
+  "flat_output_sha256": "10ee9bc03b08fd32be5297d0b0b6715982ead87b17ab88bf87a5d93ec2d9094c",
+  "correction_box_output_sha256": "1288bf877c72c39ae68158d47e34b5aba20c1973ee7de0cee6abd155d5f73788",
+  "sample": [
+    {
+      "image": 56,
+      "placement": "Artigo 1, Parte II, Parágrafo 6",
+      "column": 4,
+      "before": {
+        "printed": "3.000.000,00",
+        "ocr": "3.000.000,00",
+        "exact": true,
+        "polygon": [
+          [
+            114.0,
+            285.0
+          ],
+          [
+            410.0,
+            282.0
+          ],
+          [
+            410.0,
+            299.0
+          ],
+          [
+            115.0,
+            302.0
+          ]
+        ],
+        "confidence": 0.99607
+      },
+      "after": {
+        "printed": "8.000.000,00",
+        "ocr": "8.000.000,00",
+        "exact": true,
+        "polygon": [
+          [
+            114.0,
+            334.0
+          ],
+          [
+            410.0,
+            331.0
+          ],
+          [
+            410.0,
+            348.0
+          ],
+          [
+            114.0,
+            351.0
+          ]
+        ],
+        "confidence": 0.99707
+      }
+    },
+    {
+      "image": 57,
+      "placement": "Artigo 2, Parágrafo 10, Verba 256, Material Permanente",
+      "column": 4,
+      "before": {
+        "printed": "1.479.909,00",
+        "ocr": "1.479.909,00",
+        "exact": true,
+        "polygon": [
+          [
+            71.0,
+            120.0
+          ],
+          [
+            374.0,
+            122.0
+          ],
+          [
+            374.0,
+            137.0
+          ],
+          [
+            71.0,
+            136.0
+          ]
+        ],
+        "confidence": 0.98656
+      },
+      "after": {
+        "printed": "1.479.909,40",
+        "ocr": "1.479.909,40",
+        "exact": true,
+        "polygon": [
+          [
+            65.0,
+            169.0
+          ],
+          [
+            374.0,
+            171.0
+          ],
+          [
+            374.0,
+            186.0
+          ],
+          [
+            65.0,
+            185.0
+          ]
+        ],
+        "confidence": 0.99189
+      }
+    },
+    {
+      "image": 58,
+      "placement": "Artigo 2, Parágrafo 11, Verba 292",
+      "column": 4,
+      "before": {
+        "printed": "140.000.000,00",
+        "ocr": "140.000.000.00",
+        "exact": false,
+        "polygon": [
+          [
+            69.0,
+            90.0
+          ],
+          [
+            394.0,
+            90.0
+          ],
+          [
+            394.0,
+            106.0
+          ],
+          [
+            69.0,
+            106.0
+          ]
+        ],
+        "confidence": 0.99583
+      },
+      "after": {
+        "printed": "100.000.000,00",
+        "ocr": "100.000 000,00",
+        "exact": false,
+        "polygon": [
+          [
+            72.0,
+            126.0
+          ],
+          [
+            394.0,
+            126.0
+          ],
+          [
+            394.0,
+            142.0
+          ],
+          [
+            72.0,
+            142.0
+          ]
+        ],
+        "confidence": 0.9815
+      }
+    },
+    {
+      "image": 58,
+      "placement": "Artigo 2, Parágrafo 11, Verba 298",
+      "column": 2,
+      "before": {
+        "printed": "3.000.000,00",
+        "ocr": "3.000.000,00",
+        "exact": true,
+        "polygon": [
+          [
+            314.0,
+            163.0
+          ],
+          [
+            394.0,
+            163.0
+          ],
+          [
+            394.0,
+            180.0
+          ],
+          [
+            314.0,
+            180.0
+          ]
+        ],
+        "confidence": 0.99685
+      },
+      "after": {
+        "printed": "3.600.000,00",
+        "ocr": "3.600.000,00",
+        "exact": true,
+        "polygon": [
+          [
+            313.0,
+            187.0
+          ],
+          [
+            394.0,
+            186.0
+          ],
+          [
+            394.0,
+            204.0
+          ],
+          [
+            314.0,
+            205.0
+          ]
+        ],
+        "confidence": 0.99354
+      }
+    }
+  ],
+  "exact_value_strings": 6,
+  "digit_sequences": 8,
+  "sampled_amounts": 8,
+  "limitations": "Compara oito valores de quatro retificações. Não comprova a leitura das demais células nem as correspondências entre linhas e colunas no restante das imagens.",
+  "transcription_status": "pending"
+}
