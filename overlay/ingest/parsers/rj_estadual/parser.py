@@ -10,6 +10,8 @@ from overlay.ingest.parsers.statutory_articles import start_article
 
 
 AMENDMENT_SEQUENCES = {
+    # Law 138/1977 quotes three amended articles before its second article.
+    "249bf937f8e68264a201b562191635f27c89fbb22e0f7099092646572abe0d28": [1, 3, 6, 13, 2, 3, 4],
     # Laws 144, 149, 150, 153 and 175 of 1977, respectively.
     "7317348a52ec322713b67a16679bbc3d787dc8fd09f80c1163db9597654f929a": [1, 3, 2, 3, 3],
     "ec7d0b43ceb1679e8ebb35855d4ed9e1b0d9342e708b7d439544d286d6db55bc": [1, 204, 216, 230, 2, 209, 3, 216, 217, 4, 5],
