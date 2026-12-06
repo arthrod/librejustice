@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+case "${1:-}" in start|refresh) ;; *) echo "usage: deploy start|refresh" >&2; exit 2;; esac
+cd "$(git rev-parse --show-toplevel)"
+: "${JL_BUILD_COMMIT:?}" "${JL_CANDIDATE_STORE:?}" "${JL_REVIEW_DIR:?}"
+[[ "$JL_BUILD_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+[[ "$(git rev-parse HEAD)" == "$JL_BUILD_COMMIT" ]]
+for input in "$JL_CANDIDATE_STORE" "$JL_REVIEW_DIR"; do
+    [[ "$input" == /* && -d "$input" ]]
+done
+archive=$(mktemp -d)
+trap 'rm -rf "$archive"' EXIT
+git archive "$JL_BUILD_COMMIT" overlay infra | tar -xf - -C "$archive"
+export JL_GENERATION="jl-gen-$(python3 -c 'import uuid; print(uuid.uuid4().hex)')"
+echo "Preparing $JL_GENERATION"
+docker build -f "$archive/overlay/docker/Dockerfile.runtime" --build-arg "UPSTREAM_IMAGE=jl-brazil-upstream:$JL_BUILD_COMMIT" -t "jl-brazil:$JL_BUILD_COMMIT" "$archive"
+edge=(docker compose -p jl-reviewed-edge -f "$archive/overlay/release/proxy.yml")
+candidate=(docker compose -p "$JL_GENERATION" -f "$archive/overlay/release/compose.yml" --profile production)
+"${edge[@]}" up -d --no-recreate proxy
+"${candidate[@]}" up -d --build --wait reader
+# Check the candidate through the same network and alias the proxy will use.
+"${edge[@]}" exec -T proxy wget -qO- "http://$JL_GENERATION:8300/internal/health" |
+    python3 -c 'import json,os,sys; h=json.load(sys.stdin); sys.exit(h.get("status") != "ok" or h.get("version") != os.environ["JL_BUILD_COMMIT"])'
+# Caddy validates and atomically loads the new configuration. Its autosave
+# lives on the stable proxy volume. Keep both projects on ambiguous failures.
+printf ':8300 {\n reverse_proxy %s:8300\n}\n' "$JL_GENERATION" |
+    "${edge[@]}" exec -T proxy caddy reload --config - --adapter caddyfile
