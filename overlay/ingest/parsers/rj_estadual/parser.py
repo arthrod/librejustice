@@ -152,6 +152,7 @@ LAND_DISCRIMINATION_508 = "07a64627746f4bdb3516e1065a01bddae882f3f5cb83dbc897ca3
 HAZARD_PAY_581 = "6112e16f529921aba9153f1491b2148ce5141222a41ef92feada67c926968c17"
 PUBLIC_SERVICE_RETURN_595 = "f897ac99d819638f3897d984126b97dd0dcc879a7cb190239330cc2c207107b6"
 DRIVER_PAY_593 = "530fd33fd401351a45c784b6ccb7bbb6031a8923977170ecc4faf42a73b88fcb"
+FIRE_SERVICE_FUND_622 = "ffaa2333755e0ec099d89083129d4b66eacafb3b3236657c779719c13ed311ba"
 TAX_STAFF_619 = "88f61dafc4c0ebd878d26515717f2c14d8cfc8ecba3e1845813fbb8ff803d6be"
 POLICE_FUND_600 = "1364e8ffc520c12b9cfd54570417ab618431761ce5982f7df93ce4b5d2edd8fd"
 TRAFFIC_FINES_591 = "0541b3ac609d080c63c9caf6ee2e72058f01e8ec4d03f5078b6d257edcee8aa0"
@@ -335,6 +336,18 @@ def extract(body):
         content = content.replace(
             '<b><font color="#000080" face="Arial">* </font></b><b><s><font face="Arial">Art. 3º',
             '<b><s><font face="Arial">Art. 3º', 1,
+        )
+    if digest == FIRE_SERVICE_FUND_622:
+        content = re.sub(r"<s>.*?</s>", "", content, flags=re.I | re.S)
+        content = content.replace(
+            '<font color="#0000FF" face="Arial">* A</font><font color="#0000FF" face="Arial">rt. 1º </font>',
+            "<b>Art. 1º</b> ", 1,
+        ).replace(
+            '<b><font face="Arial">Art. 2º</font></b><font face="Arial"> - Constituem receitas',
+            "<br><b>Art. 2º</b> - Constituem receitas", 1,
+        ).replace(
+            '<font color="#0000FF" face="Arial">Art. 6º O saldo positivo',
+            '<b>Art. 6º</b><font color="#0000FF" face="Arial"> O saldo positivo', 1,
         )
     if digest == TAX_STAFF_619:
         content = content.replace(
@@ -577,6 +590,17 @@ def extract(body):
         if not third["text"].endswith(note):
             raise ValueError("missing repeal attribution in ALERJ Law 588")
         third.update(text="Art. 3º - (Revogado)", editorial_notes=[note])
+    if digest == FIRE_SERVICE_FUND_622:
+        attribution = re.compile(r" *(?:\* )?\(([^()]+Lei 10167/(?:2023|023))\)")
+        for index, count in ((0, 1), (1, 3), (5, 1)):
+            article = articles[index]
+            notes = attribution.findall(article["text"])
+            if len(notes) != count:
+                raise ValueError("missing amendment attribution in ALERJ Law 622")
+            wording = attribution.sub("", article["text"])
+            if index == 1:
+                wording = wording.replace(" - §1º", " §1º").replace(" * §", " §")
+            article.update(text=wording, editorial_notes=notes)
     if digest == TAX_STAFF_619:
         first = articles[0]
         note = "Revogado pela Lei 2565/96"
@@ -945,7 +969,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559, MUNICIPAL_SEATS_541, IPALERJ_BENEFITS_491, SPECIAL_PENSION_588, POLICE_FUND_600, TAX_STAFF_619, FIRE_SERVICE_FUND_622}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
@@ -998,7 +1022,7 @@ def parse(raw_input, manifest):
         doc["date"] = signed
     if publication and publication >= doc["date"]:
         doc.update(publication_date=publication, publication_source=receipt["url"] + "#_Section2")
-        if not doc["consolidated"] or digest == TAX_STAFF_619:
+        if not doc["consolidated"] or digest in {TAX_STAFF_619, FIRE_SERVICE_FUND_622}:
             doc.update(publication_clause(doc["articles"], publication))
     if digest == SPECIAL_PENSION_588:
         doc.update(commencement_date="1982-10-22", retroactive_effects_from="1975-07-17")
