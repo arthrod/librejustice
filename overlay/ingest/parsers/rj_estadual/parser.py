@@ -1067,6 +1067,7 @@ def parse(raw_input, manifest):
     if digest in {
         "2ba6b19c7d6b8ca3375ec8a347b56a79c984713dbe9bc82c9648d7525ba63f6e",
         "b35b09d9597e1a66815d8878305342d29cb1018edf74bfe43a489578fec0b861",
+        "57b4bd198bc634634d9c556824c3d75b6cab82a51bfb60b2a1f02662aaf00157",
     }:
         doc.update(
             date_source="publisher_heading", printed_signature_date="1983-01-03",
