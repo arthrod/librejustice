@@ -16,6 +16,8 @@ JUDICIARY_CODE_272 = "694bc02791745f46baf0ccfd1c232af2d70090e58ef7bccc9d613fe0ea
 PAY_CEILING_374 = "e028b4a4277c1646b36707b24cc92c9fb91d0192fdbb33066895756e025fafa2"
 POLICE_STAFFING_312 = "8ebef0976a6e773dd9168b8f1ad01c0e62dd931c7d791639eb75c972c6164c7c"
 AMENDMENT_SEQUENCES = {
+    # Law 378 quotes article 3 of each of two council decree-laws.
+    "b16ecb027ddba8cc38e023a70e35ba12186ec6a3bf786b703f151013b256d211": [1, 3, 2, 3, 3, 4],
     # Law 339 reproduces the former state law’s first article inside its own first article.
     "e1f9ec95ea5add6440ba57e0b9089cbc5d90cff9378d8801a1999fe43c1306f6": [1, 1, 2],
     # Law 323 reproduces two provisions of the military police statute inside article 1.
@@ -393,7 +395,10 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-10-06",
                    publisher_edition_note="O cabeçalho indica 6 de setembro de 1980. "
                                           "A assinatura indica 6 de outubro. Falta o Anexo I citado no art. 1º.")
-    if digest == "fd09e5e91a7fdc6b9881bd3f175fb2d8f1974225f367f58e3f762760e64b4c0c":
+    if digest in {
+        "fd09e5e91a7fdc6b9881bd3f175fb2d8f1974225f367f58e3f762760e64b4c0c",
+        "9afcf29ff8a7ff2ddee7ee1a1ae59805c8c54b282c0f4b3697f9cb84fe91cfdf",
+    }:
         # The publisher strikes the original provision and prints its replacement
         # and attribution on the following lines. Keep the facsimile text intact.
         first = doc["articles"][0]

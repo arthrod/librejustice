@@ -744,3 +744,19 @@ def test_investment_budget_1981_1983_reports_missing_annexes_and_conflicting_dat
     assert "publicação em 21 de novembro" in budget["publisher_edition_note"]
     assert budget["metadata_only_reason"] == "missing_investment_budget_annexes"
     assert budget["availability"] == "metadata_only" and not budget.get("articles")
+
+
+def test_council_amendments_and_revised_property_description():
+    manifest = yaml.safe_load((REPO_ROOT / "overlay/manifests/rj_estadual.yaml").read_bytes())
+    archive = REPO_ROOT / "overlay/fixtures/raw/rj_estadual/1975"
+    docs = {d["number"]: d for d in resolve_parser("rj_estadual").parse_inventory(archive, manifest).documents}
+    education, culture, transition, commencement = docs["378"]["articles"]
+    assert [a["number"] for a in (education, culture, transition, commencement)] == ["1", "2", "3", "4"]
+    assert "Art. 3º - O Conselho Estadual de Educação" in education["text"]
+    assert "Art. 3º - O Conselho Estadual de Cultura" in culture["text"]
+    assert transition["text"].startswith("Art. 3º - Os atuais membros")
+    property_law = docs["379"]
+    first = property_law["articles"][0]
+    assert property_law["consolidated"] and "868, 00m2" in first["text"]
+    assert "628,00m2" not in first["text"]
+    assert first["editorial_notes"] == ["Nova redação dada pela Lei nº 454/1981."]
