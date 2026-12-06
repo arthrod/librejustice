@@ -13,12 +13,14 @@ Source manifests, normalized documents, sentinels, dated lookups, and evaluation
 
 ## 2. Canonical ID Grammar (`id-grammar`)
 
-Every document `id` MUST match either the LexML URN grammar (preferred when a LexML URN exists) or the synthetic `urn:jl:` grammar (for SP municipal norms or CVM instruments without LexML coverage):
+Every document `id` MUST match either the LexML URN grammar (preferred when a LexML URN exists) or the synthetic `urn:jl:` grammar for publisher records without LexML coverage:
 
 - lexml_urn_regex: `^urn:lex:br([;:][a-z0-9._-]+)+:[0-9]{4}(-[0-9]{2}-[0-9]{2})?;[a-z0-9._-]+$`
-- synthetic_urn_regex: `^urn:jl:[a-z0-9_]+:[a-z0-9._-]+:[0-9]{4}-[0-9]{2}-[0-9]{2};[a-zA-Z0-9._-]+$`
+- synthetic_urn_regex: `^urn:jl:(?:[a-z0-9_]+:[a-z0-9._-]+:[0-9]{4}-[0-9]{2}-[0-9]{2};[a-zA-Z0-9._-]+|(?:ac|ro)_estadual:sapl:[1-9][0-9]*)$`
 
-Synthetic IDs follow the template:
+Acre and Rondônia SAPL records use `urn:jl:<source_id>:sapl:<publisher ID>`. The signature date may be null when the source supplies only a year.
+
+Other synthetic IDs follow the template:
 
 ```text
 urn:jl:<source_id>:<doc_type>:<yyyy-mm-dd>;<number>

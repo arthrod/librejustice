@@ -1,0 +1,30 @@
+"""Normalize a local SAPL inventory through the shared ingestion runner."""
+from pathlib import Path
+
+from overlay.ingest.core.runner import InventoryResult
+from .records import is_bill, normalize_record
+from .replay import replay_inventory
+
+
+def parse_snapshot(raw_input, manifest):
+    uf = manifest["source_id"].removesuffix("_estadual")
+    evidence, captured = replay_inventory(uf, Path(raw_input))
+    excluded = []
+    eligible = []
+    for entry in captured:
+        if is_bill(entry.row):
+            excluded.append({"id": entry.row["id"], "page": entry.page,
+                             "page_url": entry.page_url, "page_sha256": entry.page_sha256,
+                             "reason": "bill"})
+        else:
+            eligible.append(entry)
+    evidence["excluded"] = excluded
+    evidence["eligible_observed"] = len(eligible)
+    documents = (normalize_record(uf, entry.row, entry.page, entry.page_sha256, manifest)
+                 for entry in eligible)
+    return InventoryResult(inventory_count=len(eligible), index_count=evidence["total_entries"],
+                           documents=documents), evidence
+
+
+def parse(raw_input, manifest):
+    return parse_snapshot(raw_input, manifest)[0].documents

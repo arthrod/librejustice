@@ -1,0 +1,16 @@
+source_id: ac_estadual
+url: fixture://overlay/inventories/sapl/ac
+discovery_sources:
+  - https://sapl.al.ac.leg.br/api/norma/normajuridica/
+inventory_scope: Numbered SAPL inventory pages in the supplied offline capture.
+format: json
+parser: sapl
+jurisdiction: br.ac.estadual
+update_cadence: offline replay
+licence_note: Publisher access and reuse terms are unverified.
+licence_status: unverified
+invalid_ratio_threshold: 0
+core_set:
+  - urn:jl:ac_estadual:sapl:2508
+index_count_query: SAPL pagination.total_entries in the captured inventory
+schema_version: "1.1.0"

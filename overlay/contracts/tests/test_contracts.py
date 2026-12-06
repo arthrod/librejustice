@@ -490,3 +490,27 @@ def test_dated_lookups_schema() -> None:
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(instance=unreviewed, schema=schema)
 
+
+
+def test_sapl_publisher_id_and_unknown_signature_date():
+    from overlay.ingest.core import runner
+
+    schema = jsonschema.Draft202012Validator(_load_json(DOCUMENT_SCHEMA_PATH))
+    grammars = _extract_id_grammar_regexes()
+    doc = dict(_sample_valid_document(), source_id="ac_estadual", jurisdiction="br.ac.estadual",
+               id="urn:jl:ac_estadual:sapl:1671", date=None)
+    assert runner._validate_document(doc, schema, *grammars) is None
+    assert runner._validate_document(dict(_sample_valid_document(), date=None), schema, *grammars)
+    assert not grammars[1].fullmatch("urn:jl:cvm:sapl:1671")
+
+
+def test_native_export_preserves_unrecorded_sapl_retrieval_date():
+    from overlay.loader.corpus import corpus_document
+
+    normalized = dict(_sample_valid_document(), source_id="ac_estadual", status="unknown",
+                      fetched_at="unrecorded", id="urn:jl:ac_estadual:sapl:2508")
+    exported = corpus_document(normalized)
+    assert exported["source_asof"] is None and exported["effect_date"] is None
+    article, = exported["articles"]
+    assert article["versions"][0]["date_debut"] is None
+    assert "unrecorded" not in article["nota"]

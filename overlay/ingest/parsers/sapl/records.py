@@ -1,0 +1,96 @@
+"""Normalize publisher inventory rows and replay the reviewed Acre facsimile."""
+from datetime import date
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+from .inventory import integer, origin, page_url
+
+
+ROOT = Path(__file__).resolve().parents[4]
+ACRE_PDF = ROOT / "overlay/fixtures/raw/sapl/ac/sample.pdf"
+ACRE_TRANSCRIPT = Path(__file__).with_name("ac-2508.txt")
+ACRE_PDF_SHA256 = "875e4c66b330162c191721daa4d63ab89cf6338108fce030398290583a90e25d"
+ACRE_TEXT_SHA256 = "5cebb54022768a06a655767f4c5a0185a8beb4d3d97081f0633ae7982fd1cd2e"
+
+
+def is_bill(row):
+    return bool(re.match(r"(?:projeto\b|proposta de emenda\b|(?:pl|plp|pec)\b)",
+                         row["__str__"].lstrip(), re.I))
+
+
+def _iso(value):
+    if value is None or value == "":
+        return None
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise ValueError("invalid SAPL publisher date")
+    return date.fromisoformat(value).isoformat()
+
+
+def _acre_body(row, record_url):
+    survey = json.loads((ROOT / "overlay/manifests/state-sources.json").read_bytes())
+    sample = next(entry["sample"] for entry in survey if entry["uf"] == "AC")
+    if (row["id"] != sample["id"] or row["ano"] != 2006 or row["numero"] != "55"
+            or row["tipo"] != 7 or row["__str__"].strip() != sample["title"]
+            or record_url != sample["record_url"] or row["texto_integral"] != sample["original_text_url"]
+            or row.get("data") not in (None, "", "2006-04-20")
+            or sample["url"] != sample["original_text_url"].replace("http://", "https://", 1)):
+        return None
+    pdf = ACRE_PDF.read_bytes()
+    transcript = ACRE_TRANSCRIPT.read_bytes()
+    if (sample["sha256"] != ACRE_PDF_SHA256 or sha256(pdf).hexdigest() != ACRE_PDF_SHA256
+            or sha256(transcript).hexdigest() != ACRE_TEXT_SHA256):
+        raise ValueError("Acre sample PDF or reviewed transcription digest mismatch")
+    return sample, transcript.decode("utf-8").strip()
+
+
+def normalize_record(uf, row, page, page_sha256, manifest):
+    if (uf not in ("ac", "ro") or manifest["source_id"] != f"{uf}_estadual"
+            or manifest["jurisdiction"] != f"br.{uf}.estadual"):
+        raise ValueError("SAPL record and manifest jurisdiction differ")
+    identity, year = integer(row["id"]), integer(row["ano"])
+    integer(page)
+    if row["link_detail_backend"] != f"/norma/{identity}" or not re.fullmatch(r"[0-9a-f]{64}", page_sha256):
+        raise ValueError("SAPL row lacks verified record or page identity")
+    title = row["__str__"].strip()
+    if not title or is_bill(row):
+        raise ValueError("missing or ineligible SAPL act title")
+    type_label = re.split(r"\s+n[º°]\s*|,\s+de\b", title, maxsplit=1, flags=re.I)[0]
+    ascii_label = unicodedata.normalize("NFKD", type_label).encode("ascii", "ignore").decode()
+    record_url = origin(uf) + row["link_detail_backend"]
+    number = row.get("numero")
+    if type(number) not in (int, str) or not str(number).strip():
+        raise ValueError("missing SAPL publisher number")
+    act_date = _iso(row.get("data"))
+    doc = {
+        "id": f"urn:jl:{uf}_estadual:sapl:{identity}",
+        "source_id": manifest["source_id"], "jurisdiction": manifest["jurisdiction"],
+        "doc_type": re.sub(r"[^a-z0-9]+", "_", ascii_label.lower()).strip("_"),
+        "number": str(number), "year": year, "date": act_date,
+        "date_source": "publisher_record" if act_date else "unavailable",
+        "title": title, "text": "", "articles": [], "availability": "metadata_only",
+        "metadata_only_reason": "No verified original text bytes for this publisher record.",
+        "consolidated": False, "status": "unknown", "licence": manifest["licence_note"],
+        "source_url": record_url, "record_url": record_url, "fetched_at": "unrecorded",
+        "schema_version": manifest["schema_version"], "publisher_record": row,
+        "inventory_page": {"number": page, "url": page_url(uf, page), "sha256": page_sha256},
+        "capture": {"sha256": page_sha256, "media_type": "application/json", "role": "inventory",
+                    "retrieved_at": "unrecorded"},
+    }
+    if published := _iso(row.get("data_publicacao")):
+        doc["publication_date"] = published
+    if uf == "ac" and identity == 2508:
+        verified = _acre_body(row, record_url)
+        if verified is None:
+            doc["metadata_only_reason"] = "The current publisher row differs from the frozen original text receipt."
+            return doc
+        sample, text = verified
+        del doc["metadata_only_reason"]
+        doc.update(text=text, availability="full_text", date="2006-04-20", date_source="original_text",
+                   source_url=sample["url"], capture={"sha256": sample["sha256"], "media_type": "application/pdf",
+                                                      "role": "original_text", "retrieved_at": "unrecorded"},
+                   facsimile={"capture_path": sample["path"], "page": 1, "method": "reviewed_transcription",
+                              "transcription_sha256": ACRE_TEXT_SHA256})
+    return doc

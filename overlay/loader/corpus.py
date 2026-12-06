@@ -183,6 +183,7 @@ def gazette_table_note(doc, article):
 
 
 def corpus_document(doc):
+    observation_date = None if doc["fetched_at"] == "unrecorded" else doc["fetched_at"][:10]
     situation = None
     if doc["source_id"] == "sp_estadual":
         from overlay.ingest.parsers.sp_estadual.alesp import SITUATIONS, safe_record
@@ -203,7 +204,7 @@ def corpus_document(doc):
             # The retrieval date proves the observed status on that day only.
             entry["versions"] = [
                 dict(
-                    date_debut=doc["fetched_at"][:10],
+                    date_debut=observation_date,
                     date_fin=None,
                     status=doc["status"],
                     texte=article["text"],
@@ -213,8 +214,9 @@ def corpus_document(doc):
             entry["texte"] = article["text"]
         if not article.get("versions"):
             entry["nota"] = (
-                f"Redação observada na fonte em {doc['fetched_at'][:10]}. "
+                f"Redação observada na fonte em {observation_date}. "
                 "O início do intervalo marca a observação. O histórico anterior é desconhecido."
+                if observation_date else "Data da consulta e histórico anterior desconhecidos."
             )
             if topic := observed_topic(article):
                 entry["nota"] += f" A cópia consultada menciona {topic}."
@@ -262,9 +264,9 @@ def corpus_document(doc):
         date_texte=doc["date"],
         # lj-ingest uses this only for mono-version articles. The snapshot
         # is evidence of the wording on its fetch date, not on enactment.
-        effect_date=doc["fetched_at"][:10],
+        effect_date=observation_date,
         source_url=doc["source_url"],
-        source_asof=doc["fetched_at"][:10],
+        source_asof=observation_date,
     )
 
 
