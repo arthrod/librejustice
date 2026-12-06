@@ -40,7 +40,9 @@ SPLIT_HEADING_553 = "53651a7debb8bebf7f3817a341e76f50050aaedb35033a5c9696124ec8e
 TAX_APPEALS_547 = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70"
 STAFFING_556 = "675ecde69bfff2c4bc259be8be8f3d56a9a5e519cc33f31209b5c0d6a49eb0ea"
 FIRE_BRIGADE_558 = "81417e11c8ebb280aa4fc6b9d530a4882f1e6c8b9e10b4fb219c5f6ef4dd6ddd"
+BUDGET_REVISIONS_559 = "03533aaba8b7cf05f8f0d7128966483dc49e8b2c1f59d455729e14dab47f2624"
 AMENDMENT_SEQUENCES = {
+    BUDGET_REVISIONS_559: [1, 103, 217, 2, 222, 3, 104, 4, 5],
     FIRE_BRIGADE_558: [1, 1, 2, 2],
     "ff385cb014b3172d058cf4b67452f4b2fb007960a28ce29d10f3c4b120f4d657": [1, 2, 3, 4, 5, 6, 1, 3, 7],
     SPLIT_HEADING_552: [1, 7, 2, 7, 3, 11, 4, 13, 5, 6],
@@ -285,6 +287,11 @@ def extract(body):
             '<b>Art. 1º -</b><b><font color="#0000FF" face="Arial"> Fica incluída',
             1,
         )
+    if digest == BUDGET_REVISIONS_559:
+        content = content.replace(
+            '<b><font color="#0000FF" face="Arial">* </font></b><b><s><font face="Arial">Art. 4º',
+            '<b><s><font face="Arial">Art. 4º', 1,
+        )
     reviewed_sequence = AMENDMENT_SEQUENCES.get(digest)
     if not reviewed_sequence:
         content = re.sub(r'(<br\b[^>]*>\s*<font\b[^>]*>)(Art\.\s*\d+[º°])(?=\s*[-–—])',
@@ -486,6 +493,12 @@ def extract(body):
             article["text"] = " ".join((article["text"][:note.start()] + article["text"][note.end():]).split())
             article["editorial_notes"] = [note[1]]
         articles[22]["text"] = re.sub(r"\*II - \.+", "II - (Revogado)", articles[22]["text"], count=1)
+    if digest == BUDGET_REVISIONS_559:
+        fourth = articles[3]
+        _, marker, note = fourth["text"].partition(" * (")
+        if not marker or note != "Revogação expressa pelo artigo 29 da Lei 1103/86)":
+            raise ValueError("missing repeal attribution in ALERJ Law 559")
+        fourth.update(text="Art. 4º - (Revogado)", editorial_notes=[note[:-1]])
     if digest == STAFFING_556:
         _, heading, annex = article_section[1].partition("ANEXO A QUE SE REFERE A ART.1º.")
         if not heading or not annex:
@@ -817,7 +830,7 @@ def parse(raw_input, manifest):
         doc.update(date_source="publisher_heading", printed_signature_date="1980-12-26",
                    publisher_edition_note="O cabeçalho e o cadastro indicam 1º de dezembro de 1980. "
                                           "O fecho indica 26 de dezembro, e a ficha técnica informa publicação em 29 de dezembro.")
-    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544}:
+    if digest in {PUBLIC_PROSECUTORS_382, VETERANS_DAY_390, POLICE_MEDALS_455, MILITARY_STAFFING_544, BUDGET_REVISIONS_559}:
         doc["consolidated"] = True
     if digest == FIRE_BRIGADE_558:
         doc["publisher_edition_note"] = (
