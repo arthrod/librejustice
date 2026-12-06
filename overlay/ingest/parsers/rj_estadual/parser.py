@@ -34,7 +34,9 @@ CENTERED_DATELINES = {
 }
 VETERANS_DAY_390 = "40bc94dbc3b61082a8574de9f81298a28007436472272eb3e0903c10e9e07ba2"
 POLICE_MEDALS_455 = "59936fe41166d86ae9a31e7a021d2077d1319a967fb6d68d7ff2efd400ab758c"
+TAX_APPEALS_547 = "b125b92bf91f4ead58cd410711fb44ca239a7795f380237bd7ccb2eed9739d70"
 AMENDMENT_SEQUENCES = {
+    TAX_APPEALS_547: [1, 255, 256, 260, 263, 265, 266, 267, 268, 271, 2, 3, 4],
     # Law 484 prints the quoted provision in regular weight before the new paragraph.
     "5308c223a447831937d6b375f553ae65a34db2b14bdf69c35056d2c7ad3bed72": [1, 11, 2],
     # Law 385 quotes three regular-weight provisions from two decree-laws.
@@ -368,6 +370,11 @@ def extract(body):
         if [int(number) for _, number in markers] != reviewed_sequence:
             raise ValueError("unexpected quoted ALERJ articles inside article 1")
         markers = [markers[0], markers[-1]]
+    if digest == TAX_APPEALS_547:
+        # The first article quotes nine amended Tax Code articles in bold.
+        if [int(number) for _, number in markers] != reviewed_sequence:
+            raise ValueError("unexpected quoted articles in ALERJ Law 547")
+        markers = [markers[0], *markers[-3:]]
     if digest == TAX_FEES_383:
         # Article 2 quotes twelve Tax Code provisions in bold.
         if [int(number) for _, number in markers] != reviewed_sequence:
