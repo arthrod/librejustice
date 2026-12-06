@@ -83,7 +83,7 @@ def requested_kind(text):
 ARTICLE_REFERENCE = re.compile(
     r"\b(?:arts?\.?|artigos?)\s*(\d+(?:-[a-z]+)?)o?\b(?:,\s*(?:inciso\s+)?([ivxlcdm]+)\b)?"
 )
-ATTACHMENT_REFERENCE = re.compile(r"\b(tabela|anexo)\s+([ivxlcdm]+|[0-9]+|unico|unica)\b")
+ATTACHMENT_REFERENCE = re.compile(r"\b(tabela|anexo)\b(?:\s+([ivxlcdm]+|[0-9]+|unico|unica)\b|(?=\s+da\s+lei\b|$))")
 LAW_REFERENCE = re.compile(
     r"\b(?:lei(?:[ -](?:complementar|ordinaria|delegada)| municipal| estadual| federal)?|decreto(?:-lei)?|"
     r"resolucao(?: cvm)?|instrucao(?: cvm)?)\s+(?:n(?:o|umero)?[.°]?\s*)?([0-9]+(?:\.[0-9]+)*)"
@@ -186,7 +186,7 @@ def retrieve(question, jurisdiction, store_dir, *, current_query=True):
         if following:
             attachment_scope = ATTACHMENT_REFERENCE.match(text, article_num.end() + following.end())
     attachment = ATTACHMENT_REFERENCE.search(text) if not article_num else None
-    attachment_number = "-".join(attachment.groups()) if attachment else None
+    attachment_number = "-".join(filter(None, attachment.groups())) if attachment else None
     law_reference = LAW_REFERENCE.search(text)
     query = concepts(words)
     stated_scope = set(re.findall(r"\b(?:estadual|municipal|federal)\b", text))
@@ -358,6 +358,8 @@ def answer(question, *, jurisdiction=None, as_of=None, store_dir=None):
             kind, ordinal = attachment.groups()
             display = {"unico": "único", "unica": "única"}.get(ordinal, ordinal.upper())
             label = f"{kind.title()} {display}"
+        elif number in {"anexo", "tabela"}:
+            label = number.title()
         elif title_path := article.get("title_path"):
             for heading in title_path.split(">"):
                 if scope := ATTACHMENT_REFERENCE.match(fold(heading.strip())):

@@ -190,6 +190,12 @@ def extract(body):
         if chapter and not reviewed_sequence:
             fragment = fragment[:chapter.start()]
         articles.append(start_article(number, legal_text(fragment), []))
+    if digest == "5846bb50ec9d53a8492aabb159dbb22618566df1efda8e9d583bc044c749e849":
+        # The only schedule follows both the signature and the printed ANEXO heading.
+        _, heading, schedule = article_section[1].partition('>ANEXO</font>')
+        if not heading or not re.search(r"<table\b", schedule, re.I):
+            raise ValueError("missing staffing schedule in ALERJ Law 245")
+        articles.append(start_article("anexo", "ANEXO " + legal_text(schedule), []))
     return title, identity[1], date.isoformat(), articles, publisher_status, legal_text(re.split(r"</b>", section, maxsplit=1, flags=re.I)[-1])
 
 
