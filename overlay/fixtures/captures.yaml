@@ -362,6 +362,14 @@ captures:
     fetched_at: '2026-12-06T04:34:10.839187+00:00'
     content_encoding: gzip
 
+  - path: overlay/fixtures/raw/mg_estadual/sef_chronological_index.html.gz
+    sha256: 0b42665a9bfea0346b0f67f3232c260a2ea8e87ff1544382b2395d2bb7b85ab8
+    media_type: text/html
+    role: inventory
+    url: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html
+    fetched_at: '2026-12-06T05:07:58Z'
+    content_encoding: gzip
+
   - path: overlay/fixtures/raw/ms_estadual/lei-6278-2024.html
     sha256: 1c1d9a7c97d4528ee7a72db1e8363f07c4b956e1890cab392a5fe81bf0ce90ba
     media_type: text/html

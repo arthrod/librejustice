@@ -1,0 +1,272 @@
+[
+  {
+    "url": "https://dados.rs.gov.br/robots.txt",
+    "fetched_at": "2026-12-06T05:06:39+00:00",
+    "media_type": "text/plain",
+    "role": "robots",
+    "member": "dados-rs/robots.txt",
+    "bytes": 123,
+    "sha256": "e5692a133e1e9afafb7ce555a0d4cb8807a4895537c21028661835e8b3c9bb77"
+  },
+  {
+    "url": "https://dados.rs.gov.br/about",
+    "fetched_at": "2026-12-06T05:06:47+00:00",
+    "media_type": "text/html",
+    "role": "policy",
+    "member": "dados-rs/about.html",
+    "bytes": 18611,
+    "sha256": "18cbf86d2a940219fcc5c90846ca0436ca0a4a03a5fd80ed08292827c2c374df"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/",
+    "fetched_at": "2026-12-06T05:07:04+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-01.html",
+    "bytes": 61626,
+    "sha256": "41a43cc818cfb6f046793cd31892419297788cb40f645dfe6f71610f2bd6aa0a"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=2",
+    "fetched_at": "2026-12-06T05:07:42+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-02.html",
+    "bytes": 58085,
+    "sha256": "24ea063630a59417739ae97f5d89605f3fa7390cf943be8e3fa5190398f4fca4"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=3",
+    "fetched_at": "2026-12-06T05:07:54+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-03.html",
+    "bytes": 59052,
+    "sha256": "cf7ca3db1bf17dd0d4c1da8d85f4abcf9d50259afe401d9c99dc04b6efb7bf51"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=4",
+    "fetched_at": "2026-12-06T05:08:07+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-04.html",
+    "bytes": 61096,
+    "sha256": "f80970b71f8b25c5363719a50af437fe7023a16efad00c0d24cf12b260cf9ff7"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=5",
+    "fetched_at": "2026-12-06T05:08:19+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-05.html",
+    "bytes": 58356,
+    "sha256": "089f50d9c3dfd3a0cdca6d802f3dfdba84c85cdae6cfa261faef73655decd649"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=6",
+    "fetched_at": "2026-12-06T05:08:31+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-06.html",
+    "bytes": 57215,
+    "sha256": "37ce0aa6ca804fe32848655cdc4128b279638d31c838311febd29c9a0e77693a"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=7",
+    "fetched_at": "2026-12-06T05:08:43+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-07.html",
+    "bytes": 57569,
+    "sha256": "47f6ffa77498e6113963a77af1d7c56741d26beed0012159480d6d214aa60e02"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=8",
+    "fetched_at": "2026-12-06T05:08:55+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-08.html",
+    "bytes": 57336,
+    "sha256": "4444c0f42aaac1e347774559b0627f9cdd2df222c982271f1f4b9c6a11036c16"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=9",
+    "fetched_at": "2026-12-06T05:09:07+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-09.html",
+    "bytes": 56519,
+    "sha256": "1888afd1a9c5f4c49b17850251b57d79335439ae67f5c8f5d547145d4ce530b1"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=10",
+    "fetched_at": "2026-12-06T05:09:19+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-10.html",
+    "bytes": 57233,
+    "sha256": "edccfeee473c129e65bd895f029824551f3f6948061410256b0c524adfb44207"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=11",
+    "fetched_at": "2026-12-06T05:09:31+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-11.html",
+    "bytes": 56804,
+    "sha256": "85e7b4d3ffb63ed4eaec4686cfa97881765e2ad46dac904f218828cfa568d61c"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=12",
+    "fetched_at": "2026-12-06T05:09:43+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-12.html",
+    "bytes": 57158,
+    "sha256": "04d1dcdb77e989af28e1cf543c5f7ee34fc18aa7fb4e3807cd250c7578606ea8"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=13",
+    "fetched_at": "2026-12-06T05:09:55+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-13.html",
+    "bytes": 57635,
+    "sha256": "fd43420e471799046fb7a6e68738b815ea2975a7b1049377181e0d2712b3226f"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=14",
+    "fetched_at": "2026-12-06T05:10:07+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-14.html",
+    "bytes": 57803,
+    "sha256": "c599149d436579564849a0f8174fe49b848914400dde5d2f602f0de14db5dca5"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=15",
+    "fetched_at": "2026-12-06T05:10:19+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-15.html",
+    "bytes": 58184,
+    "sha256": "72ac66f1e63c5d6e08f756b270a83b7f9d40805ca0e9807e8dfc6e35913b58aa"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=16",
+    "fetched_at": "2026-12-06T05:10:31+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-16.html",
+    "bytes": 57342,
+    "sha256": "957951fdd81d9ff203745912c2aff6c1001b8b8bdfb97c9aa3cfeeeeeeb4f357"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=17",
+    "fetched_at": "2026-12-06T05:10:43+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-17.html",
+    "bytes": 57770,
+    "sha256": "7fc798ded92d3e957617b6e781aeb21cb6a6277776660b191320b800b3544b82"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=18",
+    "fetched_at": "2026-12-06T05:10:55+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-18.html",
+    "bytes": 57529,
+    "sha256": "83ea1849a468cbbbe1cdf3f13d376226d132734683e045f24ca083e376a4b515"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=19",
+    "fetched_at": "2026-12-06T05:11:07+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-19.html",
+    "bytes": 56554,
+    "sha256": "792fee0890754883257ed908982a66523dc1d346b2bdf28617b8ebdbb0ca0478"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=20",
+    "fetched_at": "2026-12-06T05:11:19+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-20.html",
+    "bytes": 56660,
+    "sha256": "82165353d110c1595f01cb46b238cf6f47b9eaf603bbc82a5a5c04a62ca6ab05"
+  },
+  {
+    "url": "https://dados.rs.gov.br/dataset/?page=21",
+    "fetched_at": "2026-12-06T05:11:31+00:00",
+    "media_type": "text/html",
+    "role": "dataset_listing",
+    "member": "dados-rs/catalogue-21.html",
+    "bytes": 52996,
+    "sha256": "2f45ba57f030700f76f8ae510f6d1e0d9cd106776ec170f8f04977cbc46cb2f6"
+  },
+  {
+    "url": "https://cultura.rs.gov.br/robots.txt",
+    "fetched_at": "2026-12-06T05:08:09+00:00",
+    "media_type": "text/plain",
+    "role": "robots",
+    "member": "cultura-rs/robots.txt",
+    "bytes": 24,
+    "sha256": "da787030550664539422b0510354e0cce3a97070f28f4406e54a1a6272081c5d"
+  },
+  {
+    "url": "https://cultura.rs.gov.br/termos-de-uso",
+    "fetched_at": "2026-12-06T05:08:27+00:00",
+    "media_type": "text/html",
+    "role": "policy",
+    "member": "cultura-rs/termos-de-uso.html",
+    "bytes": 104019,
+    "sha256": "b88bf27d6c20eabe92ca487f0d9ee76f65ef933017811cf1003fdf7bdddfa993"
+  },
+  {
+    "url": "https://cultura.rs.gov.br/upload/arquivos/carga20211050/27135049-legislacao-merged.pdf",
+    "fetched_at": "2026-12-06T05:08:34+00:00",
+    "media_type": "application/pdf",
+    "role": "archive_finding_aid",
+    "path": "inventories/rs_estadual/fundo-legislacao.pdf",
+    "bytes": 1101315,
+    "sha256": "abed6762fd8f06279ade07a5b746b89ce0ff28b1804366491263dea9f7f68cc1"
+  },
+  {
+    "url": "https://www.rs.gov.br/carta-de-servicos/servicos?servico=381",
+    "fetched_at": "2026-12-06T04:34:41.662953+00:00",
+    "media_type": "text/html",
+    "role": "service_directory",
+    "member": "rs-gov/service-381.html",
+    "bytes": 74402,
+    "sha256": "7e6ac4d35127587aa970519c83fd97a00c433c14745457fc5d1f4372aa12765d"
+  },
+  {
+    "url": "https://www.rs.gov.br/robots.txt",
+    "fetched_at": null,
+    "media_type": "text/plain",
+    "role": "robots",
+    "member": "rs-gov/robots.txt",
+    "bytes": 24,
+    "sha256": "da787030550664539422b0510354e0cce3a97070f28f4406e54a1a6272081c5d"
+  },
+  {
+    "url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
+    "fetched_at": "2026-12-06T04:33:10.939304+00:00",
+    "media_type": "application/pdf",
+    "role": "gazette",
+    "path": "fixtures/raw/rs_estadual/diario_2018_04_17.pdf",
+    "bytes": 1051272,
+    "sha256": "ec94b20a4a295b428961f0299e832ec91a55b57afc402afb7f00c6d5eb4d9fb8"
+  },
+  {
+    "url": "https://www.pge.rs.gov.br/robots.txt",
+    "fetched_at": null,
+    "media_type": "text/plain",
+    "role": "robots",
+    "member": "pge-rs/robots.txt",
+    "bytes": 24,
+    "sha256": "da787030550664539422b0510354e0cce3a97070f28f4406e54a1a6272081c5d"
+  }
+]

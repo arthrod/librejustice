@@ -1,0 +1,19 @@
+# Minas Gerais inventory evidence
+
+The Secretaria de Estado de Fazenda (SEF) lists 232 distinct law identities in its chronological tax-legislation directory. The 238 table entries cover 44 represented years from 1968 through 2026. Six 2020 entries occur twice. The 2024 identities match all nine on the separately frozen SEF annual list. The directory includes Lei 8.137/1990, expressly labelled federal. Its subject and jurisdiction mix preclude a statewide denominator. [Publisher directory](https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html)
+
+From the repository root, compare the replay with the frozen identity list.
+
+```sh
+python3 overlay/inventories/mg_estadual/replay.py | diff - overlay/inventories/mg_estadual/acts.csv
+```
+
+The replay checks the decompressed capture hash, reads every table cell, validates every printed enactment date, and compares the law number and year with the first link when present. One printed law, 24.470/2023, has no link. The CSV retains that row and each identity's occurrence count. The federal flag records an explicit label. The remaining identities have no such label. Document targets were not fetched. The compressed capture's URL, time and stored-byte digest are registered in [captures.yaml](../../fixtures/captures.yaml).
+
+## Statewide candidates
+
+The ALMG documents a statewide CSV beginning in 1947. Previous probes timed out. A third-party coverage note reported a robots exclusion; the current robots check also timed out. The Assembly dataset remains unverified. The executive open-data catalogue returned an administrative HTTP 403 on its robots request. Activity on both sources ended at preflight. [Assembly documentation recorded in the survey](https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira) · [Prior robots observation](https://precedentes.com.br/cobertura)
+
+The executive Consultoria Técnico-Legislativa publishes a selection policy for its gazette-derived collection. It covers laws and many decrees, excludes decrees solely for supplementary credit, and selects additional classes by subject. Its public directory offered an interactive form. No bulk file or list of all identifiers appeared among the published links. Its legal notice resolved to a generic application shell. [Selection policy](https://www.pesquisalegislativa.mg.gov.br/PoliticaSelecao.aspx) · [Public search](https://www.pesquisalegislativa.mg.gov.br/Legislacao.aspx)
+
+SEF's robots file returned 404. Its legal notice restricts reproduction of government marks and identifies responsibility for maintaining the published information. No express bulk reuse licence was identified. Each host's observed status, UTC time, body length and body digest are in the [access receipts](access.json). [SEF legal notice](https://www.fazenda.mg.gov.br/export/utilidades/aspectos_legais.html)

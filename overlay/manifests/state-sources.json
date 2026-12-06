@@ -174,9 +174,17 @@
       "fetched_at": "2026-12-06T04:33:53.394860+00:00",
       "sha256": "b67e34cd716cd1a9c0fba922cd343e27271ce1319197a28daaca3b8b1633d7b4"
     },
-    "inventory_note": "LegisBahia is the executive legislation portal. The crawler did not access it after checking robots.txt. SEDUR supplies a single law and no statewide count.",
+    "inventory_note": "LegisBahia collection stopped after the prior robots check. The Casa Civil export request remains pending. The state open-data catalogue lists 22 datasets. The Assembly internal directory has 39 entries, including 32 distinct numbered act citations.",
     "enumeration_documentation": "https://www.ba.gov.br/casacivil/perguntas-frequentes-faq",
-    "access_request_id": "casacivil-ba"
+    "access_request_id": "casacivil-ba",
+    "bulk_inventory_review": "overlay/inventories/ba_estadual/README.md",
+    "partial_inventory": {
+      "scope": "Numbered acts in the complete two-page ALBA internal legislation directory",
+      "scope_pt": "Atos numerados nas duas páginas de legislação interna da ALBA",
+      "url": "https://www.al.ba.gov.br/transparencia/legislacao-transp",
+      "fetched_at": "2026-12-06T05:07:02+00:00",
+      "count": 32
+    }
   },
   {
     "uf": "CE",
@@ -425,7 +433,7 @@
       "sha256": "2c6364a774cbbf3003bbb118a6c73163aa532c711413be368919f8e7b1aa23fd"
     },
     "enumeration_documentation": "https://dadosabertos.almg.gov.br/documentacao/arquivos/legislacao-mineira",
-    "inventory_note": "The statewide Assembly CSV is documented from 1947, but its host timed out during this survey. The separate SEF tax-law collection has narrower scope.",
+    "inventory_note": "ALMG documents a statewide CSV from 1947. Access remains unresolved. The SEF chronological fiscal index has 238 rows and 232 distinct law citations, including an expressly federal law.",
     "partial_inventory": {
       "scope": "SEF/MG ordinary tax laws listed under 2024",
       "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/leis_ordinarias_2024.html",
@@ -447,6 +455,14 @@
         "/empresas/legislacao_tributaria/leis/2024/l25125_2024.html"
       ],
       "scope_pt": "Leis ordinárias tributárias de 2024 listadas pela SEF/MG"
+    },
+    "bulk_inventory_review": "overlay/inventories/mg_estadual/README.md",
+    "filtered_result": {
+      "scope": "Distinct law citations in the SEF chronological tax-law index, including federal material",
+      "scope_pt": "Citações distintas no índice cronológico tributário da SEF/MG, inclusive legislação federal",
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html",
+      "fetched_at": "2026-12-06T05:07:58Z",
+      "count": 232
     }
   },
   {
@@ -959,7 +975,15 @@
       "page": 5
     },
     "access_request_id": "casa-civil-rs",
-    "inventory_note": "The Gazette verifies this act on page 5. No statewide enumerable export has been verified; the Casa Civil bulk-access request is pending."
+    "inventory_note": "The Casa Civil bulk request is pending. The complete laws and decrees sections of the captured gazette edition establish an edition-specific denominator.",
+    "bulk_inventory_review": "overlay/inventories/rs_estadual/README.md",
+    "partial_inventory": {
+      "scope": "Numbered acts in the Leis and Decretos sections of the 17 April 2018 state gazette",
+      "scope_pt": "Atos nas seções Leis e Decretos do Diário Oficial de 17 de abril de 2018",
+      "url": "https://www.pge.rs.gov.br/upload/arquivos/201804/17083441-doe-ultimo-17042018.pdf",
+      "fetched_at": "2026-12-06T04:33:10.939304+00:00",
+      "count": 12
+    }
   },
   {
     "uf": "SC",

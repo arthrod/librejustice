@@ -1,0 +1,98 @@
+[
+  {
+    "id": "alba-robots",
+    "url": "https://www.al.ba.gov.br/robots.txt",
+    "fetched_at": "2026-12-06T05:06:20+00:00",
+    "http_status": 404,
+    "bytes": 114,
+    "sha256": "32ebda8f45bed9803fd5f6bccab385541edcc3975b574afb95dc6cd216f20ed5"
+  },
+  {
+    "id": "catalogue-robots",
+    "url": "https://dados.ba.gov.br/robots.txt",
+    "fetched_at": "2026-12-06T05:06:24+00:00",
+    "http_status": 404,
+    "bytes": 22918,
+    "sha256": "b28d13b6231114940bce24c2c96e8eaade19b7549c1df8965e37ecc799c32baf"
+  },
+  {
+    "id": "alba-open-data",
+    "url": "https://www.al.ba.gov.br/transparencia/avisos2",
+    "fetched_at": "2026-12-06T05:06:34+00:00",
+    "http_status": 200,
+    "bytes": 61589,
+    "sha256": "7c4355e00112f3562c88de4818308a6ba8ea7b31f350ec83f58682fdfd1d55db",
+    "file": "alba-open-data.html.gz"
+  },
+  {
+    "id": "catalogue-terms",
+    "url": "https://dados.ba.gov.br/",
+    "fetched_at": "2026-12-06T05:06:36+00:00",
+    "http_status": 200,
+    "bytes": 38235,
+    "sha256": "ee81db6ee7a59fa5dad558ad0b2db7c897bd967a6fde878cc54d097e8a194287",
+    "file": "catalogue-terms.html.gz"
+  },
+  {
+    "id": "provider-robots",
+    "url": "https://albalegis.nopapercloud.com.br/robots.txt",
+    "fetched_at": "2026-12-06T05:06:48+00:00",
+    "http_status": 403,
+    "bytes": 4579,
+    "sha256": "ceb67f80072176df8fc88abd6e52678474af101e5c28ea7a6e49c343601a3a30"
+  },
+  {
+    "id": "packages",
+    "url": "https://dados.ba.gov.br/api/3/action/package_list",
+    "fetched_at": "2026-12-06T05:06:50+00:00",
+    "http_status": 200,
+    "bytes": 546,
+    "sha256": "5dd72f7e24a0b818a179976893832a7f4a2eb82e257c9d1313949ee2abe48cd5",
+    "file": "packages.json"
+  },
+  {
+    "id": "alba-directory",
+    "url": "https://www.al.ba.gov.br/transparencia/legislacao",
+    "fetched_at": "2026-12-06T05:06:56+00:00",
+    "http_status": 200,
+    "bytes": 56457,
+    "sha256": "ed1007e461db7740ce099a429d0c95017c0b4f6b864143ec983d724073fe70dd",
+    "file": "alba-directory.html.gz"
+  },
+  {
+    "id": "internal-page-1",
+    "url": "https://www.al.ba.gov.br/transparencia/legislacao-transp",
+    "fetched_at": "2026-12-06T05:07:02+00:00",
+    "http_status": 200,
+    "bytes": 81155,
+    "sha256": "431c7c8c63e468447c3b79d5ed6afb151b6e4afb13efe1018b5a188fd3190c18",
+    "file": "internal-page-1.html.gz"
+  },
+  {
+    "id": "internal-page-2",
+    "url": "https://www.al.ba.gov.br/transparencia/legislacao-transp?&page=1&size=20",
+    "fetched_at": "2026-12-06T05:07:11+00:00",
+    "http_status": 200,
+    "bytes": 89750,
+    "sha256": "f1476f1dd4351c0cbd34764743bc8e0c286cfcf0795f88e1c17209bbe76ec413",
+    "file": "internal-page-2.html.gz"
+  },
+  {
+    "id": "resolution-153",
+    "url": "https://www.al.ba.gov.br/fserver/:imagensAlbanet:upload:LGPD_Resolucao_Mesa_153_2026.pdf",
+    "fetched_at": "2026-12-06T05:07:19+00:00",
+    "http_status": 200,
+    "bytes": 201824,
+    "sha256": "177912293e9acaf583b6158e095eb60dd11ad281a399f6cdf081993f71b707ec",
+    "file": "resolution-153.pdf"
+  },
+  {
+    "id": "resolution-110",
+    "url": "https://www.al.ba.gov.br/fserver/:imagensAlbanet:upload:05-AtoMesaDiretora110de2012.pdf",
+    "fetched_at": "2026-12-06T05:07:37+00:00",
+    "http_status": 200,
+    "bytes": 88400,
+    "sha256": "1384d4ebedee897491dc5973338c024ad45cd405eb3ee9a4ab77d385c0e9e988",
+    "file": "resolution-110.pdf"
+  }
+]

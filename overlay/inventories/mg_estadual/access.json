@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://dadosabertos.almg.gov.br/robots.txt",
+    "observed_at": "2026-12-06T05:06:34+00:00",
+    "http_status": null,
+    "body_bytes": 0,
+    "sha256": null,
+    "note": "Connect timeout after six seconds; no HTTP response. Prior third-party robots exclusion retained. No Assembly resources requested."
+  },
+  {
+    "url": "https://www.dados.mg.gov.br/robots.txt",
+    "observed_at": "2026-12-06T05:06:51+00:00",
+    "http_status": 403,
+    "body_bytes": 93,
+    "sha256": "0d3e98ca727fc1201b436170af5a63f23348aaf146a3ac6234f6c4da283e8b34",
+    "note": "Request forbidden by administrative rules. No catalogue, terms, API or alternate host requests followed."
+  },
+  {
+    "url": "https://www.pesquisalegislativa.mg.gov.br/robots.txt",
+    "observed_at": "2026-12-06T05:07:18+00:00",
+    "http_status": 404,
+    "body_bytes": 1253,
+    "sha256": "aaac06da39e582f79735deef4ddd23c9a7c30b3f542b763be4e5f395cec70465",
+    "note": "No robots file at the executive Consultoria Técnico-Legislativa."
+  },
+  {
+    "url": "https://www.pesquisalegislativa.mg.gov.br/PoliticaSelecao.aspx",
+    "observed_at": "2026-12-06T05:07:25+00:00",
+    "http_status": 200,
+    "body_bytes": 16868,
+    "sha256": "a47bf8957a08363961d28b83c6f98d3213f308bd538a7114a7003638c375fa98",
+    "note": "CTL selects laws and decrees from the state gazette, excluding supplemental-credit-only decrees and applying further selection criteria to other acts."
+  },
+  {
+    "url": "https://www.pesquisalegislativa.mg.gov.br/Legislacao.aspx",
+    "observed_at": "2026-12-06T05:07:26+00:00",
+    "http_status": 200,
+    "body_bytes": 155465,
+    "sha256": "2c1ec3b40f8cf0d093b6859a475956ced95ae5ffad4e79892c0b40d4401075b4",
+    "note": "Public search form. No full inventory download or published bulk endpoint linked on this page. No forms submitted."
+  },
+  {
+    "url": "https://www.governo.mg.gov.br/robots.txt",
+    "observed_at": "2026-12-06T05:07:31+00:00",
+    "http_status": 200,
+    "body_bytes": 62436,
+    "sha256": "2be9e539cb85a3c8327c1ab08cb876addc0061f27f501983344df21b6465651d",
+    "note": "HTML application shell with no robots directives."
+  },
+  {
+    "url": "https://www.governo.mg.gov.br/Institucional/Legal",
+    "observed_at": "2026-12-06T05:07:37+00:00",
+    "http_status": 200,
+    "body_bytes": 62436,
+    "sha256": "2be9e539cb85a3c8327c1ab08cb876addc0061f27f501983344df21b6465651d",
+    "note": "HTTPS version of the CTL footer legal notice returned the same shell. Bulk terms unverified."
+  },
+  {
+    "url": "https://www.fazenda.mg.gov.br/robots.txt",
+    "observed_at": "2026-12-06T05:07:44+00:00",
+    "http_status": 404,
+    "body_bytes": 7063,
+    "sha256": "b6b9808ce1b0ab3058c356e0913bf630f26b63983ef58e61611600f91270a264",
+    "note": "No robots file."
+  },
+  {
+    "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/indice_cronologico.html",
+    "observed_at": "2026-12-06T05:07:59+00:00",
+    "http_status": 200,
+    "body_bytes": 166759,
+    "sha256": "bbd3e3d0c22a2d35dfbaff4288392127978da5994bd333a2390291b7062d43b2",
+    "note": "Complete SEF chronological index. The indexed subject collection includes a federal statute."
+  },
+  {
+    "url": "https://www.fazenda.mg.gov.br/export/utilidades/aspectos_legais.html",
+    "observed_at": "2026-12-06T05:08:38+00:00",
+    "http_status": 200,
+    "body_bytes": 20524,
+    "sha256": "b6fcdb98068bb41fd1dbf2cf4b98e0225c350b41889c87db873caa039b648e7b",
+    "note": "SEF assigns content maintenance to its units and restricts reproduction of government marks. No express bulk-data licence identified."
+  }
+]
