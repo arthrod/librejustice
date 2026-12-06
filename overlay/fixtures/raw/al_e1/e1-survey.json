@@ -1,0 +1,28 @@
+{
+  "uf": "AL",
+  "user_agent": "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues)",
+  "requests": [
+    {
+      "at": "2026-12-06T04:37:56.136339+00:00",
+      "url": "https://sapl.al.al.leg.br/robots.txt",
+      "http_status": 200,
+      "bytes": 19871
+    },
+    {
+      "at": "2026-12-06T04:38:57.158738+00:00",
+      "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2023/2651/lei_no_8.971_de_20_de_setembro_de_2023.pdf",
+      "http_status": 200,
+      "bytes": 378082
+    },
+    {
+      "at": "2026-12-06T04:40:24.541505+00:00",
+      "url": "https://sapl.al.al.leg.br/norma/2651",
+      "http_status": 200,
+      "bytes": 20802
+    }
+  ],
+  "scope_sources": [
+    "https://sapl.al.al.leg.br/norma/pesquisar"
+  ],
+  "verification": "Governor’s text establishes school mental-health policy in art. 1 and cites the supplementary DOE of 21 September as authoritative."
+}

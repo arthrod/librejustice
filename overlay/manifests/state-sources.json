@@ -18,16 +18,29 @@
     "uf": "AL",
     "publisher": "Assembleia Legislativa de Alagoas",
     "legislature_host": "www.al.al.leg.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://sapl.al.al.leg.br/norma/pesquisar",
+    "text_format": "application/pdf",
     "compiled_text": null,
-    "revocation_evidence": null,
-    "access_terms": null,
+    "revocation_evidence": "Record has an empty end-of-validity field and a Texto Compilado tab. Current force and compiled content remain unverified.",
+    "access_terms": "SAPL footer describes attribution and share-alike but links CC BY 4.0. Attachment licensing and bulk access remain unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 8.971 de 2023-09-20",
+      "law_date": "2023-09-20",
+      "published_on": "2023-09-21",
+      "record_url": "https://sapl.al.al.leg.br/norma/2651",
+      "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2023/2651/lei_no_8.971_de_20_de_setembro_de_2023.pdf",
+      "path": "overlay/fixtures/raw/al_e1/lei_8971_2023.pdf",
+      "fetched_at": "2026-12-06T04:38:57.158738+00:00",
+      "sha256": "2edb7e6a58ec7af1c7e081f29599499965e4091a1d0dc8b69b86e859eba06d78"
+    },
+    "inventory_scope": "SAPL searches multiple types of norms by date, number, publication, subject and end of validity.",
+    "text_publisher": "Assembly SAPL",
+    "survey_fixture": "overlay/fixtures/raw/al_e1/e1-survey.json",
+    "official_status": "Governor’s text establishes school mental-health policy in art. 1 and cites the supplementary DOE of 21 September as authoritative."
   },
   {
     "uf": "AM",
@@ -84,7 +97,7 @@
     "uf": "CE",
     "publisher": "Assembleia Legislativa do Ceará",
     "legislature_host": "www.al.ce.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://www.al.ce.gov.br/",
@@ -92,14 +105,27 @@
         "bytes": 209121
       }
     ],
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://belt.al.ce.gov.br/",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "BELT footer reserves rights to the Assembly. Bulk access and reuse of attached texts remain unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 19.136 de 2024-12-20",
+      "law_date": "2024-12-20",
+      "published_on": "2024-12-20",
+      "record_url": "https://belt.al.ce.gov.br/index.php/legislacao-do-ceara/organizacao-tematica/meio-ambiente-e-desenvolvimento-do-semiarido/item/download/10602_0ad2db20bd87f8b56a323e50e316c49b",
+      "url": "https://belt.al.ce.gov.br/index.php/legislacao-do-ceara/organizacao-tematica/meio-ambiente-e-desenvolvimento-do-semiarido/item/download/10602_0ad2db20bd87f8b56a323e50e316c49b",
+      "path": "overlay/fixtures/raw/ce_e1/lei_19136_2024.pdf",
+      "fetched_at": "2026-12-06T04:37:59.547327+00:00",
+      "sha256": "486c031464deab5184f793896e4deea507c9e5e3d21f4a93d8fd56be686f15d7"
+    },
+    "inventory_scope": "BELT offers free-text and thematic searches and describes Ceará legislation from 1984 onward.",
+    "text_publisher": "Assembly BELT",
+    "survey_fixture": "overlay/fixtures/raw/ce_e1/e1-survey.json",
+    "official_status": "Governor sanctions special credit for Cogerh. The PDF includes annexes, cites the DOE and says the gazette controls."
   },
   {
     "uf": "DF",
@@ -169,16 +195,37 @@
     "uf": "MA",
     "publisher": "Assembleia Legislativa do Maranhão",
     "legislature_host": "www.al.ma.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "at": "2026-12-06T04:37:56.157906+00:00",
+        "url": "https://portal.sei.ma.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "error": "curl: (28) Connection timed out after 25010 milliseconds"
+      }
+    ],
+    "enumeration": "https://seplan.ma.gov.br/legislacao-seplan",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "SEPLAN catalog footer links CC BY 4.0. Scope for separately attached gazette material and bulk access is unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 12.265 de 2024-05-08",
+      "law_date": "2024-05-08",
+      "published_on": "2024-05-10",
+      "record_url": "https://seplan.ma.gov.br/uploads/seplan/docs/Lei_Ordinaria_n__12.265__de_08_de_maio_de_2024___Criacao_SEGERF_.pdf",
+      "url": "https://seplan.ma.gov.br/uploads/seplan/docs/Lei_Ordinaria_n__12.265__de_08_de_maio_de_2024___Criacao_SEGERF_.pdf",
+      "path": "overlay/fixtures/raw/ma_e1/lei_12265_2024.pdf",
+      "fetched_at": "2026-12-06T04:38:55.521066+00:00",
+      "sha256": "3138d3a2b8f26fbfa3a43df0fbd86bfe6342f9af6874a2536efa505216276451"
+    },
+    "inventory_scope": "SEPLAN lists planning and budget legislation, including laws, decrees and portarias with document links.",
+    "text_publisher": "Secretaria de Estado do Planejamento e Orçamento (SEPLAN)",
+    "survey_fixture": "overlay/fixtures/raw/ma_e1/e1-survey.json",
+    "official_status": "Executive gazette pp. 36–37 reproduce promulgation by the Assembly president, creation of SEGERF, arts. 1–10 and the annex."
   },
   {
     "uf": "MG",
@@ -256,22 +303,36 @@
     "uf": "PB",
     "publisher": "Assembleia Legislativa da Paraíba",
     "legislature_host": "www.al.pb.leg.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://sefaz.pb.gov.br/legislacao/34-leis/66-itcd",
+    "text_format": "text/html",
     "compiled_text": null,
-    "revocation_evidence": null,
-    "access_terms": null,
+    "revocation_evidence": "Art. 4 repeals § 3 of art. 1 of Lei 12.029/2021.",
+    "access_terms": "https://sefaz.pb.gov.br/termosuso describes digital services and user conduct. Bulk collection and redistribution rights remain unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 14.679 de 2026-09-16",
+      "law_date": "2026-09-16",
+      "published_on": "2026-09-17",
+      "record_url": "https://sefaz.pb.gov.br/legislacao/34-leis/66-itcd/17952-lei-n-14-679-de-16-de-setembro-de-2026",
+      "url": "https://sefaz.pb.gov.br/legislacao/34-leis/66-itcd/17952-lei-n-14-679-de-16-de-setembro-de-2026",
+      "path": "overlay/fixtures/raw/pb_e1/lei_14679_2026.html",
+      "fetched_at": "2026-12-06T04:37:59.832081+00:00",
+      "sha256": "46edc75de73d1525ed49ad5f661ebc8a5b0bc2aa555555c7d33fee9c264f32a9"
+    },
+    "inventory_scope": "SEFAZ groups tax laws by subject. This collection concerns inheritance and gift tax (ITCD).",
+    "text_publisher": "Secretaria de Estado da Fazenda (SEFAZ-PB)",
+    "survey_fixture": "overlay/fixtures/raw/pb_e1/e1-survey.json",
+    "official_status": "Assembly president promulgates conversion of MP 363. SEFAZ publishes the five articles, signature and DOE date.",
+    "access_obstacle": "Search provider reported robots exclusion at sapl.al.pb.leg.br. No direct request made to that host. The state tax publisher supplied the sample."
   },
   {
     "uf": "PE",
     "publisher": "Assembleia Legislativa de Pernambuco",
     "legislature_host": "www.alepe.pe.gov.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": [
       {
         "url": "https://legis.alepe.pe.gov.br/",
@@ -279,29 +340,65 @@
         "bytes": 140051
       }
     ],
-    "enumeration": null,
-    "text_format": null,
-    "compiled_text": null,
-    "revocation_evidence": null,
-    "access_terms": null,
+    "enumeration": "http://legis.alepe.pe.gov.br",
+    "text_format": "application/pdf",
+    "compiled_text": "overlay/fixtures/raw/pe_e1/lei_11514_1997.pdf",
+    "revocation_evidence": "Compilation identifies annex repeal by Lei 11.903/2000.",
+    "access_terms": "SEFAZ robots.txt declares search=yes, ai-train=no, use=reference. Bulk redistribution terms remain unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 11.514 de 1997-12-29",
+      "law_date": "1997-12-29",
+      "published_on": "1997-12-30",
+      "record_url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/Legislacao/44650/Para%20Download/Lei11514_97.pdf",
+      "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/Legislacao/44650/Para%20Download/Lei11514_97.pdf",
+      "path": "overlay/fixtures/raw/pe_e1/lei_11514_1997.pdf",
+      "fetched_at": "2026-12-06T04:37:59.070141+00:00",
+      "sha256": "aa2c27056123696aa8c5e769f969fdf2460c93e75e2248ce04fdd06b0c5a97d5"
+    },
+    "inventory_scope": "The 2024 Assembly manual describes basic and advanced Alepe Legis searches and ordinary laws from 1968 through 2024. SEFAZ separately publishes the sampled tax compilation.",
+    "text_publisher": "Secretaria da Fazenda de Pernambuco (SEFAZ-PE)",
+    "survey_fixture": "overlay/fixtures/raw/pe_e1/e1-survey.json",
+    "official_status": "SEFAZ compilation identifies the original DOE date, penalties for tax infractions and amendments through 9 November 2026. The compilation directs readers to the official gazette."
   },
   {
     "uf": "PI",
     "publisher": "Assembleia Legislativa do Piauí",
     "legislature_host": "www.al.pi.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "at": "2026-12-06T04:37:56.381497+00:00",
+        "url": "https://sia.pi.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "error": "curl: (28) Connection timed out after 25009 milliseconds"
+      }
+    ],
+    "enumeration": "https://sapl.al.pi.leg.br/norma/pesquisar",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "SAPL footer describes attribution and share-alike but links CC BY 4.0. Attachment licensing and bulk access remain unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 8.561 de 2024-12-26",
+      "law_date": "2024-12-26",
+      "published_on": "2024-12-27",
+      "record_url": "https://sapl.al.pi.leg.br/norma/6431?display",
+      "url": "https://sapl.al.pi.leg.br/media/sapl/public/normajuridica/2024/6431/sei_00002.011795_2024_47_1.pdf",
+      "path": "overlay/fixtures/raw/pi_e1/lei_8561_2024.pdf",
+      "fetched_at": "2026-12-06T04:40:47.212027+00:00",
+      "sha256": "c0a0c24b905a405a06cb0bb22d1c63692ab259d3d9eb9c325d83d4a804268ad2",
+      "publication_source": "https://www.diario.pi.gov.br/doe/files/diarios/anexo/2c4f3a2e-2a08-463f-b4e7-e7bbe07230b2/DOEPI_252_2024.pdf#page=3",
+      "publication_note": "Issue 252 is dated 26 December. Its header distinguishes availability at 23:01:01 on 26 December from publication at midnight on 27 December."
+    },
+    "inventory_scope": "SAPL search returns dated norms, summaries, original-text links and relations. The observed query selected 2024.",
+    "text_publisher": "Assembly SAPL",
+    "survey_fixture": "overlay/fixtures/raw/pi_e1/e1-survey.json",
+    "official_status": "Art. 1 institutes the operational performance allowance for military police. The SEI signature block identifies the governor and secretary, verification code 015988138."
   },
   {
     "uf": "PR",
@@ -349,16 +446,29 @@
     "uf": "RN",
     "publisher": "Assembleia Legislativa do Rio Grande do Norte",
     "legislature_host": "www.al.rn.leg.br",
-    "status": "unverified",
+    "status": "sampled",
     "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "enumeration": "https://www.al.rn.leg.br/legislacao/leis-ordinarias",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "Public catalog and individual PDF responded to GET. Bulk access and reuse terms remain unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 12.029 de 2024-12-30",
+      "law_date": "2024-12-30",
+      "published_on": "2024-12-31",
+      "record_url": "https://www.al.rn.leg.br/storage/legislacao/2025/ppqoa0ei9fnla4yyiroq0tjfpon5zt.pdf",
+      "url": "https://www.al.rn.leg.br/storage/legislacao/2025/ppqoa0ei9fnla4yyiroq0tjfpon5zt.pdf",
+      "path": "overlay/fixtures/raw/rn_e1/lei_12029_2024.pdf",
+      "fetched_at": "2026-12-06T04:38:17.361482+00:00",
+      "sha256": "65896935f6ec452d92850add9c82bdcadfe3351092424ccf620b7a7b36ce4543"
+    },
+    "inventory_scope": "Ordinary laws are grouped by year with a summary and individual download links.",
+    "text_publisher": "Assembly legislation portal",
+    "survey_fixture": "overlay/fixtures/raw/rn_e1/e1-survey.json",
+    "official_status": "Governor sanctions recognition of APROFAM in art. 1. The PDF identifies DOE 15.822, p. 1."
   },
   {
     "uf": "RO",
@@ -437,16 +547,37 @@
     "uf": "SE",
     "publisher": "Assembleia Legislativa de Sergipe",
     "legislature_host": "al.se.leg.br",
-    "status": "unverified",
-    "probe": null,
-    "enumeration": null,
-    "text_format": null,
+    "status": "sampled",
+    "probe": [
+      {
+        "at": "2026-12-06T04:37:56.439159+00:00",
+        "url": "https://api.legislacao.se.gov.br/robots.txt",
+        "http_status": null,
+        "bytes": 0,
+        "error": "curl: (28) Connection timed out after 25007 milliseconds"
+      }
+    ],
+    "enumeration": "https://al.se.leg.br/portal-da-transparencia/iplese/legislacoes/",
+    "text_format": "application/pdf",
     "compiled_text": null,
     "revocation_evidence": null,
-    "access_terms": null,
+    "access_terms": "The Assembly collection displays an Assembly copyright notice. The government describes LegisOn consultation as free. Bulk access and redistribution terms remain unresolved.",
     "count": null,
     "count_source": null,
-    "sample": null
+    "sample": {
+      "title": "Lei nº 8.173 de 2016-12-21",
+      "law_date": "2016-12-21",
+      "published_on": "2016-12-28",
+      "record_url": "https://al.se.leg.br/download/lei-no-8-173-de-21-de-dezembro-de-2016/",
+      "url": "https://al.se.leg.br/download/lei-no-8-173-de-21-de-dezembro-de-2016/?wpdmdl=154192&refresh=6b12c51b12dbf1796392219",
+      "path": "overlay/fixtures/raw/se_e1/lei_8173_2016.pdf",
+      "fetched_at": "2026-12-06T04:38:55.526897+00:00",
+      "sha256": "db1c5c6cf5b0ccf2164337ac3effe6145f70c582632be4a896f4c325f29e08b0"
+    },
+    "inventory_scope": "Assembly IPLESE lists pension-related laws and decrees. The separate PGE/SEGOV LegisOn portal covers constitutional texts, ordinary and complementary laws, and numbered decrees.",
+    "text_publisher": "Assembly IPLESE transparency collection",
+    "survey_fixture": "overlay/fixtures/raw/se_e1/e1-survey.json",
+    "official_status": "Visually verified one-page gazette scan, issue 27607, p. 3. Art. 1 amends the pension rule and art. 2 specifies effects from 1 January 2017."
   },
   {
     "uf": "SP",

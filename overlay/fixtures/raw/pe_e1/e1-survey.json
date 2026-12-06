@@ -1,0 +1,23 @@
+{
+  "uf": "PE",
+  "user_agent": "JusticaLivre/1.0 (+https://github.com/arthrod/librejustice/issues)",
+  "requests": [
+    {
+      "at": "2026-12-06T04:37:56.357933+00:00",
+      "url": "https://www.sefaz.pe.gov.br/robots.txt",
+      "http_status": 200,
+      "bytes": 2676
+    },
+    {
+      "at": "2026-12-06T04:37:59.070141+00:00",
+      "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/Legislacao/44650/Para%20Download/Lei11514_97.pdf",
+      "http_status": 200,
+      "bytes": 4609793
+    }
+  ],
+  "scope_sources": [
+    "http://legis.alepe.pe.gov.br",
+    "https://www.alepe.pe.gov.br/wp-content/uploads/2024/11/manual-processo-legislativo.pdf#page=58"
+  ],
+  "verification": "SEFAZ compilation identifies the original DOE date, penalties for tax infractions and amendments through 9 November 2026. The compilation directs readers to the official gazette."
+}

@@ -1,4 +1,5 @@
 """Offline checks against publisher bytes and the independent UF roster."""
+from datetime import date, datetime
 import gzip
 import hashlib
 import json
@@ -45,3 +46,34 @@ class StateSources(unittest.TestCase):
         self.assertEqual(sample["record_url"], law.findtext("urlFicha"))
         self.assertEqual(sample["sha256"], "c3921b4f0ca53ce003d3100744100868ad9babf0232a88433ac710fd39a12de0")
         self.assertIn(b"Artigo 1&#176;", (ROOT / sample["path"]).read_bytes())
+
+    def test_survey_fixture_matches_publisher_observations(self):
+        observations = list((ROOT / "overlay/fixtures/raw").glob("*/e1-survey.json"))
+        expected = [ROOT / row["survey_fixture"] for row in self.rows if row.get("survey_fixture")]
+        self.assertTrue(expected)
+        self.assertCountEqual(observations, expected)
+        for path in observations:
+            evidence = json.loads(path.read_text())
+            with self.subTest(uf=evidence["uf"]):
+                row = next(r for r in self.rows if r["uf"] == evidence["uf"])
+                self.assertEqual(row["survey_fixture"], str(path.relative_to(ROOT)))
+                for probe in evidence["requests"]:
+                    self.assertTrue(datetime.fromisoformat(probe["at"]).tzinfo)
+                if row["sample"]:
+                    sample = row["sample"]
+                    capture = ROOT / sample["path"]
+                    self.assertEqual(capture.parent, path.parent)
+                    self.assertEqual(list(path.parent.glob("*" + capture.suffix)), [capture])
+                    law_date = date.fromisoformat(sample["law_date"])
+                    if sample["published_on"]:
+                        date.fromisoformat(sample["published_on"])
+                    self.assertLessEqual(law_date, datetime.fromisoformat(sample["fetched_at"]).date())
+                    if row["text_format"] == "application/pdf":
+                        data = capture.read_bytes()
+                        self.assertTrue(data.startswith(b"%PDF-"))
+                        self.assertIn(b"%%EOF", data[-1024:])
+                    self.assertTrue(any(p["url"] == sample["url"]
+                                        and p["at"] == sample["fetched_at"]
+                                        and p["http_status"] == 200
+                                        and p["bytes"] == capture.stat().st_size
+                                        for p in evidence["requests"]))
