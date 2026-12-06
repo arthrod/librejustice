@@ -101,6 +101,17 @@ def test_normal_source_replays_current_and_historic_numbered_acts(tmp_path):
     assert report["inventory"]["status"] == "partial"
     assert report["inventory"]["catalogue_records"] == 8667
     assert report["inventory_count"] == 8666
+    for number, articles, status in [
+        ("603", ["1", "2", "3", "4"], "revoked"),
+        ("604", ["1", "2"], "in_force"),
+        ("605", ["1", "2", "3"], "in_force"),
+    ]:
+        law, = [d for d in docs if d["number"] == number and d["date"] == "1982-11-24"]
+        assert law["status"] == status
+        assert law["publication_date"] == "1982-11-25"
+        assert [article["number"] for article in law["articles"]] == articles
+        if number == "604":
+            assert "596" in law["articles"][0]["text"]
     alias = "ac627f1f3535910003256583006d4389"
     main = "f432d58c97d3c1e403256583006d5f0d"
     law535, = [d for d in docs if d["number"] == "535" and ((d.get("date") or "").startswith("1982-") or d.get("year") == 1982)]
