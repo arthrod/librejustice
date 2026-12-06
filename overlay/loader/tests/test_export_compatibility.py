@@ -179,3 +179,18 @@ def test_act_revocation_preserves_verified_earlier_vacatio(tmp_path):
     }])
     reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path, as_of="2026-12-01")
     assert reply["citation_details"][0]["status"] == "not_yet_in_force"
+
+
+def test_article_repeal_notice_is_honored_when_parent_act_is_current(tmp_path):
+    article = {"number": "1", "text": "Art. 1º (Revogado pela Lei 200).", "status": "revoked"}
+    seed(tmp_path, status="in_force", articles=[article])
+    [path] = export_corpus(tmp_path, tmp_path / "state")
+    item = json.loads(path.read_text())["articles"][0]
+    assert "versions" in item
+    assert item["versions"][0]["status"] == "revoked"
+    assert "dispositivo" in item["nota"].lower()
+    reply = answer("Leia o art. 1 da lei 100.", store_dir=tmp_path, as_of="2026-12-02")
+    assert reply["citation_details"][0]["status"] == "revoked"
+    assert reply["quotes"] == []
+    assert "dispositivo" in reply["text"].lower()
+    assert "norma foi revogada" not in reply["text"]
