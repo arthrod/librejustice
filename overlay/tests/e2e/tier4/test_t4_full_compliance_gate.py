@@ -49,14 +49,38 @@ def _infer_urn_parts(doc_id: str) -> tuple[str, str, str, str, str]:
     parts = doc_id.split(":")
     tail = parts[-1].split(";")
     if doc_id.startswith("urn:lex:br:federal:"):
-        return "federal", "br.federal", parts[3], tail[0], tail[1]
+        return "federal", "br.federal", parts[4], tail[0], tail[1]
     if doc_id.startswith("urn:lex:br;sao.paulo:estadual:"):
-        return "sp_estadual", "br.sp.estadual", parts[3], tail[0], tail[1]
+        return "sp_estadual", "br.sp.estadual", parts[4], tail[0], tail[1]
     if doc_id.startswith("urn:jl:sp_municipal:"):
         return "sp_municipal", "br.sp.municipal.sao_paulo", parts[3], tail[0], tail[1]
     if doc_id.startswith("urn:jl:cvm:"):
         return "cvm", "br.federal.cvm", parts[3], tail[0], tail[1]
     return "federal", "br.federal", "lei", "2000-01-01", "1"
+
+
+def _ci_executable_text(ci_text: str) -> str:
+    data = yaml.safe_load(ci_text)
+    chunks: list[str] = []
+    jobs = (data or {}).get("jobs")
+    if not isinstance(jobs, dict):
+        return ""
+    for job in jobs.values():
+        if not isinstance(job, dict):
+            continue
+        job_env = job.get("env")
+        if isinstance(job_env, dict):
+            chunks.extend(f"{k}={v}" for k, v in job_env.items())
+        for step in job.get("steps") or []:
+            if not isinstance(step, dict):
+                continue
+            run = step.get("run")
+            if isinstance(run, str):
+                chunks.append(run)
+            step_env = step.get("env")
+            if isinstance(step_env, dict):
+                chunks.extend(f"{k}={v}" for k, v in step_env.items())
+    return "\n".join(chunks)
 
 
 def _extract_questions(raw_data: Any) -> list[dict[str, Any]]:
@@ -451,8 +475,25 @@ def test_t4_10_full_compliance_and_upstream_sync_ci_gate(
     )
     assert p_al.returncode == 0, f"actionlint failed:\n{p_al.stdout}\n{p_al.stderr}"
 
-    ci_text = ci_yml.read_text(encoding="utf-8")
+    ci_exec_text = _ci_executable_text(ci_yml.read_text(encoding="utf-8"))
     for target in ("test", "lint-i18n", "merge-dry-run", "citations", "eval"):
-        assert target in ci_text, f"ci.yml missing target {target!r}"
-    assert "UV_OFFLINE" in ci_text or "--offline" in ci_text or "unshare" in ci_text
-    assert "check_captures" in ci_text or "make -C overlay test" in ci_text or "make test" in ci_text
+        assert target in ci_exec_text, f"ci.yml missing target {target!r} in executable steps"
+    assert (
+        "UV_OFFLINE" in ci_exec_text or "--offline" in ci_exec_text or "unshare" in ci_exec_text
+    ), "ci.yml must enforce an offline setting in executable steps"
+    assert (
+        "check_captures" in ci_exec_text
+        or "make -C overlay test" in ci_exec_text
+        or "make test" in ci_exec_text
+    ), "ci.yml must run check_captures or the overlay test target in executable steps"
+    comment_only_wf = (
+        "jobs:\n"
+        "  build:\n"
+        "    steps:\n"
+        "      - run: |\n"
+        "          echo building\n"
+        "# test lint-i18n merge-dry-run citations eval UV_OFFLINE check_captures\n"
+    )
+    assert "lint-i18n" not in _ci_executable_text(comment_only_wf) and "UV_OFFLINE" not in _ci_executable_text(
+        comment_only_wf
+    ), "target names present only in comments must not count as wiring"
