@@ -36,7 +36,7 @@ def retrieve(question, jurisdiction, store_dir):
     )
     law_reference = re.search(
         r"\b(?:lei(?:[ -]complementar| municipal| estadual| federal)?|decreto(?:-lei)?|"
-        r"resolucao(?: cvm)?|instrucao(?: cvm)?)\s+(?:n(?:o|umero)?[.°]?\s*)?([0-9][0-9.]*)",
+        r"resolucao(?: cvm)?|instrucao(?: cvm)?)\s+(?:n\.?(?:o|umero)?[.°]?\s*)?([0-9][0-9.]*)",
         text,
     )
     best = None
