@@ -420,6 +420,9 @@ def run_ingest(
     skip_count = 0
     batch_num = 0
 
+    if not resume:
+        store.clear_checkpoint()
+
     if resume:
         try:
             checkpoint = store.load_checkpoint()
