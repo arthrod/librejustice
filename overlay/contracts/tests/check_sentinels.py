@@ -73,6 +73,15 @@ def validate_dated_lookups_data(data: object, repo_root: Path = REPO_ROOT) -> li
             capture_path = repo_root / capture_file
             if not capture_path.is_file():
                 errors.append(f"{case_id}: capture_file does not exist: {capture_path}")
+            else:
+                try:
+                    capture_path.resolve().relative_to(
+                        (repo_root / "overlay" / "fixtures" / "raw").resolve()
+                    )
+                except ValueError:
+                    errors.append(
+                        f"{case_id}: capture_file must reside under overlay/fixtures/raw/ (got {capture_file})"
+                    )
 
     for req_id in REQUIRED_DATED_LOOKUP_IDS:
         if req_id not in seen_ids:

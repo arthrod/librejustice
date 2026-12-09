@@ -449,3 +449,51 @@ def test_dated_lookups_schema() -> None:
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(instance=unreviewed, schema=schema)
 
+def test_capture_role_type_error_reported(tmp_path: Path) -> None:
+    from overlay.contracts.tests.check_captures import verify_captures
+
+    raw_dir = tmp_path / "overlay" / "fixtures" / "raw" / "federal"
+    raw_dir.mkdir(parents=True)
+    (raw_dir / "x.html").write_bytes(b"<html></html>")
+    captures_path = tmp_path / "overlay" / "fixtures" / "captures.yaml"
+    captures_path.write_text(
+        yaml.safe_dump(
+            {
+                "captures": [
+                    {
+                        "path": "overlay/fixtures/raw/federal/x.html",
+                        "sha256": "0" * 64,
+                        "media_type": "text/html",
+                        "url": "https://example.test/x.html",
+                        "fetched_at": "2026-01-01T00:00:00Z",
+                        "role": ["raw", "derived"],
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    errors = verify_captures(tmp_path)
+    assert any("invalid role" in err for err in errors)
+
+
+def test_dated_lookup_capture_file_must_be_raw(tmp_path: Path) -> None:
+    from overlay.contracts.tests.check_sentinels import validate_dated_lookups_data
+
+    outside = tmp_path / "overlay" / "not_raw.md"
+    outside.parent.mkdir(parents=True)
+    outside.write_text("# exists but is not a hashed raw capture", encoding="utf-8")
+
+    data = {
+        "cases": [
+            {
+                "id": "DL-1",
+                "reviewed": True,
+                "expected_jurisdiction": "br.federal",
+                "capture_file": "overlay/not_raw.md",
+            }
+        ]
+    }
+    errors = validate_dated_lookups_data(data, tmp_path)
+    assert any("must reside under overlay/fixtures/raw/" in err for err in errors)
