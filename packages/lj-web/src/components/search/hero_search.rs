@@ -17,6 +17,7 @@ use leptos_router::components::A;
 use leptos_router::hooks::use_navigate;
 use lj_dtos::UiAction;
 
+use crate::components::ui::{DropdownSelect, SelectOption};
 use crate::helpers::encode_query;
 use crate::i18n::{use_ui, HomeUi, ReaderLang, Ui};
 use crate::jurisdiction::{use_reader_scope, ReaderScope};
@@ -372,22 +373,34 @@ fn StateSelector(selected: RwSignal<String>, sources: Resource<Vec<String>>) -> 
         <Suspense fallback=|| ()>
             {move || Suspend::new(async move {
                 let served = sources.await;
-                let options = lj_dtos::brazilian_sources::entries()
-                    .filter(|(id, state, _)| !state.is_empty() && served.iter().any(|s| s == id))
-                    .map(|(id, state, _)| view! {
-                        <option value=id selected=move || selected.with(|value| value == id)>
-                            {state}
-                        </option>
-                    })
-                    .collect::<Vec<_>>();
-                (!options.is_empty()).then(|| view! {
-                    <label class="flex items-center gap-2 text-sm text-[var(--color-ink-muted)]">
-                        "Estado da legislação"
-                        <select on:change=move |ev| selected.set(event_target_value(&ev))>
-                            <option value="" selected=move || selected.with(String::is_empty)>"Todos"</option>
-                            {options}
-                        </select>
-                    </label>
+                let mut options = vec![SelectOption {
+                    value: String::new(),
+                    label: "Todos".to_string(),
+                }];
+                options.extend(
+                    lj_dtos::brazilian_sources::entries()
+                        .filter(|(id, state, _)| !state.is_empty() && served.iter().any(|s| s == id))
+                        .map(|(id, state, _)| SelectOption {
+                            value: id.to_string(),
+                            label: state.to_string(),
+                        }),
+                );
+                let has_states = options.len() > 1;
+                has_states.then(move || {
+                    let value = Signal::derive(move || selected.get());
+                    let on_change = Callback::new(move |next: String| selected.set(next));
+                    let menu = Signal::derive(move || options.clone());
+                    view! {
+                        <label class="flex items-center gap-2 text-sm text-[var(--color-ink-muted)]">
+                            "Estado da legislação"
+                            <DropdownSelect
+                                value=value
+                                on_change=on_change
+                                options=menu
+                                aria_label="Estado da legislação"
+                            />
+                        </label>
+                    }
                 })
             })}
         </Suspense>
