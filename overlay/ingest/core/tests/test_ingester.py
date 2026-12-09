@@ -135,7 +135,7 @@ def test_threshold_exceeded_exits_nonzero(
     assert report["invalid"] == 1
     assert report["invalid_ratio"] == pytest.approx(0.5)
     stored_ids = {doc["id"] for doc in _read_store(store_dir)}
-    assert bad_doc["id"] not in stored_ids or len(stored_ids) == 1
+    assert bad_doc["id"] not in stored_ids and stored_ids <= {records[0]["id"]}
 
 
 def test_threshold_not_exceeded_exits_zero(
