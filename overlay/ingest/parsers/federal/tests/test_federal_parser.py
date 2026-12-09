@@ -223,6 +223,28 @@ def test_pl_filtered(tmp_path: Path) -> None:
     assert [d["id"] for d in docs] == ["urn:lex:br:federal:decreto:1988-04-28;95985"]
 
 
+def test_tarball_duplicate_ids_deduped(tmp_path: Path) -> None:
+    from overlay.ingest.parsers.federal import parse
+
+    manifest = _load_manifest()
+    manifest["index_count_query"] = {**manifest["index_count_query"], "official_gap_fill": False}
+
+    # Two archive members with identical content normalize to the same primary
+    # id; the stream must emit the norm once, not once per member.
+    enacted_text = ENACTED_MD_SAMPLE.read_text(encoding="utf-8")
+    tarball = _make_tar_gz(
+        tmp_path,
+        {
+            "br/000787952.md": enacted_text,
+            "br/000787952-copy.md": enacted_text,
+        },
+    )
+    docs = list(parse(tarball, manifest))
+    ids = [d["id"] for d in docs]
+    assert len(ids) == len(set(ids))
+    assert ids == ["urn:lex:br:federal:decreto:1988-04-28;95985"]
+
+
 def test_articles_extracted() -> None:
     from overlay.ingest.parsers.federal import parse
 
