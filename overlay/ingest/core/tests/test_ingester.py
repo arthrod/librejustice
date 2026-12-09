@@ -614,24 +614,25 @@ def test_failed_refresh_keeps_previous_store(
     assert pre_bytes
 
     records = _load_fixture_records()
-    bad_doc = dict(records[1], status="repealed")
+    changed = [dict(r, title=r["title"] + " (alterado)") for r in records]
+    bad_doc = dict(changed[1], status="repealed")
 
     truncated_json = tmp_path / "truncated_refresh.json"
     truncated_json.write_text('{"records": [', encoding="utf-8")
 
     missing_page_json = tmp_path / "missing_page_refresh.json"
     missing_page_json.write_text(
-        json.dumps({"total_pages": 2, "pages": [{"page": 1, "records": records}]}),
+        json.dumps({"total_pages": 2, "pages": [{"page": 1, "records": changed}]}),
         encoding="utf-8",
     )
 
     mismatch_json = tmp_path / "mismatch_refresh.json"
     mismatch_json.write_text(
-        json.dumps({"inventory_count": 5, "records": records}),
+        json.dumps({"inventory_count": 5, "records": changed}),
         encoding="utf-8",
     )
 
-    threshold_json = _write_raw(tmp_path, [records[0], bad_doc], name="threshold_refresh.json")
+    threshold_json = _write_raw(tmp_path, [changed[0], bad_doc], name="threshold_refresh.json")
 
     for bad_path, threshold in [
         (truncated_json, 0.0),
