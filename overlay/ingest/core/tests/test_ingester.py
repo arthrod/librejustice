@@ -113,6 +113,26 @@ def test_invalid_doc_rejected(tmp_path: Path, capsys: pytest.CaptureFixture[str]
     assert [doc["id"] for doc in stored] == [valid_doc["id"]]
 
 
+def test_corrupt_store_returns_error_report(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    records = _load_fixture_records()
+    raw_path = _write_raw(tmp_path, records)
+    manifest_path = _write_manifest(tmp_path, {"url": f"file://{raw_path}"})
+    store_dir = tmp_path / "store"
+    store_dir.mkdir()
+    (store_dir / "fixture_stub.jsonl").write_text(
+        '{"id": "urn:jl:fixture_stub:truncated\n', encoding="utf-8"
+    )
+    code, report, err = _run_cli(
+        ["--manifest", str(manifest_path), "--store-dir", str(store_dir)],
+        capsys,
+    )
+    assert code == 1
+    assert report["errors"]
+    assert "store" in " ".join(report["errors"]).lower()
+
+
 def test_threshold_exceeded_exits_nonzero(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
