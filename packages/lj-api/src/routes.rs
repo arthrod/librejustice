@@ -1725,15 +1725,15 @@ fn publique(state: AppState) -> Router<AppState> {
             get(search_textes_public_endpoint).layer(middleware::from_fn(legacy_norm_params)),
         )
         .merge(lectures.layer(middleware::from_fn(legacy_norm_params)))
+        .route(
+            "/overlay/answer",
+            post(crate::overlay_qa::answer).layer(axum::extract::DefaultBodyLimit::max(32768)),
+        )
         .layer(middleware::from_fn_with_state(
             state,
             crate::api_keys::garde,
         ))
         .route("/texte/{*rest}", get(texte_moved))
-        .route(
-            "/overlay/answer",
-            post(crate::overlay_qa::answer).layer(axum::extract::DefaultBodyLimit::max(32768)),
-        )
 }
 
 /// One `Auth` token per network, before any session exists.
