@@ -449,3 +449,47 @@ def test_dated_lookups_schema() -> None:
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(instance=unreviewed, schema=schema)
 
+
+
+def test_interfaces_exports_dila_status_mapping() -> None:
+    interfaces = INTERFACES_PATH.read_text(encoding="utf-8")
+    lexml_match = "VIGUEUR" in interfaces
+    assert lexml_match, (
+        "interfaces.md export rule must map overlay version statuses to "
+        "upstream DILA codes (VIGUEUR/ABROGE/MODIFIE/VIGUEUR_DIFF)"
+    )
+
+
+def test_versions_reject_impossible_calendar_date() -> None:
+    schema = _load_json(DOCUMENT_SCHEMA_PATH)
+    base = _sample_valid_document()
+    versioned = dict(
+        base,
+        schema_version="1.1.0",
+        articles=[
+            dict(
+                base["articles"][0],
+                versions=[
+                    {
+                        "text": "Art. 1º texto da versão",
+                        "effective_from": "2024-02-31",
+                        "effective_to": None,
+                        "status": "in_force",
+                        "amended_by": None,
+                        "evidence": "publication",
+                    }
+                ],
+            )
+        ],
+    )
+    validator = jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())
+    with pytest.raises(jsonschema.ValidationError):
+        validator.validate(versioned)
+
+
+def test_normalized_doc_rejects_non_iso_fetched_at() -> None:
+    schema = _load_json(DOCUMENT_SCHEMA_PATH)
+    base = _sample_valid_document()
+    bad_fetched = dict(base, fetched_at="yesterday")
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(instance=bad_fetched, schema=schema)
