@@ -390,10 +390,19 @@ class _ProvisionUnit:
     struck_paragraphs: list[tuple[str, list[str], list[tuple[str, str]]]] = field(
         default_factory=list
     )
+    struck_fragments: list[tuple[str, list[str], list[tuple[str, str]]]] = field(
+        default_factory=list
+    )
 
 
 class _CatalogueHTMLParser(HTMLParser):
     """Extract act links and pagination next links from Prefeitura search results HTML."""
+
+    # Block-level elements that start a new line of result text. A separator is
+    # recorded at their boundaries so `<p>0</p><p>resultados</p>` reads as
+    # "0 resultados" instead of "0resultados", while inline markup keeps
+    # concatenating directly and never splits words.
+    _BLOCK_TEXT_TAGS = frozenset({"p", "div", "li"})
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -424,6 +433,12 @@ class _CatalogueHTMLParser(HTMLParser):
             self._pagination_depth = len(self._stack)
         if t == "li" and "next" in cls_tokens and self._next_li_depth is None:
             self._next_li_depth = len(self._stack)
+        if (
+            self._results_depth is not None
+            and self._pagination_depth is None
+            and t in self._BLOCK_TEXT_TAGS
+        ):
+            self._results_buf.append(" ")
 
         if t == "a":
             href = attr_map.get("href", "").strip()
@@ -876,7 +891,7 @@ def _build_versions_for_unit(
         return [], "unavailable"
 
     # Determine if this unit has any temporal evidence at all
-    has_struck = bool(unit.struck_paragraphs)
+    has_struck = bool(unit.struck_paragraphs or unit.struck_fragments)
     op_all_notes: list[str] = []
     op_all_links: list[tuple[str, str]] = []
     for p in unit.operative_paragraphs:
@@ -915,6 +930,24 @@ def _build_versions_for_unit(
         else:
             assert evidence is not None
             raw_snapshots.append((raw_text, eff_from, evidence, amended_by))
+
+    # Unanchored struck fragments can only continue the preceding snapshot (e.g. a
+    # <del> split across paragraphs). They may never originate a version snapshot:
+    # a bare fragment is not the complete historical wording, and reconstruction of
+    # the full earlier text from it is unsupported. When a fragment cannot be merged,
+    # the unit's history stays unavailable instead.
+    for raw_text, notes, links in unit.struck_fragments:
+        frag_eff, _frag_ev, frag_am = _resolve_note_metadata(notes, links, historico_index)
+        if frag_eff is None:
+            if not notes and doc_date:
+                frag_eff = doc_date
+                frag_am = None
+            else:
+                return [], "unavailable"
+        if not raw_snapshots or raw_snapshots[-1][1] != frag_eff or raw_snapshots[-1][3] != frag_am:
+            return [], "unavailable"
+        prev_text, prev_eff, prev_ev, prev_am = raw_snapshots[-1]
+        raw_snapshots[-1] = (f"{prev_text}\n{raw_text}", prev_eff, prev_ev, prev_am)
 
     # Resolve operative version effective_from, evidence, amended_by
     op_eff_from, op_evidence, op_amended_by = _resolve_note_metadata(
@@ -1119,8 +1152,11 @@ def _extract_articles_and_units(
                             unit = _ensure_unit(base_art)
                         unit.struck_paragraphs.append((clean_del, del_notes, del_links))
                 elif del_target_key is not None:
+                    # Unanchored continuation of a previously targeted provision (e.g. a
+                    # <del> split across paragraphs). Routed separately: a bare fragment
+                    # must never be verified as a complete historical version.
                     unit = _ensure_unit(del_target_key)
-                    unit.struck_paragraphs.append((clean_del, del_notes, del_links))
+                    unit.struck_fragments.append((clean_del, del_notes, del_links))
 
     return units, saw_del, saw_notes
 
@@ -1338,6 +1374,10 @@ def _parse_html_document(
                 if n not in all_notes:
                     all_notes.append(n)
         for _raw, notes, _links in unit.struck_paragraphs:
+            for n in notes:
+                if n not in all_notes:
+                    all_notes.append(n)
+        for _raw, notes, _links in unit.struck_fragments:
             for n in notes:
                 if n not in all_notes:
                     all_notes.append(n)

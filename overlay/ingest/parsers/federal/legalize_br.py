@@ -389,6 +389,7 @@ def iter_tarball_records(
                     continue
                 if doc["id"] in skipped:
                     continue
+                skipped.add(doc["id"])
                 yield doc
     except (tarfile.TarError, EOFError, zlib.error, gzip.BadGzipFile, OSError) as exc:
         raise IncompleteInventoryError(f"Corrupt or truncated tarball {tar_path}: {exc}") from exc

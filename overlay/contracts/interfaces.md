@@ -85,7 +85,7 @@ Based on the S1 upstream audit (`docs/overlay/upstream-audit.md`):
   - `title`: normalized document `title` (required by `CorpusDoc`)
   - `nature`: `doc_type`
   - `language`: `"pt"`
-  - `articles`: mapped to `CorpusArticle` (`num`, `texte`, `title_path`), and when article `versions[]` are present, mapped to upstream `CorpusArticle.versions[]` (`date_debut` <- `effective_from`, `date_fin` <- `effective_to`, `status`, `texte` <- `text`).
+  - `articles`: mapped to `CorpusArticle` (`num`, `texte`, `title_path`), and when article `versions[]` are present, mapped to upstream `CorpusArticle.versions[]` (`date_debut` <- `effective_from`, `date_fin` <- `effective_to`, `texte` <- `text`, `status` <- translated to upstream DILA codes: `in_force` -> `VIGUEUR`, `superseded` -> `MODIFIE`, `revoked` -> `ABROGE`, `not_yet_in_force` -> `VIGUEUR_DIFF`, `unknown` -> `VIGUEUR` with `history: unavailable` in citation metadata). Upstream `CorpusVersion.status` is a DILA-vocabulary string queried by the store (`VIGUEUR`, `ABROGE`, `MODIFIE`, `VIGUEUR_DIFF`); overlay enum values MUST NOT be written as-is.
   - Optional `CorpusDoc` metadata when available: `date_texte` (normalized `date`), `source_url` (normalized `source_url`), and `source_asof` (`YYYY-MM-DD` derived from `fetched_at`).
 - Followed by `lj-ingest load-legal-corpus` and `lj-ingest embed-norms` when PostgreSQL is active.
 

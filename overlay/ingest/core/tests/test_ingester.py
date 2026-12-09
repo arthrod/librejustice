@@ -117,6 +117,26 @@ def test_invalid_doc_rejected(tmp_path: Path, capsys: pytest.CaptureFixture[str]
     assert [doc["id"] for doc in stored] == [valid_doc["id"]]
 
 
+def test_corrupt_store_returns_error_report(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    records = _load_fixture_records()
+    raw_path = _write_raw(tmp_path, records)
+    manifest_path = _write_manifest(tmp_path, {"url": f"file://{raw_path}"})
+    store_dir = tmp_path / "store"
+    store_dir.mkdir()
+    (store_dir / "fixture_stub.jsonl").write_text(
+        '{"id": "urn:jl:fixture_stub:truncated\n', encoding="utf-8"
+    )
+    code, report, err = _run_cli(
+        ["--manifest", str(manifest_path), "--store-dir", str(store_dir)],
+        capsys,
+    )
+    assert code == 1
+    assert report["errors"]
+    assert "store" in " ".join(report["errors"]).lower()
+
+
 def test_threshold_exceeded_exits_nonzero(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -139,7 +159,7 @@ def test_threshold_exceeded_exits_nonzero(
     assert report["invalid"] == 1
     assert report["invalid_ratio"] == pytest.approx(0.5)
     stored_ids = {doc["id"] for doc in _read_store(store_dir)}
-    assert bad_doc["id"] not in stored_ids or len(stored_ids) == 1
+    assert bad_doc["id"] not in stored_ids and stored_ids <= {records[0]["id"]}
 
 
 def test_threshold_not_exceeded_exits_zero(
@@ -614,24 +634,25 @@ def test_failed_refresh_keeps_previous_store(
     assert pre_bytes
 
     records = _load_fixture_records()
-    bad_doc = dict(records[1], status="repealed")
+    changed = [dict(r, title=r["title"] + " (alterado)") for r in records]
+    bad_doc = dict(changed[1], status="repealed")
 
     truncated_json = tmp_path / "truncated_refresh.json"
     truncated_json.write_text('{"records": [', encoding="utf-8")
 
     missing_page_json = tmp_path / "missing_page_refresh.json"
     missing_page_json.write_text(
-        json.dumps({"total_pages": 2, "pages": [{"page": 1, "records": records}]}),
+        json.dumps({"total_pages": 2, "pages": [{"page": 1, "records": changed}]}),
         encoding="utf-8",
     )
 
     mismatch_json = tmp_path / "mismatch_refresh.json"
     mismatch_json.write_text(
-        json.dumps({"inventory_count": 5, "records": records}),
+        json.dumps({"inventory_count": 5, "records": changed}),
         encoding="utf-8",
     )
 
-    threshold_json = _write_raw(tmp_path, [records[0], bad_doc], name="threshold_refresh.json")
+    threshold_json = _write_raw(tmp_path, [changed[0], bad_doc], name="threshold_refresh.json")
 
     for bad_path, threshold in [
         (truncated_json, 0.0),
@@ -787,3 +808,125 @@ def test_offline_fixed_clock_identical_reports(
     assert rep1["full_text"] == 2
     assert rep1["metadata_only"] == 0
     assert rep1["failed"] == 0
+
+
+def _bulk_record(num: int) -> dict[str, Any]:
+    return {
+        "id": f"urn:jl:fixture_stub:lei:2024-{num}",
+        "title": f"Lei fake {num}",
+        "text": f"Corpo da lei fake {num}",
+        "enacted": "2024-01-15",
+        "source_url": "https://example.test/lei/2024",
+    }
+
+
+def _write_bulk_tar(path: Path, members: dict[str, Any]) -> Path:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        for name, payload in members.items():
+            data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            info = tarfile.TarInfo(name=name)
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+    path.write_bytes(buf.getvalue())
+    return path
+
+
+def test_multi_json_tar_validates_members(tmp_path: Path) -> None:
+    """Every .json member of a bulk archive must pass inventory validation."""
+    from overlay.ingest.core.runner import IncompleteInventoryError
+    from overlay.ingest.core.testdata.fixture_stub_parser import parse_inventory
+
+    # A truncated member must fail the whole archive.
+    tar_truncated = _write_bulk_tar(
+        tmp_path / "truncated_member.tar.gz",
+        {
+            "a.json": {"records": [_bulk_record(1)]},
+            "b.json": {"truncated": True, "records": [_bulk_record(2)]},
+        },
+    )
+    with pytest.raises(IncompleteInventoryError):
+        parse_inventory(None, {"url": f"file://{tar_truncated}"})
+
+    # A paginated member with a missing page must fail the whole archive.
+    tar_pages = _write_bulk_tar(
+        tmp_path / "missing_page_member.tar.gz",
+        {
+            "a.json": {"records": [_bulk_record(1)]},
+            "b.json": {
+                "total_pages": 2,
+                "pages": [{"page": 1, "records": [_bulk_record(2)]}],
+            },
+        },
+    )
+    with pytest.raises(IncompleteInventoryError):
+        parse_inventory(None, {"url": f"file://{tar_pages}"})
+
+    # Fully valid members merge their records and declared counts.
+    tar_ok = _write_bulk_tar(
+        tmp_path / "valid_members.tar.gz",
+        {
+            "a.json": {"records": [_bulk_record(1)], "inventory_count": 1},
+            "b.json": {"records": [_bulk_record(2)], "inventory_count": 1},
+        },
+    )
+    inv = parse_inventory(None, {"url": f"file://{tar_ok}"})
+    assert len(inv.documents) == 2
+    assert inv.inventory_count == 2
+
+    # A member whose declared count exceeds its emitted records must surface
+    # the mismatch through the combined inventory count.
+    tar_count = _write_bulk_tar(
+        tmp_path / "underfilled_member.tar.gz",
+        {
+            "a.json": {"records": [_bulk_record(1)], "inventory_count": 1},
+            "b.json": {"records": [_bulk_record(2)], "inventory_count": 3},
+        },
+    )
+    inv_count = parse_inventory(None, {"url": f"file://{tar_count}"})
+    assert inv_count.inventory_count == 4
+
+
+def test_fresh_run_clears_stale_checkpoint(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A fresh (non-resume) run must not leave an older run's checkpoint behind."""
+    raw = tmp_path / "raw_batch_fail.json"
+    raw.write_text(
+        json.dumps(
+            {"records": [_bulk_record(1), _bulk_record(2)], "inventory_count": 3},
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    manifest_fail = _write_manifest(tmp_path, {"url": f"file://{raw}"})
+    store_dir = tmp_path / "s_checkpoint"
+
+    # Run 1 fails after crossing a batch boundary, leaving a checkpoint behind.
+    code1, rep1, _ = _run_cli(
+        [
+            "--manifest",
+            str(manifest_fail),
+            "--store-dir",
+            str(store_dir),
+            "--batch-size",
+            "1",
+        ],
+        capsys,
+    )
+    assert code1 != 0
+    checkpoint_path = store_dir / ".checkpoints" / "fixture_stub.checkpoint.json"
+    assert checkpoint_path.exists()
+
+    # Run 2 is a fresh run that fails before reaching any batch boundary.
+    truncated_json = tmp_path / "truncated.json"
+    truncated_json.write_text(
+        '{"records": [{"id": "urn:jl:fixture_stub:lei:2024', encoding="utf-8"
+    )
+    manifest_truncated = _write_manifest(tmp_path, {"url": f"file://{truncated_json}"})
+    code2, rep2, _ = _run_cli(
+        ["--manifest", str(manifest_truncated), "--store-dir", str(store_dir)],
+        capsys,
+    )
+    assert code2 != 0
+    assert not checkpoint_path.exists()

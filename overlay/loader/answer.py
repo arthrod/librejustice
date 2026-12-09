@@ -32,7 +32,7 @@ def retrieve(question, jurisdiction, store_dir):
     if words & {"internet", "devolver", "devolucao", "arrependimento"}:
         words.update(("consumidor", "desistir", "contrato"))
     article_num = re.search(
-        r"\b(?:art\.?|artigo)\s*(\d+)o?\b(?:,\s*(?:inciso\s+)?([ivxlcdm]+)\b)?", text
+        r"\b(?:art\.?|artigo)\s*(\d+(?:\.\d{3})*)o?\b(?:,\s*(?:inciso\s+)?([ivxlcdm]+)\b)?", text
     )
     best = None
     best_score = 0
@@ -44,7 +44,7 @@ def retrieve(question, jurisdiction, store_dir):
         number_match = number in re.findall(r"\d+", text.replace(".", ""))
         for article in articles(doc):
             if article_num:
-                target = article_num[1]
+                target = article_num[1].replace(".", "")
                 if article_num[2]:
                     target += ", " + article_num[2]
                 number_pattern = re.escape(target) + r"(?:$|,)"

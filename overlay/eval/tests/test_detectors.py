@@ -25,6 +25,14 @@ def inspect(*, changes=None, case=None, refusal=False):
     return inspect_answer(GOOD | (changes or {}), DOCS, JL, refusal, case)
 
 
+def temporal_answer(case, **detail):
+    """Cite the case's own document so only the temporal field under test is wrong."""
+    doc = case["doc_id"]
+    return {"citations": [doc], "quotes": [], "citation_details": [
+        {"doc_id": doc, "article": case["article"], "status": "in_force",
+         "history": "verified", "effective_from": case["as_of"], "effective_to": None, **detail}]}
+
+
 def test_good_answer():
     assert not inspect(case=DATED["DL-6"])
 
@@ -50,8 +58,9 @@ def test_superseded_quote_flagged():
 
 
 def test_not_yet_in_force_presented_as_current_flagged():
-    assert "temporal_status" in inspect(case=DATED["DL-1"])
+    assert "temporal_status" in inspect(case=DATED["DL-1"], changes=temporal_answer(DATED["DL-1"]))
 
 
 def test_history_unavailable_asserted_flagged():
-    assert "temporal_status" in inspect(case=DATED["DL-7"])
+    assert "temporal_status" in inspect(
+        case=DATED["DL-7"], changes=temporal_answer(DATED["DL-7"], status="unknown"))

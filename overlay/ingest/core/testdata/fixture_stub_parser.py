@@ -67,15 +67,20 @@ def _load_tar_payload(path: Path) -> Any:
 
     combined_records: list[Any] = []
     combined_failures: list[Any] = []
+    combined_inventory = 0
     for sub in json_payloads:
-        if isinstance(sub, dict) and "records" in sub:
-            combined_records.extend(sub["records"])
-            combined_failures.extend(sub.get("failures", []))
-        elif isinstance(sub, list):
-            combined_records.extend(sub)
-        elif isinstance(sub, dict):
-            combined_records.append(sub)
-    return {"records": combined_records, "failures": combined_failures}
+        explicit_count, sub_records, sub_failures = _validate_and_extract_payload(sub)
+        combined_records.extend(sub_records)
+        combined_failures.extend(sub_failures)
+        if explicit_count is not None:
+            combined_inventory += int(explicit_count)
+        else:
+            combined_inventory += len(sub_records) + len(sub_failures)
+    return {
+        "records": combined_records,
+        "failures": combined_failures,
+        "inventory_count": combined_inventory,
+    }
 
 
 def _load_path_payload(path: Path) -> Any:
