@@ -403,8 +403,12 @@ def run_ingest(
 
     doc_schema = _load_json(DOCUMENT_SCHEMA_PATH)
     validator = jsonschema.Draft202012Validator(doc_schema)
-    resolved_store_dir = resolve_store_dir(store_dir)
-    store = JsonlStore(src_id, store_dir=resolved_store_dir)
+    try:
+        resolved_store_dir = resolve_store_dir(store_dir)
+        store = JsonlStore(src_id, store_dir=resolved_store_dir)
+    except (ValueError, OSError) as exc:
+        report["errors"].append(f"Failed to load store for source '{src_id}': {exc}")
+        return 1, report
     manifest_digest = _manifest_digest(manifest)
 
     valid = 0

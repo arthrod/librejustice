@@ -325,6 +325,7 @@ def iter_tarball_records(
                 continue
             if doc["id"] in skipped:
                 continue
+            skipped.add(doc["id"])
             yield doc
 
 

@@ -117,6 +117,26 @@ def test_invalid_doc_rejected(tmp_path: Path, capsys: pytest.CaptureFixture[str]
     assert [doc["id"] for doc in stored] == [valid_doc["id"]]
 
 
+def test_corrupt_store_returns_error_report(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    records = _load_fixture_records()
+    raw_path = _write_raw(tmp_path, records)
+    manifest_path = _write_manifest(tmp_path, {"url": f"file://{raw_path}"})
+    store_dir = tmp_path / "store"
+    store_dir.mkdir()
+    (store_dir / "fixture_stub.jsonl").write_text(
+        '{"id": "urn:jl:fixture_stub:truncated\n', encoding="utf-8"
+    )
+    code, report, err = _run_cli(
+        ["--manifest", str(manifest_path), "--store-dir", str(store_dir)],
+        capsys,
+    )
+    assert code == 1
+    assert report["errors"]
+    assert "store" in " ".join(report["errors"]).lower()
+
+
 def test_threshold_exceeded_exits_nonzero(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -139,7 +159,7 @@ def test_threshold_exceeded_exits_nonzero(
     assert report["invalid"] == 1
     assert report["invalid_ratio"] == pytest.approx(0.5)
     stored_ids = {doc["id"] for doc in _read_store(store_dir)}
-    assert bad_doc["id"] not in stored_ids or len(stored_ids) == 1
+    assert bad_doc["id"] not in stored_ids and stored_ids <= {records[0]["id"]}
 
 
 def test_threshold_not_exceeded_exits_zero(
@@ -614,24 +634,25 @@ def test_failed_refresh_keeps_previous_store(
     assert pre_bytes
 
     records = _load_fixture_records()
-    bad_doc = dict(records[1], status="repealed")
+    changed = [dict(r, title=r["title"] + " (alterado)") for r in records]
+    bad_doc = dict(changed[1], status="repealed")
 
     truncated_json = tmp_path / "truncated_refresh.json"
     truncated_json.write_text('{"records": [', encoding="utf-8")
 
     missing_page_json = tmp_path / "missing_page_refresh.json"
     missing_page_json.write_text(
-        json.dumps({"total_pages": 2, "pages": [{"page": 1, "records": records}]}),
+        json.dumps({"total_pages": 2, "pages": [{"page": 1, "records": changed}]}),
         encoding="utf-8",
     )
 
     mismatch_json = tmp_path / "mismatch_refresh.json"
     mismatch_json.write_text(
-        json.dumps({"inventory_count": 5, "records": records}),
+        json.dumps({"inventory_count": 5, "records": changed}),
         encoding="utf-8",
     )
 
-    threshold_json = _write_raw(tmp_path, [records[0], bad_doc], name="threshold_refresh.json")
+    threshold_json = _write_raw(tmp_path, [changed[0], bad_doc], name="threshold_refresh.json")
 
     for bad_path, threshold in [
         (truncated_json, 0.0),

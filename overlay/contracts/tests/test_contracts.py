@@ -449,3 +449,96 @@ def test_dated_lookups_schema() -> None:
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(instance=unreviewed, schema=schema)
 
+
+def test_capture_role_type_error_reported(tmp_path: Path) -> None:
+    from overlay.contracts.tests.check_captures import verify_captures
+
+    raw_dir = tmp_path / "overlay" / "fixtures" / "raw" / "federal"
+    raw_dir.mkdir(parents=True)
+    (raw_dir / "x.html").write_bytes(b"<html></html>")
+    captures_path = tmp_path / "overlay" / "fixtures" / "captures.yaml"
+    captures_path.write_text(
+        yaml.safe_dump(
+            {
+                "captures": [
+                    {
+                        "path": "overlay/fixtures/raw/federal/x.html",
+                        "sha256": "0" * 64,
+                        "media_type": "text/html",
+                        "url": "https://example.test/x.html",
+                        "fetched_at": "2026-01-01T00:00:00Z",
+                        "role": ["raw", "derived"],
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    errors = verify_captures(tmp_path)
+    assert any("invalid role" in err for err in errors)
+
+
+def test_dated_lookup_capture_file_must_be_raw(tmp_path: Path) -> None:
+    from overlay.contracts.tests.check_sentinels import validate_dated_lookups_data
+
+    outside = tmp_path / "overlay" / "not_raw.md"
+    outside.parent.mkdir(parents=True)
+    outside.write_text("# exists but is not a hashed raw capture", encoding="utf-8")
+
+    data = {
+        "cases": [
+            {
+                "id": "DL-1",
+                "reviewed": True,
+                "expected_jurisdiction": "br.federal",
+                "capture_file": "overlay/not_raw.md",
+            }
+        ]
+    }
+    errors = validate_dated_lookups_data(data, tmp_path)
+    assert any("must reside under overlay/fixtures/raw/" in err for err in errors)
+
+def test_interfaces_exports_dila_status_mapping() -> None:
+    interfaces = INTERFACES_PATH.read_text(encoding="utf-8")
+    lexml_match = "VIGUEUR" in interfaces
+    assert lexml_match, (
+        "interfaces.md export rule must map overlay version statuses to "
+        "upstream DILA codes (VIGUEUR/ABROGE/MODIFIE/VIGUEUR_DIFF)"
+    )
+
+
+def test_versions_reject_impossible_calendar_date() -> None:
+    schema = _load_json(DOCUMENT_SCHEMA_PATH)
+    base = _sample_valid_document()
+    versioned = dict(
+        base,
+        schema_version="1.1.0",
+        articles=[
+            dict(
+                base["articles"][0],
+                versions=[
+                    {
+                        "text": "Art. 1º texto da versão",
+                        "effective_from": "2024-02-31",
+                        "effective_to": None,
+                        "status": "in_force",
+                        "amended_by": None,
+                        "evidence": "publication",
+                    }
+                ],
+            )
+        ],
+    )
+    validator = jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())
+    with pytest.raises(jsonschema.ValidationError):
+        validator.validate(versioned)
+
+
+def test_normalized_doc_rejects_non_iso_fetched_at() -> None:
+    schema = _load_json(DOCUMENT_SCHEMA_PATH)
+    base = _sample_valid_document()
+    bad_fetched = dict(base, fetched_at="yesterday")
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(instance=bad_fetched, schema=schema)
+
