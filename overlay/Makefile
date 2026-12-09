@@ -10,7 +10,7 @@ test:
 			PYTHONPATH=.. $(UV_PY) pytest -v "$$dir"; \
 		fi; \
 	done
-	uv run --python 3.12 --with pyyaml contracts/tests/check_sentinels.py
+	$(UV_PY) python contracts/tests/check_sentinels.py
 	$(UV_PY) contracts/tests/check_captures.py
 	./contracts/tests/check_test_first.sh
 
