@@ -18,7 +18,7 @@ from typing import Any
 from overlay.ingest.core.runner import FailedRecord, IncompleteInventoryError, InventoryResult
 from overlay.ingest.core.store import now_iso_utc
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[4]
 JURISDICTION = "br.sp.municipal.sao_paulo"
 SOURCE_ID = "sp_municipal"
 DEFAULT_LICENCE = (
@@ -105,7 +105,7 @@ _HEADER_NORM_RE = re.compile(
     re.IGNORECASE,
 )
 
-_EDITORIAL_NOTE_RE = re.compile(
+_EDITORIAL_NOTE_START_RE = re.compile(
     r"\(\s*(?:"
     r"Reda[çc][ãa]o\s+dad[ao]|"
     r"Inclu[íi]d[oa]|"
@@ -121,7 +121,11 @@ _EDITORIAL_NOTE_RE = re.compile(
     r"Entrou\s+em\s+vigor|"
     r"Vig[êe]ncia|"
     r"NR"
-    r")\b[^)]*\)",
+    r")\b",
+    re.IGNORECASE,
+)
+_EMPTY_SEARCH_MSG_RE = re.compile(
+    r"\b(?:nenhum(?:a)?\s+(?:norma|resultado|registro)|n[ãa]o\s+(?:foram\s+)?encontrad[oa]s?|0\s+resultados?)\b",
     re.IGNORECASE,
 )
 _COMMENCEMENT_NOTE_RE = re.compile(
@@ -294,14 +298,31 @@ def _extract_editorial_notes(text: str) -> tuple[str, list[str]]:
     notes: list[str] = []
     cleaned = text
     while True:
-        match = _EDITORIAL_NOTE_RE.search(cleaned)
+        match = _EDITORIAL_NOTE_START_RE.search(cleaned)
         if not match:
             break
-        raw_note = _clean_text(match.group(0))
+        start = match.start()
+        depth = 0
+        end: int | None = None
+        for idx in range(start, len(cleaned)):
+            ch = cleaned[idx]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    end = idx + 1
+                    break
+        if end is None:
+            close_idx = cleaned.find(")", start)
+            if close_idx == -1:
+                break
+            end = close_idx + 1
+        raw_note = _clean_text(cleaned[start:end])
         inner = raw_note[1:-1].strip() if raw_note.startswith("(") and raw_note.endswith(")") else raw_note
         if inner and inner not in notes:
             notes.append(inner)
-        cleaned = cleaned[: match.start()] + " " + cleaned[match.end() :]
+        cleaned = cleaned[:start] + " " + cleaned[end:]
     cleaned = _clean_text(cleaned)
     return cleaned, notes
 
@@ -369,20 +390,34 @@ class _ProvisionUnit:
     struck_paragraphs: list[tuple[str, list[str], list[tuple[str, str]]]] = field(
         default_factory=list
     )
+    struck_fragments: list[tuple[str, list[str], list[tuple[str, str]]]] = field(
+        default_factory=list
+    )
 
 
 class _CatalogueHTMLParser(HTMLParser):
     """Extract act links and pagination next links from Prefeitura search results HTML."""
+
+    # Block-level elements that start a new line of result text. A separator is
+    # recorded at their boundaries so `<p>0</p><p>resultados</p>` reads as
+    # "0 resultados" instead of "0resultados", while inline markup keeps
+    # concatenating directly and never splits words.
+    _BLOCK_TEXT_TAGS = frozenset({"p", "div", "li"})
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.has_search_results = False
         self.act_links: list[str] = []
         self.next_links: list[str] = []
+        self._results_buf: list[str] = []
         self._stack: list[tuple[str, str]] = []
         self._results_depth: int | None = None
         self._pagination_depth: int | None = None
         self._next_li_depth: int | None = None
+
+    @property
+    def results_text(self) -> str:
+        return _clean_text("".join(self._results_buf))
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
@@ -398,6 +433,12 @@ class _CatalogueHTMLParser(HTMLParser):
             self._pagination_depth = len(self._stack)
         if t == "li" and "next" in cls_tokens and self._next_li_depth is None:
             self._next_li_depth = len(self._stack)
+        if (
+            self._results_depth is not None
+            and self._pagination_depth is None
+            and t in self._BLOCK_TEXT_TAGS
+        ):
+            self._results_buf.append(" ")
 
         if t == "a":
             href = attr_map.get("href", "").strip()
@@ -424,6 +465,10 @@ class _CatalogueHTMLParser(HTMLParser):
                 self._next_li_depth = None
             if popped_tag == t:
                 break
+
+    def handle_data(self, data: str) -> None:
+        if self._results_depth is not None and self._pagination_depth is None:
+            self._results_buf.append(data)
 
 
 class _ActHTMLParser(HTMLParser):
@@ -631,7 +676,7 @@ class _ActHTMLParser(HTMLParser):
         if (
             self._custom_body_depth is not None or self._body_depth is not None
         ) and self._ementa_depth is None and self._detail_box_depth is None and self._historico_depth is None:
-            if t in {"p", "h1", "h2", "h3"} and self._block_depth is None:
+            if t in {"p", "h1", "h2", "h3", "h4", "h5", "h6"} and self._block_depth is None:
                 self._block_tag = t
                 self._block_depth = depth
                 self._block_target_is_custom = self._custom_body_depth is not None
@@ -712,8 +757,6 @@ class _ActHTMLParser(HTMLParser):
             if self._detail_tr_depth == depth:
                 if self._current_detail_key:
                     val = _clean_text("".join(self._detail_val_buf))
-                    if self._current_detail_key.lower().startswith("altera") and self.historico_items:
-                        pass
                     self.detail_rows[self._current_detail_key] = val
                 self._detail_tr_depth = None
 
@@ -848,7 +891,7 @@ def _build_versions_for_unit(
         return [], "unavailable"
 
     # Determine if this unit has any temporal evidence at all
-    has_struck = bool(unit.struck_paragraphs)
+    has_struck = bool(unit.struck_paragraphs or unit.struck_fragments)
     op_all_notes: list[str] = []
     op_all_links: list[tuple[str, str]] = []
     for p in unit.operative_paragraphs:
@@ -887,6 +930,24 @@ def _build_versions_for_unit(
         else:
             assert evidence is not None
             raw_snapshots.append((raw_text, eff_from, evidence, amended_by))
+
+    # Unanchored struck fragments can only continue the preceding snapshot (e.g. a
+    # <del> split across paragraphs). They may never originate a version snapshot:
+    # a bare fragment is not the complete historical wording, and reconstruction of
+    # the full earlier text from it is unsupported. When a fragment cannot be merged,
+    # the unit's history stays unavailable instead.
+    for raw_text, notes, links in unit.struck_fragments:
+        frag_eff, _frag_ev, frag_am = _resolve_note_metadata(notes, links, historico_index)
+        if frag_eff is None:
+            if not notes and doc_date:
+                frag_eff = doc_date
+                frag_am = None
+            else:
+                return [], "unavailable"
+        if not raw_snapshots or raw_snapshots[-1][1] != frag_eff or raw_snapshots[-1][3] != frag_am:
+            return [], "unavailable"
+        prev_text, prev_eff, prev_ev, prev_am = raw_snapshots[-1]
+        raw_snapshots[-1] = (f"{prev_text}\n{raw_text}", prev_eff, prev_ev, prev_am)
 
     # Resolve operative version effective_from, evidence, amended_by
     op_eff_from, op_evidence, op_amended_by = _resolve_note_metadata(
@@ -975,12 +1036,12 @@ def _extract_articles_and_units(
             in_sumario = True
             continue
         if in_sumario:
-            if block.tag in {"h1", "h2", "h3"} or _ART_START_RE.match(active_clean):
+            if block.tag in {"h1", "h2", "h3", "h4", "h5", "h6"} or _ART_START_RE.match(active_clean):
                 in_sumario = False
             else:
                 continue
 
-        if block.tag in {"h1", "h2", "h3"}:
+        if block.tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
             rank = _heading_rank(active_clean)
             if rank is not None:
                 while heading_stack and heading_stack[-1][0] >= rank:
@@ -1031,6 +1092,9 @@ def _extract_articles_and_units(
                     if in_caput:
                         inc_key = f"{current_art_key}, {roman}"
                         active_target_key = inc_key
+                        del_art_key = current_art_key
+                        del_in_caput = True
+                        del_target_key = inc_key
                         unit = _ensure_unit(inc_key)
                         if unit.title_path is None:
                             unit.title_path = _current_title_path()
@@ -1088,8 +1152,11 @@ def _extract_articles_and_units(
                             unit = _ensure_unit(base_art)
                         unit.struck_paragraphs.append((clean_del, del_notes, del_links))
                 elif del_target_key is not None:
+                    # Unanchored continuation of a previously targeted provision (e.g. a
+                    # <del> split across paragraphs). Routed separately: a bare fragment
+                    # must never be verified as a complete historical version.
                     unit = _ensure_unit(del_target_key)
-                    unit.struck_paragraphs.append((clean_del, del_notes, del_links))
+                    unit.struck_fragments.append((clean_del, del_notes, del_links))
 
     return units, saw_del, saw_notes
 
@@ -1310,6 +1377,10 @@ def _parse_html_document(
             for n in notes:
                 if n not in all_notes:
                     all_notes.append(n)
+        for _raw, notes, _links in unit.struck_fragments:
+            for n in notes:
+                if n not in all_notes:
+                    all_notes.append(n)
 
         versions, history = _build_versions_for_unit(unit, doc_date, historico_index, today_str)
         art_obj: dict[str, Any] = {
@@ -1384,7 +1455,7 @@ def _canonical_source_url(path: Path | None, html_text: str, manifest: dict[str,
                 return href
             return urllib.parse.urljoin(base + "/", href.lstrip("/"))
     if path is not None:
-        return path.as_uri()
+        return path.resolve().as_uri()
     return str(manifest.get("url") or DEFAULT_BASE_URL)
 
 
@@ -1539,6 +1610,11 @@ def _parse_catalogue_url_or_html(
         return None
 
     _validate_html_completeness(first_text, allow_partial=False)
+
+    if not cat.act_links and not _EMPTY_SEARCH_MSG_RE.search(cat.results_text):
+        raise IncompleteInventoryError(
+            f"Empty search-results container without result rows or explicit empty-result message: {base_url}"
+        )
 
     act_urls: list[str] = []
     seen_acts: set[str] = set()
@@ -1735,7 +1811,7 @@ def parse_inventory(
                 raise IncompleteInventoryError(f"Corrupt/truncated JSON: {exc}") from exc
             return _parse_json_payload(payload, manifest, raw_bytes=raw_input.encode("utf-8"))
         if "<" in stripped and (
-            stripped.lower().startswith(("<!doctype", "<html", "<div", "<p"))
+            stripped.lower().startswith(("<!doctype", "<!--", "<html", "<head", "<body", "<div", "<p"))
             or "</html>" in stripped.lower()
         ):
             raw_bytes = raw_input.encode("utf-8")
@@ -1920,7 +1996,7 @@ def resolve_article_at(
             "doc_id": doc.get("id"),
             "article": matched_art["number"],
             "as_of": as_of,
-            "text": matched_art.get("text", first_ver.get("text", "")),
+            "text": first_ver.get("text", matched_art.get("text", "")),
             "status": "not_yet_in_force",
             "history": "verified",
             "evidence": first_ver.get("evidence"),
