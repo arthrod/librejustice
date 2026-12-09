@@ -10,7 +10,7 @@ ENV PATH=/usr/local/cargo/bin:$PATH RUSTUP_HOME=/usr/local/rustup RUSTUP_TOOLCHA
 
 COPY --from=lint /usr/local/bin/actionlint /usr/local/bin/actionlint
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git make \
+    && apt-get install -y --no-install-recommends git make poppler-utils \
     && rm -rf /var/lib/apt/lists/* \
     && pip install --no-cache-dir pytest==8.4.2 PyYAML==6.0.3 jsonschema==4.25.1 pypdf==7.2.0
 
