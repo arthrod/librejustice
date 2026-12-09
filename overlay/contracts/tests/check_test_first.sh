@@ -9,6 +9,7 @@ SCHEMAS=(
   "overlay/contracts/source-manifest.schema.json"
   "overlay/contracts/normalized-document.schema.json"
   "overlay/contracts/sentinels.schema.json"
+  "overlay/contracts/dated-lookups.schema.json"
 )
 
 if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
