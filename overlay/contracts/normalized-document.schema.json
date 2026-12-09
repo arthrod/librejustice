@@ -57,7 +57,13 @@
     },
     "date": {
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "publication_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
     },
     "title": {
       "type": "string",
@@ -88,6 +94,84 @@
               },
               "title_path": {
                 "type": "string"
+              },
+              "versions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "effective_from",
+                    "effective_to",
+                    "status",
+                    "amended_by",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "effective_from": {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                      "format": "date"
+                    },
+                    "effective_to": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                          "format": "date"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "in_force",
+                        "superseded",
+                        "revoked",
+                        "not_yet_in_force",
+                        "unknown"
+                      ]
+                    },
+                    "amended_by": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "enum": [
+                        "commencement_clause",
+                        "publisher_note",
+                        "publication"
+                      ]
+                    }
+                  }
+                }
+              },
+              "editorial_notes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "history": {
+                "type": "string",
+                "enum": ["verified", "unavailable"]
               }
             }
           }
@@ -99,7 +183,40 @@
     },
     "status": {
       "type": "string",
-      "enum": ["in_force", "revoked", "unknown"]
+      "enum": ["in_force", "revoked", "unknown", "not_yet_in_force"]
+    },
+    "availability": {
+      "type": "string",
+      "enum": ["full_text", "metadata_only"]
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "media_type", "role", "retrieved_at"],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "inventory",
+            "act_record",
+            "original_text",
+            "consolidated_text",
+            "amending_act"
+          ]
+        },
+        "retrieved_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}([Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})?)?$"
+        }
+      }
     },
     "licence": {
       "type": "string",
@@ -111,11 +228,11 @@
     },
     "fetched_at": {
       "type": "string",
-      "minLength": 1
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}([Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})?)?$"
     },
     "schema_version": {
       "type": "string",
-      "minLength": 1
+      "enum": ["1.0.0", "1.1.0"]
     }
   }
 }
