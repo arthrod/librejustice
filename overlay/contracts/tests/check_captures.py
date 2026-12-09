@@ -70,7 +70,7 @@ def verify_captures(repo_root: Path = REPO_ROOT) -> list[str]:
                 errors.append(f"{rel_path}: missing non-empty '{field}'")
 
         role = entry.get("role")
-        if role not in ALLOWED_ROLES:
+        if not isinstance(role, str) or role not in ALLOWED_ROLES:
             errors.append(f"{rel_path}: invalid role {role!r} (expected one of {sorted(ALLOWED_ROLES)})")
 
         abs_path = (repo_root / rel_path).resolve()
