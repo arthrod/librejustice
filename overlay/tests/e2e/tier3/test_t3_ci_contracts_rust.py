@@ -220,7 +220,16 @@ def test_t3_f8_f10_f11_http_overlay_answer_output_passes_eval_detectors(
     routes_rs = repo_root / "packages" / "lj-api" / "src" / "routes.rs"
     run_eval_py = overlay_root / "eval" / "run_eval.py"
     assert overlay_qa_rs.is_file(), f"Missing {overlay_qa_rs}"
-    assert "/overlay/answer" in routes_rs.read_text(encoding="utf-8")
+    _routes_src = routes_rs.read_text(encoding="utf-8")
+    assert "/overlay/answer" in _routes_src
+    # axum's Router::layer only wraps routes registered BEFORE the call, so the
+    # key-consuming /overlay/answer handler must precede the api_keys::garde
+    # layer in publique() (routes.rs's last garde reference); an unguarded
+    # registration would let unauthenticated callers exhaust the overlay
+    # subprocess semaphore.
+    assert _routes_src.index("/overlay/answer") < _routes_src.rindex(
+        "crate::api_keys::garde"
+    ), "/overlay/answer must be registered before the api_keys::garde layer in publique()"
     assert run_eval_py.is_file(), f"Missing {run_eval_py}"
 
     # Populate store with real parsed CDC + Lei 13.392 + sentinels/DL docs
