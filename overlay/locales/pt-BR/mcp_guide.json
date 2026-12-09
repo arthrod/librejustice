@@ -228,7 +228,7 @@
       },
       {
         "type": "Strong",
-        "text": "Configurações → Personalizar → Habilidades"
+        "text": "Personalizar → Habilidades"
       },
       {
         "type": "Text",
@@ -238,7 +238,17 @@
     [
       {
         "type": "Strong",
-        "text": "Adicionar → Enviar uma habilidade"
+        "text": "Pré-requisito."
+      },
+      {
+        "type": "Text",
+        "text": " Habilite a execução de código e a criação de arquivos: em Configurações > Recursos (planos individuais) ou em Configurações da organização > Plugins e habilidades, na aba Política (planos Team e Enterprise)."
+      }
+    ],
+    [
+      {
+        "type": "Strong",
+        "text": "+ → Criar habilidade → Fazer upload de uma habilidade"
       },
       {
         "type": "Text",

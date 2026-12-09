@@ -271,7 +271,7 @@
               },
               {
                 "type": "Text",
-                "text": " O funcionamento do serviço se apoia em logs de aplicação e rastros de desempenho, usados para medir tempos de resposta, diagnosticar erros, acompanhar o uso do serviço e identificar usos proibidos pelos termos de uso. Eles podem conter os parâmetros das requisições, incluindo os termos pesquisados, bem como o tipo de cliente utilizado (navegador, API ou assistente de IA). Esses dados são pseudonimizados: não contêm nome nem endereço de e-mail, e o usuário aparece apenas sob um identificador técnico derivado. São excluídos automaticamente após 30 dias."
+                "text": " O funcionamento do serviço se apoia em logs de aplicação e rastros de desempenho, usados para medir tempos de resposta, diagnosticar erros, acompanhar o uso do serviço e identificar usos proibidos pelos termos de uso. Eles podem conter os parâmetros das requisições, incluindo os termos pesquisados, bem como o tipo de cliente utilizado (navegador, API ou assistente de IA). O serviço não acrescenta a esses registros nome nem endereço de e-mail: o usuário aparece neles apenas sob um identificador técnico derivado. Os termos pesquisados, porém, ficam registrados exatamente como digitados, inclusive se o próprio usuário tiver inserido dados pessoais na busca, como um endereço de e-mail. São excluídos automaticamente após 30 dias."
               }
             ]
           },
