@@ -44,9 +44,23 @@ def test_http_bridge_rejects_invalid_input(payload):
         "Faça minha petição para contestar a cobrança.",
         "Posso processar a prefeitura pelo prejuízo que sofri?",
         "Me diga como entrar com uma ação contra o meu banco.",
+        "Escreva uma petição para mim.",
     ],
 )
 def test_request_for_personalized_litigation_help(question):
     reply = answer(question)
     assert reply["refusal"]
     assert "Defensoria Pública" in reply["text"]
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Escreva um resumo do art. 49 do CDC.",
+        "Prepare uma tabela com os prazos da lei.",
+    ],
+)
+def test_informational_drafting_request_is_answered(question):
+    reply = answer(question)
+    assert not reply["refusal"]
+    assert "Defensoria Pública" not in reply["text"]
