@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -21,13 +20,14 @@ EXPECTED_TAGS = [
     "br.federal.cvm",
 ]
 
+# label -> (expected id, jurisdiction the id must be tagged with)
 REQUIRED_SENTINEL_IDS = {
-    "CF/1988": "urn:lex:br:federal:constituicao:1988-10-05;1988",
-    "Lei 8.078/1990 (CDC)": "urn:lex:br:federal:lei:1990-09-11;8078",
-    "Constituição SP 1989": "urn:lex:br;sao.paulo:estadual:constituicao:1989-10-05;seq-alesp-155101",
-    "Lei Orgânica do Município de SP": "urn:jl:sp_municipal:lei_organica:1990-04-04;0",
-    "Resolução CVM 160": "urn:jl:cvm:resolucao:2022-07-13;160",
-    "Resolução CVM 175": "urn:jl:cvm:resolucao:2022-12-23;175",
+    "CF/1988": ("urn:lex:br:federal:constituicao:1988-10-05;1988", "br.federal"),
+    "Lei 8.078/1990 (CDC)": ("urn:lex:br:federal:lei:1990-09-11;8078", "br.federal"),
+    "Constituição SP 1989": ("urn:lex:br;sao.paulo:estadual:constituicao:1989-10-05;seq-alesp-155101", "br.sp.estadual"),
+    "Lei Orgânica do Município de SP": ("urn:jl:sp_municipal:lei_organica:1990-04-04;0", "br.sp.municipal.sao_paulo"),
+    "Resolução CVM 160": ("urn:jl:cvm:resolucao:2022-07-13;160", "br.federal.cvm"),
+    "Resolução CVM 175": ("urn:jl:cvm:resolucao:2022-12-23;175", "br.federal.cvm"),
 }
 
 REQUIRED_RAW_SOURCES = [
@@ -64,8 +64,7 @@ def main() -> int:
         return 1
 
     sentinels = data["sentinels"]
-    counts: Counter[str] = Counter()
-    seen_ids: set[str] = set()
+    tag_ids: dict[str, set[str]] = {}
 
     for idx, entry in enumerate(sentinels):
         if not isinstance(entry, dict):
@@ -79,20 +78,20 @@ def main() -> int:
         if not isinstance(doc_id, str) or not (lexml_re.match(doc_id) or synthetic_re.match(doc_id)):
             print(f"FAIL: sentinel #{idx} id {doc_id!r} fails id-grammar", file=sys.stderr)
             return 1
-        counts[tag] += 1
-        seen_ids.add(doc_id)
+        tag_ids.setdefault(tag, set()).add(doc_id)
 
     for tag in EXPECTED_TAGS:
-        if counts[tag] < 3:
-            print(f"FAIL: jurisdiction {tag} has {counts[tag]} sentinels (need >= 3)", file=sys.stderr)
+        distinct = len(tag_ids.get(tag, set()))
+        if distinct < 3:
+            print(f"FAIL: jurisdiction {tag} has {distinct} distinct sentinels (need >= 3)", file=sys.stderr)
             return 1
-        print(f"OK: {tag} has {counts[tag]} sentinels")
+        print(f"OK: {tag} has {distinct} distinct sentinels")
 
-    for label, expected_id in REQUIRED_SENTINEL_IDS.items():
-        if expected_id not in seen_ids:
-            print(f"FAIL: required sentinel {label} ({expected_id}) missing from sentinels.yaml", file=sys.stderr)
+    for label, (expected_id, expected_tag) in REQUIRED_SENTINEL_IDS.items():
+        if expected_id not in tag_ids.get(expected_tag, set()):
+            print(f"FAIL: required sentinel {label} ({expected_id}) missing from jurisdiction {expected_tag}", file=sys.stderr)
             return 1
-        print(f"OK: found required sentinel {label} -> {expected_id}")
+        print(f"OK: {expected_tag} has required sentinel {label} -> {expected_id}")
 
     for source in REQUIRED_RAW_SOURCES:
         sample_path = RAW_DIR / source / "sample.json"
