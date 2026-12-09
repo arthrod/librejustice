@@ -59,7 +59,7 @@ captures:
     fetched_at: "2026-12-02T23:50:29Z"
 
   - path: "overlay/fixtures/raw/federal/lgpd_republicacao_parcial.html"
-    sha256: "38264fe3a3ad089d5e09de9db80450523a7b0bc7fc53221a645feb64c48b77ed"
+    sha256: "e0881ae3bcfbba0f1ebdba965f4cc6a3bcf36ce86df1488b864018fe50079967"
     media_type: "text/html"
     role: "original_text"
     url: "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-republicacao-156213-pl.html"
@@ -80,7 +80,7 @@ captures:
     fetched_at: "2026-12-02T23:50:30Z"
 
   - path: "overlay/fixtures/raw/sp_estadual/lc944_2003.html"
-    sha256: "76bdd75a7bc51ef07b72ca2801340ee7c9ed97ddd10cdd52b2dc5c4bd46ea113"
+    sha256: "e33dda17c4200ef0b39892c12a1f74c53ee84119c376ff73ca89ff594be8f1ef"
     media_type: "text/html"
     role: "amending_act"
     url: "https://legislacao.fazenda.sp.gov.br/Paginas/lcom944.aspx"
@@ -99,15 +99,15 @@ captures:
     source_last_modified: "2026-12-02T10:05:05Z"
 
   - path: "overlay/fixtures/raw/sp_municipal/lei13392_2002_consolidated.html"
-    sha256: "3ca504875e87445ee2120b972b8db06b1b4d557ed7558525e039c53f3c1d4b89"
+    sha256: "27608e78c807b764dff9366d446c2119029b58aa37fab64740a3a5d23864a10a"
     media_type: "text/html"
     role: "consolidated_text"
-    url: "https://legislacao.prefeitura.sp.gov.br/lei-13392-de-17-de-julho-de-2002/consolidado"
+    url: "https://legislacao.prefeitura.sp.gov.br/leis/lei-13392-de-17-de-julho-de-2002/consolidado"
     fetched_at: "2026-12-03T00:23:16Z"
 
   - path: "overlay/fixtures/raw/sp_municipal/lei13392_2002_detail.html"
-    sha256: "ab752b528a88e0b138853653146439a50ca10b04f202fe8531da734705aa2e80"
+    sha256: "7325bc420af7482e51d157976ed9e95c6725dccea1d075f60ea50d46c9893a27"
     media_type: "text/html"
     role: "act_record"
-    url: "https://legislacao.prefeitura.sp.gov.br/lei-13392-de-17-de-julho-de-2002/detalhe/638d1fb514119226dfe750f8"
+    url: "https://legislacao.prefeitura.sp.gov.br/leis/lei-13392-de-17-de-julho-de-2002/detalhe"
     fetched_at: "2026-12-03T00:23:16Z"
